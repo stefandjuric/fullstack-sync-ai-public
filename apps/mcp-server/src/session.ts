@@ -1,0 +1,256 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  formatError,
+  loadConfig,
+  pathSpecificity,
+  pathsMatch,
+  redactText,
+  scanProject,
+  type Finding,
+  type ScanReport,
+  type Severity,
+} from '@fssync/core';
+import {
+  HTTP_METHODS,
+  parseOpenApi,
+  type ApiContract,
+  type ContractOperation,
+  type HttpMethod,
+} from '@fssync/openapi';
+import { resolveConfigPath, resolveProjectPath, ToolInputError } from './paths.js';
+
+export interface ScanState {
+  projectPath: string;
+  configPath: string;
+  report: ScanReport;
+  contract: ApiContract;
+  durationMs: number;
+}
+
+export interface FindingQuery {
+  severity?: Severity;
+  ruleId?: string;
+  limit?: number;
+}
+
+const DEFAULT_FINDING_LIMIT = 50;
+const MAX_FINDING_LIMIT = 100;
+
+export class ScanSession {
+  private state: ScanState | null = null;
+
+  scan(projectPath: string, configPath: string | undefined): Record<string, unknown> {
+    const projectRoot = resolveProjectPath(projectPath);
+    const resolvedConfig = resolveConfigPath(projectRoot, configPath);
+    const config = loadConfig(resolvedConfig);
+    const started = Date.now();
+    const report = scanProject({ projectRoot, config });
+    const durationMs = Date.now() - started;
+    const openapiPath = path.resolve(projectRoot, config.backend.openapi);
+    const contract = parseOpenApi(fs.readFileSync(openapiPath, 'utf8'));
+    this.state = {
+      projectPath: projectRoot,
+      configPath: resolvedConfig,
+      report,
+      contract,
+      durationMs,
+    };
+    return scanPayload(this.state);
+  }
+
+  findings(query: FindingQuery): Record<string, unknown> {
+    const state = this.requireScan();
+    const limit = clampLimit(query.limit);
+    const matched = state.report.findings.filter((finding) => {
+      if (query.severity && finding.severity !== query.severity) return false;
+      if (query.ruleId && finding.ruleId !== query.ruleId) return false;
+      return true;
+    });
+    const returned = matched.slice(0, limit).map(publicFinding);
+    return {
+      scanned: true,
+      projectPath: state.projectPath,
+      total: matched.length,
+      returned: returned.length,
+      truncated: matched.length > returned.length,
+      omittedFindings: Math.max(0, matched.length - returned.length),
+      findings: returned,
+    };
+  }
+
+  operation(method: string, requestPath: string): Record<string, unknown> {
+    const state = this.requireScan();
+    const normalized = method.trim().toUpperCase();
+    if (!isHttpMethod(normalized)) {
+      throw new ToolInputError(`method must be one of ${HTTP_METHODS.join(', ')}.`);
+    }
+    if (requestPath.trim().length === 0) {
+      throw new ToolInputError('path must be a non-empty OpenAPI or concrete path.');
+    }
+    const matches = state.contract.operations.filter(
+      (operation) => operation.method === normalized && pathsMatch(operation.path, requestPath),
+    );
+    if (matches.length === 0) {
+      return {
+        scanned: true,
+        found: false,
+        method: normalized,
+        path: requestPath,
+        message: `No ${normalized} operation matches ${requestPath}.`,
+      };
+    }
+    const ranked = [...matches].sort(
+      (left, right) =>
+        pathSpecificity(right.path, requestPath) - pathSpecificity(left.path, requestPath),
+    );
+    const best = ranked[0];
+    const next = ranked[1];
+    if (
+      best &&
+      next &&
+      pathSpecificity(best.path, requestPath) === pathSpecificity(next.path, requestPath) &&
+      best.path !== next.path
+    ) {
+      return {
+        scanned: true,
+        found: false,
+        ambiguous: true,
+        method: normalized,
+        path: requestPath,
+        candidates: ranked.map((operation) => operation.path),
+        message:
+          'More than one operation matches with the same specificity. Pass the OpenAPI path.',
+      };
+    }
+    if (!best) {
+      return {
+        scanned: true,
+        found: false,
+        method: normalized,
+        path: requestPath,
+        message: `No ${normalized} operation matches ${requestPath}.`,
+      };
+    }
+    return {
+      scanned: true,
+      found: true,
+      operation: publicOperation(best),
+    };
+  }
+
+  summary(): Record<string, unknown> {
+    const state = this.requireScan();
+    const summary = state.report.summary;
+    return {
+      scanned: true,
+      projectPath: state.projectPath,
+      configPath: state.configPath,
+      schemaVersion: state.report.schemaVersion,
+      durationMs: state.durationMs,
+      callsDetected: summary.totalCalls,
+      callsMatched: summary.matchedCalls,
+      callsUnresolved: summary.unresolvedCalls,
+      errors: summary.errors,
+      warnings: summary.warnings,
+      requestBodiesChecked: summary.requestBodiesChecked,
+      requestBodiesPartial: summary.requestBodiesPartial,
+      responseSchemasChecked: summary.responseSchemasChecked,
+      responseSchemasPartial: summary.responseSchemasPartial,
+    };
+  }
+
+  private requireScan(): ScanState {
+    if (!this.state) {
+      throw new ToolInputError('No scan has been performed. Call scan_project first.');
+    }
+    return this.state;
+  }
+}
+
+export function toolFailure(error: unknown): string {
+  if (error instanceof ToolInputError) return error.message;
+  return formatError(error);
+}
+
+function scanPayload(state: ScanState): Record<string, unknown> {
+  const summary = state.report.summary;
+  return {
+    ok: true,
+    projectPath: state.projectPath,
+    configPath: state.configPath,
+    schemaVersion: state.report.schemaVersion,
+    durationMs: state.durationMs,
+    summary,
+    coverage: {
+      callsDetected: summary.totalCalls,
+      callsFullyResolved: summary.fullyResolvedCalls,
+      callsPartiallyResolved: summary.partiallyResolvedCalls,
+      callsUnresolved: summary.unresolvedCalls,
+      operationsMatched: summary.operationsMatched,
+      requestBodiesChecked: summary.requestBodiesChecked,
+      requestBodiesPartial: summary.requestBodiesPartial,
+      responseSchemasChecked: summary.responseSchemasChecked,
+      responseSchemasPartial: summary.responseSchemasPartial,
+      unsupportedPatterns: summary.unsupportedPatterns,
+    },
+    findings: state.report.findings.map(publicFinding),
+    truncated: false,
+  };
+}
+
+function publicFinding(finding: Finding): Record<string, unknown> {
+  return {
+    ruleId: finding.ruleId,
+    severity: finding.severity,
+    description: finding.description,
+    file: finding.file,
+    line: finding.line,
+    column: finding.column,
+    expected: finding.expected,
+    observed: finding.observed,
+    confidence: finding.confidence,
+    evidence: finding.evidence,
+    suggestion: finding.suggestion,
+  };
+}
+
+function publicOperation(operation: ContractOperation): Record<string, unknown> {
+  return redactUnknown({
+    method: operation.method,
+    path: operation.path,
+    operationId: operation.operationId,
+    parameters: operation.parameters,
+    requestSchema: operation.requestBody,
+    responseSchema: operation.responses,
+  }) as Record<string, unknown>;
+}
+
+function redactUnknown(value: unknown): unknown {
+  if (typeof value === 'string') return redactText(value);
+  if (Array.isArray(value)) return value.map((item) => redactUnknown(item));
+  if (value && typeof value === 'object') {
+    const output: Record<string, unknown> = {};
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'security' || key === 'authorization' || key === 'token') continue;
+      output[key] = redactUnknown(child);
+    }
+    return output;
+  }
+  return value;
+}
+
+function clampLimit(limit: number | undefined): number {
+  if (limit === undefined) return DEFAULT_FINDING_LIMIT;
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw new ToolInputError('limit must be an integer from 1 to 100.');
+  }
+  if (limit > MAX_FINDING_LIMIT) {
+    throw new ToolInputError('limit must be an integer from 1 to 100.');
+  }
+  return limit;
+}
+
+function isHttpMethod(value: string): value is HttpMethod {
+  return (HTTP_METHODS as readonly string[]).includes(value);
+}

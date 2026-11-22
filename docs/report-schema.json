@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/fssync/report-1.1.0.schema.json",
+  "title": "FullStack Sync AI scan report",
+  "description": "JSON report emitted by fssync scan --format json. schemaVersion 1.1.0 adds coverage counters. Paths are relative to the scanned project root. The report must not contain credential header values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "tool", "summary", "filesScanned", "calls", "findings"],
+  "properties": {
+    "schemaVersion": { "const": "1.1.0" },
+    "tool": { "const": "fullstack-sync-ai" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalCalls",
+        "matchedCalls",
+        "unresolvedCalls",
+        "errors",
+        "warnings",
+        "infos",
+        "filesScanned",
+        "fullyResolvedCalls",
+        "partiallyResolvedCalls",
+        "operationsMatched",
+        "requestBodiesChecked",
+        "requestBodiesPartial",
+        "responseSchemasChecked",
+        "responseSchemasPartial",
+        "unsupportedPatterns"
+      ],
+      "properties": {
+        "totalCalls": { "type": "integer", "minimum": 0 },
+        "matchedCalls": { "type": "integer", "minimum": 0 },
+        "unresolvedCalls": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 },
+        "infos": { "type": "integer", "minimum": 0 },
+        "filesScanned": { "type": "integer", "minimum": 0 },
+        "fullyResolvedCalls": { "type": "integer", "minimum": 0 },
+        "partiallyResolvedCalls": { "type": "integer", "minimum": 0 },
+        "operationsMatched": { "type": "integer", "minimum": 0 },
+        "requestBodiesChecked": { "type": "integer", "minimum": 0 },
+        "requestBodiesPartial": { "type": "integer", "minimum": 0 },
+        "responseSchemasChecked": { "type": "integer", "minimum": 0 },
+        "responseSchemasPartial": { "type": "integer", "minimum": 0 },
+        "unsupportedPatterns": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "filesScanned": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "calls": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/call" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "path",
+        "file",
+        "line",
+        "column",
+        "unresolved",
+        "unresolvedReason",
+        "client",
+        "confidence",
+        "evidence",
+        "matched",
+        "responseCompared",
+        "resolution",
+        "requestCheck",
+        "responseCheck"
+      ],
+      "properties": {
+        "method": { "type": ["string", "null"] },
+        "path": { "type": ["string", "null"] },
+        "file": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 },
+        "unresolved": { "type": "boolean" },
+        "unresolvedReason": { "type": ["string", "null"] },
+        "client": { "type": "string" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "matched": { "type": "boolean" },
+        "responseCompared": { "type": "boolean" },
+        "resolution": { "enum": ["full", "partial", "unresolved"] },
+        "requestCheck": { "enum": ["checked", "partial", "none"] },
+        "responseCheck": { "enum": ["checked", "partial", "none"] }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ruleId",
+        "severity",
+        "description",
+        "file",
+        "line",
+        "column",
+        "expected",
+        "observed",
+        "confidence",
+        "evidence",
+        "suggestion"
+      ],
+      "properties": {
+        "ruleId": {
+          "enum": [
+            "ENDPOINT_NOT_FOUND",
+            "HTTP_METHOD_MISMATCH",
+            "MISSING_REQUIRED_REQUEST_FIELD",
+            "UNKNOWN_REQUEST_FIELD",
+            "INVALID_ENUM_VALUE",
+            "REQUEST_FIELD_TYPE_MISMATCH",
+            "NESTED_REQUEST_FIELD_MISMATCH",
+            "REQUEST_ARRAY_ITEM_MISMATCH",
+            "RESPONSE_TYPE_MISMATCH",
+            "UNRESOLVED_CALL"
+          ]
+        },
+        "severity": { "enum": ["error", "warning", "info"] },
+        "description": { "type": "string" },
+        "file": { "type": ["string", "null"] },
+        "line": { "type": ["integer", "null"] },
+        "column": { "type": ["integer", "null"] },
+        "expected": { "type": ["string", "null"] },
+        "observed": { "type": ["string", "null"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "suggestion": { "type": "string" }
+      }
+    }
+  }
+}

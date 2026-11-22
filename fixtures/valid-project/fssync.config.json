@@ -1,0 +1,13 @@
+{
+  "frontend": {
+    "root": "./apps/web",
+    "tsconfig": "./apps/web/tsconfig.json"
+  },
+  "backend": {
+    "openapi": "./openapi.json"
+  },
+  "output": {
+    "format": "console",
+    "path": "./fssync-report.json"
+  }
+}

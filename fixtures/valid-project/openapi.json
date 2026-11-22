@@ -1,0 +1,119 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Valid fixture",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/content/{slug}": {
+      "parameters": [{ "$ref": "#/components/parameters/Slug" }],
+      "get": {
+        "operationId": "getContent",
+        "responses": {
+          "200": {
+            "description": "Content",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Content" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createContent",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateContent" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Content" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "operationId": "listUsers",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["admin", "editor", "viewer"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Users",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/User" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Slug": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      }
+    },
+    "schemas": {
+      "Content": {
+        "type": "object",
+        "required": ["id", "slug", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "status": { "$ref": "#/components/schemas/Status" },
+          "title": { "type": "string", "nullable": true }
+        }
+      },
+      "CreateContent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "status"],
+        "properties": {
+          "slug": { "type": "string" },
+          "status": { "$ref": "#/components/schemas/Status" },
+          "title": { "type": ["string", "null"] }
+        }
+      },
+      "Status": {
+        "type": "string",
+        "enum": ["draft", "published"]
+      },
+      "User": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@fssync/reporter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Console, JSON, and Markdown reports for FullStack Sync AI.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fssync/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

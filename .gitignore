@@ -1,0 +1,27 @@
+.local/
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+fssync-report.json
+*.log
+.DS_Store
+
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# Absolute paths in this file are for this machine. The committed example is mcp.example.json.
+.cursor/mcp.json
+
+fixtures/**/scanner-executed.txt
+fixtures/**/scanner-executed-shell.txt
+fixtures/**/ran.txt

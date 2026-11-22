@@ -1,0 +1,55 @@
+# Roadmap
+
+Iteration 0 is this repository: a local deterministic scanner, two fixtures, and tests that show each rule. Later iterations stay opt-in and local unless this document is revised.
+
+## Iteration 1 — Synprivx validation
+
+Completed. The record is [iterations/iteration-01-synprivx-validation.md](iterations/iteration-01-synprivx-validation.md).
+
+These static-coverage items were listed here before that pilot and are still open:
+
+- OpenAPI YAML, still without remote `$ref` fetches
+- `servers` URL prefixes when they are static
+- Required query parameters and request primitive mismatches (string vs number) with the same evidence bar as enums
+- More pass-through clients only when the wrapper body is statically visible
+- Explicit diagnostics when a file is skipped for size or because it is JavaScript
+
+## Iteration 2 — deep contract analysis
+
+Completed. The record is [iterations/iteration-02-deep-contract-analysis.md](iterations/iteration-02-deep-contract-analysis.md).
+
+Finite HTTP methods and finite route alternatives are compared. Request and response types are walked past the top-level object. Report schema `1.1.0` records full, partial, and unchecked coverage. The Synprivx rescan stayed at zero errors.
+
+Still planned, and still static text only: read ASP.NET Core controller attributes as a second contract source when an OpenAPI document is missing or incomplete. The scanner must not start the .NET project or run its tests.
+
+## Iteration 3 — MCP server
+
+Completed. The record is [iterations/iteration-03-mcp-server.md](iterations/iteration-03-mcp-server.md). How to connect Cursor is [mcp-integration.md](mcp-integration.md).
+
+The server is a stdio adapter over `scanProject`. It does not scan a second time with different rules, and it does not call an AI provider.
+
+## Iteration 4 — Cursor integration and release preparation
+
+Completed. The record is [iterations/iteration-04-cursor-integration.md](iterations/iteration-04-cursor-integration.md).
+
+The project MCP file points at the existing stdio server. The committed example uses a path placeholder. Suggested patches and AI fix suggestions are still not implemented.
+
+## Iteration 5 — CI for a real frontend
+
+The Synprivx pilot itself is iteration 1. What remains from this item is a CI job that fails on error findings, after the unsupported patterns in that report are either analyzed or explicitly allowed.
+
+## Iteration 6 — explanations, still optional
+
+Add an optional local explanation step for findings that already exist. It must not be required to produce a report, must not upload source, and must not change a finding's rule id. Cloud AI providers are out of scope until a separate decision says otherwise.
+
+## Iteration 7 — suggested patches
+
+Emit a patch the user can apply on purpose. The scanner itself still does not modify the scanned project as part of `scan`.
+
+## Explicitly out of scope for now
+
+- A hosted service, account system, or database
+- A web dashboard
+- A RAG index or an AI provider inside this repository
+- Auto-fix on scan
+- Executing, installing, or typechecking-by-running the scanned repository's own scripts

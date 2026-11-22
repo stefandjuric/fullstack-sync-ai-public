@@ -1,0 +1,54 @@
+# Working on FullStack Sync AI
+
+This file is for humans and coding agents changing the scanner.
+
+## Commands
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+pnpm lint
+pnpm typecheck
+pnpm fssync -- scan --project fixtures/valid-project --format json --output /tmp/fssync-valid.json
+pnpm fssync-mcp
+```
+
+`pnpm test` builds first. Unit tests import TypeScript source through Vitest aliases. CLI tests spawn `apps/cli/dist/main.js`, and MCP tests spawn `apps/mcp-server/dist/main.js`, so a stale bundle is not what they run.
+
+## Package boundaries
+
+- `@fssync/openapi` parses JSON and resolves local `#/` refs. It must not open the network.
+- `@fssync/react-analyzer` reads `.ts` and `.tsx` with ts-morph. It must not emit, save source files, or evaluate expressions.
+- `@fssync/core` validates `fssync.config.json` with Zod, compares calls to the contract, and builds the report object.
+- `@fssync/reporter` turns that object into console text, JSON, or Markdown. It does not scan.
+- `@fssync/cli` parses arguments and writes the report. It does not reimplement rules.
+- `@fssync/mcp-server` exposes the same scan over MCP stdio. It does not reimplement rules, write reports by default, or call an AI provider.
+
+Do not add a database, dashboard, RAG index, or AI provider. Do not implement suggested patches or AI fix suggestions unless a later iteration asks for them.
+
+`.cursor/mcp.json` is local and gitignored. Commit `.cursor/mcp.example.json` instead. Do not commit `.env`, `.local/`, `dist/`, or `node_modules/`.
+
+## Rules for findings
+
+Prefer a missed issue over a guessed one.
+
+- Add a rule only with a fixture or unit test that fails when the rule is removed.
+- Unsupported syntax becomes `UNRESOLVED_CALL` or is ignored. Do not invent a path or a type.
+- Do not report `UNKNOWN_REQUEST_FIELD` unless `additionalProperties` is `false`.
+- Do not report `RESPONSE_TYPE_MISMATCH` when the TypeScript shape or the schema kind is `unknown`.
+- Keep file, line, and column 1-based and relative to the project root.
+
+## Safety checks before changing the analyzer
+
+- Do not call `project.emit()`, `sourceFile.save()`, `transpileModule`, `eval`, `Function`, `child_process`, or dynamic `import()` on scanned files.
+- Do not follow symlinks out of the frontend root.
+- Do not load `plugins` from the scanned `tsconfig`.
+- Keep `noEmit` and `incremental: false` on the in-memory TypeScript project so it cannot write `.tsbuildinfo`.
+- Extend `tests/no-execute.test.ts` if a new subsystem touches scanned files.
+
+## Fixtures
+
+`fixtures/valid-project` must finish with zero findings. `fixtures/broken-project` must keep producing the rule ids listed in `tests/fixtures.test.ts`, at the source location of each call. Decoy calls live in `*.test.ts`, `dist/`, `generated/`, and `node_modules/` and must stay invisible.
+
+`fixtures/broken-project/apps/web/src/do-not-execute.ts` exits the process and writes sentinel files if it is ever executed. Do not import it from the scanner.

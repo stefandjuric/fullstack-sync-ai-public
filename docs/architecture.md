@@ -1,0 +1,76 @@
+# Architecture
+
+FullStack Sync AI is a pnpm workspace. A scan is a pure pipeline:
+
+```text
+fssync.config.json
+        │
+        ├─ OpenAPI JSON ──► @fssync/openapi ──► ApiContract
+        │
+        └─ frontend .ts/.tsx ──► @fssync/react-analyzer ──► DetectedCall[]
+                                        │
+                                        ▼
+                                 @fssync/core compare
+                                        │
+                                        ▼
+                                   ScanReport
+                                        │
+                    ┌───────────────────┴───────────────────┐
+                    ▼                                       ▼
+          @fssync/reporter / CLI                 @fssync/mcp-server
+                                                 stdio tools only
+```
+
+`scanProject` does not write files. The CLI writes the report after the scan returns. The MCP server returns the summary, coverage, and findings from that report and does not write a file. That split keeps the library read-only.
+
+## OpenAPI package
+
+`parseOpenApi` accepts a JSON string or an already parsed object. It rejects anything that is not an OpenAPI 3.x object, including Swagger 2 and YAML. Before walking paths it rejects every `$ref` that is not a local JSON pointer (`#/...`). Those pointers are resolved in memory. A schema cycle becomes `circular: true` on the repeated node so the rest of the schema can still be compared. Missing pointers throw `OpenApiError`.
+
+Normalized operations contain the method, path, parameters (path-level and operation-level merged), an optional JSON request body, and responses. `application/json` is preferred when several media types exist. Component schemas are also exposed on `ApiContract.schemas` for tests.
+
+`additionalProperties` is `false` only when the document says `false`. A schema object in that field is treated as "extra properties allowed" and is not checked field by field.
+
+## React analyzer
+
+The analyzer walks the frontend root itself. It does not ask the TypeScript config which files to include, because that config is untrusted beyond compiler options. Default directory names (`node_modules`, `dist`, `build`, `coverage`, `.next`, `out`, `generated`, `fixtures`, `__fixtures__`, `.git`) and test declaration files are skipped. Symlinks are not followed.
+
+Compiler options come from `readConfigFile` / `parseJsonConfigFileContent`, which parse JSON. `plugins`, `incremental`, `composite`, and `tsBuildInfoFile` are removed, and `noEmit` is forced. The ts-morph project never emits.
+
+Call detection is syntactic:
+
+1. Classify `fetch`, axios methods, axios config objects, and `axios.create` instances.
+2. If a function contains exactly one of those calls and the URL argument is one of its parameters, treat the function as a pass-through wrapper and report the call site instead of the inner call. When that `fetch` options object spreads a function parameter, the call site supplies the method and body. An omitted method is GET. A method the wrapper writes itself stays fixed. A non-literal method stays unresolved.
+3. Resolve the URL expression to static text and `{param}` placeholders. A finite union of string literals, including a `const` object property and both sides of a conditional, expands into route alternatives up to a fixed limit. A binding that is not a finite string set is one `{name}` slot. Call expressions, `new`, and tagged templates stop resolution.
+4. Read object-literal payloads, `JSON.stringify` of those literals, and `const` bindings to them. Spreads and unknown expressions mark the body as not closed, which suppresses missing-field findings.
+5. Read a response type from an axios type argument, an `as` assertion on the call, or `(await response.json()) as T` when `response` is the `const` that holds the fetch.
+
+Response shapes prefer the TypeScript checker and fall back to the type-node AST (interfaces, type aliases, literals, unions, arrays). Neither path evaluates runtime code.
+
+## Comparison
+
+`pathsMatch` compares segments. A contract parameter matches a static value or another parameter. A contract static segment matches only the same static text, so `/api/${section}` is not assumed to be `/api/users`. If a pattern with parameters matches nothing, the result is `UNRESOLVED_CALL` rather than `ENDPOINT_NOT_FOUND`. Fully static unknown paths are `ENDPOINT_NOT_FOUND`. When several operations match, the one with more static segments wins.
+
+Request checks run only when the body schema is an object and the payload is either absent or structurally visible. Response checks run only when the selected 2xx schema and the TypeScript shape both have a known kind. Incompatible primitives are errors. A required response property missing from the TypeScript type, a nullable client type for a non-null schema, an enum value the client type cannot accept, and an extra client property when `additionalProperties` is `false` are warnings.
+
+## Report
+
+The JSON shape is version `1.1.0` and is defined in [report-schema.json](report-schema.json). Paths in the report are relative to the project root. `responseCheck: "checked"` means the success schema was walked. `partial` means some nested nodes were unknown and were not treated as compatible. `responseCompared: false` means the response was not fully checked.
+
+String fields pass through a redactor for `Bearer` tokens and common `sk_` / `pk_` keys. The analyzer also drops literal values of sensitive query parameter names before they reach the report.
+
+## MCP adapter
+
+`apps/mcp-server` is a stdio process. It calls `loadConfig`, `scanProject`, and `parseOpenApi`. It does not start an HTTP server, and it does not keep findings on disk. Each process remembers the latest successful scan in memory for `get_findings`, `get_contract_operation`, and `get_scan_summary`.
+
+Tool results are JSON, capped at 256 KiB. Diagnostics go to stderr. stdout is reserved for MCP messages. Connection details are in [mcp-integration.md](mcp-integration.md). The project file `.cursor/mcp.json` points Cursor at the built server. It is gitignored because the path is machine-specific. The committed template is `.cursor/mcp.example.json`.
+
+## Trust boundary
+
+| Trusted                  | Untrusted                                                 |
+| ------------------------ | --------------------------------------------------------- |
+| This repository's source | The scanned frontend, its tsconfig, and its OpenAPI file  |
+| The user's CLI flags     | Strings inside scanned source, including shell snippets   |
+| The MCP server process   | `projectPath` and `configPath` supplied by the MCP client |
+
+Untrusted input is parsed as JSON or as a TypeScript AST. It is not executed. The MCP client can forward findings to its own model provider, so a scan that stays on this machine is not a fully local workflow once an agent host is connected.

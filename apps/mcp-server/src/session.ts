@@ -1,13 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  analyzeChangeImpact,
+  buildProjectDependencyGraph,
   formatError,
   loadConfig,
   pathSpecificity,
   pathsMatch,
+  projectGraphFingerprint,
   redactText,
   scanProject,
   type Finding,
+  type ImpactQuery,
+  type ProjectGraphSnapshot,
   type ScanReport,
   type Severity,
 } from '@fssync/core';
@@ -18,6 +23,8 @@ import {
   type ContractOperation,
   type HttpMethod,
 } from '@fssync/openapi';
+import { pageGraph, type GraphPage, type GraphQuery } from './graph-page.js';
+import { presentImpact, type ImpactPage } from './impact-page.js';
 import { resolveConfigPath, resolveProjectPath, ToolInputError } from './paths.js';
 
 export interface ScanState {
@@ -37,8 +44,16 @@ export interface FindingQuery {
 const DEFAULT_FINDING_LIMIT = 50;
 const MAX_FINDING_LIMIT = 100;
 
+interface GraphCache {
+  projectPath: string;
+  configPath: string;
+  fingerprint: string;
+  snapshot: ProjectGraphSnapshot;
+}
+
 export class ScanSession {
   private state: ScanState | null = null;
+  private graphCache: GraphCache | null = null;
 
   scan(projectPath: string, configPath: string | undefined): Record<string, unknown> {
     const projectRoot = resolveProjectPath(projectPath);
@@ -139,6 +154,56 @@ export class ScanSession {
     };
   }
 
+  /**
+   * Builds or reuses the dependency graph for a project.
+   *
+   * The cache key is the resolved project and config. It is reused only when
+   * `projectGraphFingerprint` still matches the config, OpenAPI file, tsconfig,
+   * and scanned frontend sources. A failed build leaves the previous cache in
+   * place. This cache is independent of the scan used by the other tools.
+   */
+  graph(
+    projectPath: string,
+    configPath: string | undefined,
+    query: GraphQuery,
+    maxOutputChars: number,
+  ): GraphPage {
+    const loaded = this.loadGraph(projectPath, configPath);
+    const page = pageGraph(loaded.snapshot, query, loaded.cached);
+    if (JSON.stringify(page).length > maxOutputChars) {
+      throw new ToolInputError(
+        `Graph page exceeds the ${maxOutputChars} character output limit. Lower nodeLimit, edgeLimit, diagnosticLimit, or omissionLimit.`,
+      );
+    }
+    return page;
+  }
+
+  /**
+   * Impact uses the same project graph and cache as `graph`.
+   * The walk is static reachability. It does not execute the project.
+   */
+  impact(
+    projectPath: string,
+    configPath: string | undefined,
+    query: ImpactQuery,
+    maxOutputChars: number,
+  ): ImpactPage {
+    const loaded = this.loadGraph(projectPath, configPath);
+    const started = Date.now();
+    const impact = analyzeChangeImpact(loaded.snapshot, query);
+    const page = presentImpact(impact, {
+      cached: loaded.cached,
+      analysisDurationMs: loaded.snapshot.analysisDurationMs,
+      queryDurationMs: Date.now() - started,
+    });
+    if (JSON.stringify(page).length > maxOutputChars) {
+      throw new ToolInputError(
+        `Impact page exceeds the ${maxOutputChars} character output limit. Lower limit or maxDepth.`,
+      );
+    }
+    return page;
+  }
+
   summary(): Record<string, unknown> {
     const state = this.requireScan();
     const summary = state.report.summary;
@@ -158,6 +223,32 @@ export class ScanSession {
       responseSchemasChecked: summary.responseSchemasChecked,
       responseSchemasPartial: summary.responseSchemasPartial,
     };
+  }
+
+  private loadGraph(
+    projectPath: string,
+    configPath: string | undefined,
+  ): { snapshot: ProjectGraphSnapshot; cached: boolean } {
+    const projectRoot = resolveProjectPath(projectPath);
+    const resolvedConfig = resolveConfigPath(projectRoot, configPath);
+    const options = { projectRoot, config: loadConfig(resolvedConfig) };
+    const fingerprint = projectGraphFingerprint(options, resolvedConfig);
+    const cache = this.graphCache;
+    const hit =
+      cache !== null &&
+      cache.projectPath === projectRoot &&
+      cache.configPath === resolvedConfig &&
+      cache.fingerprint === fingerprint;
+    const snapshot = hit ? cache.snapshot : buildProjectDependencyGraph(options);
+    if (!hit) {
+      this.graphCache = {
+        projectPath: projectRoot,
+        configPath: resolvedConfig,
+        fingerprint,
+        snapshot,
+      };
+    }
+    return { snapshot, cached: hit };
   }
 
   private requireScan(): ScanState {

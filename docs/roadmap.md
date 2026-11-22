@@ -50,7 +50,19 @@ Completed. The record is [iterations/iteration-05-2a-api-graph-population.md](it
 
 Completed. The record is [iterations/iteration-05-2b-typescript-dependencies.md](iterations/iteration-05-2b-typescript-dependencies.md).
 
-The graph can include modules, functions, hooks, and components when the TypeScript AST proves the relationship. The CLI and MCP server still do not expose that graph.
+The graph can include modules, functions, hooks, and components when the TypeScript AST proves the relationship. The CLI does not expose that graph.
+
+## Iteration 5.3a — MCP dependency graph
+
+Completed. The record is [iterations/iteration-05-3a-mcp-graph.md](iterations/iteration-05-3a-mcp-graph.md).
+
+`get_dependency_graph` returns a page of the existing graph.
+
+## Iteration 5.3b — Change impact
+
+Completed. The record is [iterations/iteration-05-3b-change-impact.md](iterations/iteration-05-3b-change-impact.md).
+
+`get_change_impact` lists static dependents of one node. It does not predict runtime execution or breakage.
 
 ## Iteration 5 — CI for a real frontend
 

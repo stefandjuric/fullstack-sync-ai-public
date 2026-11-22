@@ -15,7 +15,16 @@ export interface ScanProjectOptions {
   config: FssyncConfig;
 }
 
-export function scanProject(options: ScanProjectOptions): ScanReport {
+export interface ScanLayout {
+  projectRoot: string;
+  frontendRoot: string;
+  openapiPath: string;
+  tsconfigPath: string | undefined;
+  include: string[] | undefined;
+  exclude: string[] | undefined;
+}
+
+export function resolveScanLayout(options: ScanProjectOptions): ScanLayout {
   const projectRoot = path.resolve(options.projectRoot);
   const frontendRoot = path.resolve(projectRoot, options.config.frontend.root);
   const openapiPath = path.resolve(projectRoot, options.config.backend.openapi);
@@ -28,16 +37,21 @@ export function scanProject(options: ScanProjectOptions): ScanReport {
   if (tsconfigPath && !fs.existsSync(tsconfigPath)) {
     throw new ScanError(`TypeScript config does not exist: ${tsconfigRel}`);
   }
-
-  const openapiText = fs.readFileSync(openapiPath, 'utf8');
-  const contract = parseOpenApi(openapiText);
-  const analysis = analyzeFrontend({
+  return {
     projectRoot,
     frontendRoot,
-    ...(tsconfigPath ? { tsconfigPath } : {}),
-    ...(options.config.frontend.include ? { include: options.config.frontend.include } : {}),
-    ...(options.config.frontend.exclude ? { exclude: options.config.frontend.exclude } : {}),
-  });
+    openapiPath,
+    tsconfigPath,
+    include: options.config.frontend.include,
+    exclude: options.config.frontend.exclude,
+  };
+}
+
+export function scanProject(options: ScanProjectOptions): ScanReport {
+  const layout = resolveScanLayout(options);
+  const openapiText = fs.readFileSync(layout.openapiPath, 'utf8');
+  const contract = parseOpenApi(openapiText);
+  const analysis = analyzeFrontend(analyzeOptions(layout));
   const evaluated = evaluateCalls(contract, analysis.calls);
   const findings = sortFindings(evaluated.flatMap((result) => result.findings)).map(redactFinding);
   const calls: ReportCall[] = evaluated.map((result) => ({
@@ -91,6 +105,16 @@ export function scanProject(options: ScanProjectOptions): ScanReport {
     filesScanned: analysis.filesScanned,
     calls,
     findings,
+  };
+}
+
+export function analyzeOptions(layout: ScanLayout) {
+  return {
+    projectRoot: layout.projectRoot,
+    frontendRoot: layout.frontendRoot,
+    ...(layout.tsconfigPath ? { tsconfigPath: layout.tsconfigPath } : {}),
+    ...(layout.include ? { include: layout.include } : {}),
+    ...(layout.exclude ? { exclude: layout.exclude } : {}),
   };
 }
 

@@ -1,5 +1,6 @@
 export { AnalyzerError } from './errors.js';
 export { analyzeFrontend } from './analyze.js';
+export { listFrontendFiles } from './files.js';
 export { analyzeStructure } from './structure.js';
 export type {
   StructureAnalysis,

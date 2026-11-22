@@ -37,7 +37,7 @@ Then call `scan_project` with the project you want to check:
 
 The saved Synprivx contract is the `backend.openapi` path inside that config. The server does not fetch a new one.
 
-An official MCP client can start `node apps/mcp-server/dist/main.js`, complete `initialize`, and list the four tools without log lines on stdout. That is a SDK client test. It does not show that Cursor's agent UI has loaded the server. Confirm that in Cursor Settings → MCP after the reload above. Global Cursor settings are not modified.
+An official MCP client can start `node apps/mcp-server/dist/main.js`, complete `initialize`, and list the tools without log lines on stdout. That is a SDK client test. It does not show that Cursor's agent UI has loaded the server. Confirm that in Cursor Settings → MCP after the reload above. Global Cursor settings are not modified.
 
 ## Tools
 
@@ -47,8 +47,10 @@ An official MCP client can start `node apps/mcp-server/dist/main.js`, complete `
 | `get_findings`           | optional `severity`, `ruleId`, `limit` (1–100, default 50) | Findings from the latest successful scan in this process, with file, line, column, and evidence. |
 | `get_contract_operation` | `method`, `path`                                           | Normalized operation: parameters, request schema, response schemas. No credentials.              |
 | `get_scan_summary`       | none                                                       | Call counts, errors, warnings, request and response coverage, and scan duration.                 |
+| `get_dependency_graph`   | `projectPath`, optional `configPath`, filters, and pages   | One page of the dependency graph. Schema `1.0.0`. Does not require `scan_project`.               |
+| `get_change_impact`      | `projectPath`, `nodeId`, optional depth, filters, and page | Static dependents of one node, with evidence paths. Not a runtime or breakage prediction.        |
 
-`get_findings`, `get_contract_operation`, and `get_scan_summary` fail with `No scan has been performed` until `scan_project` succeeds. A failed scan does not erase the previous successful one. State lives in the process. A new Cursor connection starts empty.
+`get_findings`, `get_contract_operation`, and `get_scan_summary` fail with `No scan has been performed` until `scan_project` succeeds. A failed scan does not erase the previous successful one. `get_dependency_graph` and `get_change_impact` read the project themselves and share one graph cache. State lives in the process. A new Cursor connection starts empty.
 
 `path` may be the OpenAPI template (`/api/content/{slug}`) or a concrete path that matches one operation. If two templates match equally, the tool lists the candidates and does not pick one.
 
@@ -62,7 +64,7 @@ Limits:
 
 - `projectPath` must be an existing local directory. URLs and null bytes are rejected.
 - `configPath` must be a local JSON file of at most 1 MB. A relative config is resolved from the project directory.
-- One tool result is capped at 256 KiB. Larger results set `truncated` and drop findings first. Call `get_findings` with a filter to page them.
+- One tool result is capped at 256 KiB. Larger scan results set `truncated` and drop findings first. Call `get_findings` with a filter to page them. A dependency-graph or impact page that does not fit is rejected instead of being shortened. Request a smaller page or a lower `maxDepth`.
 - Header values and source file bodies are not copied into the result. Findings keep the evidence strings the scanner already produced.
 - The server does not follow a symlink to a secret file name.
 

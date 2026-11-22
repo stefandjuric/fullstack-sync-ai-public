@@ -63,11 +63,11 @@ String fields pass through a redactor for `Bearer` tokens and common `sk_` / `pk
 
 `@fssync/graph` stores directed edges in memory. `buildDependencyGraph` adds an `API_OPERATION → API_CALL` edge for each unique match from `evaluateCalls`. `analyzeStructure` uses the same frontend walk and compiler options as the call scan, then records modules, functions, hooks, and components. `buildCodeDependencyGraph` places both results on one graph and attaches each verified call to the declaration that contains it.
 
-A function mention such as `queryFn: getArticles` is a `REFERENCES` edge. A call expression is `CALLS`, or `USES_HOOK` when the callee is a hook. A JSX tag is `RENDERS`. The CLI and the MCP server still return `ScanReport` only.
+A function mention such as `queryFn: getArticles` is a `REFERENCES` edge. A call expression is `CALLS`, or `USES_HOOK` when the callee is a hook. A JSX tag is `RENDERS`. The CLI still returns `ScanReport` only. `get_dependency_graph` returns a page of the same graph. `get_change_impact` follows outgoing edges from one node and returns the static dependents with their shortest evidence paths.
 
 ## MCP adapter
 
-`apps/mcp-server` is a stdio process. It calls `loadConfig`, `scanProject`, and `parseOpenApi`. It does not start an HTTP server, and it does not keep findings on disk. Each process remembers the latest successful scan in memory for `get_findings`, `get_contract_operation`, and `get_scan_summary`.
+`apps/mcp-server` is a stdio process. It calls `loadConfig`, `scanProject`, and `parseOpenApi`. It does not start an HTTP server, and it does not keep findings on disk. Each process remembers the latest successful scan in memory for `get_findings`, `get_contract_operation`, and `get_scan_summary`. `get_dependency_graph` and `get_change_impact` share a graph cache for the same project and config, and rebuild it when the config, OpenAPI file, tsconfig, or a scanned frontend file changes.
 
 Tool results are JSON, capped at 256 KiB. Diagnostics go to stderr. stdout is reserved for MCP messages. Connection details are in [mcp-integration.md](mcp-integration.md). The project file `.cursor/mcp.json` points Cursor at the built server. It is gitignored because the path is machine-specific. The committed template is `.cursor/mcp.example.json`.
 

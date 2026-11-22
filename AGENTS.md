@@ -20,11 +20,11 @@ pnpm fssync-mcp
 
 - `@fssync/openapi` parses JSON and resolves local `#/` refs. It must not open the network.
 - `@fssync/react-analyzer` reads `.ts` and `.tsx` with ts-morph. It must not emit, save source files, or evaluate expressions. `analyzeStructure` records modules, functions, hooks, and components from that AST. It does not change `analyzeFrontend`.
-- `@fssync/core` validates `fssync.config.json` with Zod, compares calls to the contract, and builds the report object. `buildDependencyGraph` turns unique matches from `evaluateCalls` into an `@fssync/graph`. `addStructureToGraph` and `linkApiCalls` add those structural nodes to a graph. They do not scan.
+- `@fssync/core` validates `fssync.config.json` with Zod, compares calls to the contract, and builds the report object. `buildDependencyGraph` turns unique matches from `evaluateCalls` into an `@fssync/graph`. `addStructureToGraph` and `linkApiCalls` add those structural nodes to a graph. They do not scan. `buildProjectDependencyGraph` calls the existing frontend and structure analyzers and then those graph functions. It does not reimplement matching. `analyzeChangeImpact` walks an existing graph toward dependents and does not scan.
 - `@fssync/reporter` turns that object into console text, JSON, or Markdown. It does not scan.
 - `@fssync/graph` stores a directed dependency graph and traverses it in memory. It does not read source files, scan a project, or call an AI provider.
 - `@fssync/cli` parses arguments and writes the report. It does not reimplement rules.
-- `@fssync/mcp-server` exposes the same scan over MCP stdio. It does not reimplement rules, write reports by default, or call an AI provider.
+- `@fssync/mcp-server` exposes the same scan over MCP stdio. `get_dependency_graph` returns a page of `buildProjectDependencyGraph`. `get_change_impact` walks that cached graph toward dependents. It does not reimplement rules, write reports by default, or call an AI provider.
 
 Do not add a database, dashboard, RAG index, or AI provider. Do not implement suggested patches or AI fix suggestions unless a later iteration asks for them.
 

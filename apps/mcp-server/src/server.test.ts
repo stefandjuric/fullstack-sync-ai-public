@@ -34,11 +34,15 @@ describe('MCP server', () => {
     const client = await connect();
     const listed = await client.listTools();
     expect(listed.tools.map((tool) => tool.name).sort()).toEqual([
+      'get_change_impact',
       'get_contract_operation',
+      'get_dependency_graph',
       'get_findings',
       'get_scan_summary',
       'scan_project',
     ]);
+    const graphTool = listed.tools.find((tool) => tool.name === 'get_dependency_graph');
+    expect(graphTool?.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: false });
   });
 
   it('scans a project without writing a report and matches the core scanner', async () => {
@@ -203,6 +207,372 @@ describe('MCP server', () => {
     expect(direct.payload.truncated).toBe(true);
   });
 
+  it('returns a paged dependency graph without a prior scan', async () => {
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'mini', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      },
+      source: `
+        export function one() { return 1; }
+        export function two() { return one(); }
+        export function load() { return fetch("/api/items"); }
+        export function missing() { return fetch("/api/missing"); }
+        export function run(name: string) { return one[name](); }
+        export function other(name: string) { return two[name](); }
+      `,
+    });
+    const before = fingerprint(root);
+    const client = await connect();
+    const page = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeLimit: 1,
+      edgeLimit: 1,
+    });
+    expect(page.isError).toBeFalsy();
+    expect(page.json?.schemaVersion).toBe('1.0.0');
+    expect(page.json?.cached).toBe(false);
+    expect(page.text).not.toContain(root);
+    const pagination = page.json?.pagination as {
+      truncated: boolean;
+      returnedNodes: number;
+      matchedNodes: number;
+      omittedNodes: number;
+      nodeCount?: number;
+    };
+    expect(pagination.returnedNodes).toBe(1);
+    expect(pagination.truncated).toBe(true);
+    expect(pagination.omittedNodes).toBe(pagination.matchedNodes - 1);
+    expect(page.json?.nodeCount).toBe(pagination.matchedNodes);
+
+    const functions = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeType: 'FUNCTION',
+      nodeLimit: 100,
+      edgeLimit: 1,
+    });
+    const functionNodes = functions.json?.nodes as Array<{ type: string }>;
+    expect(functionNodes.length).toBeGreaterThan(0);
+    expect(functionNodes.every((node) => node.type === 'FUNCTION')).toBe(true);
+
+    const consumes = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      edgeType: 'CONSUMES_API',
+      nodeLimit: 1,
+      edgeLimit: 100,
+    });
+    const consumeEdges = consumes.json?.edges as Array<{ type: string }>;
+    expect(consumeEdges.length).toBeGreaterThan(0);
+    expect(consumeEdges.every((edge) => edge.type === 'CONSUMES_API')).toBe(true);
+    const edgeCounts = consumes.json?.edgeCounts as { CONSUMES_API: number };
+    expect(edgeCounts.CONSUMES_API).toBe(consumeEdges.length);
+
+    const ids: string[] = [];
+    const nodeCount = page.json?.nodeCount as number;
+    for (let offset = 0; offset < nodeCount; offset += 1) {
+      const slice = await call(client, 'get_dependency_graph', {
+        projectPath: root,
+        nodeOffset: offset,
+        nodeLimit: 1,
+        edgeLimit: 1,
+        diagnosticLimit: 1,
+        omissionLimit: 1,
+      });
+      const nodes = slice.json?.nodes as Array<{ id: string; type: string; name: string }>;
+      expect(nodes).toHaveLength(1);
+      const node = nodes[0];
+      if (!node) throw new Error('missing node');
+      expect(node.id).toEqual(expect.any(String));
+      expect(node.type).toEqual(expect.any(String));
+      expect(node.name).toEqual(expect.any(String));
+      ids.push(node.id);
+      expect(slice.json?.cached).toBe(true);
+    }
+    expect(new Set(ids).size).toBe(nodeCount);
+
+    const again = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeLimit: 100,
+      edgeLimit: 100,
+    });
+    expect(again.json?.nodes).toEqual(
+      (
+        await call(client, 'get_dependency_graph', {
+          projectPath: root,
+          nodeLimit: 100,
+          edgeLimit: 100,
+        })
+      ).json?.nodes,
+    );
+    expect(again.json?.edges).toEqual(
+      (
+        await call(client, 'get_dependency_graph', {
+          projectPath: root,
+          nodeLimit: 100,
+          edgeLimit: 100,
+        })
+      ).json?.edges,
+    );
+
+    const omissions = again.json?.omissions as Array<{ reason: string }>;
+    expect(omissions.map((item) => item.reason)).toContain('missing-endpoint');
+    expect(
+      (again.json?.nodes as Array<{ name: string }>).some((node) =>
+        node.name.includes('/api/missing'),
+      ),
+    ).toBe(false);
+    const diagnostics = again.json?.diagnostics as Array<{ source: string; reason: string }>;
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ source: 'structure', reason: 'dynamic-call' }),
+      ]),
+    );
+    const limitedDiagnostics = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      diagnosticLimit: 1,
+      nodeLimit: 1,
+      edgeLimit: 1,
+      omissionLimit: 1,
+    });
+    const diagnosticPage = limitedDiagnostics.json?.pagination as {
+      returnedDiagnostics: number;
+      omittedDiagnostics: number;
+      truncated: boolean;
+    };
+    expect(diagnosticPage.returnedDiagnostics).toBe(1);
+    expect(diagnosticPage.omittedDiagnostics).toBeGreaterThan(0);
+    expect(diagnosticPage.truncated).toBe(true);
+
+    const known = (again.json?.nodes as Array<{ id: string }>)[0];
+    const byId = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeId: known?.id,
+      nodeLimit: 10,
+      edgeLimit: 100,
+    });
+    expect(byId.json?.nodeFound).toBe(true);
+    expect(byId.json?.nodes).toHaveLength(1);
+    const missingId = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeId: 'function:missing',
+    });
+    expect(missingId.json?.nodeFound).toBe(false);
+    expect(missingId.json?.nodes).toEqual([]);
+    expect(missingId.json?.edges).toEqual([]);
+    expect(missingId.json?.nodeCount).toBe(nodeCount);
+
+    fs.appendFileSync(path.join(root, 'web/src/api.ts'), 'export function extra() { return 3; }\n');
+    const changed = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeType: 'FUNCTION',
+      nodeLimit: 100,
+      edgeLimit: 1,
+    });
+    expect(changed.json?.cached).toBe(false);
+    expect(changed.json?.nodes as Array<{ name: string }>).toEqual(
+      expect.arrayContaining([expect.objectContaining({ name: 'extra' })]),
+    );
+    const source = fs.readFileSync(path.join(root, 'web/src/api.ts'), 'utf8');
+    await call(client, 'get_dependency_graph', { projectPath: root, nodeLimit: 1, edgeLimit: 1 });
+    expect(fs.readFileSync(path.join(root, 'web/src/api.ts'), 'utf8')).toBe(source);
+    expect(fingerprint(root)).not.toBe(before);
+  });
+
+  it('rejects invalid graph filters and an empty graph stays empty', async () => {
+    const client = await connect();
+    const low = await call(client, 'get_dependency_graph', {
+      projectPath: validRoot,
+      nodeLimit: 0,
+    });
+    const negative = await call(client, 'get_dependency_graph', {
+      projectPath: validRoot,
+      edgeOffset: -1,
+    });
+    const unknownType = await call(client, 'get_dependency_graph', {
+      projectPath: validRoot,
+      nodeType: 'CLASS',
+    });
+    expect(low.isError).toBe(true);
+    expect(negative.isError).toBe(true);
+    expect(unknownType.isError).toBe(true);
+
+    const empty = writeMiniProject({
+      openapi: { openapi: '3.0.3', info: { title: 'empty', version: '1' }, paths: {} },
+      source: null,
+    });
+    const result = await call(client, 'get_dependency_graph', { projectPath: empty });
+    expect(result.json).toMatchObject({
+      ok: true,
+      schemaVersion: '1.0.0',
+      nodeCount: 0,
+      edgeCount: 0,
+      linkedCalls: 0,
+      nodes: [],
+      edges: [],
+      omissions: [],
+      diagnostics: [],
+    });
+    expect((result.json?.pagination as { truncated: boolean }).truncated).toBe(false);
+  });
+
+  it('refuses a graph page that exceeds the output limit', async () => {
+    const client = await connect({ maxOutputChars: 400 });
+    const result = await call(client, 'get_dependency_graph', { projectPath: validRoot });
+    expect(result.isError).toBe(true);
+    expect(result.text).toMatch(/output limit/);
+    expect(result.text).not.toContain('"nodes"');
+  });
+
+  it('reports static dependents without mutating the project or replacing the other tools', async () => {
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'mini', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      },
+      source: `
+        export function load() { return fetch("/api/items"); }
+        export function page() { return load(); }
+        export function mention() { const callback = load; return callback; }
+      `,
+    });
+    const before = fingerprint(root);
+    const client = await connect();
+    const graph = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeLimit: 100,
+      edgeLimit: 100,
+    });
+    expect(graph.json?.cached).toBe(false);
+    const operation = 'operation:GET /api/items';
+    const impact = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+    });
+    expect(impact.isError).toBeFalsy();
+    expect(impact.json?.cached).toBe(true);
+    expect(impact.json?.found).toBe(true);
+    expect(impact.json?.note).toMatch(/does not mean the code runs at runtime/);
+    expect(impact.text).not.toContain(root);
+    const impacted = impact.json?.impacted as Array<{
+      name: string;
+      distance: number;
+      path: Array<{ name: string }>;
+      edges: Array<{ type: string }>;
+    }>;
+    expect(impacted.map((item) => item.name)).toEqual(
+      expect.arrayContaining(['GET /api/items', 'load', 'page', 'mention']),
+    );
+    const page = impacted.find((item) => item.name === 'page');
+    const mention = impacted.find((item) => item.name === 'mention');
+    expect(page?.edges.map((edge) => edge.type)).toContain('CALLS');
+    expect(mention?.edges.at(-1)?.type).toBe('REFERENCES');
+    expect(page?.path.length).toBe((page?.distance ?? 0) + 1);
+
+    const direct = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      maxDepth: 1,
+    });
+    expect((direct.json?.impacted as Array<{ type: string }>).map((item) => item.type)).toEqual([
+      'API_CALL',
+    ]);
+    expect(direct.json?.boundedByDepth).toBe(true);
+
+    const functions = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      nodeType: 'FUNCTION',
+      limit: 100,
+    });
+    const functionImpacts = functions.json?.impacted as Array<{
+      type: string;
+      path: Array<{ type: string }>;
+    }>;
+    expect(functionImpacts.every((item) => item.type === 'FUNCTION')).toBe(true);
+    expect(functionImpacts.some((item) => item.path.some((step) => step.type === 'API_CALL'))).toBe(
+      true,
+    );
+
+    const consumes = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      edgeType: 'CONSUMES_API',
+    });
+    expect((consumes.json?.impacted as Array<{ type: string }>).map((item) => item.type)).toEqual([
+      'API_CALL',
+    ]);
+
+    const paged = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      limit: 1,
+      offset: 0,
+    });
+    expect(paged.json?.pagination).toMatchObject({ returned: 1, truncated: true });
+    const next = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      limit: 1,
+      offset: 1,
+    });
+    const firstId = (paged.json?.impacted as Array<{ id: string }>)[0]?.id;
+    const secondId = (next.json?.impacted as Array<{ id: string }>)[0]?.id;
+    expect(firstId).not.toBe(secondId);
+    expect((next.json?.impacted as Array<{ path: unknown[] }>)[0]?.path.length).toBeGreaterThan(1);
+
+    const repeated = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      limit: 100,
+    });
+    expect(repeated.json?.impacted).toEqual(impact.json?.impacted);
+    expect(repeated.json?.cached).toBe(true);
+
+    const unknown = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'function:missing',
+    });
+    expect(unknown.json?.found).toBe(false);
+    expect(unknown.json?.impacted).toEqual([]);
+    const invalid = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      maxDepth: 0,
+    });
+    const badType = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: operation,
+      nodeType: 'CLASS',
+    });
+    expect(invalid.isError).toBe(true);
+    expect(badType.isError).toBe(true);
+
+    const scan = await call(client, 'scan_project', { projectPath: root });
+    expect(scan.json?.ok).toBe(true);
+    expect(scan.json?.summary).toBeDefined();
+    expect(fingerprint(root)).toBe(before);
+  });
+
+  it('refuses an impact page that exceeds the output limit', async () => {
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'mini', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      },
+      source: 'export function load() { return fetch("/api/items"); }\n',
+    });
+    const client = await connect({ maxOutputChars: 300 });
+    const result = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+    });
+    expect(result.isError).toBe(true);
+    expect(result.text).toMatch(/output limit/);
+  });
+
   it('does not modify scanned source', async () => {
     const root = writeMiniProject({
       openapi: {
@@ -240,7 +610,7 @@ describe('MCP server', () => {
     clients.push(client);
     await client.connect(transport);
     const listed = await client.listTools();
-    expect(listed.tools).toHaveLength(4);
+    expect(listed.tools).toHaveLength(6);
     await client.close();
   });
 
@@ -271,7 +641,7 @@ async function call(
   return { ...(result.isError ? { isError: true } : {}), text, json };
 }
 
-function writeMiniProject(input: { openapi: unknown; source: string }): string {
+function writeMiniProject(input: { openapi: unknown; source: string | null }): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-mcp-mini-'));
   fs.mkdirSync(path.join(root, 'web/src'), { recursive: true });
   fs.writeFileSync(path.join(root, 'openapi.json'), JSON.stringify(input.openapi));
@@ -279,7 +649,7 @@ function writeMiniProject(input: { openapi: unknown; source: string }): string {
     path.join(root, 'fssync.config.json'),
     JSON.stringify({ frontend: { root: './web' }, backend: { openapi: './openapi.json' } }),
   );
-  fs.writeFileSync(path.join(root, 'web/src/api.ts'), input.source);
+  if (input.source !== null) fs.writeFileSync(path.join(root, 'web/src/api.ts'), input.source);
   fs.writeFileSync(
     path.join(root, 'web/tsconfig.json'),
     JSON.stringify({

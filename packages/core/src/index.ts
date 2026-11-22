@@ -1,3 +1,5 @@
+export { EDGE_TYPES, GRAPH_SCHEMA_VERSION, NODE_TYPES } from '@fssync/graph';
+export type { EdgeType, GraphEdge, GraphNode, JsonValue, NodeType } from '@fssync/graph';
 export { buildDependencyGraph } from './api-graph.js';
 export type { ApiGraphOmission, ApiGraphOmissionReason, ApiGraphResult } from './api-graph.js';
 export { addStructureToGraph, buildCodeDependencyGraph, linkApiCalls } from './structure-graph.js';
@@ -24,5 +26,17 @@ export type {
 } from './model.js';
 export { pathsMatch, pathSpecificity, splitSegments } from './paths.js';
 export { redactText } from './redact.js';
-export { scanProject } from './scan.js';
-export type { ScanProjectOptions } from './scan.js';
+export {
+  analyzeChangeImpact,
+  DEFAULT_IMPACT_DEPTH,
+  DEFAULT_IMPACT_LIMIT,
+  IMPACT_NOTE,
+  MAX_IMPACT_DEPTH,
+  MAX_IMPACT_LIMIT,
+  MAX_IMPACT_OFFSET,
+} from './impact.js';
+export type { ChangeImpact, ImpactedNode, ImpactQuery } from './impact.js';
+export { buildProjectDependencyGraph, projectGraphFingerprint } from './project-graph.js';
+export type { ProjectGraphDiagnostic, ProjectGraphSnapshot } from './project-graph.js';
+export { scanProject, resolveScanLayout } from './scan.js';
+export type { ScanLayout, ScanProjectOptions } from './scan.js';

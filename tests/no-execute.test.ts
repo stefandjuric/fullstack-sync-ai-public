@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scanProject } from '@fssync/core';
+import { analyzeStructure } from '@fssync/react-analyzer';
 import { describe, expect, it } from 'vitest';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,6 +54,8 @@ describe('scanner execution boundary', () => {
         projectRoot: root,
         config: { frontend: { root: './web' }, backend: { openapi: './openapi.json' } },
       });
+      const structure = analyzeStructure({ projectRoot: root, frontendRoot: frontend });
+      expect(structure.nodes.some((node) => node.name === 'run')).toBe(true);
       expect(report.summary.totalCalls).toBe(1);
       expect(fetches).toBe(0);
       expect(fs.existsSync(sentinel)).toBe(false);

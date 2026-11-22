@@ -59,6 +59,12 @@ The JSON shape is version `1.1.0` and is defined in [report-schema.json](report-
 
 String fields pass through a redactor for `Bearer` tokens and common `sk_` / `pk_` keys. The analyzer also drops literal values of sensitive query parameter names before they reach the report.
 
+## Dependency graph
+
+`@fssync/graph` stores directed edges in memory. `buildDependencyGraph` adds an `API_OPERATION → API_CALL` edge for each unique match from `evaluateCalls`. `analyzeStructure` uses the same frontend walk and compiler options as the call scan, then records modules, functions, hooks, and components. `buildCodeDependencyGraph` places both results on one graph and attaches each verified call to the declaration that contains it.
+
+A function mention such as `queryFn: getArticles` is a `REFERENCES` edge. A call expression is `CALLS`, or `USES_HOOK` when the callee is a hook. A JSX tag is `RENDERS`. The CLI and the MCP server still return `ScanReport` only.
+
 ## MCP adapter
 
 `apps/mcp-server` is a stdio process. It calls `loadConfig`, `scanProject`, and `parseOpenApi`. It does not start an HTTP server, and it does not keep findings on disk. Each process remembers the latest successful scan in memory for `get_findings`, `get_contract_operation`, and `get_scan_summary`.

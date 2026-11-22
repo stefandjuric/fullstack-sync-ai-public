@@ -1,0 +1,492 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { analyzeStructure, type StructureAnalysis } from './structure.js';
+
+function analyze(files: Record<string, string>): StructureAnalysis {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-structure-'));
+  for (const [relative, contents] of Object.entries(files)) {
+    const target = path.join(root, relative);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, contents);
+  }
+  return analyzeStructure({ projectRoot: root, frontendRoot: root });
+}
+
+function relations(analysis: StructureAnalysis): string[] {
+  const byId = new Map(analysis.nodes.map((node) => [node.id, node]));
+  return analysis.edges.map((edge) => {
+    const source = byId.get(edge.source);
+    const target = byId.get(edge.target);
+    const sourceLabel = source ? `${source.kind}:${source.file}:${source.name}` : edge.source;
+    const targetLabel = target ? `${target.kind}:${target.file}:${target.name}` : edge.target;
+    return `${targetLabel} ${edge.type} ${sourceLabel}`;
+  });
+}
+
+function nodeIds(analysis: StructureAnalysis, name: string, file?: string): string[] {
+  return analysis.nodes
+    .filter((node) => node.name === name && (file === undefined || node.file === file))
+    .map((node) => node.id);
+}
+
+describe('analyzeStructure', () => {
+  it('records a direct local call and not a reference', () => {
+    const analysis = analyze({
+      'src/local.ts': `
+        export function helper() { return 1; }
+        export function run() { return helper(); }
+        export function wrapped() { return (helper)(); }
+      `,
+    });
+    const links = relations(analysis);
+    expect(links).toContain('FUNCTION:src/local.ts:run CALLS FUNCTION:src/local.ts:helper');
+    expect(links).toContain('FUNCTION:src/local.ts:wrapped CALLS FUNCTION:src/local.ts:helper');
+    expect(links.some((link) => link.includes('REFERENCES') && link.includes('helper'))).toBe(
+      false,
+    );
+  });
+
+  it('resolves an arrow function assigned to a variable', () => {
+    const analysis = analyze({
+      'src/arrow.ts': `
+        export const helper = () => 1;
+        export function run() { return helper(); }
+      `,
+    });
+    expect(nodeIds(analysis, 'helper')).toHaveLength(1);
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/arrow.ts:run CALLS FUNCTION:src/arrow.ts:helper',
+    );
+  });
+
+  it('resolves a function expression assigned to a variable', () => {
+    const analysis = analyze({
+      'src/expression.ts': `
+        export const helper = function () { return 1; };
+        export function run() { return helper(); }
+      `,
+    });
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/expression.ts:run CALLS FUNCTION:src/expression.ts:helper',
+    );
+  });
+
+  it('keeps nested functions distinct and calls both ways', () => {
+    const analysis = analyze({
+      'src/nested.ts': `
+        export function outer() {
+          function inner() { return outer(); }
+          return inner();
+        }
+        export function helper() { return 1; }
+        export function usesInnerName() {
+          function helper() { return 2; }
+          return helper();
+        }
+      `,
+    });
+    const links = relations(analysis);
+    expect(links).toContain('FUNCTION:src/nested.ts:inner CALLS FUNCTION:src/nested.ts:outer');
+    expect(links).toContain('FUNCTION:src/nested.ts:outer CALLS FUNCTION:src/nested.ts:inner');
+    const helpers = analysis.nodes
+      .filter((node) => node.name === 'helper')
+      .sort((left, right) => left.line - right.line || left.column - right.column);
+    expect(helpers.map((node) => node.line)).toHaveLength(2);
+    expect(helpers[0]?.line).toBeLessThan(helpers[1]?.line ?? 0);
+    const callee = analysis.edges.find(
+      (edge) =>
+        edge.type === 'CALLS' &&
+        analysis.nodes.find((node) => node.id === edge.target)?.name === 'usesInnerName',
+    );
+    expect(callee?.source).toBe(helpers[1]?.id);
+  });
+
+  it('follows a named import alias to the original declaration', () => {
+    const analysis = analyze({
+      'src/a.ts': `export function getArticles() { return 1; }\n`,
+      'src/b.ts': `
+        import { getArticles as load } from './a';
+        export function run() { return load(); }
+      `,
+    });
+    const links = relations(analysis);
+    expect(links).toContain('FUNCTION:src/b.ts:run CALLS FUNCTION:src/a.ts:getArticles');
+    expect(links).toContain('MODULE:src/b.ts:src/b.ts IMPORTS FUNCTION:src/a.ts:getArticles');
+    expect(links).toContain('MODULE:src/b.ts:src/b.ts IMPORTS MODULE:src/a.ts:src/a.ts');
+    expect(analysis.nodes.some((node) => node.name === 'load')).toBe(false);
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'IMPORTS' && edge.evidence.includes('local name load'),
+      ),
+    ).toBe(true);
+  });
+
+  it('resolves default exports and named re-exports', () => {
+    const analysis = analyze({
+      'src/value.ts': `export default function getArticles() { return 1; }\n`,
+      'src/named.ts': `export function getArticles() { return 1; }\n`,
+      'src/rename.ts': `export { getArticles as loadArticles } from './named';\n`,
+      'src/star.ts': `export * from './named';\n`,
+      'src/use-default.ts': `
+        import getArticles from './value';
+        export function runDefault() { getArticles(); }
+      `,
+      'src/use-rename.ts': `
+        import { loadArticles } from './rename';
+        export function runRename() { loadArticles(); }
+      `,
+      'src/use-star.ts': `
+        import { getArticles } from './star';
+        export function runStar() { getArticles(); }
+      `,
+    });
+    const links = relations(analysis);
+    expect(links).toContain(
+      'FUNCTION:src/use-default.ts:runDefault CALLS FUNCTION:src/value.ts:getArticles',
+    );
+    expect(links).toContain(
+      'FUNCTION:src/use-rename.ts:runRename CALLS FUNCTION:src/named.ts:getArticles',
+    );
+    expect(links).toContain(
+      'FUNCTION:src/use-star.ts:runStar CALLS FUNCTION:src/named.ts:getArticles',
+    );
+    expect(links).toContain(
+      'MODULE:src/rename.ts:src/rename.ts IMPORTS MODULE:src/named.ts:src/named.ts',
+    );
+    expect(links).toContain(
+      'MODULE:src/star.ts:src/star.ts IMPORTS MODULE:src/named.ts:src/named.ts',
+    );
+  });
+
+  it('does not connect duplicate names across files', () => {
+    const analysis = analyze({
+      'src/a.ts': `
+        export function helper() { return 1; }
+        export function run() { return helper(); }
+      `,
+      'src/b.ts': `
+        export function helper() { return 2; }
+        export function run() { return helper(); }
+      `,
+    });
+    const links = relations(analysis);
+    expect(links).toContain('FUNCTION:src/a.ts:run CALLS FUNCTION:src/a.ts:helper');
+    expect(links).toContain('FUNCTION:src/b.ts:run CALLS FUNCTION:src/b.ts:helper');
+    expect(links).not.toContain('FUNCTION:src/a.ts:run CALLS FUNCTION:src/b.ts:helper');
+    expect(links).not.toContain('FUNCTION:src/b.ts:run CALLS FUNCTION:src/a.ts:helper');
+    expect(nodeIds(analysis, 'helper')).toHaveLength(2);
+  });
+
+  it('classifies hooks, function components, and JSX without treating render as a call', () => {
+    const analysis = analyze({
+      'src/page.tsx': `
+        export function useArticles() { return { items: [] as string[] }; }
+        export function useCard() { return <p />; }
+        export function ArticleList(props: { articles: string[] }) { return <ul />; }
+        export function ArticlesPage() {
+          const data = useArticles();
+          return <ArticleList articles={data.items} />;
+        }
+        export function outer() {
+          function Inner() { return <em />; }
+          return Inner;
+        }
+      `,
+    });
+    expect(analysis.nodes.find((node) => node.name === 'useArticles')?.kind).toBe('REACT_HOOK');
+    expect(analysis.nodes.find((node) => node.name === 'useCard')?.kind).toBe('REACT_HOOK');
+    expect(analysis.nodes.find((node) => node.name === 'ArticleList')?.kind).toBe(
+      'REACT_COMPONENT',
+    );
+    expect(analysis.nodes.find((node) => node.name === 'ArticlesPage')?.kind).toBe(
+      'REACT_COMPONENT',
+    );
+    expect(analysis.nodes.find((node) => node.name === 'Inner')?.kind).toBe('REACT_COMPONENT');
+    expect(analysis.nodes.find((node) => node.name === 'outer')?.kind).toBe('FUNCTION');
+    const links = relations(analysis);
+    expect(links).toContain(
+      'REACT_COMPONENT:src/page.tsx:ArticlesPage USES_HOOK REACT_HOOK:src/page.tsx:useArticles',
+    );
+    expect(links).toContain(
+      'REACT_COMPONENT:src/page.tsx:ArticlesPage RENDERS REACT_COMPONENT:src/page.tsx:ArticleList',
+    );
+    expect(links).not.toContain(
+      'REACT_COMPONENT:src/page.tsx:ArticlesPage CALLS REACT_HOOK:src/page.tsx:useArticles',
+    );
+    expect(links).not.toContain(
+      'REACT_COMPONENT:src/page.tsx:ArticlesPage CALLS REACT_COMPONENT:src/page.tsx:ArticleList',
+    );
+    expect(links).toContain(
+      'FUNCTION:src/page.tsx:outer REFERENCES REACT_COMPONENT:src/page.tsx:Inner',
+    );
+  });
+
+  it('records a function reference without turning it into a call', () => {
+    const analysis = analyze({
+      'src/query.ts': `
+        export function getArticles() { return 1; }
+        export function useArticles() {
+          return { queryFn: getArticles };
+        }
+      `,
+    });
+    const links = relations(analysis);
+    expect(links).toContain(
+      'REACT_HOOK:src/query.ts:useArticles REFERENCES FUNCTION:src/query.ts:getArticles',
+    );
+    expect(links.some((link) => link.includes('CALLS') && link.includes('getArticles'))).toBe(
+      false,
+    );
+  });
+
+  it('diagnoses an unresolved relative import and does not invent an edge', () => {
+    const analysis = analyze({
+      'src/missing.ts': `
+        import { missing } from './missing-file';
+        export function run() { return 1; }
+      `,
+    });
+    expect(analysis.diagnostics.map((item) => item.reason)).toContain('unresolved-import');
+    expect(analysis.edges.some((edge) => edge.type === 'IMPORTS')).toBe(false);
+    expect(JSON.stringify(analysis.diagnostics)).not.toContain(os.tmpdir());
+  });
+
+  it('diagnoses a dynamic call and does not treat the referenced function as called', () => {
+    const analysis = analyze({
+      'src/dynamic.ts': `
+        export function read() { return 1; }
+        const fns = [read];
+        export function run() { return fns[0](); }
+        export function load() { return import('./other'); }
+      `,
+      'src/other.ts': `export function other() { return 1; }\n`,
+    });
+    const links = relations(analysis);
+    expect(analysis.diagnostics.map((item) => item.reason)).toContain('dynamic-call');
+    expect(links).toContain(
+      'MODULE:src/dynamic.ts:src/dynamic.ts REFERENCES FUNCTION:src/dynamic.ts:read',
+    );
+    expect(links.some((link) => link.includes('run CALLS') && link.includes('read'))).toBe(false);
+    expect(links.some((link) => link.includes('IMPORTS') && link.includes('other'))).toBe(false);
+  });
+
+  it('records both directions of a cyclic import', () => {
+    const analysis = analyze({
+      'src/a.ts': `
+        import { fromB } from './b';
+        export function fromA() { return fromB(); }
+      `,
+      'src/b.ts': `
+        import { fromA } from './a';
+        export function fromB() { return fromA(); }
+      `,
+    });
+    const links = relations(analysis);
+    expect(links).toContain('MODULE:src/a.ts:src/a.ts IMPORTS MODULE:src/b.ts:src/b.ts');
+    expect(links).toContain('MODULE:src/b.ts:src/b.ts IMPORTS MODULE:src/a.ts:src/a.ts');
+    expect(links).toContain('FUNCTION:src/a.ts:fromA CALLS FUNCTION:src/b.ts:fromB');
+    expect(links).toContain('FUNCTION:src/b.ts:fromB CALLS FUNCTION:src/a.ts:fromA');
+  });
+
+  it('does not create nodes for inline callbacks', () => {
+    const analysis = analyze({
+      'src/inline.ts': `
+        export function run() {
+          const values = [1];
+          return values.map(() => 1);
+        }
+      `,
+    });
+    expect(analysis.nodes.map((node) => node.kind).sort()).toEqual(['FUNCTION', 'MODULE']);
+    expect(analysis.nodes.map((node) => node.name).sort()).toEqual(['run', 'src/inline.ts']);
+  });
+
+  it('is deterministic and does not modify or execute the source', () => {
+    const sentinel = path.join(os.tmpdir(), `fssync-structure-exec-${process.pid}.txt`);
+    fs.rmSync(sentinel, { force: true });
+    const source = `
+      import { writeFileSync } from "node:fs";
+      writeFileSync(${JSON.stringify(sentinel)}, "executed");
+      process.exit(97);
+      export function helper() { return 1; }
+      export function run() { return helper(); }
+    `;
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-structure-stable-'));
+    const file = path.join(root, 'src', 'stable.ts');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, source);
+    const options = { projectRoot: root, frontendRoot: root };
+    const first = analyzeStructure(options);
+    const second = analyzeStructure(options);
+    expect(second).toEqual(first);
+    expect(fs.readFileSync(file, 'utf8')).toBe(source);
+    expect(fs.existsSync(sentinel)).toBe(false);
+    expect(process.exitCode).not.toBe(97);
+
+    const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-structure-copy-'));
+    fs.mkdirSync(path.join(copy, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(copy, 'src', 'stable.ts'), source);
+    const third = analyzeStructure({ projectRoot: copy, frontendRoot: copy });
+    expect(third).toEqual(first);
+  });
+
+  it('records object methods, property arrows, and nested methods', () => {
+    const analysis = analyze({
+      'src/service.ts': `
+        export const service = {
+          async load() { return 1; },
+          save: async () => 2,
+          group: {
+            async load() { return 3; },
+            save: async () => 4,
+          },
+        };
+        export class Box { load() { return 5; } }
+        export function run() {
+          service.load();
+          service.save();
+          service.group.load();
+          const callback = service.save;
+          return callback;
+        }
+        export function optional() { return service.load?.(); }
+      `,
+    });
+    const loads = analysis.nodes
+      .filter((node) => node.name === 'load')
+      .sort((left, right) => left.line - right.line || left.column - right.column);
+    const saves = analysis.nodes
+      .filter((node) => node.name === 'save')
+      .sort((left, right) => left.line - right.line || left.column - right.column);
+    expect(loads.map((node) => node.kind)).toEqual(['FUNCTION', 'FUNCTION']);
+    expect(saves.map((node) => node.kind)).toEqual(['FUNCTION', 'FUNCTION']);
+    expect(analysis.nodes.some((node) => node.name === 'Box' || node.name === 'group')).toBe(false);
+    expect(new Set(loads.map((node) => node.id)).size).toBe(2);
+    const run = analysis.nodes.find((node) => node.name === 'run');
+    const calledByRun = analysis.edges
+      .filter((edge) => edge.type === 'CALLS' && edge.target === run?.id)
+      .map((edge) => edge.source)
+      .sort();
+    expect(calledByRun).toEqual([loads[0]?.id, loads[1]?.id, saves[0]?.id].sort());
+    expect(
+      analysis.edges.some(
+        (edge) =>
+          edge.type === 'REFERENCES' && edge.source === saves[0]?.id && edge.target === run?.id,
+      ),
+    ).toBe(true);
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.source === saves[0]?.id && edge.target === run?.id,
+      ),
+    ).toBe(true);
+    const optional = analysis.nodes.find((node) => node.name === 'optional');
+    expect(
+      analysis.edges.some(
+        (edge) =>
+          edge.type === 'CALLS' && edge.source === loads[0]?.id && edge.target === optional?.id,
+      ),
+    ).toBe(true);
+  });
+
+  it('keeps identical method names on different objects distinct', () => {
+    const analysis = analyze({
+      'src/pair.ts': `
+        const left = { load() { return 1; } };
+        const right = { load() { return 2; } };
+        export function run() { left.load(); right.load(); }
+      `,
+    });
+    const loads = analysis.nodes
+      .filter((node) => node.name === 'load')
+      .sort((left, right) => left.line - right.line);
+    const run = analysis.nodes.find((node) => node.name === 'run');
+    expect(loads).toHaveLength(2);
+    expect(loads[0]?.id).not.toBe(loads[1]?.id);
+    const sources = analysis.edges
+      .filter((edge) => edge.type === 'CALLS' && edge.target === run?.id)
+      .map((edge) => edge.source)
+      .sort();
+    expect(sources).toEqual([loads[0]?.id, loads[1]?.id].sort());
+  });
+
+  it('resolves an imported object method and a renamed binding', () => {
+    const analysis = analyze({
+      'src/service.ts': `export const service = { load() { return 1; } };\n`,
+      'src/use.ts': `
+        import { service as api } from './service';
+        export function run() { return api.load(); }
+        export function take() { const callback = api.load; return callback; }
+      `,
+    });
+    const load = analysis.nodes.find((node) => node.name === 'load');
+    const run = analysis.nodes.find((node) => node.name === 'run');
+    const take = analysis.nodes.find((node) => node.name === 'take');
+    expect(analysis.nodes.some((node) => node.name === 'api')).toBe(false);
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.source === load?.id && edge.target === run?.id,
+      ),
+    ).toBe(true);
+    expect(
+      analysis.edges.some(
+        (edge) =>
+          edge.type === 'REFERENCES' && edge.source === load?.id && edge.target === take?.id,
+      ),
+    ).toBe(true);
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.source === load?.id && edge.target === take?.id,
+      ),
+    ).toBe(false);
+  });
+
+  it('indexes Zustand-style object methods without treating create as their caller', () => {
+    const source = `
+      function create<T>(factory: (set: (value: unknown) => void) => T): T {
+        return factory(() => undefined);
+      }
+      export const useAuth = create((set) => ({
+        load: async () => 1,
+        login: async (email: string) => email,
+      }));
+    `;
+    const analysis = analyze({ 'src/auth.ts': source });
+    const again = analyze({ 'src/auth.ts': source });
+    expect(again).toEqual(analysis);
+    expect(analysis.nodes.filter((node) => node.name === 'load')).toHaveLength(1);
+    expect(analysis.nodes.filter((node) => node.name === 'login')).toHaveLength(1);
+    expect(analysis.nodes.some((node) => node.name === 'useAuth')).toBe(false);
+    const load = analysis.nodes.find((node) => node.name === 'load');
+    const createNode = analysis.nodes.find((node) => node.name === 'create');
+    expect(
+      analysis.edges.some(
+        (edge) =>
+          edge.type === 'CALLS' && edge.source === load?.id && edge.target === createNode?.id,
+      ),
+    ).toBe(false);
+    expect(
+      analysis.nodes
+        .filter((node) => node.kind === 'FUNCTION')
+        .map((node) => node.name)
+        .sort(),
+    ).toEqual(['create', 'load', 'login']);
+  });
+
+  it('does not invent a call through a computed property', () => {
+    const analysis = analyze({
+      'src/dynamic-method.ts': `
+        const methodName = "load";
+        const service = { load() { return 1; }, [methodName]: () => 2 };
+        export function run() { return service[methodName](); }
+      `,
+    });
+    const run = analysis.nodes.find((node) => node.name === 'run');
+    expect(analysis.diagnostics.map((item) => item.reason)).toContain('dynamic-call');
+    expect(analysis.edges.some((edge) => edge.type === 'CALLS' && edge.target === run?.id)).toBe(
+      false,
+    );
+    expect(analysis.nodes.some((node) => node.name === '(computed)')).toBe(true);
+  });
+});

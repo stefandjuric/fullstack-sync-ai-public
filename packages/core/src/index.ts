@@ -1,5 +1,12 @@
 export { buildDependencyGraph } from './api-graph.js';
 export type { ApiGraphOmission, ApiGraphOmissionReason, ApiGraphResult } from './api-graph.js';
+export { addStructureToGraph, buildCodeDependencyGraph, linkApiCalls } from './structure-graph.js';
+export type {
+  ApiLinkDiagnostic,
+  ApiLinkReason,
+  ApiLinkResult,
+  CodeGraphResult,
+} from './structure-graph.js';
 export { evaluateCalls, compareContract, sortFindings } from './compare.js';
 export type { EvaluatedCall } from './compare.js';
 export { loadConfig, configSchema, reportFormatSchema } from './config.js';

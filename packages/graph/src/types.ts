@@ -16,10 +16,12 @@ export type NodeType = (typeof NODE_TYPES)[number];
 export const EDGE_TYPES = [
   'DEPENDS_ON',
   'CALLS',
+  'REFERENCES',
   'IMPORTS',
   'CONSUMES_API',
   'USES_HOOK',
   'USES_DTO',
+  'RENDERS',
 ] as const;
 
 export type EdgeType = (typeof EDGE_TYPES)[number];
@@ -50,7 +52,8 @@ export interface GraphNode {
  *
  * `source → target` means `target` depends on `source`.
  * Read the type as `target <type> source`. The caller is the target of a
- * `CALLS` edge, and the consumed operation is the source of a `CONSUMES_API` edge.
+ * `CALLS` edge. `REFERENCES` is a mention that is not a call. `RENDERS` is a
+ * JSX tag. The consumed operation is the source of a `CONSUMES_API` edge.
  */
 export interface GraphEdge {
   /** Node that is depended on. */

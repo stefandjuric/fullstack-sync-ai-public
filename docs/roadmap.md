@@ -44,7 +44,13 @@ Completed. The record is [iterations/iteration-05-1-dependency-graph.md](iterati
 
 Completed. The record is [iterations/iteration-05-2a-api-graph-population.md](iterations/iteration-05-2a-api-graph-population.md).
 
-`buildDependencyGraph` adds an `API_OPERATION → API_CALL` edge only when `evaluateCalls` already proved one operation. Imports, functions, and React components are still out of the graph. The CI job below is unchanged.
+`buildDependencyGraph` adds an `API_OPERATION → API_CALL` edge only when `evaluateCalls` already proved one operation. The CI job below is unchanged.
+
+## Iteration 5.2b — TypeScript dependencies
+
+Completed. The record is [iterations/iteration-05-2b-typescript-dependencies.md](iterations/iteration-05-2b-typescript-dependencies.md).
+
+The graph can include modules, functions, hooks, and components when the TypeScript AST proves the relationship. The CLI and MCP server still do not expose that graph.
 
 ## Iteration 5 — CI for a real frontend
 

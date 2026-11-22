@@ -11,6 +11,7 @@ export default defineConfig({
       '@fssync/react-analyzer': path.join(root, 'packages/react-analyzer/src/index.ts'),
       '@fssync/core': path.join(root, 'packages/core/src/index.ts'),
       '@fssync/reporter': path.join(root, 'packages/reporter/src/index.ts'),
+      '@fssync/graph': path.join(root, 'packages/graph/src/index.ts'),
     },
   },
   test: {

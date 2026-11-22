@@ -34,6 +34,12 @@ Completed. The record is [iterations/iteration-04-cursor-integration.md](iterati
 
 The project MCP file points at the existing stdio server. The committed example uses a path placeholder. Suggested patches and AI fix suggestions are still not implemented.
 
+## Iteration 5.1 — dependency graph
+
+Completed. The record is [iterations/iteration-05-1-dependency-graph.md](iterations/iteration-05-1-dependency-graph.md).
+
+`@fssync/graph` is an in-memory directed graph. It is not connected to the scanner, the CLI, or the MCP server. Iteration 5.2 is extraction of nodes and edges from a scan. The CI job below is unchanged.
+
 ## Iteration 5 — CI for a real frontend
 
 The Synprivx pilot itself is iteration 1. What remains from this item is a CI job that fails on error findings, after the unsupported patterns in that report are either analyzed or explicitly allowed.

@@ -22,6 +22,7 @@ pnpm fssync-mcp
 - `@fssync/react-analyzer` reads `.ts` and `.tsx` with ts-morph. It must not emit, save source files, or evaluate expressions.
 - `@fssync/core` validates `fssync.config.json` with Zod, compares calls to the contract, and builds the report object.
 - `@fssync/reporter` turns that object into console text, JSON, or Markdown. It does not scan.
+- `@fssync/graph` stores a directed dependency graph and traverses it in memory. It does not read source files, scan a project, or call an AI provider.
 - `@fssync/cli` parses arguments and writes the report. It does not reimplement rules.
 - `@fssync/mcp-server` exposes the same scan over MCP stdio. It does not reimplement rules, write reports by default, or call an AI provider.
 

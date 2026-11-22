@@ -38,7 +38,13 @@ The project MCP file points at the existing stdio server. The committed example 
 
 Completed. The record is [iterations/iteration-05-1-dependency-graph.md](iterations/iteration-05-1-dependency-graph.md).
 
-`@fssync/graph` is an in-memory directed graph. It is not connected to the scanner, the CLI, or the MCP server. Iteration 5.2 is extraction of nodes and edges from a scan. The CI job below is unchanged.
+`@fssync/graph` is an in-memory directed graph. It is not connected to the scanner, the CLI, or the MCP server.
+
+## Iteration 5.2a — API graph population
+
+Completed. The record is [iterations/iteration-05-2a-api-graph-population.md](iterations/iteration-05-2a-api-graph-population.md).
+
+`buildDependencyGraph` adds an `API_OPERATION → API_CALL` edge only when `evaluateCalls` already proved one operation. Imports, functions, and React components are still out of the graph. The CI job below is unchanged.
 
 ## Iteration 5 — CI for a real frontend
 

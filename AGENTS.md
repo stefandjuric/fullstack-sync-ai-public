@@ -20,7 +20,7 @@ pnpm fssync-mcp
 
 - `@fssync/openapi` parses JSON and resolves local `#/` refs. It must not open the network.
 - `@fssync/react-analyzer` reads `.ts` and `.tsx` with ts-morph. It must not emit, save source files, or evaluate expressions.
-- `@fssync/core` validates `fssync.config.json` with Zod, compares calls to the contract, and builds the report object.
+- `@fssync/core` validates `fssync.config.json` with Zod, compares calls to the contract, and builds the report object. `buildDependencyGraph` turns unique matches from `evaluateCalls` into an `@fssync/graph`. It does not scan a second time.
 - `@fssync/reporter` turns that object into console text, JSON, or Markdown. It does not scan.
 - `@fssync/graph` stores a directed dependency graph and traverses it in memory. It does not read source files, scan a project, or call an AI provider.
 - `@fssync/cli` parses arguments and writes the report. It does not reimplement rules.

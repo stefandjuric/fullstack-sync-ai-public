@@ -231,6 +231,9 @@ importers:
 
   packages/core:
     dependencies:
+      '@fssync/graph':
+        specifier: workspace:*
+        version: link:../graph
       '@fssync/openapi':
         specifier: workspace:*
         version: link:../openapi

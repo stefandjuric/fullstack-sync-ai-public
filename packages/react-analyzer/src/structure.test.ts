@@ -489,4 +489,177 @@ describe('analyzeStructure', () => {
     );
     expect(analysis.nodes.some((node) => node.name === '(computed)')).toBe(true);
   });
+
+  it('connects a query callback to the component that lexically owns it', () => {
+    const analysis = analyze({
+      'src/reader.tsx': `
+        export function load() { return 1; }
+        export function Reader() {
+          const query = { queryFn: () => load() };
+          return <article>{String(query)}</article>;
+        }
+      `,
+    });
+    const owned = ownership(analysis);
+    expect(owned).toContain(
+      'FUNCTION:src/reader.tsx:queryFn ENCLOSED_BY REACT_COMPONENT:src/reader.tsx:Reader',
+    );
+    expect(owned.some((link) => link.includes('FUNCTION:src/reader.tsx:load'))).toBe(false);
+    expect(owned.some((link) => link.includes('MODULE:'))).toBe(false);
+    const edge = analysis.edges.find(
+      (item) =>
+        item.type === 'ENCLOSED_BY' && item.evidence.some((entry) => entry.startsWith('owner ')),
+    );
+    expect(edge?.evidence.some((entry) => entry.startsWith('lexical src/reader.tsx:'))).toBe(true);
+    expect(edge?.evidence.some((entry) => entry.includes('REACT_COMPONENT Reader'))).toBe(true);
+    expect(edge?.evidence.join(' ')).not.toMatch(/runs|calls/i);
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/reader.tsx:queryFn CALLS FUNCTION:src/reader.tsx:load',
+    );
+  });
+
+  it('selects the nearest owner for a nested callback', () => {
+    const analysis = analyze({
+      'src/nested-callback.tsx': `
+        export function Page() {
+          const outer = () => {
+            const inner = () => 1;
+            return inner();
+          };
+          return <div>{outer()}</div>;
+        }
+      `,
+    });
+    const owned = ownership(analysis);
+    expect(owned).toContain(
+      'FUNCTION:src/nested-callback.tsx:inner ENCLOSED_BY FUNCTION:src/nested-callback.tsx:outer',
+    );
+    expect(owned).toContain(
+      'FUNCTION:src/nested-callback.tsx:outer ENCLOSED_BY REACT_COMPONENT:src/nested-callback.tsx:Page',
+    );
+    expect(owned).not.toContain(
+      'FUNCTION:src/nested-callback.tsx:inner ENCLOSED_BY REACT_COMPONENT:src/nested-callback.tsx:Page',
+    );
+  });
+
+  it('connects a nested custom hook to the hook that contains it', () => {
+    const analysis = analyze({
+      'src/hooks.ts': `
+        export function useOuter() {
+          function useInner() { return 1; }
+          return useInner();
+        }
+      `,
+    });
+    expect(ownership(analysis)).toEqual([
+      'REACT_HOOK:src/hooks.ts:useInner ENCLOSED_BY REACT_HOOK:src/hooks.ts:useOuter',
+    ]);
+    expect(relations(analysis)).toContain(
+      'REACT_HOOK:src/hooks.ts:useOuter USES_HOOK REACT_HOOK:src/hooks.ts:useInner',
+    );
+    expect(relations(analysis)).not.toContain(
+      'REACT_HOOK:src/hooks.ts:useOuter CALLS REACT_HOOK:src/hooks.ts:useInner',
+    );
+  });
+
+  it('leaves a standalone function without a lexical owner', () => {
+    const analysis = analyze({
+      'src/alone.ts': `
+        export function alone() { return 1; }
+      `,
+    });
+    expect(ownership(analysis)).toEqual([]);
+    expect(analysis.edges.some((edge) => edge.type === 'ENCLOSED_BY')).toBe(false);
+  });
+
+  it('records one nearest owner for each nested declaration', () => {
+    const analysis = analyze({
+      'src/levels.ts': `
+        export function outer() {
+          function left() { return 1; }
+          function right() {
+            function deep() { return 2; }
+            return deep();
+          }
+          return left() + right();
+        }
+      `,
+    });
+    expect(ownership(analysis)).toEqual([
+      'FUNCTION:src/levels.ts:deep ENCLOSED_BY FUNCTION:src/levels.ts:right',
+      'FUNCTION:src/levels.ts:left ENCLOSED_BY FUNCTION:src/levels.ts:outer',
+      'FUNCTION:src/levels.ts:right ENCLOSED_BY FUNCTION:src/levels.ts:outer',
+    ]);
+    expect(
+      ownership(analysis).filter((link) => link.startsWith('FUNCTION:src/levels.ts:deep')),
+    ).toHaveLength(1);
+  });
+
+  it('does not emit a self enclosure or a duplicate enclosure', () => {
+    const analysis = analyze({
+      'src/self.ts': `
+        export function self() { return self(); }
+        export function parent() {
+          function child() { return child(); }
+          return child();
+        }
+      `,
+    });
+    const enclosed = analysis.edges.filter((edge) => edge.type === 'ENCLOSED_BY');
+    expect(enclosed.some((edge) => edge.source === edge.target)).toBe(false);
+    expect(new Set(enclosed.map((edge) => `${edge.source}\0${edge.target}`)).size).toBe(
+      enclosed.length,
+    );
+    expect(ownership(analysis)).toEqual([
+      'FUNCTION:src/self.ts:child ENCLOSED_BY FUNCTION:src/self.ts:parent',
+    ]);
+  });
+
+  it('serializes lexical ownership in stable order', () => {
+    const files = {
+      'src/b.ts': `
+        export function beta() {
+          function inner() { return 1; }
+          return inner();
+        }
+      `,
+      'src/a.ts': `
+        export function alpha() {
+          function inner() { return 1; }
+          return inner();
+        }
+      `,
+    };
+    const first = analyze(files);
+    const second = analyze(files);
+    expect(second.nodes).toEqual(first.nodes);
+    expect(second.edges).toEqual(first.edges);
+    expect(JSON.stringify(second.edges)).toBe(JSON.stringify(first.edges));
+    const enclosed = first.edges.filter((edge) => edge.type === 'ENCLOSED_BY');
+    const sorted = [...enclosed].sort(
+      (left, right) =>
+        left.source.localeCompare(right.source) ||
+        left.target.localeCompare(right.target) ||
+        left.type.localeCompare(right.type),
+    );
+    expect(enclosed).toEqual(sorted);
+    expect(ownership(first)).toEqual([
+      'FUNCTION:src/a.ts:inner ENCLOSED_BY FUNCTION:src/a.ts:alpha',
+      'FUNCTION:src/b.ts:inner ENCLOSED_BY FUNCTION:src/b.ts:beta',
+    ]);
+  });
 });
+
+function ownership(analysis: StructureAnalysis): string[] {
+  const byId = new Map(analysis.nodes.map((node) => [node.id, node]));
+  return analysis.edges
+    .filter((edge) => edge.type === 'ENCLOSED_BY')
+    .map((edge) => {
+      const source = byId.get(edge.source);
+      const target = byId.get(edge.target);
+      const sourceLabel = source ? `${source.kind}:${source.file}:${source.name}` : edge.source;
+      const targetLabel = target ? `${target.kind}:${target.file}:${target.name}` : edge.target;
+      return `${sourceLabel} ENCLOSED_BY ${targetLabel}`;
+    })
+    .sort((left, right) => left.localeCompare(right));
+}

@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 describe('buildProjectDependencyGraph', () => {
-  it('returns a schema 1.0.0 graph and leaves an unmatched call off the graph', () => {
+  it('returns a schema 1.1.0 graph and leaves an unmatched call off the graph', () => {
     const root = writeProject({
       openapi: {
         openapi: '3.0.3',
@@ -30,7 +30,7 @@ describe('buildProjectDependencyGraph', () => {
     });
     const first = build(root);
     const second = build(root);
-    expect(first.schemaVersion).toBe('1.0.0');
+    expect(first.schemaVersion).toBe('1.1.0');
     expect(first.linkedCalls).toBe(1);
     expect(first.omissions.map((item) => item.reason)).toContain('missing-endpoint');
     expect(first.diagnostics.map((item) => item.reason)).toContain('dynamic-call');

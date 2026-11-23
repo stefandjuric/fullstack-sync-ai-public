@@ -1,5 +1,6 @@
 import {
   breadthFirst,
+  EDGE_TYPES,
   shortestPath,
   type EdgeType,
   type GraphEdge,
@@ -17,6 +18,45 @@ export const MAX_IMPACT_OFFSET = 1_000_000;
 export const IMPACT_NOTE =
   'These nodes are statically reachable by following dependency edges. Reachability does not mean the code runs at runtime, and it does not mean a change will break the dependent.';
 
+export const IMPACT_RELATIONS = ['semantic', 'module', 'all'] as const;
+
+export type ImpactRelation = (typeof IMPACT_RELATIONS)[number];
+
+export const DEFAULT_IMPACT_RELATION: ImpactRelation = 'all';
+
+const SEMANTIC_EDGE_TYPES = [
+  'CONSUMES_API',
+  'CALLS',
+  'USES_HOOK',
+  'RENDERS',
+  'REFERENCES',
+  'ENCLOSED_BY',
+] as const satisfies readonly EdgeType[];
+
+const RELATION_EDGE_TYPES: Record<ImpactRelation, readonly EdgeType[]> = {
+  semantic: SEMANTIC_EDGE_TYPES,
+  module: ['IMPORTS'],
+  all: EDGE_TYPES,
+};
+
+const RELATION_MODE_NOTE: Record<ImpactRelation, string> = {
+  semantic:
+    'The walk crosses CONSUMES_API, CALLS, USES_HOOK, RENDERS, REFERENCES, and ENCLOSED_BY. It does not cross IMPORTS.',
+  module:
+    'The walk crosses IMPORTS only. A start node with no outgoing IMPORTS edge has no module dependents.',
+  all: 'The walk may cross every supported edge type. Each path step keeps its own edge type.',
+};
+
+const RELATION_DISTINCTION =
+  'CALLS and USES_HOOK record function calls. ENCLOSED_BY records lexical containment and does not mean the inner declaration runs. RENDERS records JSX. IMPORTS records import reachability and does not mean the importer calls the imported declaration.';
+
+const RELATION_INTERSECTION =
+  'When relation and edgeType are both set, an edge is eligible only when it belongs to the relation and has that edge type.';
+
+export function impactRelationNote(relation: ImpactRelation): string {
+  return `${RELATION_DISTINCTION} ${RELATION_MODE_NOTE[relation]} ${RELATION_INTERSECTION}`;
+}
+
 export class ImpactQueryError extends Error {
   override readonly name = 'ImpactQueryError';
 
@@ -30,6 +70,8 @@ export interface ImpactQuery {
   maxDepth?: number;
   nodeType?: NodeType;
   edgeType?: EdgeType;
+  /** Defaults to `all`, which preserves the unfiltered walk. */
+  relation?: ImpactRelation;
   offset?: number;
   limit?: number;
 }
@@ -58,6 +100,16 @@ export interface ChangeImpact {
   found: boolean;
   schemaVersion: ProjectGraphSnapshot['schemaVersion'];
   note: string;
+  relation: ImpactRelation;
+  /** Distinguishes calls, lexical containment, JSX renders, and import reachability. */
+  relationNote: string;
+  /** `relation` limits which edges the walk may cross. It is not applied after the walk. */
+  relationConstrainsTraversal: true;
+  /**
+   * An edge must belong to `relation` and, when `edgeType` is set, have that type.
+   * The two filters are not applied as a fallback into the other relation.
+   */
+  filtersIntersect: true;
   /** `edgeType` limits which edges the walk may cross. It is not applied after the walk. */
   edgeTypeConstrainsTraversal: true;
   /** `nodeType` removes nodes from the result. The walk still crosses other types. */
@@ -99,11 +151,16 @@ export function analyzeChangeImpact(
   const offset = clampOffset(query.offset);
   const limit = clampLimit(query.limit);
   const nodeId = requireNodeId(query.nodeId);
+  const relation = requireRelation(query.relation);
   const nodes = new Map(snapshot.nodes.map((node) => [node.id, node]));
   const start = nodes.get(nodeId);
   const base = {
     schemaVersion: snapshot.schemaVersion,
     note: IMPACT_NOTE,
+    relation,
+    relationNote: impactRelationNote(relation),
+    relationConstrainsTraversal: true as const,
+    filtersIntersect: true as const,
     edgeTypeConstrainsTraversal: true as const,
     nodeTypeFiltersResultsOnly: true as const,
     maxDepth,
@@ -124,7 +181,7 @@ export function analyzeChangeImpact(
     };
   }
 
-  const outgoing = groupEdges(snapshot.edges, query.edgeType);
+  const outgoing = groupEdges(snapshot.edges, relation, query.edgeType);
   const depth = new Map<string, number>([[start.id, 0]]);
   let boundedByDepth = false;
   const neighbors = (id: string): readonly string[] => {
@@ -217,10 +274,12 @@ function pathNode(node: ProjectGraphSnapshot['nodes'][number]): ImpactPathNode {
 
 function groupEdges(
   edges: readonly GraphEdge[],
+  relation: ImpactRelation,
   edgeType: EdgeType | undefined,
 ): Map<string, GraphEdge[]> {
+  const allowed = new Set<EdgeType>(RELATION_EDGE_TYPES[relation]);
   const selected = edges
-    .filter((edge) => edgeType === undefined || edge.type === edgeType)
+    .filter((edge) => allowed.has(edge.type) && (edgeType === undefined || edge.type === edgeType))
     .sort(compareImpactEdges);
   const grouped = new Map<string, GraphEdge[]>();
   for (const edge of selected) {
@@ -246,6 +305,12 @@ function uniqueTargets(edges: readonly GraphEdge[]): string[] {
     if (ids.length === 0 || ids[ids.length - 1] !== edge.target) ids.push(edge.target);
   }
   return ids;
+}
+
+function requireRelation(relation: string | undefined): ImpactRelation {
+  if (relation === undefined) return DEFAULT_IMPACT_RELATION;
+  if ((IMPACT_RELATIONS as readonly string[]).includes(relation)) return relation as ImpactRelation;
+  throw new ImpactQueryError('relation must be semantic, module, or all.');
 }
 
 function requireNodeId(nodeId: string): string {

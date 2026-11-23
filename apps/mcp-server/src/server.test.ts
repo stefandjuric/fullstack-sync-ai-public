@@ -43,6 +43,14 @@ describe('MCP server', () => {
     ]);
     const graphTool = listed.tools.find((tool) => tool.name === 'get_dependency_graph');
     expect(graphTool?.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: false });
+    const impactTool = listed.tools.find((tool) => tool.name === 'get_change_impact');
+    const impactSchema = JSON.stringify(impactTool?.inputSchema ?? {});
+    expect(impactSchema).toContain('semantic');
+    expect(impactSchema).toContain('module');
+    expect(impactSchema).toContain('"all"');
+    expect(impactSchema).toContain('ENCLOSED_BY');
+    expect(impactTool?.description).toMatch(/ENCLOSED_BY is lexical containment/);
+    expect(impactTool?.description).toMatch(/IMPORTS is import reachability/);
   });
 
   it('scans a project without writing a report and matches the core scanner', async () => {
@@ -231,7 +239,7 @@ describe('MCP server', () => {
       edgeLimit: 1,
     });
     expect(page.isError).toBeFalsy();
-    expect(page.json?.schemaVersion).toBe('1.0.0');
+    expect(page.json?.schemaVersion).toBe('1.1.0');
     expect(page.json?.cached).toBe(false);
     expect(page.text).not.toContain(root);
     const pagination = page.json?.pagination as {
@@ -404,7 +412,7 @@ describe('MCP server', () => {
     const result = await call(client, 'get_dependency_graph', { projectPath: empty });
     expect(result.json).toMatchObject({
       ok: true,
-      schemaVersion: '1.0.0',
+      schemaVersion: '1.1.0',
       nodeCount: 0,
       edgeCount: 0,
       linkedCalls: 0,
@@ -555,6 +563,120 @@ describe('MCP server', () => {
     expect(fingerprint(root)).toBe(before);
   });
 
+  it('applies relation filters over MCP without crossing import edges in semantic mode', async () => {
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'reader', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      },
+      source: 'export function getItem() { return fetch("/api/items"); }\n',
+    });
+    fs.writeFileSync(
+      path.join(root, 'web/src/Page.tsx'),
+      [
+        'import { getItem } from "./api";',
+        'export function Page() {',
+        '  const query = { queryFn: () => getItem() };',
+        '  return <section>{String(query)}</section>;',
+        '}',
+        '',
+      ].join('\n'),
+    );
+    fs.writeFileSync(
+      path.join(root, 'web/src/App.tsx'),
+      'import { Page } from "./Page";\nexport function App() { return <Page />; }\n',
+    );
+    fs.writeFileSync(
+      path.join(root, 'web/src/main.tsx'),
+      'import { App } from "./App";\nexport const ready = true;\n',
+    );
+    const client = await connect();
+    const badRelation = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'imports',
+    });
+    expect(badRelation.isError).toBe(true);
+
+    const semantic = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      maxDepth: 8,
+      limit: 100,
+    });
+    expect(semantic.isError).toBeFalsy();
+    expect(semantic.json?.schemaVersion).toBe('1.1.0');
+    expect(semantic.json?.relation).toBe('semantic');
+    const semanticNodes = semantic.json?.impacted as Array<{
+      name: string;
+      type: string;
+      id: string;
+      edges: Array<{ type: string }>;
+      path: unknown[];
+      distance: number;
+    }>;
+    const page = semanticNodes.find((item) => item.name === 'Page');
+    expect(page?.edges.map((edge) => edge.type)).toContain('ENCLOSED_BY');
+    expect(
+      semanticNodes.some((item) => item.name === 'App' && item.type === 'REACT_COMPONENT'),
+    ).toBe(true);
+    expect(semanticNodes.some((item) => item.id === 'module:web/src/main.tsx')).toBe(false);
+
+    const defaults = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      maxDepth: 8,
+      limit: 100,
+    });
+    expect(defaults.json?.relation).toBe('all');
+    const allNodes = defaults.json?.impacted as Array<{ id: string }>;
+    expect(allNodes.some((item) => item.id === 'module:web/src/main.tsx')).toBe(true);
+    expect(allNodes.some((item) => item.id === page?.id)).toBe(true);
+
+    const modules = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'module',
+      maxDepth: 8,
+    });
+    expect(modules.json?.impacted).toEqual([]);
+
+    const intersect = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      edgeType: 'IMPORTS',
+      maxDepth: 8,
+    });
+    expect(intersect.json?.impacted).toEqual([]);
+    expect(intersect.json?.filtersIntersect).toBe(true);
+
+    const shallow = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      maxDepth: 1,
+    });
+    expect(shallow.json?.boundedByDepth).toBe(true);
+    expect((shallow.json?.impacted as Array<{ type: string }>).map((item) => item.type)).toEqual([
+      'API_CALL',
+    ]);
+    const paged = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      limit: 1,
+      offset: 0,
+      maxDepth: 8,
+    });
+    expect(paged.json?.pagination).toMatchObject({ returned: 1, truncated: true });
+    expect(
+      (paged.json?.impacted as Array<{ path: unknown[]; distance: number }>)[0]?.path.length,
+    ).toBe(((paged.json?.impacted as Array<{ distance: number }>)[0]?.distance ?? 0) + 1);
+  });
+
   it('refuses an impact page that exceeds the output limit', async () => {
     const root = writeMiniProject({
       openapi: {
@@ -611,6 +733,27 @@ describe('MCP server', () => {
     await client.connect(transport);
     const listed = await client.listTools();
     expect(listed.tools).toHaveLength(6);
+    const impactTool = listed.tools.find((tool) => tool.name === 'get_change_impact');
+    expect(JSON.stringify(impactTool?.inputSchema ?? {})).toContain('ENCLOSED_BY');
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'stdio', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      },
+      source: 'export function load() { return fetch("/api/items"); }\n',
+    });
+    const impact = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'all',
+      maxDepth: 4,
+      limit: 20,
+    });
+    expect(impact.isError).toBeFalsy();
+    expect(impact.json?.schemaVersion).toBe('1.1.0');
+    expect(impact.json?.relation).toBe('all');
+    expect(impact.json?.note).toMatch(/does not mean the code runs at runtime/);
     await client.close();
   });
 

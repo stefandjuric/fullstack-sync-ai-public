@@ -17,8 +17,11 @@ import {
  * Directed dependency graph stored as adjacency lists.
  *
  * Stored direction: source → target means target depends on source.
- * Read an edge as `target <type> source`. Impact analysis follows outgoing
- * edges, from the node that is used toward the nodes that use it.
+ * Read call, reference, import, render, hook, DTO, and API edges as
+ * `target <type> source`. Read `ENCLOSED_BY` as "source is enclosed by target".
+ * Impact analysis follows outgoing edges, from the node that is used toward
+ * the nodes that use it. Lexical enclosure is one of those edges. It is not
+ * a function call.
  *
  * Duplicate policy for a live graph:
  * - The same node id and the same value is a no-op and returns the stored node.

@@ -135,4 +135,4 @@ Three `mutationFn` arrows, at lines 100, 110, and 125 of `ContentEditorPage.tsx`
 
 ## Next step
 
-A later graph edge can record that a component lexically encloses a nested function, with a type other than `CALLS`. Impact could then show `ContentEditorPage` around `mutationFn` without treating React Query or Zustand as an executor.
+Iteration 5.4a records that containment as `ENCLOSED_BY` and adds `relation` to this tool. See [f5-4a-lexical-ownership.md](f5-4a-lexical-ownership.md). The default walk remains every edge type.

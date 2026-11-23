@@ -379,12 +379,33 @@ describe('dependency graph', () => {
 
     const json = graph.toJSON();
     expect(JSON.stringify(reversed.toJSON())).toBe(JSON.stringify(json));
-    expect(json.schemaVersion).toBe('1.0.0');
+    expect(json.schemaVersion).toBe('1.1.0');
     expect(json.nodes.map((node) => node.id)).toEqual(['dto:Order', 'fn:readOrder']);
     expect(fromJSON(json).toJSON()).toEqual(json);
     expect(fromJSON(JSON.parse(JSON.stringify(json))).getNode('dto:Order')).toEqual(
       graph.getNode('dto:Order'),
     );
+  });
+
+  it('round-trips lexical enclosure in schema 1.1.0 and rejects schema 1.0.0', () => {
+    const graph = createGraph();
+    graph.addNode({ id: 'function:queryFn', type: 'FUNCTION', name: 'queryFn' });
+    graph.addNode({ id: 'component:Page', type: 'REACT_COMPONENT', name: 'Page' });
+    graph.addEdge({
+      source: 'function:queryFn',
+      target: 'component:Page',
+      type: 'ENCLOSED_BY',
+      confidence: 'high',
+      evidence: ['lexical src/page.tsx:4:16-4:30', 'owner REACT_COMPONENT Page src/page.tsx:2:1'],
+    });
+    const json = graph.toJSON();
+    const again = graph.toJSON();
+    expect(json.schemaVersion).toBe(GRAPH_SCHEMA_VERSION);
+    expect(JSON.stringify(again)).toBe(JSON.stringify(json));
+    expect(fromJSON(json).toJSON()).toEqual(json);
+    expect(() =>
+      fromJSON({ schemaVersion: '1.0.0', nodes: json.nodes, edges: json.edges }),
+    ).toThrow(GraphError);
   });
 
   it('rejects malformed documents before they become a graph', () => {
@@ -434,7 +455,7 @@ describe('dependency graph', () => {
     }
 
     const code = fromJSON({
-      schemaVersion: '1.0.0',
+      schemaVersion: '1.1.0',
       nodes: [{ ...validNode, metadata: { note: 'process.exit(1)' } }],
       edges: [],
     });
@@ -494,7 +515,7 @@ describe('dependency graph', () => {
     expect(graph.getDirectDependents('a')).toEqual(['a']);
 
     const raw = {
-      schemaVersion: '1.0.0',
+      schemaVersion: '1.1.0',
       nodes: [{ id: 'b', type: 'TEST', name: 'B', metadata: { ok: true } }],
       edges: [] as [],
     };

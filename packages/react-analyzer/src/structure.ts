@@ -24,7 +24,12 @@ import type { AnalyzeOptions } from './types.js';
  * `REFERENCES`. `getArticles()` records `CALLS`, or `USES_HOOK` when the
  * resolved declaration is a hook. `service.load()` records `CALLS` when the
  * property symbol resolves to one object-literal method. JSX records `RENDERS`.
- * Imports record `IMPORTS`. Nothing in this pass executes source or reads the network.
+ * Imports record `IMPORTS`. A represented function, hook, or component that
+ * sits inside another represented declaration records `ENCLOSED_BY` from the
+ * inner declaration to the nearest owner. That edge is lexical containment,
+ * not a call, and it does not mean the inner declaration runs. A declaration
+ * with no enclosing function, hook, or component is not attached to its
+ * module. Nothing in this pass executes source or reads the network.
  */
 export const STRUCTURE_NODE_KINDS = [
   'MODULE',
@@ -41,6 +46,7 @@ export const STRUCTURE_EDGE_TYPES = [
   'IMPORTS',
   'USES_HOOK',
   'RENDERS',
+  'ENCLOSED_BY',
 ] as const;
 
 export type StructureEdgeType = (typeof STRUCTURE_EDGE_TYPES)[number];
@@ -69,9 +75,14 @@ export interface StructureNode {
 }
 
 export interface StructureEdge {
-  /** Declaration that is used. */
+  /**
+   * Declaration that is used. For `ENCLOSED_BY`, this is the inner declaration.
+   */
   source: string;
-  /** Declaration that uses `source`. */
+  /**
+   * Declaration that depends on `source`. For `ENCLOSED_BY`, this is the
+   * nearest enclosing function, hook, or component.
+   */
   target: string;
   type: StructureEdgeType;
   file: string;
@@ -101,6 +112,7 @@ interface Span {
   file: string;
   start: number;
   end: number;
+  at: MorphNode;
 }
 
 interface DraftEdge {
@@ -148,6 +160,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
   for (const entry of scanned) collectCalls(entry.sourceFile, entry.file);
   for (const entry of scanned) collectJsx(entry.sourceFile, entry.file);
   for (const entry of scanned) collectReferences(entry.sourceFile, entry.file);
+  collectOwnership();
 
   return {
     nodes: [...nodes.values()].sort((left, right) => left.id.localeCompare(right.id)),
@@ -221,7 +234,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
         endLine: endPos.line,
         endColumn: endPos.column,
       });
-      spans.push({ id, file, start, end });
+      spans.push({ id, file, start, end, at: fn });
     }
     bindNode(fn, id);
     const container = assignedContainer(fn);
@@ -444,6 +457,29 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
         evidence.push(`local name ${identifier.getText()}`);
       }
       addEdge(found.id, enclosing(identifier, file), 'REFERENCES', identifier, evidence);
+    }
+  }
+
+  function collectOwnership(): void {
+    const declarations = spans.filter((span) => {
+      const node = nodes.get(span.id);
+      return node !== undefined && node.kind !== 'MODULE';
+    });
+    const ordered = [...declarations].sort(compareSpans);
+    for (const inner of ordered) {
+      let owner: Span | undefined;
+      for (const candidate of ordered) {
+        if (!strictlyContains(candidate, inner)) continue;
+        if (!owner || closerSpan(candidate, owner)) owner = candidate;
+      }
+      if (!owner || owner.id === inner.id) continue;
+      const child = nodes.get(inner.id);
+      const parent = nodes.get(owner.id);
+      if (!child || !parent || child.kind === 'MODULE' || parent.kind === 'MODULE') continue;
+      addEdge(child.id, parent.id, 'ENCLOSED_BY', inner.at, [
+        `lexical ${child.file}:${child.line}:${child.column}-${child.endLine}:${child.endColumn}`,
+        `owner ${parent.kind} ${parent.name} ${parent.file}:${parent.line}:${parent.column}`,
+      ]);
     }
   }
 
@@ -806,6 +842,32 @@ function inTypePosition(node: MorphNode): boolean {
 
 function inJsDoc(node: MorphNode): boolean {
   return node.getAncestors().some((ancestor) => ancestor.getKindName().startsWith('JSDoc'));
+}
+
+function strictlyContains(outer: Span, inner: Span): boolean {
+  return (
+    outer.file === inner.file &&
+    outer.id !== inner.id &&
+    outer.start <= inner.start &&
+    outer.end >= inner.end &&
+    (outer.start < inner.start || outer.end > inner.end)
+  );
+}
+
+function closerSpan(candidate: Span, current: Span): boolean {
+  const candidateWidth = candidate.end - candidate.start;
+  const currentWidth = current.end - current.start;
+  if (candidateWidth !== currentWidth) return candidateWidth < currentWidth;
+  return candidate.id < current.id;
+}
+
+function compareSpans(left: Span, right: Span): number {
+  return (
+    left.file.localeCompare(right.file) ||
+    left.start - right.start ||
+    left.end - right.end ||
+    left.id.localeCompare(right.id)
+  );
 }
 
 function compareEdges(left: StructureEdge, right: StructureEdge): number {

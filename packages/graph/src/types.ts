@@ -1,4 +1,4 @@
-export const GRAPH_SCHEMA_VERSION = '1.0.0' as const;
+export const GRAPH_SCHEMA_VERSION = '1.1.0' as const;
 
 export const NODE_TYPES = [
   'API_OPERATION',
@@ -22,6 +22,7 @@ export const EDGE_TYPES = [
   'USES_HOOK',
   'USES_DTO',
   'RENDERS',
+  'ENCLOSED_BY',
 ] as const;
 
 export type EdgeType = (typeof EDGE_TYPES)[number];
@@ -51,9 +52,13 @@ export interface GraphNode {
  * Directed edge stored for impact traversal.
  *
  * `source → target` means `target` depends on `source`.
- * Read the type as `target <type> source`. The caller is the target of a
+ * Read `CALLS`, `REFERENCES`, `IMPORTS`, `RENDERS`, `USES_HOOK`, `USES_DTO`,
+ * and `CONSUMES_API` as `target <type> source`. The caller is the target of a
  * `CALLS` edge. `REFERENCES` is a mention that is not a call. `RENDERS` is a
  * JSX tag. The consumed operation is the source of a `CONSUMES_API` edge.
+ * `ENCLOSED_BY` points from the inner declaration to the nearest enclosing
+ * function, hook, or component. Read it as "source is enclosed by target".
+ * That containment is not a call and does not mean the inner declaration runs.
  */
 export interface GraphEdge {
   /** Node that is depended on. */

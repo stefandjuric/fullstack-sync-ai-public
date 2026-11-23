@@ -169,7 +169,188 @@ describe('analyzeChangeImpact', () => {
     const impact = analyzeChangeImpact(graph, { nodeId: 'a' });
     expect(impact.impacted[0]?.edges[0]?.type).toBe('REFERENCES');
   });
+
+  it('reaches a named component through lexical enclosure in semantic impact', () => {
+    const graph = readerGraph();
+    const impact = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      maxDepth: 8,
+    });
+    const page = impact.impacted.find((item) => item.id === 'component:page');
+    const app = impact.impacted.find((item) => item.id === 'component:app');
+    expect(page?.edges.map((item) => item.type)).toEqual([
+      'CONSUMES_API',
+      'CALLS',
+      'CALLS',
+      'ENCLOSED_BY',
+    ]);
+    expect(app?.edges.at(-1)?.type).toBe('RENDERS');
+    expect(impact.relation).toBe('semantic');
+    expect(impact.relationNote).toMatch(/ENCLOSED_BY records lexical containment/);
+    expect(impact.relationNote).toMatch(/IMPORTS records import reachability/);
+    expect(impact.note).toMatch(/does not mean a change will break the dependent/);
+  });
+
+  it('keeps import-only dependents out of semantic impact', () => {
+    const graph = readerGraph();
+    const impact = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      maxDepth: 8,
+    });
+    expect(impact.impacted.map((item) => item.id)).not.toContain('module:page');
+    expect(impact.impacted.map((item) => item.id)).not.toContain('module:main');
+    expect(impact.impacted.map((item) => item.id)).toContain('component:page');
+  });
+
+  it('follows import edges only in module impact', () => {
+    const graph = readerGraph();
+    const fromOperation = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      relation: 'module',
+      maxDepth: 8,
+    });
+    expect(fromOperation.impacted).toEqual([]);
+    expect(fromOperation.traversedCount).toBe(0);
+    expect(fromOperation.boundedByDepth).toBe(false);
+    const fromHelper = analyzeChangeImpact(graph, {
+      nodeId: 'function:getItem',
+      relation: 'module',
+      maxDepth: 8,
+    });
+    expect(fromHelper.impacted.map((item) => item.id)).toEqual(['module:page', 'module:main']);
+    expect(
+      fromHelper.impacted.every((item) => item.edges.every((edge) => edge.type === 'IMPORTS')),
+    ).toBe(true);
+  });
+
+  it('follows every supported edge in all impact', () => {
+    const graph = readerGraph();
+    const impact = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      relation: 'all',
+      maxDepth: 8,
+    });
+    expect(impact.impacted.map((item) => item.id)).toEqual(
+      expect.arrayContaining([
+        'call:items',
+        'function:getItem',
+        'function:queryFn',
+        'component:page',
+        'component:app',
+        'module:page',
+        'module:main',
+      ]),
+    );
+    const main = impact.impacted.find((item) => item.id === 'module:main');
+    expect(
+      main?.edges.every(
+        (edge) => edge.type === 'IMPORTS' || edge.type === 'CALLS' || edge.type === 'CONSUMES_API',
+      ),
+    ).toBe(true);
+    expect(main?.edges.some((edge) => edge.type === 'IMPORTS')).toBe(true);
+  });
+
+  it('uses all as the default impact relation', () => {
+    const graph = readerGraph();
+    const implicit = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      maxDepth: 8,
+    });
+    const explicit = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      relation: 'all',
+      maxDepth: 8,
+    });
+    expect(implicit.relation).toBe('all');
+    expect(implicit.impacted).toEqual(explicit.impacted);
+    expect(implicit.traversedCount).toBe(explicit.traversedCount);
+  });
+
+  it('intersects relation with edgeType and does not cross into the other relation', () => {
+    const graph = readerGraph();
+    const semanticImports = analyzeChangeImpact(graph, {
+      nodeId: 'function:getItem',
+      relation: 'semantic',
+      edgeType: 'IMPORTS',
+      maxDepth: 8,
+    });
+    const moduleCalls = analyzeChangeImpact(graph, {
+      nodeId: 'function:getItem',
+      relation: 'module',
+      edgeType: 'CALLS',
+      maxDepth: 8,
+    });
+    const enclosed = analyzeChangeImpact(graph, {
+      nodeId: 'function:queryFn',
+      relation: 'semantic',
+      edgeType: 'ENCLOSED_BY',
+      maxDepth: 8,
+    });
+    expect(semanticImports.impacted).toEqual([]);
+    expect(semanticImports.filtersIntersect).toBe(true);
+    expect(moduleCalls.impacted).toEqual([]);
+    expect(enclosed.impacted.map((item) => item.id)).toEqual(['component:page']);
+    expect(enclosed.impacted[0]?.edges.map((item) => item.type)).toEqual(['ENCLOSED_BY']);
+    expect(enclosed.boundedByDepth).toBe(false);
+  });
+
+  it('pages semantic impact and honors maxDepth', () => {
+    const graph = readerGraph();
+    const page = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      limit: 1,
+      offset: 1,
+      maxDepth: 8,
+    });
+    expect(page.pagination.truncated).toBe(true);
+    expect(page.impacted).toHaveLength(1);
+    expect(page.impacted[0]?.path.length).toBe((page.impacted[0]?.distance ?? 0) + 1);
+    const shallow = analyzeChangeImpact(graph, {
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+      maxDepth: 1,
+    });
+    expect(shallow.impacted.map((item) => item.type)).toEqual(['API_CALL']);
+    expect(shallow.boundedByDepth).toBe(true);
+  });
+
+  it('rejects an unknown impact relation', () => {
+    const graph = readerGraph();
+    expect(() =>
+      analyzeChangeImpact(graph, {
+        nodeId: 'operation:GET /api/items',
+        relation: 'imports' as 'all',
+      }),
+    ).toThrow(/relation/);
+  });
 });
+
+function readerGraph(): ProjectGraphSnapshot {
+  return snapshot(
+    [
+      node('operation:GET /api/items', 'API_OPERATION', 'GET /api/items'),
+      node('call:items', 'API_CALL', 'GET /api/items'),
+      node('function:getItem', 'FUNCTION', 'getItem'),
+      node('function:queryFn', 'FUNCTION', 'queryFn'),
+      node('component:page', 'REACT_COMPONENT', 'Page'),
+      node('component:app', 'REACT_COMPONENT', 'App'),
+      node('module:page', 'MODULE', 'page.tsx'),
+      node('module:main', 'MODULE', 'main.tsx'),
+    ],
+    [
+      edge('operation:GET /api/items', 'call:items', 'CONSUMES_API', ['consumes']),
+      edge('call:items', 'function:getItem', 'CALLS', ['enclosing getItem']),
+      edge('function:getItem', 'function:queryFn', 'CALLS', ['call queryFn']),
+      edge('function:queryFn', 'component:page', 'ENCLOSED_BY', ['lexical queryFn', 'owner Page']),
+      edge('component:page', 'component:app', 'RENDERS', ['jsx Page']),
+      edge('function:getItem', 'module:page', 'IMPORTS', ['import getItem']),
+      edge('module:page', 'module:main', 'IMPORTS', ['import page']),
+    ],
+  );
+}
 
 function chain(): ProjectGraphSnapshot {
   return snapshot(
@@ -189,7 +370,7 @@ function chain(): ProjectGraphSnapshot {
 
 function snapshot(nodes: GraphNode[], edges: GraphEdge[]): ProjectGraphSnapshot {
   return {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     analysisDurationMs: 0,
     nodeCount: nodes.length,
     edgeCount: edges.length,

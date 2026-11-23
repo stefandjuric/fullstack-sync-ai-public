@@ -41,14 +41,14 @@ An official MCP client can start `node apps/mcp-server/dist/main.js`, complete `
 
 ## Tools
 
-| Tool                     | Arguments                                                  | Result                                                                                           |
-| ------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `scan_project`           | `projectPath`, optional `configPath`                       | Summary, coverage, and findings from `scanProject`. No report file.                              |
-| `get_findings`           | optional `severity`, `ruleId`, `limit` (1–100, default 50) | Findings from the latest successful scan in this process, with file, line, column, and evidence. |
-| `get_contract_operation` | `method`, `path`                                           | Normalized operation: parameters, request schema, response schemas. No credentials.              |
-| `get_scan_summary`       | none                                                       | Call counts, errors, warnings, request and response coverage, and scan duration.                 |
-| `get_dependency_graph`   | `projectPath`, optional `configPath`, filters, and pages   | One page of the dependency graph. Schema `1.0.0`. Does not require `scan_project`.               |
-| `get_change_impact`      | `projectPath`, `nodeId`, optional depth, filters, and page | Static dependents of one node, with evidence paths. Not a runtime or breakage prediction.        |
+| Tool                     | Arguments                                                              | Result                                                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scan_project`           | `projectPath`, optional `configPath`                                   | Summary, coverage, and findings from `scanProject`. No report file.                                                                               |
+| `get_findings`           | optional `severity`, `ruleId`, `limit` (1–100, default 50)             | Findings from the latest successful scan in this process, with file, line, column, and evidence.                                                  |
+| `get_contract_operation` | `method`, `path`                                                       | Normalized operation: parameters, request schema, response schemas. No credentials.                                                               |
+| `get_scan_summary`       | none                                                                   | Call counts, errors, warnings, request and response coverage, and scan duration.                                                                  |
+| `get_dependency_graph`   | `projectPath`, optional `configPath`, filters, and pages               | One page of the dependency graph. Schema `1.1.0`. Does not require `scan_project`.                                                                |
+| `get_change_impact`      | `projectPath`, `nodeId`, optional `relation`, depth, filters, and page | Static dependents of one node, with evidence paths. `relation` is `semantic`, `module`, or `all` (default). Not a runtime or breakage prediction. |
 
 `get_findings`, `get_contract_operation`, and `get_scan_summary` fail with `No scan has been performed` until `scan_project` succeeds. A failed scan does not erase the previous successful one. `get_dependency_graph` and `get_change_impact` read the project themselves and share one graph cache. State lives in the process. A new Cursor connection starts empty.
 

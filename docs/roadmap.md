@@ -64,6 +64,29 @@ Completed. The record is [iterations/iteration-05-3b-change-impact.md](iteration
 
 `get_change_impact` lists static dependents of one node. It does not predict runtime execution or breakage.
 
+## Iteration 5.4a — Lexical ownership
+
+Completed. The record is [iterations/f5-4a-lexical-ownership.md](iterations/f5-4a-lexical-ownership.md).
+
+`ENCLOSED_BY` connects an inner declaration to its nearest enclosing declaration. `get_change_impact` can limit the walk to semantic edges or to import edges. The default walk still uses every edge type.
+
+## Evaluation project
+
+Synprivx is the primary real-world project for development and evaluation. Later priorities come from needs observed there. They do not come from speculative feature expansion.
+
+## Planned capabilities
+
+These items are not implemented. None of them is part of the current scanner, CLI, or MCP server.
+
+- Hybrid RAG and context engineering.
+- Documentation Intelligence and documentation drift detection.
+- Requirements Intelligence and business-rule traceability.
+- Test Intelligence and coverage-gap detection.
+- Intelligent generation of unit, integration, and end-to-end tests.
+- Git Change Intelligence.
+- Consistency checks across code, documentation, requirements, and tests.
+- Local-first distribution. The CLI and the MCP server exist. Publishing the packages to npm does not.
+
 ## Iteration 5 — CI for a real frontend
 
 The Synprivx pilot itself is iteration 1. What remains from this item is a CI job that fails on error findings, after the unsupported patterns in that report are either analyzed or explicitly allowed.
@@ -80,6 +103,6 @@ Emit a patch the user can apply on purpose. The scanner itself still does not mo
 
 - A hosted service, account system, or database
 - A web dashboard
-- A RAG index or an AI provider inside this repository
+- An AI provider inside a scan or a graph build
 - Auto-fix on scan
 - Executing, installing, or typechecking-by-running the scanned repository's own scripts

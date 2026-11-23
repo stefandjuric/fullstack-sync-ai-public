@@ -3,6 +3,7 @@ import {
   DEFAULT_IMPACT_DEPTH,
   DEFAULT_IMPACT_LIMIT,
   EDGE_TYPES,
+  IMPACT_RELATIONS,
   MAX_IMPACT_DEPTH,
   MAX_IMPACT_LIMIT,
   MAX_IMPACT_OFFSET,
@@ -120,7 +121,7 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
     {
       title: 'Get dependency graph',
       description:
-        'Return a page of the dependency graph for a local project. Includes graph schema 1.0.0, full node and edge counts, the selected nodes and edges, API omissions, and structural diagnostics. Filter by node type, edge type, or node id, and page with offsets and limits. A page that does not include every match sets pagination.truncated. Does not modify source, execute project code, call the network, or trace change impact.',
+        'Return a page of the dependency graph for a local project. Includes graph schema 1.1.0, full node and edge counts, the selected nodes and edges, API omissions, and structural diagnostics. Filter by node type, edge type, or node id, and page with offsets and limits. A page that does not include every match sets pagination.truncated. Does not modify source, execute project code, call the network, or trace change impact.',
       annotations: readOnly,
       inputSchema: z.object({
         projectPath: z.string().min(1).max(4096).describe('Absolute path to the project root.'),
@@ -242,7 +243,7 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
     {
       title: 'Get change impact',
       description:
-        'List code elements that statically depend on a graph node, directly or through other nodes. The walk follows dependency edges toward dependents and stops at maxDepth. nodeType filters the returned nodes after the walk. edgeType limits which edges the walk may cross. A result is static reachability with evidence paths. It does not mean those elements execute at runtime or will break after a change. Does not modify source, execute project code, or call the network.',
+        'List code elements that statically depend on a graph node, directly or through other nodes. The walk follows dependency edges toward dependents and stops at maxDepth. relation selects semantic edges, import edges, or every edge type. all is the default. edgeType limits which edges the walk may cross. When both are set, an edge must match the relation and the edge type. nodeType filters the returned nodes after the walk. CALLS and USES_HOOK are calls, ENCLOSED_BY is lexical containment, RENDERS is JSX, and IMPORTS is import reachability. A result is static reachability with evidence paths. It does not mean those elements execute at runtime or will break after a change. Does not modify source, execute project code, or call the network.',
       annotations: readOnly,
       inputSchema: z.object({
         projectPath: z.string().min(1).max(4096).describe('Absolute path to the project root.'),
@@ -267,6 +268,12 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
           .optional()
           .describe('Return only impacted nodes of this type. The walk still crosses other types.'),
         edgeType: z.enum(EDGE_TYPES).optional().describe('Walk only edges of this type.'),
+        relation: z
+          .enum(IMPACT_RELATIONS)
+          .optional()
+          .describe(
+            'semantic walks CONSUMES_API, CALLS, USES_HOOK, RENDERS, REFERENCES, and ENCLOSED_BY. module walks IMPORTS only. all walks every edge type and is the default. Combined with edgeType, the walk uses the intersection.',
+          ),
         offset: z
           .number()
           .int()
@@ -283,7 +290,17 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
           .describe(`Maximum impacted nodes in this page. Defaults to ${DEFAULT_IMPACT_LIMIT}.`),
       }),
     },
-    async ({ projectPath, configPath, nodeId, maxDepth, nodeType, edgeType, offset, limit }) =>
+    async ({
+      projectPath,
+      configPath,
+      nodeId,
+      maxDepth,
+      nodeType,
+      edgeType,
+      relation,
+      offset,
+      limit,
+    }) =>
       runTool(
         () =>
           session.impact(
@@ -294,6 +311,7 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
               ...(maxDepth !== undefined ? { maxDepth } : {}),
               ...(nodeType ? { nodeType } : {}),
               ...(edgeType ? { edgeType } : {}),
+              ...(relation ? { relation } : {}),
               ...(offset !== undefined ? { offset } : {}),
               ...(limit !== undefined ? { limit } : {}),
             },

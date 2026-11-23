@@ -30,12 +30,15 @@ export {
   analyzeChangeImpact,
   DEFAULT_IMPACT_DEPTH,
   DEFAULT_IMPACT_LIMIT,
+  DEFAULT_IMPACT_RELATION,
+  impactRelationNote,
   IMPACT_NOTE,
+  IMPACT_RELATIONS,
   MAX_IMPACT_DEPTH,
   MAX_IMPACT_LIMIT,
   MAX_IMPACT_OFFSET,
 } from './impact.js';
-export type { ChangeImpact, ImpactedNode, ImpactQuery } from './impact.js';
+export type { ChangeImpact, ImpactedNode, ImpactQuery, ImpactRelation } from './impact.js';
 export { buildProjectDependencyGraph, projectGraphFingerprint } from './project-graph.js';
 export type { ProjectGraphDiagnostic, ProjectGraphSnapshot } from './project-graph.js';
 export { scanProject, resolveScanLayout } from './scan.js';

@@ -121,7 +121,7 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
     {
       title: 'Get dependency graph',
       description:
-        'Return a page of the dependency graph for a local project. Includes graph schema 1.1.0, full node and edge counts, the selected nodes and edges, API omissions, and structural diagnostics. Filter by node type, edge type, or node id, and page with offsets and limits. A page that does not include every match sets pagination.truncated. Does not modify source, execute project code, call the network, or trace change impact.',
+        'Return a page of the dependency graph for a local project. Includes graph schema 1.1.0, full node and edge counts, the selected nodes and edges, API omissions, and structural diagnostics. Structural diagnostics keep their original reason and detail and add a classification. diagnosticCounts summarizes every structural diagnostic, including diagnostics outside this page. Filter by node type, edge type, or node id, and page with offsets and limits. A page that does not include every match sets pagination.truncated. Does not modify source, execute project code, call the network, or trace change impact.',
       annotations: readOnly,
       inputSchema: z.object({
         projectPath: z.string().min(1).max(4096).describe('Absolute path to the project root.'),

@@ -43,5 +43,11 @@ function publicImpacted(node: ImpactedNode): ImpactedNode {
 }
 
 function publicDiagnostic(item: ProjectGraphDiagnostic): ProjectGraphDiagnostic {
-  return { ...item, detail: redactText(item.detail) };
+  return {
+    ...item,
+    detail: redactText(item.detail),
+    ...(item.classificationEvidence
+      ? { classificationEvidence: item.classificationEvidence.map((entry) => redactText(entry)) }
+      : {}),
+  };
 }

@@ -54,6 +54,7 @@ export interface GraphPage {
   message?: string;
   omissions: ProjectGraphSnapshot['omissions'];
   diagnostics: ProjectGraphDiagnostic[];
+  diagnosticCounts: ProjectGraphSnapshot['diagnosticCounts'];
   nodes: GraphNode[];
   edges: GraphEdge[];
   pagination: {
@@ -153,6 +154,7 @@ export function pageGraph(
     ...(nodeFound === false ? { message: `No graph node has id ${JSON.stringify(nodeId)}.` } : {}),
     omissions,
     diagnostics,
+    diagnosticCounts: snapshot.diagnosticCounts,
     nodes,
     edges,
     pagination: {
@@ -202,7 +204,13 @@ function publicEdge(edge: GraphEdge): GraphEdge {
 }
 
 function publicDiagnostic(item: ProjectGraphDiagnostic): ProjectGraphDiagnostic {
-  return { ...item, detail: redactText(item.detail) };
+  return {
+    ...item,
+    detail: redactText(item.detail),
+    ...(item.classificationEvidence
+      ? { classificationEvidence: item.classificationEvidence.map((entry) => redactText(entry)) }
+      : {}),
+  };
 }
 
 function redactMetadata(metadata: Readonly<Record<string, JsonValue>>): Record<string, JsonValue> {

@@ -1084,6 +1084,365 @@ describe('analyzeStructure', () => {
       'FUNCTION:src/page.tsx:goToIdea CALLS FUNCTION:src/auth.ts:login',
     );
   });
+
+  it('classifies a verified React setter and keeps the original diagnostic', () => {
+    const analysis = analyze({
+      'src/page.ts': `
+        import { useState as useLocalState } from "react";
+        import * as React from "react";
+        import { useNavigate as go, useSearchParams } from "react-router";
+        export function Page() {
+          const [value, setValue] = useLocalState(0);
+          const [mode, setMode] = React.useState("a");
+          const [params, setParams] = useSearchParams();
+          const navigate = go();
+          setValue(1);
+          setMode("b");
+          setParams(params);
+          navigate("/home");
+          return value + mode;
+        }
+      `,
+    });
+    const setValue = analysis.diagnostics.find((item) => item.detail.includes("'setValue'"));
+    const setMode = analysis.diagnostics.find((item) => item.detail.includes("'setMode'"));
+    const navigate = analysis.diagnostics.find((item) => item.detail.includes("'navigate'"));
+    expect(setValue).toMatchObject({
+      reason: 'unresolved-callee',
+      detail: "Call of 'setValue' does not resolve to one scanned function.",
+      classification: 'framework-boundary',
+      classificationEvidence: ['react useState setter'],
+    });
+    expect(setMode?.classification).toBe('framework-boundary');
+    expect(setMode?.classificationEvidence).toEqual(['react useState setter']);
+    expect(navigate).toMatchObject({
+      classification: 'framework-boundary',
+      classificationEvidence: ['react-router useNavigate'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'setParams'"))).toMatchObject({
+      classification: 'framework-boundary',
+      classificationEvidence: ['react-router useSearchParams setter'],
+    });
+    expect(analysis.diagnostics).toHaveLength(4);
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.evidence.join(' ').includes('setValue'),
+      ),
+    ).toBe(false);
+    expect(analysis.classificationCounts['framework-boundary']).toBe(4);
+  });
+
+  it('does not classify a local function with a framework-like name as a framework binding', () => {
+    const analysis = analyze({
+      'src/page.ts': `
+        function useState(initial: number) {
+          return [initial, (next: number) => next] as const;
+        }
+        function setState(next: number) { return next; }
+        export function Page(set: (value: number) => void) {
+          const [value, setValue] = useState(0);
+          setValue(1);
+          setState(2);
+          set(3);
+          return value;
+        }
+      `,
+    });
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/page.ts:Page CALLS FUNCTION:src/page.ts:setState',
+    );
+    expect(analysis.diagnostics.map((item) => item.detail).sort()).toEqual([
+      "Call of 'set' does not resolve to one scanned function.",
+      "Call of 'setValue' does not resolve to one scanned function.",
+    ]);
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'setValue'"))).toMatchObject({
+      classification: 'unresolved-local',
+      classificationEvidence: ['local call useState'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'set'"))).toMatchObject({
+      classification: 'unresolved-local',
+      classificationEvidence: ['parameter set'],
+    });
+    expect(analysis.diagnostics.some((item) => item.classification === 'framework-boundary')).toBe(
+      false,
+    );
+  });
+
+  it('classifies verified query methods, unknown methods, external calls, and dynamic calls', () => {
+    const source = `
+      import { useQuery } from "@tanstack/react-query";
+      import { cva } from "class-variance-authority";
+      const buttonStyles = cva("box");
+      export function Page(name: string) {
+        const { refetch, custom } = useQuery();
+        const target = { load() { return 1; } };
+        refetch();
+        custom();
+        buttonStyles();
+        return target[name]();
+      }
+    `;
+    const analysis = analyze({ 'src/page.ts': source });
+    const again = analyze({ 'src/page.ts': source });
+    expect(again.diagnostics).toEqual(analysis.diagnostics);
+    expect(again.classificationCounts).toEqual(analysis.classificationCounts);
+    expect(JSON.stringify(again.classificationCounts)).toBe(
+      JSON.stringify(analysis.classificationCounts),
+    );
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'refetch'"))).toMatchObject({
+      classification: 'framework-boundary',
+      classificationEvidence: ['@tanstack/react-query useQuery refetch'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'custom'"))).toMatchObject({
+      classification: 'unknown',
+      classificationEvidence: [
+        'property custom on @tanstack/react-query useQuery is not a verified method',
+      ],
+    });
+    expect(
+      analysis.diagnostics.find((item) => item.detail.includes("'buttonStyles'")),
+    ).toMatchObject({
+      reason: 'unresolved-callee',
+      detail: "Call of 'buttonStyles' does not resolve to one scanned function.",
+      classification: 'unknown',
+      classificationEvidence: ['module class-variance-authority does not resolve'],
+    });
+    expect(analysis.diagnostics.find((item) => item.reason === 'dynamic-call')).toMatchObject({
+      detail: 'Call target is not a static identifier or property.',
+      classification: 'unsupported-pattern',
+      classificationEvidence: ['call target is not a static identifier or property'],
+    });
+    expect(analysis.classificationCounts).toEqual({
+      'framework-boundary': 1,
+      'external-boundary': 0,
+      'unsupported-pattern': 1,
+      'unresolved-local': 0,
+      unknown: 2,
+    });
+  });
+
+  it('treats a resolved project alias as local and an unresolved package specifier as unknown', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-structure-'));
+    const files: Record<string, string> = {
+      'tsconfig.json': JSON.stringify({
+        compilerOptions: {
+          target: 'ES2022',
+          module: 'ESNext',
+          moduleResolution: 'Bundler',
+          strict: true,
+          noEmit: true,
+          baseUrl: '.',
+          paths: { '@/*': ['src/*'] },
+        },
+      }),
+      'src/local/useThing.ts': `
+        export function useThing() {
+          return (value: number) => value;
+        }
+      `,
+      'src/page.ts': `
+        import { useThing as useLocalThing } from "@/local/useThing";
+        import { cva } from "class-variance-authority";
+        const buttonStyles = cva("box");
+        export function Page() {
+          const setValue = useLocalThing();
+          setValue(1);
+          buttonStyles();
+          return 1;
+        }
+      `,
+    };
+    for (const [relative, contents] of Object.entries(files)) {
+      const target = path.join(root, relative);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, contents);
+    }
+    const analysis = analyzeStructure({
+      projectRoot: root,
+      frontendRoot: root,
+      tsconfigPath: path.join(root, 'tsconfig.json'),
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'setValue'"))).toMatchObject({
+      reason: 'unresolved-callee',
+      detail: "Call of 'setValue' does not resolve to one scanned function.",
+      classification: 'unresolved-local',
+      classificationEvidence: ['local call useLocalThing'],
+    });
+    expect(
+      analysis.diagnostics.find((item) => item.detail.includes("'buttonStyles'")),
+    ).toMatchObject({
+      classification: 'unknown',
+      classificationEvidence: ['module class-variance-authority does not resolve'],
+    });
+    expect(analysis.diagnostics.some((item) => item.classification === 'framework-boundary')).toBe(
+      false,
+    );
+  });
+
+  it('does not treat a type-only import, a named import, or an unresolved specifier as a proven boundary', () => {
+    const analysis = analyze({
+      'src/page.tsx': `
+        import type { useState } from "react";
+        import { type useReducer } from "react";
+        import React, { helper } from "react";
+        import { helper as missing } from "src/utils";
+        const missingValue = missing();
+        export function Page() {
+          const [value, setValue] = useState(0);
+          const [count, dispatch] = useReducer(0);
+          const [mode, setMode] = React.useState("a");
+          const [other, setOther] = helper.useState(0);
+          setValue(1);
+          dispatch(1);
+          setMode("b");
+          setOther(1);
+          missingValue();
+          return value + count + mode + other;
+        }
+      `,
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'setValue'"))).toMatchObject({
+      classification: 'unknown',
+      classificationEvidence: ['import is type-only'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'dispatch'"))).toMatchObject({
+      classification: 'unknown',
+      classificationEvidence: ['import is type-only'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'setMode'"))).toMatchObject({
+      classification: 'framework-boundary',
+      classificationEvidence: ['react useState setter'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'setOther'"))).toMatchObject({
+      classification: 'unknown',
+      classificationEvidence: ['unverified react helper result'],
+    });
+    expect(
+      analysis.diagnostics.find((item) => item.detail.includes("'missingValue'")),
+    ).toMatchObject({
+      classification: 'unknown',
+      classificationEvidence: ['module src/utils does not resolve'],
+    });
+  });
+
+  it('classifies a package result only after the module resolves under node_modules', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-structure-'));
+    const files: Record<string, string> = {
+      'node_modules/class-variance-authority/package.json': JSON.stringify({
+        name: 'class-variance-authority',
+        version: '1.0.0',
+        types: 'index.d.ts',
+      }),
+      'node_modules/class-variance-authority/index.d.ts':
+        'export declare function cva(input: string): () => string;\n',
+      'src/page.ts': `
+        import { cva } from "class-variance-authority";
+        import * as styles from "class-variance-authority";
+        const buttonStyles = cva("box");
+        const namespaced = styles.cva("box");
+        export function Button() {
+          buttonStyles();
+          namespaced();
+          return 1;
+        }
+      `,
+    };
+    for (const [relative, contents] of Object.entries(files)) {
+      const target = path.join(root, relative);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, contents);
+    }
+    const analysis = analyzeStructure({ projectRoot: root, frontendRoot: root });
+    expect(
+      analysis.diagnostics.find((item) => item.detail.includes("'buttonStyles'")),
+    ).toMatchObject({
+      detail: "Call of 'buttonStyles' does not resolve to one scanned function.",
+      classification: 'external-boundary',
+      classificationEvidence: ['external module class-variance-authority import cva'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'namespaced'"))).toMatchObject(
+      {
+        classification: 'external-boundary',
+        classificationEvidence: ['external module class-variance-authority import cva'],
+      },
+    );
+    expect(analysis.classificationCounts['external-boundary']).toBe(2);
+    expect(analysis.classificationCounts['framework-boundary']).toBe(0);
+  });
+
+  it('classifies Zustand parameters and selected actions without adding a call edge', () => {
+    const analysis = analyze({
+      'src/auth.ts': `
+        import { create } from "zustand";
+        export const useAuth = create((set) => ({
+          login: () => set(1),
+        }));
+        export function Page() {
+          const login = useAuth((state) => state.login);
+          return login();
+        }
+      `,
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'set'"))).toMatchObject({
+      classification: 'framework-boundary',
+      classificationEvidence: ['zustand create parameter set'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'login'"))).toMatchObject({
+      detail: "Call of 'login' does not resolve to one scanned function.",
+      classification: 'unsupported-pattern',
+      classificationEvidence: ['selected zustand action login'],
+    });
+    const login = analysis.nodes.find((node) => node.name === 'login');
+    const page = analysis.nodes.find((node) => node.name === 'Page');
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.source === login?.id && edge.target === page?.id,
+      ),
+    ).toBe(false);
+    expect(analysis.diagnostics).toHaveLength(2);
+  });
+
+  it('keeps a copied query method and a local JSX binding unresolved', () => {
+    const analysis = analyze({
+      'src/page.tsx': `
+        import { useQuery } from "@tanstack/react-query";
+        function useHomeFeed() {
+          const query = useQuery();
+          return { refetch: query.refetch };
+        }
+        export function Page() {
+          const feed = useHomeFeed();
+          return feed.refetch();
+        }
+        export function Card(props: { as?: () => null }) {
+          const Comp = props.as ?? Card;
+          return <Comp />;
+        }
+        export function Slot({ as: View }: { as: () => null }) {
+          return <View />;
+        }
+      `,
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'refetch'"))).toMatchObject({
+      reason: 'unresolved-callee',
+      classification: 'unresolved-local',
+      classificationEvidence: ['property refetch on local call useHomeFeed'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'Comp'"))).toMatchObject({
+      reason: 'unresolved-jsx',
+      detail: "JSX tag 'Comp' does not resolve to one scanned component.",
+      classification: 'unresolved-local',
+      classificationEvidence: ['local binding Comp'],
+    });
+    expect(analysis.diagnostics.find((item) => item.detail.includes("'View'"))).toMatchObject({
+      reason: 'unresolved-jsx',
+      classification: 'unresolved-local',
+      classificationEvidence: ['parameter View'],
+    });
+    expect(analysis.diagnostics.some((item) => item.classification === 'framework-boundary')).toBe(
+      false,
+    );
+  });
 });
 
 function ownership(analysis: StructureAnalysis): string[] {

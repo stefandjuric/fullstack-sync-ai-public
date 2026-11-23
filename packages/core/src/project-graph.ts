@@ -3,7 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GRAPH_SCHEMA_VERSION, type GraphEdge, type GraphNode } from '@fssync/graph';
 import { parseOpenApi } from '@fssync/openapi';
-import { analyzeFrontend, analyzeStructure, listFrontendFiles } from '@fssync/react-analyzer';
+import {
+  analyzeFrontend,
+  analyzeStructure,
+  countDiagnosticClassifications,
+  listFrontendFiles,
+  type DiagnosticClassification,
+  type DiagnosticClassificationCounts,
+} from '@fssync/react-analyzer';
 import type { ApiGraphOmission } from './api-graph.js';
 import { evaluateCalls } from './compare.js';
 import { analyzeOptions, resolveScanLayout, type ScanProjectOptions } from './scan.js';
@@ -16,6 +23,9 @@ export interface ProjectGraphDiagnostic {
   column: number;
   reason: string;
   detail: string;
+  /** Present for structural diagnostics. API-link diagnostics do not use it. */
+  classification?: DiagnosticClassification;
+  classificationEvidence?: string[];
 }
 
 /**
@@ -34,6 +44,11 @@ export interface ProjectGraphSnapshot {
   edges: GraphEdge[];
   omissions: ApiGraphOmission[];
   diagnostics: ProjectGraphDiagnostic[];
+  /**
+   * Counts for structural diagnostics only. API-link diagnostics stay separate
+   * and are not included.
+   */
+  diagnosticCounts: DiagnosticClassificationCounts;
 }
 
 /**
@@ -97,6 +112,7 @@ export function buildProjectDependencyGraph(options: ScanProjectOptions): Projec
     edges: json.edges,
     omissions: [...result.omissions].sort(compareOmissions),
     diagnostics,
+    diagnosticCounts: countDiagnosticClassifications(structure.diagnostics),
   };
 }
 
@@ -107,7 +123,11 @@ function compareDiagnostics(left: ProjectGraphDiagnostic, right: ProjectGraphDia
     left.line - right.line ||
     left.column - right.column ||
     left.reason.localeCompare(right.reason) ||
-    left.detail.localeCompare(right.detail)
+    left.detail.localeCompare(right.detail) ||
+    (left.classification ?? '').localeCompare(right.classification ?? '') ||
+    (left.classificationEvidence ?? [])
+      .join('\0')
+      .localeCompare((right.classificationEvidence ?? []).join('\0'))
   );
 }
 

@@ -76,6 +76,12 @@ Completed. The record is [iterations/f5-4b-zustand-callback-intelligence.md](ite
 
 A named binding of Zustand's imported `create` is a hook. A direct selector records `REFERENCES` to the store action and does not record a call. A named React `useCallback` argument is the callback function.
 
+## Iteration 5.4c — Structural diagnostic intelligence
+
+Completed. The record is [iterations/f5-4c-diagnostic-intelligence.md](iterations/f5-4c-diagnostic-intelligence.md).
+
+A structural diagnostic keeps its original reason and detail. `classification` says whether the missing edge is a verified framework boundary, an external dependency boundary, an unsupported static pattern, an unresolved local relationship, or unknown. The classification does not remove the diagnostic or add a graph edge.
+
 ## Evaluation project
 
 Synprivx is the primary real-world project for development and evaluation. Later priorities come from needs observed there. They do not come from speculative feature expansion.
@@ -84,7 +90,7 @@ Synprivx is the primary real-world project for development and evaluation. Later
 
 These items are not implemented. None of them is part of the current scanner, CLI, or MCP server.
 
-- Hybrid RAG and context engineering.
+- Hybrid RAG and context engineering. Task-scoped diagnostic retrieval belongs here: fetch the structural diagnostics for the files or symbols in one task, and use classification to separate framework boundaries from unresolved project relationships. It is not implemented.
 - Documentation Intelligence and documentation drift detection.
 - Requirements Intelligence and business-rule traceability.
 - Test Intelligence and coverage-gap detection.

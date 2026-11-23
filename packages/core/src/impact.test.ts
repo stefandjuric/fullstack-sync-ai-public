@@ -388,8 +388,17 @@ function snapshot(nodes: GraphNode[], edges: GraphEdge[]): ProjectGraphSnapshot 
         column: 5,
         reason: 'unresolved-callee',
         detail: 'Call of selector does not resolve.',
+        classification: 'unknown',
+        classificationEvidence: ['symbol is missing'],
       },
     ],
+    diagnosticCounts: {
+      'framework-boundary': 0,
+      'external-boundary': 0,
+      'unsupported-pattern': 0,
+      'unresolved-local': 0,
+      unknown: 1,
+    },
   };
 }
 

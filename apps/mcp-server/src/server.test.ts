@@ -757,6 +757,116 @@ describe('MCP server', () => {
     await client.close();
   });
 
+  it('keeps classified diagnostics and existing graph pages compatible', async () => {
+    const client = await connect();
+    const root = await writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'diagnostics', version: '1' },
+        paths: {},
+      },
+      source: `
+        import { useState } from "react";
+        function useLocalState(initial: number) {
+          return [initial, (next: number) => next] as const;
+        }
+        export function Page() {
+          const [value, setValue] = useState(0);
+          const [other, setOther] = useLocalState(0);
+          setValue(1);
+          setOther(2);
+          return value + other;
+        }
+      `,
+    });
+    const graph = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      nodeLimit: 50,
+      edgeLimit: 50,
+      diagnosticLimit: 10,
+    });
+    expect(graph.isError).toBeFalsy();
+    expect(graph.json?.schemaVersion).toBe('1.1.0');
+    const diagnostics = graph.json?.diagnostics as Array<{
+      source: string;
+      reason: string;
+      detail: string;
+      classification: string;
+    }>;
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          source: 'structure',
+          reason: 'unresolved-callee',
+          detail: "Call of 'setValue' does not resolve to one scanned function.",
+          classification: 'framework-boundary',
+        }),
+        expect.objectContaining({
+          source: 'structure',
+          reason: 'unresolved-callee',
+          detail: "Call of 'setOther' does not resolve to one scanned function.",
+          classification: 'unresolved-local',
+        }),
+      ]),
+    );
+    expect(diagnostics).toHaveLength(2);
+    expect(graph.json?.diagnosticCounts).toEqual({
+      'framework-boundary': 1,
+      'external-boundary': 0,
+      'unsupported-pattern': 0,
+      'unresolved-local': 1,
+      unknown: 0,
+    });
+    const page = graph.json?.pagination as { diagnosticCount: number; truncated: boolean };
+    expect(page.diagnosticCount).toBe(2);
+    expect(page.truncated).toBe(false);
+    const limited = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      diagnosticLimit: 1,
+      nodeLimit: 1,
+      edgeLimit: 1,
+    });
+    expect((limited.json?.diagnostics as unknown[]).length).toBe(1);
+    expect(limited.json?.diagnosticCounts).toEqual(graph.json?.diagnosticCounts);
+    expect((limited.json?.pagination as { omittedDiagnostics: number }).omittedDiagnostics).toBe(1);
+    await client.close();
+  });
+
+  it('redacts classification evidence in graph diagnostics', async () => {
+    const client = await connect();
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'diagnostics', version: '1' },
+        paths: {},
+      },
+      source: `
+        export function Page(fssync_syn_secret_testtoken: () => void) {
+          fssync_syn_secret_testtoken();
+          return 1;
+        }
+      `,
+    });
+    const graph = await call(client, 'get_dependency_graph', {
+      projectPath: root,
+      diagnosticLimit: 5,
+    });
+    expect(graph.isError).toBeFalsy();
+    const diagnostic = (
+      graph.json?.diagnostics as Array<{ detail: string; classificationEvidence: string[] }>
+    )[0];
+    expect(diagnostic?.detail).not.toContain('fssync_syn_secret_testtoken');
+    expect(diagnostic?.classificationEvidence).toEqual(['parameter [redacted]']);
+    expect(graph.json?.diagnosticCounts).toEqual({
+      'framework-boundary': 0,
+      'external-boundary': 0,
+      'unsupported-pattern': 0,
+      'unresolved-local': 1,
+      unknown: 0,
+    });
+    await client.close();
+  });
+
   async function connect(options?: { maxOutputChars?: number }): Promise<Client> {
     const server = createFssyncServer(options);
     const client = new Client({ name: 'fssync-test', version: '0.0.0' });

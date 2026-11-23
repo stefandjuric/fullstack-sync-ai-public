@@ -2,6 +2,7 @@ import {
   Node,
   SyntaxKind,
   type ArrowFunction,
+  type BindingElement,
   type CallExpression,
   type ExportDeclaration,
   type Expression,
@@ -12,6 +13,8 @@ import {
   type ImportDeclaration,
   type Node as MorphNode,
   type ObjectLiteralExpression,
+  type ParameterDeclaration,
+  type PropertyAccessExpression,
   type SourceFile,
   type Symbol,
   type VariableDeclaration,
@@ -40,7 +43,10 @@ import type { AnalyzeOptions } from './types.js';
  * store action. It does not record `CALLS`, and it does not mean the action
  * runs. A named `useCallback` argument is the callback function. The
  * `useCallback(...)` call itself is registration, not a call of that
- * function. Nothing in this pass executes source or reads the network.
+ * function. A diagnostic classification records why a call or JSX tag did
+ * not become an edge. It keeps the original reason and detail, and it does
+ * not add or remove an edge. Nothing in this pass executes source or reads
+ * the network.
  */
 export const STRUCTURE_NODE_KINDS = [
   'MODULE',
@@ -72,6 +78,24 @@ export const STRUCTURE_DIAGNOSTIC_REASONS = [
 ] as const;
 
 export type StructureDiagnosticReason = (typeof STRUCTURE_DIAGNOSTIC_REASONS)[number];
+
+/**
+ * Why a structural diagnostic could not become a graph edge.
+ *
+ * This does not replace `reason` or `detail`. `unknown` means the available
+ * symbol evidence was not enough to choose another category.
+ */
+export const DIAGNOSTIC_CLASSIFICATIONS = [
+  'framework-boundary',
+  'external-boundary',
+  'unsupported-pattern',
+  'unresolved-local',
+  'unknown',
+] as const;
+
+export type DiagnosticClassification = (typeof DIAGNOSTIC_CLASSIFICATIONS)[number];
+
+export type DiagnosticClassificationCounts = Record<DiagnosticClassification, number>;
 
 export interface StructureNode {
   id: string;
@@ -108,12 +132,16 @@ export interface StructureDiagnostic {
   column: number;
   reason: StructureDiagnosticReason;
   detail: string;
+  classification: DiagnosticClassification;
+  /** Sorted evidence for `classification`. It does not replace `detail`. */
+  classificationEvidence: string[];
 }
 
 export interface StructureAnalysis {
   nodes: StructureNode[];
   edges: StructureEdge[];
   diagnostics: StructureDiagnostic[];
+  classificationCounts: DiagnosticClassificationCounts;
 }
 
 type FunctionLike = FunctionDeclaration | FunctionExpression | ArrowFunction | MethodDeclaration;
@@ -155,6 +183,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
   const edges = new Map<string, DraftEdge>();
   const diagnostics: StructureDiagnostic[] = [];
   const storeActions = new Map<string, ReadonlyMap<string, string>>();
+  const zustandHooks = new Set<string>();
 
   const scanned = project
     .getSourceFiles()
@@ -176,6 +205,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
   for (const entry of scanned) collectReferences(entry.sourceFile, entry.file);
   collectOwnership();
 
+  const uniqueDiagnostics = dedupeDiagnostics(diagnostics);
   return {
     nodes: [...nodes.values()].sort((left, right) => left.id.localeCompare(right.id)),
     edges: [...edges.values()]
@@ -189,7 +219,8 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
         evidence: [...edge.evidence].sort((left, right) => left.localeCompare(right)),
       }))
       .sort(compareEdges),
-    diagnostics: dedupeDiagnostics(diagnostics),
+    diagnostics: uniqueDiagnostics,
+    classificationCounts: countDiagnosticClassifications(uniqueDiagnostics),
   };
 
   function addModule(sourceFile: SourceFile, file: string): void {
@@ -304,6 +335,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
       if (!Node.isCallExpression(expression)) continue;
       if (!isZustandCreate(unwrapExpression(expression.getExpression()))) continue;
       const id = addHookBinding(declaration, nameNode.getText(), file);
+      zustandHooks.add(id);
       const actions = actionsOfStoreFactory(expression);
       if (actions.size > 0) storeActions.set(id, actions);
     }
@@ -510,6 +542,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
             call,
             'unresolved-callee',
             `Call of '${calleeName(callee) ?? callee.getText()}' does not resolve to one scanned function.`,
+            callee,
           );
         }
         continue;
@@ -558,6 +591,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
             tag,
             'unresolved-jsx',
             `JSX tag '${nameNode.getText()}' does not resolve to one scanned component.`,
+            nameNode,
           );
         }
         continue;
@@ -672,16 +706,29 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
     }
   }
 
-  function diagnose(at: MorphNode, reason: StructureDiagnosticReason, detail: string): void {
+  function diagnose(
+    at: MorphNode,
+    reason: StructureDiagnosticReason,
+    detail: string,
+    subject?: Expression,
+  ): void {
     const file = safeRelativePath(options.projectRoot, at.getSourceFile().getFilePath());
     if (!file) return;
     const position = at.getSourceFile().getLineAndColumnAtPos(at.getStart());
+    const classified = classifyDiagnostic(reason, subject, (call) => {
+      const callee = unwrapExpression(call.getExpression());
+      if (!Node.isIdentifier(callee) && !Node.isPropertyAccessExpression(callee)) return false;
+      const found = lookupExpression(callee);
+      return found.kind === 'found' && zustandHooks.has(found.id);
+    });
     diagnostics.push({
       file,
       line: position.line,
       column: position.column,
       reason,
       detail,
+      classification: classified.classification,
+      classificationEvidence: classified.classificationEvidence,
     });
   }
 
@@ -1158,6 +1205,568 @@ function compareEdges(left: StructureEdge, right: StructureEdge): number {
   );
 }
 
+const QUERY_RESULT_METHODS: Readonly<Record<string, readonly string[]>> = {
+  useQuery: ['refetch'],
+  useSuspenseQuery: ['refetch'],
+  useInfiniteQuery: ['refetch', 'fetchNextPage', 'fetchPreviousPage'],
+  useSuspenseInfiniteQuery: ['refetch', 'fetchNextPage', 'fetchPreviousPage'],
+  useMutation: ['mutate', 'reset'],
+};
+
+interface ClassifiedDiagnostic {
+  classification: DiagnosticClassification;
+  classificationEvidence: string[];
+}
+
+type FrameworkHook =
+  | { kind: 'react-state'; name: 'useReducer' | 'useState' }
+  | { kind: 'router-navigate' }
+  | { kind: 'router-tuple' }
+  | { kind: 'tanstack'; name: string; methods: ReadonlySet<string> }
+  | { kind: 'zustand-store' };
+
+export function countDiagnosticClassifications(
+  diagnostics: readonly StructureDiagnostic[],
+): DiagnosticClassificationCounts {
+  const counts = emptyDiagnosticCounts();
+  for (const diagnostic of diagnostics) counts[diagnostic.classification] += 1;
+  return counts;
+}
+
+export function emptyDiagnosticCounts(): DiagnosticClassificationCounts {
+  return {
+    'framework-boundary': 0,
+    'external-boundary': 0,
+    'unsupported-pattern': 0,
+    'unresolved-local': 0,
+    unknown: 0,
+  };
+}
+
+function classifyDiagnostic(
+  reason: StructureDiagnosticReason,
+  subject: Expression | undefined,
+  isZustandHookCall: (call: CallExpression) => boolean,
+): ClassifiedDiagnostic {
+  if (reason === 'dynamic-call') {
+    return classified('unsupported-pattern', [
+      'call target is not a static identifier or property',
+    ]);
+  }
+  if (reason === 'ambiguous-symbol') {
+    return classified('unknown', ['symbol resolves to more than one declaration']);
+  }
+  if (reason === 'unresolved-import') {
+    return classified('unresolved-local', ['relative import does not resolve to a scanned file']);
+  }
+  if (reason === 'unresolved-symbol') {
+    return classified('unknown', ['import symbol is missing']);
+  }
+  if (!subject) return classified('unknown', ['diagnostic has no symbol']);
+  return classifySubject(subject, isZustandHookCall);
+}
+
+function classifySubject(
+  subject: Expression,
+  isZustandHookCall: (call: CallExpression) => boolean,
+): ClassifiedDiagnostic {
+  const expression = unwrapExpression(subject);
+  if (Node.isIdentifier(expression)) return classifyIdentifier(expression, isZustandHookCall);
+  if (Node.isPropertyAccessExpression(expression)) {
+    return classifyProperty(expression, isZustandHookCall);
+  }
+  return classified('unknown', ['call target is not an identifier or property']);
+}
+
+function classifyIdentifier(
+  identifier: Identifier,
+  isZustandHookCall: (call: CallExpression) => boolean,
+): ClassifiedDiagnostic {
+  const declaration = singleLocalDeclaration(identifier.getSymbol());
+  if (declaration === 'missing') return classified('unknown', ['symbol is missing']);
+  if (declaration === 'ambiguous') {
+    return classified('unknown', ['symbol has more than one local declaration']);
+  }
+  if (Node.isParameterDeclaration(declaration)) {
+    if (isZustandFactoryParameter(declaration)) {
+      return classified('framework-boundary', [
+        `zustand create parameter ${parameterLabel(declaration)}`,
+      ]);
+    }
+    return classified('unresolved-local', [`parameter ${parameterLabel(declaration)}`]);
+  }
+  if (Node.isBindingElement(declaration)) {
+    return classifyBinding(declaration, isZustandHookCall);
+  }
+  if (Node.isVariableDeclaration(declaration)) {
+    return classifyVariable(declaration, isZustandHookCall);
+  }
+  return classified('unknown', ['symbol declaration is not a verified binding']);
+}
+
+function classifyProperty(
+  access: PropertyAccessExpression,
+  isZustandHookCall: (call: CallExpression) => boolean,
+): ClassifiedDiagnostic {
+  const nameNode = access.getNameNode();
+  if (!Node.isIdentifier(nameNode)) {
+    return classified('unknown', ['property name is not static']);
+  }
+  const property = nameNode.getText();
+  const object = unwrapExpression(access.getExpression());
+  if (Node.isCallExpression(object)) {
+    const callee = unwrapExpression(object.getExpression());
+    if (Node.isIdentifier(callee)) {
+      const declaration = singleLocalDeclaration(callee.getSymbol());
+      if (
+        declaration !== 'missing' &&
+        declaration !== 'ambiguous' &&
+        Node.isParameterDeclaration(declaration) &&
+        isZustandFactoryParameter(declaration)
+      ) {
+        return classified('unsupported-pattern', [
+          `call through zustand create parameter ${callee.getText()}`,
+        ]);
+      }
+    }
+    return classified('unknown', ['property call target is not a verified binding']);
+  }
+  if (!Node.isIdentifier(object)) {
+    return classified('unknown', ['property call target is not a verified binding']);
+  }
+  const declaration = singleLocalDeclaration(object.getSymbol());
+  if (declaration === 'missing') return classified('unknown', ['symbol is missing']);
+  if (declaration === 'ambiguous') {
+    return classified('unknown', ['symbol has more than one local declaration']);
+  }
+  if (Node.isVariableDeclaration(declaration)) {
+    const call = asCall(declaration.getInitializer());
+    if (!call) return classified('unresolved-local', [`local binding ${object.getText()}`]);
+    const hook = frameworkHook(call, isZustandHookCall);
+    if (hook?.kind === 'tanstack') {
+      if (hook.methods.has(property)) {
+        return classified('framework-boundary', [`@tanstack/react-query ${hook.name} ${property}`]);
+      }
+      return classified('unknown', [
+        `property ${property} on @tanstack/react-query ${hook.name} is not a verified method`,
+      ]);
+    }
+    const origin = classifyInitializerCall(call);
+    return classified(origin.classification, [
+      `property ${property} on ${origin.classificationEvidence[0] ?? 'unverified binding'}`,
+    ]);
+  }
+  if (Node.isParameterDeclaration(declaration) || Node.isBindingElement(declaration)) {
+    return classified('unresolved-local', [
+      `property ${property} on local binding ${object.getText()}`,
+    ]);
+  }
+  return classified('unknown', ['property call target is not a verified binding']);
+}
+
+function classifyBinding(
+  element: BindingElement,
+  isZustandHookCall: (call: CallExpression) => boolean,
+): ClassifiedDiagnostic {
+  const pattern = element.getParent();
+  const owner = pattern?.getParent();
+  const label = Node.isIdentifier(element.getNameNode())
+    ? element.getNameNode().getText()
+    : 'binding';
+  if (owner && Node.isParameterDeclaration(owner)) {
+    return classified('unresolved-local', [`parameter ${label}`]);
+  }
+  if (!owner || !Node.isVariableDeclaration(owner)) {
+    return classified('unresolved-local', [`binding ${label}`]);
+  }
+  const call = asCall(owner.getInitializer());
+  if (!call) return classified('unresolved-local', [`binding ${label}`]);
+  const hook = frameworkHook(call, isZustandHookCall);
+  const index = arrayBindingIndex(element);
+  if (hook?.kind === 'react-state' && index === 1) {
+    const role = hook.name === 'useState' ? 'setter' : 'dispatch';
+    return classified('framework-boundary', [`react ${hook.name} ${role}`]);
+  }
+  if (hook?.kind === 'react-state') {
+    return classified('unknown', [`react ${hook.name} value is not the setter or dispatch`]);
+  }
+  if (hook?.kind === 'router-tuple' && index === 1) {
+    return classified('framework-boundary', ['react-router useSearchParams setter']);
+  }
+  if (hook?.kind === 'router-tuple') {
+    return classified('unknown', ['react-router useSearchParams value is not the setter']);
+  }
+  const property = objectBindingProperty(element);
+  if (hook?.kind === 'tanstack' && property) {
+    if (hook.methods.has(property)) {
+      return classified('framework-boundary', [`@tanstack/react-query ${hook.name} ${property}`]);
+    }
+    return classified('unknown', [
+      `property ${property} on @tanstack/react-query ${hook.name} is not a verified method`,
+    ]);
+  }
+  return classifyInitializerCall(call);
+}
+
+function classifyVariable(
+  declaration: VariableDeclaration,
+  isZustandHookCall: (call: CallExpression) => boolean,
+): ClassifiedDiagnostic {
+  const nameNode = declaration.getNameNode();
+  const label = Node.isIdentifier(nameNode) ? nameNode.getText() : 'binding';
+  const call = asCall(declaration.getInitializer());
+  if (!call) return classified('unresolved-local', [`local binding ${label}`]);
+  const hook = frameworkHook(call, isZustandHookCall);
+  if (hook?.kind === 'router-navigate') {
+    return classified('framework-boundary', ['react-router useNavigate']);
+  }
+  if (hook?.kind === 'zustand-store') {
+    const argument = call.getArguments()[0];
+    const property =
+      argument && Node.isExpression(argument) ? directSelectorProperty(argument) : null;
+    if (property) {
+      return classified('unsupported-pattern', [`selected zustand action ${property}`]);
+    }
+    return classified('unsupported-pattern', ['zustand hook result binding']);
+  }
+  if (hook?.kind === 'tanstack') {
+    return classified('unknown', [
+      `@tanstack/react-query ${hook.name} result is not a verified method`,
+    ]);
+  }
+  if (hook?.kind === 'react-state' || hook?.kind === 'router-tuple') {
+    return classified('unknown', ['hook result is not a verified method or setter']);
+  }
+  return classifyInitializerCall(call);
+}
+
+function classifyInitializerCall(call: CallExpression): ClassifiedDiagnostic {
+  const callee = unwrapExpression(call.getExpression());
+  const label =
+    Node.isIdentifier(callee) || Node.isPropertyAccessExpression(callee)
+      ? callee.getText()
+      : 'binding';
+  if (importValueStatus(calleeSymbol(callee)) === 'type-only') {
+    return classified('unknown', ['import is type-only']);
+  }
+  const imported = bareImport(callee);
+  if (imported && !isRelativeModule(imported.module)) {
+    return classifyImportedInitializer(imported, callee, label);
+  }
+  const named = namedPropertyImport(callee);
+  if (named && !isRelativeModule(named.module)) {
+    const resolved = moduleSourcePath(callee);
+    if (resolved && !isNodeModulesPath(resolved)) {
+      return classified('unresolved-local', [`local call ${label}`]);
+    }
+    return classified('unknown', [`unverified ${named.module} ${named.name} result`]);
+  }
+  if (Node.isIdentifier(callee) || Node.isPropertyAccessExpression(callee)) {
+    return classified('unresolved-local', [`local call ${label}`]);
+  }
+  return classified('unknown', ['initializer is not a verified binding']);
+}
+
+function classifyImportedInitializer(
+  imported: { module: string; name: string },
+  callee: Expression,
+  label: string,
+): ClassifiedDiagnostic {
+  const resolved = moduleSourcePath(callee);
+  if (resolved && !isNodeModulesPath(resolved)) {
+    return classified('unresolved-local', [`local call ${label}`]);
+  }
+  if (isFrameworkPackage(imported.module)) {
+    return classified('unknown', [`unverified ${imported.module} ${imported.name} result`]);
+  }
+  if (resolved && isNodeModulesPath(resolved)) {
+    return classified('external-boundary', [
+      `external module ${imported.module} import ${imported.name}`,
+    ]);
+  }
+  return classified('unknown', [`module ${imported.module} does not resolve`]);
+}
+
+function frameworkHook(
+  call: CallExpression,
+  isZustandHookCall: (call: CallExpression) => boolean,
+): FrameworkHook | undefined {
+  const callee = call.getExpression();
+  if (isImportedCall(callee, (module) => module === 'react', 'useState')) {
+    return { kind: 'react-state', name: 'useState' };
+  }
+  if (isImportedCall(callee, (module) => module === 'react', 'useReducer')) {
+    return { kind: 'react-state', name: 'useReducer' };
+  }
+  if (isImportedCall(callee, isRouterModule, 'useNavigate')) return { kind: 'router-navigate' };
+  if (isImportedCall(callee, isRouterModule, 'useSearchParams')) return { kind: 'router-tuple' };
+  for (const [name, methods] of Object.entries(QUERY_RESULT_METHODS)) {
+    if (isImportedCall(callee, (module) => module === '@tanstack/react-query', name)) {
+      return { kind: 'tanstack', name, methods: new Set(methods) };
+    }
+  }
+  if (isZustandHookCall(call)) return { kind: 'zustand-store' };
+  return undefined;
+}
+
+function isImportedCall(
+  expression: Expression,
+  acceptModule: (module: string) => boolean,
+  imported: string,
+): boolean {
+  const callee = unwrapExpression(expression);
+  if (Node.isIdentifier(callee)) {
+    return importedValue(
+      callee.getSymbol(),
+      (module, name) => acceptModule(module) && name === imported,
+    );
+  }
+  if (!Node.isPropertyAccessExpression(callee)) return false;
+  const name = callee.getNameNode();
+  if (!Node.isIdentifier(name) || name.getText() !== imported) return false;
+  return valueImportedFrom(callee.getExpression(), acceptModule);
+}
+
+function bareImport(expression: Expression): { module: string; name: string } | undefined {
+  const callee = unwrapExpression(expression);
+  if (Node.isIdentifier(callee)) return readImportedName(callee.getSymbol());
+  if (!Node.isPropertyAccessExpression(callee)) return undefined;
+  const name = callee.getNameNode();
+  if (!Node.isIdentifier(name)) return undefined;
+  const module = namespaceOrDefaultModule(callee.getExpression());
+  if (!module) return undefined;
+  return { module, name: name.getText() };
+}
+
+function readImportedName(
+  symbol: Symbol | undefined,
+): { module: string; name: string } | undefined {
+  if (!symbol) return undefined;
+  const seen = new Set<Symbol>();
+  let current: Symbol | undefined = symbol;
+  for (let hop = 0; hop < ALIAS_HOPS && current && !seen.has(current); hop += 1) {
+    seen.add(current);
+    for (const declaration of current.getDeclarations()) {
+      if (Node.isImportSpecifier(declaration)) {
+        const importDeclaration = declaration.getImportDeclaration();
+        if (declaration.isTypeOnly() || importDeclaration.isTypeOnly()) continue;
+        return {
+          module: importDeclaration.getModuleSpecifierValue(),
+          name: declaration.getNameNode().getText(),
+        };
+      }
+      if (Node.isExportSpecifier(declaration)) {
+        const exportDeclaration = declaration.getExportDeclaration();
+        if (declaration.isTypeOnly() || exportDeclaration.isTypeOnly()) continue;
+        const module = exportDeclaration.getModuleSpecifierValue();
+        if (!module) continue;
+        return { module, name: declaration.getNameNode().getText() };
+      }
+    }
+    let next: Symbol | undefined;
+    try {
+      next = current.getAliasedSymbol();
+    } catch {
+      break;
+    }
+    if (!next || next === current) break;
+    current = next;
+  }
+  return undefined;
+}
+
+function namespaceOrDefaultModule(expression: Expression): string | undefined {
+  const node = unwrapExpression(expression);
+  if (!Node.isIdentifier(node)) return undefined;
+  const symbol = node.getSymbol();
+  if (!symbol) return undefined;
+  for (const declaration of symbol.getDeclarations()) {
+    const importDeclaration = declaration.getFirstAncestorByKind(SyntaxKind.ImportDeclaration);
+    if (!importDeclaration || importDeclaration.isTypeOnly()) continue;
+    if (Node.isNamespaceImport(declaration)) return importDeclaration.getModuleSpecifierValue();
+    if (!Node.isImportClause(declaration) || declaration.isTypeOnly()) continue;
+    if (!declaration.getDefaultImport()) continue;
+    return importDeclaration.getModuleSpecifierValue();
+  }
+  return undefined;
+}
+
+function isRouterModule(module: string): boolean {
+  return module === 'react-router' || module === 'react-router-dom';
+}
+
+function isFrameworkPackage(module: string): boolean {
+  return (
+    module === 'react' ||
+    isRouterModule(module) ||
+    module === '@tanstack/react-query' ||
+    isZustandModule(module)
+  );
+}
+
+function isRelativeModule(module: string): boolean {
+  return module.startsWith('./') || module.startsWith('../');
+}
+
+function isNodeModulesPath(filePath: string): boolean {
+  return filePath.split(/[/\\]/).includes('node_modules');
+}
+
+function calleeSymbol(expression: Expression): Symbol | undefined {
+  const node = unwrapExpression(expression);
+  if (Node.isIdentifier(node)) return node.getSymbol();
+  if (!Node.isPropertyAccessExpression(node)) return undefined;
+  const object = unwrapExpression(node.getExpression());
+  return Node.isIdentifier(object) ? object.getSymbol() : undefined;
+}
+
+function namedPropertyImport(expression: Expression): { module: string; name: string } | undefined {
+  const callee = unwrapExpression(expression);
+  if (!Node.isPropertyAccessExpression(callee)) return undefined;
+  const object = unwrapExpression(callee.getExpression());
+  if (!Node.isIdentifier(object) || namespaceOrDefaultModule(object)) return undefined;
+  return readImportedName(object.getSymbol());
+}
+
+function importValueStatus(symbol: Symbol | undefined): 'none' | 'type-only' | 'value' {
+  if (!symbol) return 'none';
+  const seen = new Set<Symbol>();
+  let current: Symbol | undefined = symbol;
+  let sawType = false;
+  for (let hop = 0; hop < ALIAS_HOPS && current && !seen.has(current); hop += 1) {
+    seen.add(current);
+    for (const declaration of current.getDeclarations()) {
+      const status = declarationImportStatus(declaration);
+      if (status === 'value') return 'value';
+      if (status === 'type-only') sawType = true;
+    }
+    let next: Symbol | undefined;
+    try {
+      next = current.getAliasedSymbol();
+    } catch {
+      break;
+    }
+    if (!next || next === current) break;
+    current = next;
+  }
+  return sawType ? 'type-only' : 'none';
+}
+
+function declarationImportStatus(declaration: MorphNode): 'none' | 'type-only' | 'value' {
+  if (Node.isImportSpecifier(declaration)) {
+    const parent = declaration.getImportDeclaration();
+    return declaration.isTypeOnly() || parent.isTypeOnly() ? 'type-only' : 'value';
+  }
+  if (Node.isExportSpecifier(declaration)) {
+    const parent = declaration.getExportDeclaration();
+    return declaration.isTypeOnly() || parent.isTypeOnly() ? 'type-only' : 'value';
+  }
+  if (Node.isNamespaceImport(declaration)) {
+    const parent = declaration.getFirstAncestorByKind(SyntaxKind.ImportDeclaration);
+    if (!parent) return 'none';
+    return parent.isTypeOnly() ? 'type-only' : 'value';
+  }
+  if (Node.isImportClause(declaration)) {
+    const parent = declaration.getFirstAncestorByKind(SyntaxKind.ImportDeclaration);
+    if (!parent || !declaration.getDefaultImport()) return 'none';
+    return parent.isTypeOnly() || declaration.isTypeOnly() ? 'type-only' : 'value';
+  }
+  return 'none';
+}
+
+function moduleSourcePath(expression: Expression): string | undefined {
+  const node = unwrapExpression(expression);
+  const owner = Node.isPropertyAccessExpression(node)
+    ? unwrapExpression(node.getExpression())
+    : node;
+  const symbol = Node.isIdentifier(owner) ? owner.getSymbol() : undefined;
+  if (!symbol) return undefined;
+  const seen = new Set<Symbol>();
+  let current: Symbol | undefined = symbol;
+  for (let hop = 0; hop < ALIAS_HOPS && current && !seen.has(current); hop += 1) {
+    seen.add(current);
+    for (const declaration of current.getDeclarations()) {
+      const importDeclaration = declaration.getFirstAncestorByKind(SyntaxKind.ImportDeclaration);
+      const resolved = importDeclaration?.getModuleSpecifierSourceFile();
+      if (resolved) return resolved.getFilePath();
+    }
+    let next: Symbol | undefined;
+    try {
+      next = current.getAliasedSymbol();
+    } catch {
+      break;
+    }
+    if (!next || next === current) break;
+    current = next;
+  }
+  return undefined;
+}
+
+function isZustandFactoryParameter(parameter: ParameterDeclaration): boolean {
+  let current: MorphNode = parameter.getParent() ?? parameter;
+  if (!Node.isArrowFunction(current) && !Node.isFunctionExpression(current)) return false;
+  for (let step = 0; step < 6; step += 1) {
+    const parent = current.getParent();
+    if (!parent) return false;
+    if (Node.isCallExpression(parent)) {
+      const first = parent.getArguments()[0];
+      if (!first || !Node.isExpression(first) || unwrapExpression(first) !== current) return false;
+      return isZustandCreate(unwrapExpression(parent.getExpression()));
+    }
+    if (!isTransparent(parent)) return false;
+    current = parent;
+  }
+  return false;
+}
+
+function singleLocalDeclaration(symbol: Symbol | undefined): 'ambiguous' | 'missing' | MorphNode {
+  if (!symbol) return 'missing';
+  const declarations = symbol
+    .getDeclarations()
+    .filter((declaration) => !declaration.getSourceFile().getFilePath().includes('node_modules'));
+  if (declarations.length === 0) return 'missing';
+  if (declarations.length > 1) return 'ambiguous';
+  return declarations[0] ?? 'missing';
+}
+
+function arrayBindingIndex(element: BindingElement): number | undefined {
+  const pattern = element.getParent();
+  if (!pattern || !Node.isArrayBindingPattern(pattern) || element.getDotDotDotToken())
+    return undefined;
+  const index = pattern.getElements().findIndex((item) => item === element);
+  return index >= 0 ? index : undefined;
+}
+
+function objectBindingProperty(element: BindingElement): string | undefined {
+  const pattern = element.getParent();
+  if (!pattern || !Node.isObjectBindingPattern(pattern)) return undefined;
+  const property = element.getPropertyNameNode();
+  if (property && Node.isIdentifier(property)) return property.getText();
+  const name = element.getNameNode();
+  return Node.isIdentifier(name) ? name.getText() : undefined;
+}
+
+function parameterLabel(parameter: ParameterDeclaration): string {
+  const name = parameter.getNameNode();
+  return Node.isIdentifier(name) ? name.getText() : 'parameter';
+}
+
+function asCall(expression: Expression | undefined): CallExpression | undefined {
+  if (!expression) return undefined;
+  const unwrapped = unwrapExpression(expression);
+  return Node.isCallExpression(unwrapped) ? unwrapped : undefined;
+}
+
+function classified(
+  classification: DiagnosticClassification,
+  evidence: readonly string[],
+): ClassifiedDiagnostic {
+  return {
+    classification,
+    classificationEvidence: [...new Set(evidence)].sort((left, right) => left.localeCompare(right)),
+  };
+}
+
 function dedupeDiagnostics(diagnostics: readonly StructureDiagnostic[]): StructureDiagnostic[] {
   const sorted = [...diagnostics].sort(
     (left, right) =>
@@ -1165,7 +1774,9 @@ function dedupeDiagnostics(diagnostics: readonly StructureDiagnostic[]): Structu
       left.line - right.line ||
       left.column - right.column ||
       left.reason.localeCompare(right.reason) ||
-      left.detail.localeCompare(right.detail),
+      left.detail.localeCompare(right.detail) ||
+      left.classification.localeCompare(right.classification) ||
+      left.classificationEvidence.join('\0').localeCompare(right.classificationEvidence.join('\0')),
   );
   const unique: StructureDiagnostic[] = [];
   const seen = new Set<string>();

@@ -2,6 +2,7 @@ import {
   Node,
   SyntaxKind,
   type ArrowFunction,
+  type CallExpression,
   type ExportDeclaration,
   type Expression,
   type FunctionDeclaration,
@@ -10,8 +11,10 @@ import {
   type MethodDeclaration,
   type ImportDeclaration,
   type Node as MorphNode,
+  type ObjectLiteralExpression,
   type SourceFile,
   type Symbol,
+  type VariableDeclaration,
 } from 'ts-morph';
 import { unwrapExpression } from './bindings.js';
 import { isScannedFile, openFrontendProject, safeRelativePath } from './project.js';
@@ -29,7 +32,15 @@ import type { AnalyzeOptions } from './types.js';
  * inner declaration to the nearest owner. That edge is lexical containment,
  * not a call, and it does not mean the inner declaration runs. A declaration
  * with no enclosing function, hook, or component is not attached to its
- * module. Nothing in this pass executes source or reads the network.
+ * module.
+ *
+ * A named binding of Zustand's imported `create` is a hook. Calling that
+ * binding records `USES_HOOK`. A direct selector such as
+ * `useAuth((state) => state.login)` records `REFERENCES` to the matching
+ * store action. It does not record `CALLS`, and it does not mean the action
+ * runs. A named `useCallback` argument is the callback function. The
+ * `useCallback(...)` call itself is registration, not a call of that
+ * function. Nothing in this pass executes source or reads the network.
  */
 export const STRUCTURE_NODE_KINDS = [
   'MODULE',
@@ -143,6 +154,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
   const index = new Map<string, string>();
   const edges = new Map<string, DraftEdge>();
   const diagnostics: StructureDiagnostic[] = [];
+  const storeActions = new Map<string, ReadonlyMap<string, string>>();
 
   const scanned = project
     .getSourceFiles()
@@ -155,6 +167,8 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
 
   for (const entry of scanned) addModule(entry.sourceFile, entry.file);
   for (const entry of scanned) collectFunctions(entry.sourceFile, entry.file);
+  for (const entry of scanned) collectZustandStores(entry.sourceFile, entry.file);
+  for (const entry of scanned) collectReactCallbacks(entry.sourceFile, entry.file);
   for (const entry of scanned) collectImports(entry.sourceFile, entry.file);
   for (const entry of scanned) collectReexports(entry.sourceFile, entry.file);
   for (const entry of scanned) collectCalls(entry.sourceFile, entry.file);
@@ -215,7 +229,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
     }
   }
 
-  function addFunction(fn: FunctionLike, name: string, file: string): void {
+  function addFunction(fn: FunctionLike, name: string, file: string): string {
     const sourceFile = fn.getSourceFile();
     const start = fn.getStart();
     const end = fn.getEnd();
@@ -250,6 +264,113 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
       if (Node.isIdentifier(name) || Node.isStringLiteral(name) || Node.isNumericLiteral(name)) {
         bindKey(structureKey(name), id);
       }
+    }
+    return id;
+  }
+
+  function addHookBinding(declaration: VariableDeclaration, name: string, file: string): string {
+    const nameNode = declaration.getNameNode();
+    const sourceFile = declaration.getSourceFile();
+    const start = nameNode.getStart();
+    const end = nameNode.getEnd();
+    const startPos = sourceFile.getLineAndColumnAtPos(start);
+    const endPos = sourceFile.getLineAndColumnAtPos(end);
+    const id = `hook:${file}:${startPos.line}:${startPos.column}:${name}`;
+    if (!nodes.has(id)) {
+      nodes.set(id, {
+        id,
+        kind: 'REACT_HOOK',
+        name,
+        file,
+        line: startPos.line,
+        column: startPos.column,
+        endLine: endPos.line,
+        endColumn: endPos.column,
+      });
+      spans.push({ id, file, start, end, at: nameNode });
+    }
+    bindNode(declaration, id);
+    if (Node.isIdentifier(nameNode)) bindNode(nameNode, id);
+    return id;
+  }
+
+  function collectZustandStores(sourceFile: SourceFile, file: string): void {
+    for (const declaration of sourceFile.getDescendantsOfKind(SyntaxKind.VariableDeclaration)) {
+      const nameNode = declaration.getNameNode();
+      if (!Node.isIdentifier(nameNode)) continue;
+      const initializer = declaration.getInitializer();
+      if (!initializer) continue;
+      const expression = unwrapExpression(initializer);
+      if (!Node.isCallExpression(expression)) continue;
+      if (!isZustandCreate(unwrapExpression(expression.getExpression()))) continue;
+      const id = addHookBinding(declaration, nameNode.getText(), file);
+      const actions = actionsOfStoreFactory(expression);
+      if (actions.size > 0) storeActions.set(id, actions);
+    }
+  }
+
+  function actionsOfStoreFactory(call: CallExpression): Map<string, string> {
+    const actions = new Map<string, string>();
+    const factory = call.getArguments()[0];
+    if (!factory || !Node.isExpression(factory)) return actions;
+    const fn = unwrapExpression(factory);
+    if (!Node.isArrowFunction(fn) && !Node.isFunctionExpression(fn)) return actions;
+    const object = returnedObject(fn);
+    if (!object) return actions;
+    const ambiguous = new Set<string>();
+    for (const property of object.getProperties()) {
+      const named = namedFunctionProperty(property);
+      if (!named || ambiguous.has(named.name)) continue;
+      const existing = actions.get(named.name);
+      if (existing && existing !== named.id) {
+        actions.delete(named.name);
+        ambiguous.add(named.name);
+        continue;
+      }
+      actions.set(named.name, named.id);
+    }
+    return actions;
+  }
+
+  function namedFunctionProperty(property: MorphNode): { name: string; id: string } | undefined {
+    if (!Node.isMethodDeclaration(property) && !Node.isPropertyAssignment(property))
+      return undefined;
+    const name = staticPropertyName(property.getNameNode());
+    if (!name || name === '(computed)') return undefined;
+    const initializer = Node.isPropertyAssignment(property) ? property.getInitializer() : undefined;
+    const target = Node.isMethodDeclaration(property)
+      ? property
+      : initializer
+        ? unwrapExpression(initializer)
+        : undefined;
+    if (
+      !target ||
+      (!Node.isMethodDeclaration(target) &&
+        !Node.isArrowFunction(target) &&
+        !Node.isFunctionExpression(target))
+    ) {
+      return undefined;
+    }
+    const bound = index.get(structureKey(target));
+    if (!bound || bound === AMBIGUOUS) return undefined;
+    const node = nodes.get(bound);
+    if (!node || node.name !== name) return undefined;
+    return { name, id: bound };
+  }
+
+  function collectReactCallbacks(sourceFile: SourceFile, file: string): void {
+    for (const call of sourceFile.getDescendantsOfKind(SyntaxKind.CallExpression)) {
+      if (!isReactUseCallback(unwrapExpression(call.getExpression()))) continue;
+      const first = call.getArguments()[0];
+      if (!first || !Node.isExpression(first)) continue;
+      const fn = unwrapExpression(first);
+      if (!Node.isArrowFunction(fn) && !Node.isFunctionExpression(fn)) continue;
+      const declaration = assignedContainer(call);
+      if (!declaration || !Node.isVariableDeclaration(declaration)) continue;
+      const nameNode = declaration.getNameNode();
+      if (!Node.isIdentifier(nameNode)) continue;
+      const id = addFunction(fn, nameNode.getText(), file);
+      bindNode(declaration, id);
     }
   }
 
@@ -374,6 +495,7 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
             call,
             evidence,
           );
+          recordStoreSelector(call, found.id, file);
         } else if (found.kind === 'ambiguous') {
           diagnose(
             call,
@@ -394,6 +516,23 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
       }
       diagnose(call, 'dynamic-call', 'Call target is not a static identifier or property.');
     }
+  }
+
+  function recordStoreSelector(call: CallExpression, hookId: string, file: string): void {
+    const actions = storeActions.get(hookId);
+    if (!actions) return;
+    const argument = call.getArguments()[0];
+    if (!argument || !Node.isExpression(argument)) return;
+    const property = directSelectorProperty(argument);
+    if (!property) return;
+    const methodId = actions.get(property);
+    if (!methodId) return;
+    const target = enclosing(argument, file);
+    if (methodId === target) return;
+    addEdge(methodId, target, 'REFERENCES', argument, [
+      `selector ${property}`,
+      `store action ${property}`,
+    ]);
   }
 
   function collectJsx(sourceFile: SourceFile, file: string): void {
@@ -740,6 +879,144 @@ function isTransparent(node: MorphNode): boolean {
     Node.isNonNullExpression(node) ||
     node.getKind() === SyntaxKind.SatisfiesExpression
   );
+}
+
+function isZustandCreate(expression: Expression): boolean {
+  const callee = unwrapExpression(expression);
+  if (Node.isIdentifier(callee)) {
+    return importedValue(
+      callee.getSymbol(),
+      (specifier, imported) => isZustandModule(specifier) && imported === 'create',
+    );
+  }
+  if (!Node.isPropertyAccessExpression(callee)) return false;
+  const name = callee.getNameNode();
+  if (!Node.isIdentifier(name) || name.getText() !== 'create') return false;
+  return valueImportedFrom(callee.getExpression(), isZustandModule);
+}
+
+function isReactUseCallback(expression: Expression): boolean {
+  const callee = unwrapExpression(expression);
+  if (Node.isIdentifier(callee)) {
+    return importedValue(
+      callee.getSymbol(),
+      (specifier, imported) => specifier === 'react' && imported === 'useCallback',
+    );
+  }
+  if (!Node.isPropertyAccessExpression(callee)) return false;
+  const name = callee.getNameNode();
+  if (!Node.isIdentifier(name) || name.getText() !== 'useCallback') return false;
+  return valueImportedFrom(callee.getExpression(), (specifier) => specifier === 'react');
+}
+
+function isZustandModule(specifier: string): boolean {
+  return specifier === 'zustand' || specifier.startsWith('zustand/');
+}
+
+function importedValue(
+  symbol: Symbol | undefined,
+  accept: (specifier: string, imported: string) => boolean,
+): boolean {
+  if (!symbol) return false;
+  const seen = new Set<Symbol>();
+  let current: Symbol | undefined = symbol;
+  for (let hop = 0; hop < ALIAS_HOPS && current && !seen.has(current); hop += 1) {
+    seen.add(current);
+    for (const declaration of current.getDeclarations()) {
+      if (Node.isImportSpecifier(declaration)) {
+        const importDeclaration = declaration.getImportDeclaration();
+        if (declaration.isTypeOnly() || importDeclaration.isTypeOnly()) continue;
+        const imported = declaration.getNameNode().getText();
+        const specifier = importDeclaration.getModuleSpecifierValue();
+        if (accept(specifier, imported)) return true;
+      }
+      if (Node.isExportSpecifier(declaration)) {
+        const exportDeclaration = declaration.getExportDeclaration();
+        if (declaration.isTypeOnly() || exportDeclaration.isTypeOnly()) continue;
+        const specifier = exportDeclaration.getModuleSpecifierValue();
+        if (!specifier) continue;
+        if (accept(specifier, declaration.getNameNode().getText())) return true;
+      }
+    }
+    let next: Symbol | undefined;
+    try {
+      next = current.getAliasedSymbol();
+    } catch {
+      break;
+    }
+    if (!next || next === current) break;
+    current = next;
+  }
+  return false;
+}
+
+function valueImportedFrom(
+  expression: Expression,
+  accept: (specifier: string) => boolean,
+): boolean {
+  const node = unwrapExpression(expression);
+  if (!Node.isIdentifier(node)) return false;
+  const symbol = node.getSymbol();
+  if (!symbol) return false;
+  for (const declaration of symbol.getDeclarations()) {
+    const importDeclaration = declaration.getFirstAncestorByKind(SyntaxKind.ImportDeclaration);
+    if (!importDeclaration || importDeclaration.isTypeOnly()) continue;
+    const specifier = importDeclaration.getModuleSpecifierValue();
+    if (Node.isNamespaceImport(declaration)) {
+      if (accept(specifier)) return true;
+      continue;
+    }
+    if (!Node.isImportClause(declaration) || declaration.isTypeOnly()) continue;
+    if (!declaration.getDefaultImport()) continue;
+    if (accept(specifier)) return true;
+  }
+  return false;
+}
+
+function returnedObject(
+  fn: ArrowFunction | FunctionExpression,
+): ObjectLiteralExpression | undefined {
+  const body = fn.getBody();
+  if (!body) return undefined;
+  if (!Node.isBlock(body)) {
+    if (!Node.isExpression(body)) return undefined;
+    const expression = unwrapExpression(body);
+    return Node.isObjectLiteralExpression(expression) ? expression : undefined;
+  }
+  const returns = body.getStatements().filter(Node.isReturnStatement);
+  if (returns.length !== 1) return undefined;
+  const expression = returns[0]?.getExpression();
+  if (!expression) return undefined;
+  const unwrapped = unwrapExpression(expression);
+  return Node.isObjectLiteralExpression(unwrapped) ? unwrapped : undefined;
+}
+
+function directSelectorProperty(argument: Expression): string | null {
+  const fn = unwrapExpression(argument);
+  if (!Node.isArrowFunction(fn) && !Node.isFunctionExpression(fn)) return null;
+  const parameters = fn.getParameters();
+  if (parameters.length !== 1) return null;
+  const parameter = parameters[0]?.getNameNode();
+  if (!parameter || !Node.isIdentifier(parameter)) return null;
+  const parameterName = parameter.getText();
+  const body = fn.getBody();
+  if (!body) return null;
+  let expression: Expression | undefined;
+  if (Node.isBlock(body)) {
+    const statements = body.getStatements();
+    const only = statements[0];
+    if (statements.length !== 1 || !only || !Node.isReturnStatement(only)) return null;
+    expression = only.getExpression();
+  } else if (Node.isExpression(body)) {
+    expression = body;
+  }
+  if (!expression) return null;
+  const unwrapped = unwrapExpression(expression);
+  if (!Node.isPropertyAccessExpression(unwrapped) || unwrapped.hasQuestionDotToken()) return null;
+  const object = unwrapped.getExpression();
+  if (!Node.isIdentifier(object) || object.getText() !== parameterName) return null;
+  const name = unwrapped.getNameNode();
+  return Node.isIdentifier(name) ? name.getText() : null;
 }
 
 function calleeName(expression: Expression): string | undefined {

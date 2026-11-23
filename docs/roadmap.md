@@ -70,6 +70,12 @@ Completed. The record is [iterations/f5-4a-lexical-ownership.md](iterations/f5-4
 
 `ENCLOSED_BY` connects an inner declaration to its nearest enclosing declaration. `get_change_impact` can limit the walk to semantic edges or to import edges. The default walk still uses every edge type.
 
+## Iteration 5.4b — Zustand and React callbacks
+
+Completed. The record is [iterations/f5-4b-zustand-callback-intelligence.md](iterations/f5-4b-zustand-callback-intelligence.md).
+
+A named binding of Zustand's imported `create` is a hook. A direct selector records `REFERENCES` to the store action and does not record a call. A named React `useCallback` argument is the callback function.
+
 ## Evaluation project
 
 Synprivx is the primary real-world project for development and evaluation. Later priorities come from needs observed there. They do not come from speculative feature expansion.

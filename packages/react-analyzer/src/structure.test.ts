@@ -648,6 +648,442 @@ describe('analyzeStructure', () => {
       'FUNCTION:src/b.ts:inner ENCLOSED_BY FUNCTION:src/b.ts:beta',
     ]);
   });
+
+  it('records a Zustand hook from the imported create symbol', () => {
+    const analysis = analyze({
+      'src/auth.ts': `
+        import { create } from "zustand";
+        export const useAuth = create((set) => ({
+          login: async () => set(1),
+        }));
+        export function Page() {
+          useAuth();
+        }
+      `,
+    });
+    const hook = analysis.nodes.find((node) => node.name === 'useAuth');
+    const page = analysis.nodes.find((node) => node.name === 'Page');
+    const login = analysis.nodes.find((node) => node.name === 'login');
+    expect(hook?.kind).toBe('REACT_HOOK');
+    expect(login?.kind).toBe('FUNCTION');
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/auth.ts:Page USES_HOOK REACT_HOOK:src/auth.ts:useAuth',
+    );
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.source === hook?.id && edge.target === page?.id,
+      ),
+    ).toBe(false);
+    expect(ownership(analysis).some((link) => link.includes('login ENCLOSED_BY'))).toBe(false);
+  });
+
+  it('records a Zustand hook when create is imported under an alias', () => {
+    const analysis = analyze({
+      'src/auth.ts': `
+        import { create as makeStore } from "zustand";
+        import * as store from "zustand";
+        export const useAuth = makeStore(() => ({
+          login: () => 1,
+        }));
+        export const useTheme = store.create(() => ({
+          toggle: () => 1,
+        }));
+        export function Page() {
+          useAuth();
+          useTheme();
+        }
+      `,
+    });
+    expect(analysis.nodes.find((node) => node.name === 'useAuth')?.kind).toBe('REACT_HOOK');
+    expect(analysis.nodes.find((node) => node.name === 'useTheme')?.kind).toBe('REACT_HOOK');
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/auth.ts:Page USES_HOOK REACT_HOOK:src/auth.ts:useAuth',
+    );
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/auth.ts:Page USES_HOOK REACT_HOOK:src/auth.ts:useTheme',
+    );
+  });
+
+  it('references a directly selected store action and does not call it', () => {
+    const analysis = analyze({
+      'src/auth.ts': `
+        import { create } from "zustand";
+        export const useAuth = create((set) => ({
+          login: async () => set(1),
+          logout() { return 1; },
+        }));
+        export function Page() {
+          const login = useAuth((state) => state.login);
+          return login();
+        }
+        export function Other() {
+          useAuth((state) => {
+            return state.logout;
+          });
+        }
+      `,
+    });
+    const login = analysis.nodes.find((node) => node.name === 'login');
+    const logout = analysis.nodes.find((node) => node.name === 'logout');
+    const page = analysis.nodes.find((node) => node.name === 'Page');
+    const other = analysis.nodes.find((node) => node.name === 'Other');
+    const selector = analysis.edges.find(
+      (edge) => edge.type === 'REFERENCES' && edge.source === login?.id && edge.target === page?.id,
+    );
+    expect(selector?.evidence).toEqual(['selector login', 'store action login']);
+    expect(
+      analysis.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.source === login?.id && edge.target === page?.id,
+      ),
+    ).toBe(false);
+    expect(
+      analysis.edges.some(
+        (edge) =>
+          edge.type === 'REFERENCES' && edge.source === logout?.id && edge.target === other?.id,
+      ),
+    ).toBe(true);
+    expect(
+      analysis.diagnostics.some(
+        (diagnostic) =>
+          diagnostic.reason === 'unresolved-callee' && diagnostic.detail.includes("'login'"),
+      ),
+    ).toBe(true);
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/auth.ts:Page USES_HOOK REACT_HOOK:src/auth.ts:useAuth',
+    );
+  });
+
+  it('does not connect a dynamic or nested store selector to an action', () => {
+    const analysis = analyze({
+      'src/auth.ts': `
+        import { create } from "zustand";
+        export const useAuth = create(() => ({
+          login: () => 1,
+        }));
+        export function Page(name: string) {
+          useAuth((state) => state[name]);
+          useAuth((state) => state.user.login);
+          useAuth((state) => state?.login);
+        }
+      `,
+    });
+    const login = analysis.nodes.find((node) => node.name === 'login');
+    expect(analysis.edges.some((edge) => edge.source === login?.id)).toBe(false);
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/auth.ts:Page USES_HOOK REACT_HOOK:src/auth.ts:useAuth',
+    );
+  });
+
+  it('does not treat a mixed named import, a type-only import, or a shadow as the framework symbol', () => {
+    const analysis = analyze({
+      'src/auth.tsx': `
+        import z, { helper } from "zustand";
+        import type { create } from "zustand";
+        import React, { useState } from "react";
+        import type { useCallback } from "react";
+        import { create as makeStore } from "zustand";
+        import { useCallback as remember } from "react";
+        export const useAuth = z.create(() => ({
+          login: () => 1,
+        }));
+        export const useOther = helper.create(() => ({
+          logout: () => 1,
+        }));
+        export const useTyped = create(() => ({
+          load: () => 1,
+        }));
+        export function Page() {
+          const create = () => 1;
+          const useCallback = (fn: () => number) => fn;
+          const shadowed = create();
+          const go = React.useCallback(() => 1, []);
+          const other = useState.useCallback(() => 2, []);
+          const typed = useCallback(() => 3, []);
+          const local = useCallback(() => 4);
+          const remembered = remember(() => 5, []);
+          go();
+          remembered();
+          return <button />;
+        }
+        void makeStore;
+        void shadowed;
+        void other;
+        void typed;
+        void local;
+      `,
+    });
+    expect(analysis.nodes.find((node) => node.name === 'useAuth')?.kind).toBe('REACT_HOOK');
+    expect(
+      analysis.nodes.some((node) => node.name === 'useOther' || node.name === 'useTyped'),
+    ).toBe(false);
+    expect(nodeIds(analysis, 'go')).toHaveLength(1);
+    expect(nodeIds(analysis, 'remembered')).toHaveLength(1);
+    expect(
+      analysis.nodes.some(
+        (node) => node.name === 'other' || node.name === 'typed' || node.name === 'local',
+      ),
+    ).toBe(false);
+    expect(relations(analysis)).toContain(
+      'REACT_COMPONENT:src/auth.tsx:Page CALLS FUNCTION:src/auth.tsx:go',
+    );
+    expect(relations(analysis)).toContain(
+      'REACT_COMPONENT:src/auth.tsx:Page CALLS FUNCTION:src/auth.tsx:remembered',
+    );
+  });
+
+  it('does not link a selector when two store actions share its name', () => {
+    const analysis = analyze({
+      'src/auth.ts': `
+        import { create } from "zustand";
+        const name = "login";
+        export const useAuth = create(() => ({
+          login: () => 1,
+          login: () => 2,
+          [name]: () => 3,
+        }));
+        export function Page() {
+          return useAuth((state) => state.login);
+        }
+      `,
+    });
+    const loginNodes = analysis.nodes.filter((node) => node.name === 'login');
+    const page = analysis.nodes.find((node) => node.name === 'Page');
+    expect(loginNodes.length).toBeGreaterThan(1);
+    expect(
+      analysis.edges.some(
+        (edge) =>
+          edge.type === 'REFERENCES' &&
+          loginNodes.some((node) => node.id === edge.source) &&
+          edge.target === page?.id,
+      ),
+    ).toBe(false);
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/auth.ts:Page USES_HOOK REACT_HOOK:src/auth.ts:useAuth',
+    );
+  });
+
+  it('does not treat an unrelated create function or useAuth function as a Zustand store', () => {
+    const analysis = analyze({
+      'src/factory.ts': `
+        export function create<T>(factory: () => T): T { return factory(); }
+      `,
+      'src/auth.ts': `
+        import { create } from "./factory";
+        export const useAuth = create(() => ({
+          login: () => 1,
+        }));
+        function useSession() { return 1; }
+        export function Page() {
+          useSession();
+          const login = useAuth((state: { login: () => number }) => state.login);
+          return login();
+        }
+      `,
+    });
+    expect(analysis.nodes.some((node) => node.name === 'useAuth')).toBe(false);
+    const login = analysis.nodes.find((node) => node.name === 'login');
+    const page = analysis.nodes.find((node) => node.name === 'Page');
+    expect(
+      analysis.edges.some((edge) => edge.source === login?.id && edge.target === page?.id),
+    ).toBe(false);
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/auth.ts:Page USES_HOOK REACT_HOOK:src/auth.ts:useSession',
+    );
+  });
+
+  it('leaves Zustand set and get parameters unresolved', () => {
+    const analysis = analyze({
+      'src/auth.ts': `
+        import { create } from "zustand";
+        export const useAuth = create((set, get) => ({
+          login: () => {
+            set(1);
+            return get();
+          },
+        }));
+      `,
+    });
+    expect(analysis.nodes.some((node) => node.name === 'set' || node.name === 'get')).toBe(false);
+    const details = analysis.diagnostics
+      .filter((diagnostic) => diagnostic.reason === 'unresolved-callee')
+      .map((diagnostic) => diagnostic.detail);
+    expect(details.some((detail) => detail.includes("'set'"))).toBe(true);
+    expect(details.some((detail) => detail.includes("'get'"))).toBe(true);
+  });
+
+  it('names a useCallback binding and connects a verified call without calling the registration', () => {
+    const analysis = analyze({
+      'src/page.tsx': `
+        import { useCallback } from "react";
+        export function Page() {
+          const goToIdea = useCallback((index: number) => index, []);
+          return <button onClick={() => goToIdea(1)} />;
+        }
+      `,
+    });
+    const callback = analysis.nodes.find((node) => node.name === 'goToIdea');
+    const page = analysis.nodes.find((node) => node.name === 'Page');
+    expect(callback?.kind).toBe('FUNCTION');
+    expect(callback?.file).toBe('src/page.tsx');
+    expect(callback && page && callback.line > page.line).toBe(true);
+    expect(nodeIds(analysis, 'goToIdea')).toHaveLength(1);
+    const calls = analysis.edges.filter(
+      (edge) => edge.type === 'CALLS' && edge.source === callback?.id && edge.target === page?.id,
+    );
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.evidence.some((item) => item.includes('useCallback'))).toBe(false);
+    expect(ownership(analysis)).toContain(
+      'FUNCTION:src/page.tsx:goToIdea ENCLOSED_BY REACT_COMPONENT:src/page.tsx:Page',
+    );
+  });
+
+  it('names a useCallback binding when the React import is aliased', () => {
+    const analysis = analyze({
+      'src/page.tsx': `
+        import { useCallback as remember } from "react";
+        import * as React from "react";
+        export function Page() {
+          const go = remember(() => 1, []);
+          const next = React.useCallback(() => 2, []);
+          go();
+          next();
+          return <button />;
+        }
+      `,
+    });
+    expect(nodeIds(analysis, 'go')).toHaveLength(1);
+    expect(nodeIds(analysis, 'next')).toHaveLength(1);
+    expect(relations(analysis)).toContain(
+      'REACT_COMPONENT:src/page.tsx:Page CALLS FUNCTION:src/page.tsx:go',
+    );
+    expect(relations(analysis)).toContain(
+      'REACT_COMPONENT:src/page.tsx:Page CALLS FUNCTION:src/page.tsx:next',
+    );
+  });
+
+  it('encloses a nested useCallback in the callback that contains it', () => {
+    const analysis = analyze({
+      'src/page.tsx': `
+        import { useCallback } from "react";
+        export function Page() {
+          const outer = useCallback(() => {
+            const inner = useCallback(() => 1, []);
+            return inner();
+          }, []);
+          outer();
+          return <section />;
+        }
+      `,
+    });
+    expect(ownership(analysis)).toEqual([
+      'FUNCTION:src/page.tsx:inner ENCLOSED_BY FUNCTION:src/page.tsx:outer',
+      'FUNCTION:src/page.tsx:outer ENCLOSED_BY REACT_COMPONENT:src/page.tsx:Page',
+    ]);
+    expect(relations(analysis)).toContain(
+      'FUNCTION:src/page.tsx:outer CALLS FUNCTION:src/page.tsx:inner',
+    );
+    expect(relations(analysis)).toContain(
+      'REACT_COMPONENT:src/page.tsx:Page CALLS FUNCTION:src/page.tsx:outer',
+    );
+    expect(
+      analysis.edges.some(
+        (edge) =>
+          edge.type === 'CALLS' && edge.evidence.some((item) => item.includes('useCallback')),
+      ),
+    ).toBe(false);
+  });
+
+  it('does not duplicate a named callback when it is called more than once', () => {
+    const source = `
+      import { useCallback } from "react";
+      export function Page() {
+        const goToIdea = useCallback(() => 1, []);
+        goToIdea();
+        goToIdea();
+        return <button />;
+      }
+    `;
+    const analysis = analyze({ 'src/page.tsx': source });
+    const again = analyze({ 'src/page.tsx': source });
+    expect(again).toEqual(analysis);
+    expect(nodeIds(analysis, 'goToIdea')).toHaveLength(1);
+    const callback = analysis.nodes.find((node) => node.name === 'goToIdea');
+    const page = analysis.nodes.find((node) => node.name === 'Page');
+    expect(
+      analysis.edges.filter(
+        (edge) => edge.type === 'CALLS' && edge.source === callback?.id && edge.target === page?.id,
+      ),
+    ).toHaveLength(1);
+    expect(
+      analysis.edges.filter(
+        (edge) =>
+          edge.type === 'ENCLOSED_BY' && edge.source === callback?.id && edge.target === page?.id,
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('does not name a callback passed to a local function called useCallback', () => {
+    const analysis = analyze({
+      'src/page.ts': `
+        function useCallback<T>(fn: T): T { return fn; }
+        export function Page() {
+          const goToIdea = useCallback(() => 1);
+          return goToIdea();
+        }
+      `,
+    });
+    expect(analysis.nodes.some((node) => node.name === 'goToIdea')).toBe(false);
+    expect(
+      analysis.diagnostics.some(
+        (diagnostic) =>
+          diagnostic.reason === 'unresolved-callee' && diagnostic.detail.includes("'goToIdea'"),
+      ),
+    ).toBe(true);
+  });
+
+  it('serializes Zustand and callback edges in stable order', () => {
+    const files = {
+      'src/auth.ts': `
+        import { create } from "zustand";
+        export const useAuth = create(() => ({
+          login: () => 1,
+        }));
+      `,
+      'src/page.tsx': `
+        import { useCallback } from "react";
+        import { useAuth } from "./auth";
+        export function Page() {
+          const goToIdea = useCallback(() => {
+            const login = useAuth((state) => state.login);
+            return login;
+          }, []);
+          goToIdea();
+          return <button />;
+        }
+      `,
+    };
+    const first = analyze(files);
+    const second = analyze(files);
+    expect(second.nodes).toEqual(first.nodes);
+    expect(second.edges).toEqual(first.edges);
+    expect(JSON.stringify(second)).toBe(JSON.stringify(first));
+    const sorted = [...first.edges].sort(
+      (left, right) =>
+        left.source.localeCompare(right.source) ||
+        left.target.localeCompare(right.target) ||
+        left.type.localeCompare(right.type) ||
+        left.file.localeCompare(right.file) ||
+        left.line - right.line ||
+        left.column - right.column,
+    );
+    expect(first.edges).toEqual(sorted);
+    expect(relations(first)).toContain(
+      'FUNCTION:src/page.tsx:goToIdea REFERENCES FUNCTION:src/auth.ts:login',
+    );
+    expect(relations(first)).not.toContain(
+      'FUNCTION:src/page.tsx:goToIdea CALLS FUNCTION:src/auth.ts:login',
+    );
+  });
 });
 
 function ownership(analysis: StructureAnalysis): string[] {

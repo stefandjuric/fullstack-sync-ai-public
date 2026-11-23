@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fromJSON } from '@fssync/graph';
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadConfig } from './config.js';
+import { analyzeChangeImpact } from './impact.js';
 import { buildProjectDependencyGraph, projectGraphFingerprint } from './project-graph.js';
 
 const roots: string[] = [];
@@ -97,6 +98,73 @@ describe('buildProjectDependencyGraph', () => {
         (edge) => edge.type === 'CALLS' && edge.source === login?.id && edge.target === page?.id,
       ),
     ).toBe(false);
+  });
+
+  it('keeps API matching when a Zustand selector references an action without calling it', () => {
+    const root = writeProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'mini', version: '1' },
+        paths: {
+          '/api/auth/login': {
+            post: { responses: { '200': { description: 'ok' } } },
+          },
+        },
+      },
+      source: `
+        import { create } from "zustand";
+        export const useAuth = create((set: (value: unknown) => void) => ({
+          login: async () => fetch("/api/auth/login", { method: "POST" }),
+        }));
+        export function Page() {
+          const login = useAuth((state: { login: () => Promise<unknown> }) => state.login);
+          return login();
+        }
+      `,
+    });
+    const snapshot = build(root);
+    const login = snapshot.nodes.find((node) => node.type === 'FUNCTION' && node.name === 'login');
+    const page = snapshot.nodes.find((node) => node.name === 'Page');
+    const hook = snapshot.nodes.find((node) => node.name === 'useAuth');
+    const call = snapshot.nodes.find((node) => node.type === 'API_CALL');
+    const operation = snapshot.nodes.find((node) => node.type === 'API_OPERATION');
+    expect(hook?.type).toBe('REACT_HOOK');
+    expect(snapshot.linkedCalls).toBe(1);
+    expect(
+      snapshot.edges.some(
+        (edge) => edge.source === call?.id && edge.target === login?.id && edge.type === 'CALLS',
+      ),
+    ).toBe(true);
+    expect(
+      snapshot.edges.some(
+        (edge) => edge.type === 'CALLS' && edge.source === login?.id && edge.target === page?.id,
+      ),
+    ).toBe(false);
+    expect(
+      snapshot.edges.some(
+        (edge) =>
+          edge.type === 'REFERENCES' &&
+          edge.source === login?.id &&
+          edge.target === page?.id &&
+          edge.evidence?.includes('selector login'),
+      ),
+    ).toBe(true);
+    const impact = analyzeChangeImpact(snapshot, {
+      nodeId: operation?.id ?? '',
+      relation: 'semantic',
+    });
+    const reached = impact.impacted.find((node) => node.name === 'Page');
+    expect(reached?.edges.map((edge) => edge.type)).toEqual([
+      'CONSUMES_API',
+      'CALLS',
+      'REFERENCES',
+    ]);
+    const callsOnly = analyzeChangeImpact(snapshot, {
+      nodeId: login?.id ?? '',
+      relation: 'semantic',
+      edgeType: 'CALLS',
+    });
+    expect(callsOnly.impacted.some((node) => node.name === 'Page')).toBe(false);
   });
 
   it('returns an empty graph when the frontend has no scanned files', () => {

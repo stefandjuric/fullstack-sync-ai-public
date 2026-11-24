@@ -1,15 +1,10 @@
 import { edgesForRelation, type GraphEdge, type ProjectGraphSnapshot } from '@fssync/core';
 import { breadthFirst, type EdgeType } from '@fssync/graph';
-import type {
-  ContextPathEdge,
-  ContextPathNode,
-  ContextProvenance,
-  WalkDirection,
-} from './types.js';
+import type { WalkDirection } from './types.js';
 import { redactContextText } from './redact.js';
 import type { NormalizedRequest } from './validate.js';
 
-interface StepEdge {
+export interface StepEdge {
   to: string;
   source: string;
   target: string;
@@ -17,8 +12,16 @@ interface StepEdge {
   evidence: string[];
 }
 
+export interface RawProvenance {
+  seedId: string;
+  direction: WalkDirection;
+  distance: number;
+  pathIds: string[];
+  edges: StepEdge[];
+}
+
 export interface RetrievalResult {
-  provenance: Map<string, ContextProvenance[]>;
+  provenance: Map<string, RawProvenance[]>;
   boundedByDepth: boolean;
   unretrievedBeyondDepth: number;
 }
@@ -37,7 +40,7 @@ export function retrieveContext(
   const outgoing = group(selected, 'source');
   const incoming = group(selected, 'target');
   const directions = walkDirections(request.direction);
-  const provenance = new Map<string, ContextProvenance[]>();
+  const provenance = new Map<string, RawProvenance[]>();
   const beyond = new Set<string>();
   let boundedByDepth = false;
 
@@ -49,7 +52,13 @@ export function retrieveContext(
       if (walk.beyond.size > 0) boundedByDepth = true;
       for (const id of walk.beyond) beyond.add(id);
       for (const reached of walk.reached) {
-        const record = provenanceOf(seedId, direction, reached, nodes);
+        const record: RawProvenance = {
+          seedId,
+          direction,
+          distance: reached.distance,
+          pathIds: reached.path,
+          edges: reached.edges,
+        };
         const list = provenance.get(reached.id) ?? [];
         list.push(record);
         provenance.set(reached.id, list);
@@ -134,25 +143,6 @@ function chainOf(
   return { path, edges };
 }
 
-function provenanceOf(
-  seedId: string,
-  direction: WalkDirection,
-  reached: { id: string; distance: number; path: string[]; edges: StepEdge[] },
-  nodes: ReadonlyMap<string, ProjectGraphSnapshot['nodes'][number]>,
-): ContextProvenance {
-  const path: ContextPathNode[] = reached.path.map((id) => {
-    const node = nodes.get(id);
-    return { id, type: node?.type ?? 'FUNCTION', name: node?.name ?? id };
-  });
-  const edges: ContextPathEdge[] = reached.edges.map((edge) => ({
-    source: edge.source,
-    target: edge.target,
-    type: edge.type,
-    evidence: edge.evidence,
-  }));
-  return { seedId, direction, distance: reached.distance, path, edges };
-}
-
 function stepEdge(edge: GraphEdge): StepEdge {
   return {
     to: edge.target,
@@ -194,7 +184,7 @@ function walkDirections(direction: NormalizedRequest['direction']): WalkDirectio
   return [direction];
 }
 
-function compareProvenance(left: ContextProvenance, right: ContextProvenance): number {
+function compareProvenance(left: RawProvenance, right: RawProvenance): number {
   return (
     left.seedId.localeCompare(right.seedId) ||
     left.direction.localeCompare(right.direction) ||

@@ -78,19 +78,17 @@ describe('budget retention baseline', () => {
     expect(SAVED_PAGE_LIVE.budgets[262144].diagnostics).toBe(21);
   });
 
-  it('keeps a nearby render and drops the relevant operation and diagnostic', () => {
+  it('drops the leaf presentational render before the relevant operation and diagnostic', () => {
     const full = assemble(200_000);
-    const tight = assemble(full.retrieval.serializedCharacters - 2_500);
+    // Tight enough to force dropping Button (~300 chars) while still holding the contract path and diagnostic.
+    const tight = assemble(full.retrieval.serializedCharacters - 150);
     const scored = scoreBudgetRetention(tight, RELEVANT);
     expect(scored.budgetTruncated).toBe(true);
-    expect(scored.missingOperations).toEqual(['GET /api/items']);
-    expect(scored.retainedOperations).toEqual([]);
-    expect(scored.missingRelevantDiagnostics).toEqual(['web/src/api.ts:4']);
-    expect(scored.proximateNodes).toContain('Button');
-    expect(scored.nearestRetrievedDistance).toBe(1);
-    expect(scored.farthestRetrievedDistance).toBeLessThan(
-      scoreBudgetRetention(full, RELEVANT).farthestRetrievedDistance ?? 0,
-    );
+    expect(scored.retainedOperations).toEqual(['GET /api/items']);
+    expect(scored.missingOperations).toEqual([]);
+    expect(scored.retainedRelevantNodes).toEqual(['loadItems']);
+    expect(scored.retainedRelevantDiagnostics).toEqual(['web/src/api.ts:4']);
+    expect(scored.proximateNodes).not.toContain('Button');
   });
 
   it('retains the operation and diagnostic when the budget holds the whole walk', () => {

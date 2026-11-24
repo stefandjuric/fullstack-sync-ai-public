@@ -1,5 +1,9 @@
 import { analyzeChangeImpact, type GraphNode, type ProjectGraphSnapshot } from '@fssync/core';
-import { assembleTaskContext } from '@fssync/context';
+import {
+  assembleTaskContext,
+  resolveDiagnosticEvidence,
+  resolveNodeProvenance,
+} from '@fssync/context';
 import type {
   CanonicalUnitId,
   EvalTaskQuery,
@@ -152,17 +156,18 @@ export const legacyGraphImpactStrategy: RetrievalStrategy = {
       },
       serializedCharacters: serialized.length,
       utf8Bytes: Buffer.byteLength(serialized, 'utf8'),
+      serializedPayload: serialized,
       rawPayload,
     };
   },
 };
 
 /**
- * F6.1 deterministic task-context strategy. Calls `assembleTaskContext` unchanged.
+ * Deterministic task-context strategy calling `assembleTaskContext` directly.
  */
 export const taskContextStrategy: RetrievalStrategy = {
   id: 'deterministic-task-context',
-  label: 'Deterministic task context (F6.1)',
+  label: 'Deterministic task context (F6.3)',
   supportsBudget: true,
   retrieve(input: StrategyInput): StrategyResult {
     const budget = input.characterBudget ?? DEFAULT_MAX_OUTPUT_CHARS;
@@ -200,7 +205,8 @@ export const taskContextStrategy: RetrievalStrategy = {
         seenSeedUnits.add(mapped.unitId);
         seedUnitIds.push(mapped.unitId);
       }
-      const evidenceCount = node.provenance.reduce(
+      const resolvedProv = resolveNodeProvenance(envelope, node);
+      const evidenceCount = resolvedProv.reduce(
         (sum, prov) =>
           sum + prov.edges.reduce((edgeSum, edge) => edgeSum + edge.evidence.length, 0),
         0,
@@ -233,13 +239,14 @@ export const taskContextStrategy: RetrievalStrategy = {
     for (const diag of envelope.diagnostics) {
       const unitId = diagnosticToUnitId(diag);
       returnedDiagnosticUnits.push(unitId);
+      const diagEvidence = resolveDiagnosticEvidence(envelope, diag);
       rankedItems.push({
         unitId,
         kind: 'diagnostic',
         rank: rankedItems.length + 1,
         distance: null,
-        hasEvidence: diag.classificationEvidence.length > 0 || diag.ownerNodeId !== null,
-        evidenceCount: diag.classificationEvidence.length,
+        hasEvidence: diagEvidence.length > 0 || diag.ownerNodeId !== null,
+        evidenceCount: diagEvidence.length,
       });
     }
 
@@ -264,6 +271,7 @@ export const taskContextStrategy: RetrievalStrategy = {
       omittedByBudget: { ...envelope.retrieval.omittedByBudget },
       serializedCharacters: serialized.length,
       utf8Bytes: Buffer.byteLength(serialized, 'utf8'),
+      serializedPayload: serialized,
       rawPayload: envelope,
     };
   },

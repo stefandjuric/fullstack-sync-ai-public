@@ -1,14 +1,20 @@
+import { createHash } from 'node:crypto';
 import {
   type DiagnosticClassification,
+  type EdgeType,
   type GraphNode,
+  type NodeType,
   type ProjectGraphSnapshot,
-  type SymbolSpan,
 } from '@fssync/core';
-import { scopeDiagnostics } from './diagnostics.js';
+import {
+  buildDiagnosticIndex,
+  materializeIndexedDiagnostics,
+  type DiagnosticIndex,
+} from './diagnostics.js';
 import { TaskContextError } from './errors.js';
 import { lookupSeeds } from './lookup.js';
 import { redactContextText } from './redact.js';
-import { retrieveContext } from './retrieve.js';
+import { retrieveContext, type RawProvenance, type StepEdge } from './retrieve.js';
 import {
   CONTEXT_NOTE,
   CONTEXT_VERSION,
@@ -23,7 +29,7 @@ import {
   type TaskContextRequest,
   type TaskOperationContract,
 } from './types.js';
-import { validateRequest } from './validate.js';
+import { validateRequest, type NormalizedRequest } from './validate.js';
 
 const BASE_LIMITATIONS = [
   'The description is metadata. This iteration does not parse it or retrieve from it.',
@@ -34,31 +40,79 @@ const BASE_LIMITATIONS = [
   'Ambiguous symbol seeds list every match and are not used as traversal seeds.',
 ] as const;
 
+const CONTRACT_NODE_TYPES = new Set<NodeType>(['API_OPERATION', 'DTO', 'API_CALL']);
+
+/**
+ * Maximum count of direct (owner distance <= 1) symbol-owned `unresolved-local` diagnostics
+ * co-protected alongside contract paths so neither category starves the other under tight budgets.
+ */
+const PROTECTED_DIRECT_UNRESOLVED_CAP = 3;
+
+const TYPE_RANK: Record<NodeType, number> = {
+  API_OPERATION: 0,
+  DTO: 1,
+  API_CALL: 2,
+  REACT_HOOK: 3,
+  FUNCTION: 4,
+  REACT_COMPONENT: 5,
+  MODULE: 6,
+  TEST: 7,
+};
+
+interface CompiledProvenance {
+  seedRef: string;
+  direction: ContextProvenance['direction'];
+  distance: number;
+  pathIds: string[];
+  retrievedAncestors: string[];
+  relationshipIds: string[];
+  finalEdgeType: EdgeType | null;
+}
+
 interface WorkingNode {
+  ref: string;
   graph: GraphNode;
   role: ContextNode['role'];
   distance: number;
-  provenance: ContextProvenance[];
+  provenance: CompiledProvenance[];
+  effectivePriority: number;
 }
 
-interface FitState {
-  request: ReturnType<typeof validateRequest>;
+type DropAction =
+  | { kind: 'diagnostic'; key: string }
+  | { kind: 'omission'; key: string }
+  | { kind: 'node'; id: string }
+  | { kind: 'operation'; key: string };
+
+interface PreparedContext {
+  request: NormalizedRequest;
   snapshot: ProjectGraphSnapshot;
-  spans: readonly SymbolSpan[] | undefined;
   resolved: TaskContextEnvelope['seeds']['resolved'];
   ambiguous: TaskContextEnvelope['seeds']['ambiguous'];
   missing: TaskContextEnvelope['seeds']['missing'];
-  nodes: WorkingNode[];
-  operations: TaskOperationContract[];
-  seedOperationIds: ReadonlySet<string>;
+  allNodes: WorkingNode[];
+  totalRetrievedCount: number;
+  relationshipsById: Map<string, ContextRelationship>;
+  allRelationshipsCount: number;
+  evidenceById: Map<string, string>;
+  evidenceIdByText: Map<string, string>;
+  diagIndex: DiagnosticIndex;
+  taskScopedStructuralCounts: Record<DiagnosticClassification, number>;
+  allOmissions: { key: string; value: ContextAnalysisOmission }[];
+  allOperations: { key: string; nodeId: string; value: TaskOperationContract }[];
   boundedByDepth: boolean;
   unretrievedBeyondDepth: number;
   timing: TaskContextEnvelope['timing'];
-  droppedDiagnostics: Set<string>;
-  droppedOmissions: Set<string>;
-  droppedNodeIds: Set<string>;
-  droppedOperationKeys: Set<string>;
+  limitations: string[];
   maxUtf8Bytes: number | undefined;
+  actions: DropAction[];
+  /**
+   * 1-indexed transition steps `k` (`k - 1 -> k`) where dropping a node could re-bind a
+   * surviving diagnostic's `ownerNodeId` to a longer enclosing span ID or `null`, making
+   * `size(k) > size(k - 1)` theoretically possible. Partitioning `[0, totalSteps]` at these
+   * steps restores provable monotonicity on every interval without O(K) serializations.
+   */
+  bumpSteps: number[];
 }
 
 export function assembleTaskContext(
@@ -69,336 +123,894 @@ export function assembleTaskContext(
   const normalized = validateRequest(request, options.maxSerializedChars);
   const lookup = lookupSeeds(snapshot, normalized.seeds);
   const retrieval = retrieveContext(snapshot, lookup.expandNodeIds, normalized);
-  const nodes = workingNodes(snapshot, lookup, retrieval.provenance);
-  const state: FitState = {
-    request: normalized,
-    snapshot,
-    spans: snapshot.symbolSpans,
-    resolved: lookup.resolved,
-    ambiguous: lookup.ambiguous,
-    missing: lookup.missing,
-    nodes,
-    operations: [...(options.operations ?? [])].sort(compareOperations),
-    seedOperationIds: new Set(
-      lookup.resolved.filter((seed) => seed.kind === 'operation').map((seed) => seed.nodeId),
-    ),
-    boundedByDepth: retrieval.boundedByDepth,
-    unretrievedBeyondDepth: retrieval.unretrievedBeyondDepth,
-    timing: options.timing ?? null,
-    droppedDiagnostics: new Set(),
-    droppedOmissions: new Set(),
-    droppedNodeIds: new Set(),
-    droppedOperationKeys: new Set(),
-    maxUtf8Bytes: options.maxUtf8Bytes,
-  };
-  return fit(state);
+  const prepared = prepareContext(snapshot, normalized, lookup, retrieval, options);
+  return fit(prepared);
 }
 
-function fit(state: FitState): TaskContextEnvelope {
-  let sealed = seal(materialize(state));
-  let guard = 0;
-  while (overLimit(sealed.text, state) !== null) {
-    guard += 1;
-    if (guard > 10_000 || !dropOne(state)) {
-      throw new TaskContextError(minimumEnvelopeMessage(sealed.text, state));
-    }
-    const next = seal(materialize(state));
-    if (next.text.length >= sealed.text.length && utf8Bytes(next.text) >= utf8Bytes(sealed.text)) {
-      throw new TaskContextError(minimumEnvelopeMessage(next.text, state));
-    }
-    sealed = next;
-  }
-  return sealed.envelope;
-}
-
-function overLimit(text: string, state: FitState): 'characters' | 'bytes' | null {
-  if (text.length > state.request.characterBudget) return 'characters';
-  if (state.maxUtf8Bytes !== undefined && utf8Bytes(text) > state.maxUtf8Bytes) return 'bytes';
-  return null;
-}
-
-function minimumEnvelopeMessage(text: string, state: FitState): string {
-  const reason = overLimit(text, state);
-  if (reason === 'bytes' && state.maxUtf8Bytes !== undefined) {
-    return `UTF-8 response limit of ${state.maxUtf8Bytes} bytes cannot hold the minimum context envelope (${utf8Bytes(text)} bytes).`;
-  }
-  return `characterBudget of ${state.request.characterBudget} cannot hold the minimum context envelope (${text.length} characters).`;
-}
-
-function utf8Bytes(text: string): number {
-  return new TextEncoder().encode(text).length;
-}
-
-function dropOne(state: FitState): boolean {
-  const diagnostics = currentDiagnostics(state);
-  const diagnostic = diagnostics[diagnostics.length - 1];
-  if (diagnostic) {
-    state.droppedDiagnostics.add(diagnosticKey(diagnostic));
-    return true;
-  }
-  const omission = currentOmissions(state).at(-1);
-  if (omission) {
-    state.droppedOmissions.add(omissionKey(omission));
-    return true;
-  }
-  const retrieved = visibleNodes(state)
-    .filter((node) => node.role === 'retrieved')
-    .sort(
-      (left, right) =>
-        right.distance - left.distance || right.graph.id.localeCompare(left.graph.id),
-    );
-  const node = retrieved[0];
-  if (node) {
-    state.droppedNodeIds.add(node.graph.id);
-    return true;
-  }
-  const operations = currentOperations(state);
-  const extra = [...operations]
-    .reverse()
-    .find((item) => !state.seedOperationIds.has(operationNodeId(item)));
-  const chosen = extra ?? operations.at(-1);
-  if (chosen) {
-    state.droppedOperationKeys.add(operationKey(chosen));
-    return true;
-  }
-  return false;
-}
-
-function materialize(state: FitState): TaskContextEnvelope {
-  const nodes = visibleNodes(state);
-  const diagnostics = currentDiagnostics(state);
-  const omissions = currentOmissions(state);
-  const operations = currentOperations(state);
-  const fullScope = scopeDiagnostics(
-    state.snapshot,
-    fileSet(state.nodes),
-    new Set(state.nodes.map((node) => node.graph.id)),
-    state.spans,
-    state.request.classifications,
-  );
-  const visibleScope = scopeDiagnostics(
-    state.snapshot,
-    fileSet(nodes),
-    new Set(nodes.map((node) => node.graph.id)),
-    state.spans,
-    state.request.classifications,
-  );
-  const lostToNodeDrops = fullScope.prepared.length - visibleScope.prepared.length;
-  const explicitDiagnosticDrops = visibleScope.prepared.filter((item) =>
-    state.droppedDiagnostics.has(diagnosticKey(item.value)),
-  ).length;
-  const relationships = relationshipsOf(nodes);
-  const allRelationships = relationshipsOf(visibleNodes({ ...state, droppedNodeIds: new Set() }));
-  return {
-    ok: true,
-    contextVersion: CONTEXT_VERSION,
-    graphSchemaVersion: state.snapshot.schemaVersion,
-    description: state.request.description,
-    descriptionUsedForRetrieval: false,
-    direction: state.request.direction,
-    relation: state.request.relation,
-    edgeType: state.request.edgeType ?? null,
-    maxDepth: state.request.maxDepth,
-    note: CONTEXT_NOTE,
-    rankingPolicy: RANKING_POLICY,
-    seeds: {
-      resolved: state.resolved,
-      ambiguous: state.ambiguous,
-      missing: state.missing,
-    },
-    nodes: nodes.map(publicNode),
-    relationships,
-    operations,
-    diagnostics,
-    analysisOmissions: omissions,
-    diagnosticSummary: {
-      // Task scope is every retrieved candidate. Returned diagnostics use the nodes that remain after the budget.
-      globalCount: state.snapshot.diagnostics.length,
-      globalStructuralCounts: { ...state.snapshot.diagnosticCounts },
-      taskScopedCount: fullScope.inScope.length,
-      taskScopedStructuralCounts: countStructural(fullScope.inScope),
-      returnedCount: diagnostics.length,
-      excludedByScope: state.snapshot.diagnostics.length - fullScope.inScope.length,
-      excludedByClassification: fullScope.excludedByClassification,
-      excludedByBudget: lostToNodeDrops + explicitDiagnosticDrops,
-      symbolOwnedCount: diagnostics.filter((item) => item.ownership === 'symbol').length,
-      fileOwnedCount: diagnostics.filter((item) => item.ownership === 'file').length,
-      symbolSpansAvailable: state.spans !== undefined,
-    },
-    retrieval: {
-      boundedByDepth: state.boundedByDepth,
-      unretrievedBeyondDepth: state.unretrievedBeyondDepth,
-      budgetTruncated:
-        explicitDiagnosticDrops > 0 ||
-        lostToNodeDrops > 0 ||
-        state.droppedOmissions.size > 0 ||
-        state.droppedNodeIds.size > 0 ||
-        state.droppedOperationKeys.size > 0,
-      characterBudget: state.request.characterBudget,
-      serializedCharacters: 0,
-      omittedByBudget: {
-        nodes:
-          state.nodes.filter((node) => node.role === 'retrieved').length -
-          nodes.filter((node) => node.role === 'retrieved').length,
-        relationships: Math.max(0, allRelationships.length - relationships.length),
-        diagnostics: lostToNodeDrops + explicitDiagnosticDrops,
-        operations: state.droppedOperationKeys.size,
-        analysisOmissions: state.droppedOmissions.size,
-      },
-    },
-    timing: state.timing,
-    limitations: limitationLines(state.spans !== undefined),
-  };
-}
-
-function visibleNodes(state: FitState): WorkingNode[] {
-  let nodes = state.nodes.filter((node) => !state.droppedNodeIds.has(node.graph.id));
-  let changed = true;
-  while (changed) {
-    changed = false;
-    const kept = new Set(nodes.map((node) => node.graph.id));
-    const next: WorkingNode[] = [];
-    for (const node of nodes) {
-      const provenance = node.provenance.filter((item) => provenanceStays(item, kept));
-      if (node.role === 'retrieved' && provenance.length === 0) {
-        changed = true;
-        continue;
-      }
-      next.push(provenance.length === node.provenance.length ? node : { ...node, provenance });
-    }
-    nodes = next;
-  }
-  return nodes.sort(compareNodes);
-}
-
-function provenanceStays(item: ContextProvenance, kept: ReadonlySet<string>): boolean {
-  return (
-    item.path.every((step) => kept.has(step.id)) &&
-    item.edges.every((edge) => kept.has(edge.source) && kept.has(edge.target))
-  );
-}
-
-function currentDiagnostics(state: FitState): ContextDiagnostic[] {
-  const nodes = visibleNodes(state);
-  const scoped = scopeDiagnostics(
-    state.snapshot,
-    fileSet(nodes),
-    new Set(nodes.map((node) => node.graph.id)),
-    state.spans,
-    state.request.classifications,
-  );
-  return scoped.prepared
-    .map((item) => item.value)
-    .filter((item) => !state.droppedDiagnostics.has(diagnosticKey(item)));
-}
-
-function currentOmissions(state: FitState): ContextAnalysisOmission[] {
-  const files = fileSet(visibleNodes(state));
-  return state.snapshot.omissions
-    .filter((item) => files.has(item.file))
-    .map((item) => ({
-      file: item.file,
-      line: item.line,
-      column: item.column,
-      reason: item.reason,
-      detail: redactContextText(item.detail),
-    }))
-    .filter((item) => !state.droppedOmissions.has(omissionKey(item)))
-    .sort(compareOmissions);
-}
-
-function currentOperations(state: FitState): TaskOperationContract[] {
-  const kept = new Set(visibleNodes(state).map((node) => node.graph.id));
-  return state.operations.filter((operation) => {
-    const id = operationNodeId(operation);
-    return kept.has(id) && !state.droppedOperationKeys.has(operationKey(operation));
-  });
-}
-
-function workingNodes(
+function prepareContext(
   snapshot: ProjectGraphSnapshot,
+  request: NormalizedRequest,
   lookup: ReturnType<typeof lookupSeeds>,
-  provenance: Map<string, ContextProvenance[]>,
-): WorkingNode[] {
+  retrieval: ReturnType<typeof retrieveContext>,
+  options: TaskContextOptions,
+): PreparedContext {
   const byId = new Map(snapshot.nodes.map((node) => [node.id, node]));
   const seeds = new Set(lookup.expandNodeIds);
-  const ambiguous = new Map<string, WorkingNode>();
-  for (const seed of lookup.ambiguous) {
-    for (const match of seed.matches) {
-      const graph = byId.get(match.nodeId);
-      if (!graph || seeds.has(graph.id) || ambiguous.has(graph.id)) continue;
-      ambiguous.set(graph.id, { graph, role: 'ambiguous-match', distance: 0, provenance: [] });
-    }
-  }
-  const nodes: WorkingNode[] = [];
+  const ambiguousIds = new Set<string>();
+  const rawNodes: {
+    graph: GraphNode;
+    role: ContextNode['role'];
+    distance: number;
+    rawProvenance: RawProvenance[];
+  }[] = [];
+
   for (const id of lookup.expandNodeIds) {
     const graph = byId.get(id);
     if (!graph) continue;
-    nodes.push({ graph, role: 'seed', distance: 0, provenance: provenance.get(id) ?? [] });
+    rawNodes.push({
+      graph,
+      role: 'seed',
+      distance: 0,
+      rawProvenance: retrieval.provenance.get(id) ?? [],
+    });
   }
-  for (const node of ambiguous.values()) nodes.push(node);
-  for (const [id, records] of provenance) {
-    if (seeds.has(id) || ambiguous.has(id)) continue;
+  for (const seed of lookup.ambiguous) {
+    for (const match of seed.matches) {
+      const graph = byId.get(match.nodeId);
+      if (!graph || seeds.has(graph.id) || ambiguousIds.has(graph.id)) continue;
+      ambiguousIds.add(graph.id);
+      rawNodes.push({ graph, role: 'ambiguous-match', distance: 0, rawProvenance: [] });
+    }
+  }
+  for (const [id, records] of retrieval.provenance) {
+    if (seeds.has(id) || ambiguousIds.has(id)) continue;
     const graph = byId.get(id);
     if (!graph) continue;
     const distance = records.reduce(
       (min, item) => Math.min(min, item.distance),
       Number.POSITIVE_INFINITY,
     );
-    nodes.push({ graph, role: 'retrieved', distance, provenance: records });
+    rawNodes.push({ graph, role: 'retrieved', distance, rawProvenance: records });
   }
-  return nodes.sort(compareNodes);
-}
 
-function publicNode(node: WorkingNode): ContextNode {
-  const value: ContextNode = {
-    id: node.graph.id,
-    type: node.graph.type,
-    name: node.graph.name,
-    role: node.role,
-    distance: node.distance,
-    provenance: node.provenance,
-  };
-  if (node.graph.filePath !== undefined) value.filePath = node.graph.filePath;
-  if (node.graph.location) value.location = { ...node.graph.location };
-  return value;
-}
+  const allNodeIds = new Set(rawNodes.map((node) => node.graph.id));
+  const allFiles = new Set<string>();
+  for (const node of rawNodes) {
+    if (node.graph.filePath) allFiles.add(node.graph.filePath);
+  }
 
-function relationshipsOf(nodes: readonly WorkingNode[]): ContextRelationship[] {
-  const kept = new Set(nodes.map((node) => node.graph.id));
-  const grouped = new Map<string, ContextRelationship>();
-  for (const node of nodes) {
-    for (const item of node.provenance) {
-      for (const edge of item.edges) {
-        if (!kept.has(edge.source) || !kept.has(edge.target)) continue;
-        const key = `${edge.source}\0${edge.target}\0${edge.type}\0${edge.evidence.join('\0')}`;
-        const used = { seedId: item.seedId, direction: item.direction };
-        const existing = grouped.get(key);
-        if (existing) {
-          if (
-            !existing.usedBy.some(
-              (entry) => entry.seedId === used.seedId && entry.direction === used.direction,
-            )
-          ) {
-            existing.usedBy.push(used);
-            existing.usedBy.sort(
-              (left, right) =>
-                left.seedId.localeCompare(right.seedId) ||
-                left.direction.localeCompare(right.direction),
-            );
-          }
-          continue;
-        }
-        grouped.set(key, { ...edge, usedBy: [used] });
+  // 1. Collect all unique redacted evidence strings (edges + eligible in-scope diagnostics)
+  //    and assign deterministic content-derived `ev:<8-hex>` identifiers.
+  const rawEvidenceStrings = new Set<string>();
+  for (const node of rawNodes) {
+    for (const prov of node.rawProvenance) {
+      for (const edge of prov.edges) {
+        for (const text of edge.evidence) rawEvidenceStrings.add(text);
       }
     }
   }
-  return [...grouped.values()].sort(
-    (left, right) =>
-      left.source.localeCompare(right.source) ||
-      left.target.localeCompare(right.target) ||
-      left.type.localeCompare(right.type) ||
-      left.evidence.join('\0').localeCompare(right.evidence.join('\0')),
+  const allowedClasses =
+    request.classifications === undefined ? null : new Set(request.classifications);
+  for (const item of snapshot.diagnostics) {
+    if (!allFiles.has(item.file)) continue;
+    if (
+      allowedClasses !== null &&
+      (!item.classification || !allowedClasses.has(item.classification))
+    ) {
+      continue;
+    }
+    for (const entry of item.classificationEvidence ?? []) {
+      rawEvidenceStrings.add(redactContextText(entry));
+    }
+  }
+  const { idByText: nodeRefById } = assignStableIds(
+    [...allNodeIds].sort((a, b) => a.localeCompare(b)),
+    'n',
+    6,
+  );
+  const { idByText: evidenceIdByText, textById: evidenceById } = assignStableIds(
+    [...rawEvidenceStrings].sort((a, b) => a.localeCompare(b)),
+    'ev',
+    8,
+  );
+  const resolveEvidenceId = (text: string): string => {
+    const id = evidenceIdByText.get(text);
+    if (id !== undefined) return id;
+    throw new Error('Unexpected unregistered evidence text.');
+  };
+
+  // 2. Collect all unique edges across uncapped provenance and assign deterministic `rel:<8-hex>` IDs.
+  const uniqueEdges = new Map<
+    string,
+    { source: string; target: string; type: EdgeType; evidenceIds: string[] }
+  >();
+  for (const node of rawNodes) {
+    for (const prov of node.rawProvenance) {
+      for (const edge of prov.edges) {
+        if (!allNodeIds.has(edge.source) || !allNodeIds.has(edge.target)) continue;
+        const evidenceIds = edge.evidence.map(resolveEvidenceId);
+        const canonicalKey = edgeCanonicalKey(edge, evidenceIds);
+        if (!uniqueEdges.has(canonicalKey)) {
+          uniqueEdges.set(canonicalKey, {
+            source: edge.source,
+            target: edge.target,
+            type: edge.type,
+            evidenceIds,
+          });
+        }
+      }
+    }
+  }
+  const sortedEdgeEntries = [...uniqueEdges.entries()].sort(([, left], [, right]) =>
+    compareRelationshipData(left, right),
+  );
+  const { idByText: relIdByCanonicalKey } = assignStableIds(
+    sortedEdgeEntries.map(([key]) => key),
+    'rel',
+    8,
+  );
+  const relationshipsById = new Map<string, ContextRelationship>();
+  for (const [canonicalKey, data] of sortedEdgeEntries) {
+    const id = relIdByCanonicalKey.get(canonicalKey)!;
+    relationshipsById.set(id, {
+      id,
+      sourceRef: nodeRefById.get(data.source)!,
+      targetRef: nodeRefById.get(data.target)!,
+      type: data.type,
+      evidenceIds: data.evidenceIds,
+    });
+  }
+
+  // 3. Build diagnostic index ONCE over the full uncapped scope.
+  const diagIndex = buildDiagnosticIndex(
+    snapshot,
+    allFiles,
+    allNodeIds,
+    snapshot.symbolSpans,
+    request.classifications,
+    resolveEvidenceId,
+  );
+  const rawDistanceById = new Map(rawNodes.map((node) => [node.graph.id, node.distance]));
+  const unresolvedOwnerIds = new Set<string>();
+  const directProtectedDiagKeys = new Set<string>();
+  const directProtectedOwnerIds = new Set<string>();
+  const directUnresolvedCandidates = diagIndex.fullPrepared
+    .filter(
+      (item) =>
+        item.value.classification === 'unresolved-local' &&
+        item.value.ownership === 'symbol' &&
+        item.value.ownerNodeId !== null,
+    )
+    .sort((left, right) => {
+      const leftDist = rawDistanceById.get(left.value.ownerNodeId!) ?? Number.POSITIVE_INFINITY;
+      const rightDist = rawDistanceById.get(right.value.ownerNodeId!) ?? Number.POSITIVE_INFINITY;
+      return (
+        leftDist - rightDist ||
+        left.value.file.localeCompare(right.value.file) ||
+        left.value.line - right.value.line ||
+        left.value.column - right.value.column ||
+        left.value.detail.localeCompare(right.value.detail)
+      );
+    });
+  for (const item of directUnresolvedCandidates) {
+    const ownerId = item.value.ownerNodeId!;
+    unresolvedOwnerIds.add(ownerId);
+    const ownerDist = rawDistanceById.get(ownerId) ?? Number.POSITIVE_INFINITY;
+    if (ownerDist <= 1 && directProtectedDiagKeys.size < PROTECTED_DIRECT_UNRESOLVED_CAP) {
+      directProtectedDiagKeys.add(item.key);
+      directProtectedOwnerIds.add(ownerId);
+    }
+  }
+
+  // 4. Compile WorkingNodes with relationshipId provenance and compute category-aware priorities.
+  const retrievedIdSet = new Set(
+    rawNodes.filter((node) => node.role === 'retrieved').map((node) => node.graph.id),
+  );
+  const working: WorkingNode[] = rawNodes.map((raw) => {
+    const compiled: CompiledProvenance[] = raw.rawProvenance.map((prov) => {
+      const relationshipIds = prov.edges.map((edge) => {
+        const evidenceIds = edge.evidence.map(resolveEvidenceId);
+        return relIdByCanonicalKey.get(edgeCanonicalKey(edge, evidenceIds))!;
+      });
+      const retrievedAncestors = prov.pathIds.slice(0, -1).filter((id) => retrievedIdSet.has(id));
+      const lastEdge = prov.edges[prov.edges.length - 1];
+      return {
+        seedRef: nodeRefById.get(prov.seedId)!,
+        direction: prov.direction,
+        distance: prov.distance,
+        pathIds: prov.pathIds,
+        retrievedAncestors,
+        relationshipIds,
+        finalEdgeType: lastEdge ? lastEdge.type : null,
+      };
+    });
+    return {
+      ref: nodeRefById.get(raw.graph.id)!,
+      graph: raw.graph,
+      role: raw.role,
+      distance: raw.distance,
+      provenance: compiled,
+      effectivePriority: 0,
+    };
+  });
+
+  assignCategoryPriorities(working, unresolvedOwnerIds, directProtectedOwnerIds);
+  working.sort(compareNodes);
+
+  // 5. Precompute sorted in-scope omissions and matching operations ONCE.
+  const allOmissions = snapshot.omissions
+    .filter((item) => allFiles.has(item.file))
+    .map((item) => {
+      const value: ContextAnalysisOmission = {
+        file: item.file,
+        line: item.line,
+        column: item.column,
+        reason: item.reason,
+        detail: redactContextText(item.detail),
+      };
+      return { key: omissionKey(value), value };
+    })
+    .sort((left, right) => compareOmissions(left.value, right.value));
+
+  const seedOperationIds = new Set(
+    lookup.resolved.filter((seed) => seed.kind === 'operation').map((seed) => seed.nodeId),
+  );
+  const allOperations = [...(options.operations ?? [])]
+    .sort(compareOperations)
+    .map((value) => ({
+      key: operationKey(value),
+      nodeId: operationNodeId(value),
+      value,
+    }))
+    .filter((item) => allNodeIds.has(item.nodeId));
+
+  // 6. Build the deterministic drop plan using topological safe-leaf peeling.
+  const actions = buildDropPlan(
+    working,
+    diagIndex,
+    directProtectedDiagKeys,
+    allOmissions,
+    allOperations,
+    seedOperationIds,
+  );
+  const bumpSteps = findPotentialBumpSteps(working, diagIndex, actions);
+
+  return {
+    request,
+    snapshot,
+    resolved: lookup.resolved,
+    ambiguous: lookup.ambiguous,
+    missing: lookup.missing,
+    allNodes: working,
+    totalRetrievedCount: working.filter((node) => node.role === 'retrieved').length,
+    relationshipsById,
+    allRelationshipsCount: relationshipsById.size,
+    evidenceById,
+    evidenceIdByText,
+    diagIndex,
+    taskScopedStructuralCounts: countStructural(diagIndex.inScope),
+    allOmissions,
+    allOperations,
+    boundedByDepth: retrieval.boundedByDepth,
+    unretrievedBeyondDepth: retrieval.unretrievedBeyondDepth,
+    timing: options.timing ?? null,
+    limitations: limitationLines(snapshot.symbolSpans !== undefined),
+    maxUtf8Bytes: options.maxUtf8Bytes,
+    actions,
+    bumpSteps,
+  };
+}
+
+/**
+ * Assigns generic, domain-grounded structural priorities to retrieved nodes and propagates
+ * support priorities upward along the acyclic BFS provenance DAG.
+ *
+ * Priority levels (higher = retained longer):
+ *   6: Contract-bearing nodes (`API_OPERATION`, `DTO`, `API_CALL`)
+ *   5: Ancestors on a provenance path supporting a contract-bearing node
+ *   4: Symbol-owned `unresolved-local` diagnostic owners (and their provenance ancestors)
+ *   3: Behavioral symbols (`REACT_HOOK`, `FUNCTION`, and `REACT_COMPONENT` reached via non-RENDERS edges)
+ *   2: Non-leaf `REACT_COMPONENT` reached via `RENDERS` (has downstream retrieved children)
+ *   1: Container / test nodes (`MODULE`, `TEST`)
+ *   0: Leaf presentational `REACT_COMPONENT` reached solely via `RENDERS`
+ */
+function assignCategoryPriorities(
+  nodes: WorkingNode[],
+  unresolvedOwnerIds: ReadonlySet<string>,
+  directProtectedOwnerIds: ReadonlySet<string>,
+): void {
+  const byId = new Map(nodes.map((node) => [node.graph.id, node]));
+  const hasRetrievedChild = new Set<string>();
+  for (const node of nodes) {
+    if (node.role !== 'retrieved') continue;
+    for (const prov of node.provenance) {
+      for (const ancestorId of prov.retrievedAncestors) {
+        hasRetrievedChild.add(ancestorId);
+      }
+    }
+  }
+
+  for (const node of nodes) {
+    if (node.role !== 'retrieved') {
+      node.effectivePriority = 7;
+      continue;
+    }
+    const type = node.graph.type;
+    if (CONTRACT_NODE_TYPES.has(type)) {
+      node.effectivePriority = 6;
+    } else if (directProtectedOwnerIds.has(node.graph.id)) {
+      node.effectivePriority = 5;
+    } else if (unresolvedOwnerIds.has(node.graph.id)) {
+      node.effectivePriority = 4;
+    } else if (type === 'REACT_HOOK' || type === 'FUNCTION') {
+      node.effectivePriority = 3;
+    } else if (type === 'REACT_COMPONENT') {
+      const hasNonRenderEdge = node.provenance.some(
+        (prov) => prov.finalEdgeType !== null && prov.finalEdgeType !== 'RENDERS',
+      );
+      if (hasNonRenderEdge) {
+        node.effectivePriority = 3;
+      } else if (hasRetrievedChild.has(node.graph.id)) {
+        node.effectivePriority = 2;
+      } else {
+        node.effectivePriority = 0;
+      }
+    } else {
+      node.effectivePriority = 1;
+    }
+  }
+
+  // Bottom-up DAG propagation (decreasing distance guarantees children are processed before parents).
+  const retrievedByDistanceDesc = nodes
+    .filter((node) => node.role === 'retrieved')
+    .sort(
+      (left, right) =>
+        right.distance - left.distance || left.graph.id.localeCompare(right.graph.id),
+    );
+
+  for (const node of retrievedByDistanceDesc) {
+    const propagated = node.effectivePriority === 6 ? 5 : node.effectivePriority;
+    if (propagated <= 0) continue;
+    for (const prov of node.provenance) {
+      for (const ancestorId of prov.retrievedAncestors) {
+        const ancestor = byId.get(ancestorId);
+        if (ancestor && ancestor.role === 'retrieved' && propagated > ancestor.effectivePriority) {
+          ancestor.effectivePriority = propagated;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Peels retrieved nodes one by one into a provenance-closed drop order.
+ * Because BFS provenance forms a strict DAG and `effectivePriority` is propagated upward,
+ * every prefix of the peeled sequence leaves the remaining graph 100% provenance-closed and
+ * is monotonically non-decreasing in `effectivePriority`.
+ */
+function peelRetrievedNodes(nodes: readonly WorkingNode[]): WorkingNode[] {
+  const retrieved = nodes.filter((node) => node.role === 'retrieved');
+  if (retrieved.length === 0) return [];
+
+  const byId = new Map(retrieved.map((node) => [node.graph.id, node]));
+  const remaining = new Set(byId.keys());
+  const dependentsOf = new Map<string, Set<string>>();
+  for (const node of retrieved) {
+    for (const prov of node.provenance) {
+      for (const ancestorId of prov.retrievedAncestors) {
+        let deps = dependentsOf.get(ancestorId);
+        if (!deps) {
+          deps = new Set();
+          dependentsOf.set(ancestorId, deps);
+        }
+        deps.add(node.graph.id);
+      }
+    }
+  }
+
+  const isSafeLeaf = (candidateId: string): boolean => {
+    const deps = dependentsOf.get(candidateId);
+    if (!deps || deps.size === 0) return true;
+    for (const depId of deps) {
+      if (!remaining.has(depId)) continue;
+      const dep = byId.get(depId)!;
+      const stillSupported = dep.provenance.some((prov) =>
+        prov.retrievedAncestors.every((ancId) => ancId !== candidateId && remaining.has(ancId)),
+      );
+      if (!stillSupported) return false;
+    }
+    return true;
+  };
+
+  // Min-heap ordered by drop-first comparator: lowest effectivePriority, farthest distance, lowest typeRank, reverse id.
+  const heap = new MinHeap<WorkingNode>(compareDropFirst);
+  const inHeap = new Set<string>();
+  for (const node of retrieved) {
+    if (isSafeLeaf(node.graph.id)) {
+      heap.push(node);
+      inHeap.add(node.graph.id);
+    }
+  }
+
+  const peeled: WorkingNode[] = [];
+  while (heap.size > 0) {
+    const next = heap.pop()!;
+    inHeap.delete(next.graph.id);
+    if (!remaining.has(next.graph.id)) continue;
+    remaining.delete(next.graph.id);
+    peeled.push(next);
+
+    for (const prov of next.provenance) {
+      for (const ancestorId of prov.retrievedAncestors) {
+        if (!remaining.has(ancestorId) || inHeap.has(ancestorId)) continue;
+        if (isSafeLeaf(ancestorId)) {
+          heap.push(byId.get(ancestorId)!);
+          inHeap.add(ancestorId);
+        }
+      }
+    }
+  }
+
+  return peeled;
+}
+
+function buildDropPlan(
+  allNodes: readonly WorkingNode[],
+  diagIndex: DiagnosticIndex,
+  directProtectedDiagKeys: ReadonlySet<string>,
+  allOmissions: readonly { key: string; value: ContextAnalysisOmission }[],
+  allOperations: readonly { key: string; nodeId: string; value: TaskOperationContract }[],
+  seedOperationIds: ReadonlySet<string>,
+): DropAction[] {
+  const nodeDistanceById = new Map(allNodes.map((node) => [node.graph.id, node.distance]));
+  const actions: DropAction[] = [];
+
+  // Phase 1: non-unresolved-local diagnostics (framework-boundary -> external-boundary -> unsupported-pattern -> unknown)
+  const nonUnresolvedDiags = [...diagIndex.fullPrepared]
+    .filter((item) => item.value.classification !== 'unresolved-local')
+    .reverse();
+  for (const diag of nonUnresolvedDiags) {
+    actions.push({ kind: 'diagnostic', key: diag.key });
+  }
+
+  // Phase 2: analysis omissions
+  for (let i = allOmissions.length - 1; i >= 0; i -= 1) {
+    actions.push({ kind: 'omission', key: allOmissions[i]!.key });
+  }
+
+  // Peel retrieved nodes in provenance-closed category-aware order
+  const peeled = peelRetrievedNodes(allNodes);
+  const lowNodes = peeled.filter((node) => node.effectivePriority <= 2);
+  const midNodes = peeled.filter((node) => node.effectivePriority === 3);
+  const unresolvedOwnerNodes = peeled.filter((node) => node.effectivePriority === 4);
+  const protectedNodes = peeled.filter((node) => node.effectivePriority >= 5);
+
+  // Phase 3: low-priority retrieved nodes (leaf renders, modules/tests, non-leaf renders)
+  for (const node of lowNodes) actions.push({ kind: 'node', id: node.graph.id });
+
+  // Phase 4: file-owned unresolved-local diagnostics
+  const fileUnresolvedDiags = [...diagIndex.fullPrepared]
+    .filter(
+      (item) => item.value.classification === 'unresolved-local' && item.value.ownership === 'file',
+    )
+    .reverse();
+  for (const diag of fileUnresolvedDiags) {
+    actions.push({ kind: 'diagnostic', key: diag.key });
+  }
+
+  // Phase 5: peripheral behavioral nodes not on contract paths and not owning unresolved-local diagnostics
+  for (const node of midNodes) actions.push({ kind: 'node', id: node.graph.id });
+
+  // Phase 6: non-protected symbol-owned unresolved-local diagnostics (distant owners or excess count)
+  const sortDiagsDropFirst = (
+    items: readonly DiagnosticIndex['fullPrepared'][number][],
+  ): DiagnosticIndex['fullPrepared'][number][] =>
+    [...items].sort((left, right) => {
+      const leftDist =
+        left.value.ownerNodeId !== null ? (nodeDistanceById.get(left.value.ownerNodeId) ?? 0) : 0;
+      const rightDist =
+        right.value.ownerNodeId !== null ? (nodeDistanceById.get(right.value.ownerNodeId) ?? 0) : 0;
+      return (
+        rightDist - leftDist ||
+        right.value.file.localeCompare(left.value.file) ||
+        right.value.line - left.value.line ||
+        right.value.column - left.value.column ||
+        right.value.detail.localeCompare(left.value.detail)
+      );
+    });
+
+  const nonProtectedSymbolUnresolved = sortDiagsDropFirst(
+    diagIndex.fullPrepared.filter(
+      (item) =>
+        item.value.classification === 'unresolved-local' &&
+        item.value.ownership === 'symbol' &&
+        !directProtectedDiagKeys.has(item.key),
+    ),
+  );
+  for (const diag of nonProtectedSymbolUnresolved) {
+    actions.push({ kind: 'diagnostic', key: diag.key });
+  }
+
+  // Phase 7: distant unresolved-local owner nodes not on contract paths
+  for (const node of unresolvedOwnerNodes) actions.push({ kind: 'node', id: node.graph.id });
+
+  // Phase 8: co-protected direct symbol-owned unresolved-local diagnostics & contract paths
+  const protectedDirectSymbolUnresolved = sortDiagsDropFirst(
+    diagIndex.fullPrepared.filter((item) => directProtectedDiagKeys.has(item.key)),
+  );
+  for (const node of protectedNodes) actions.push({ kind: 'node', id: node.graph.id });
+  for (const diag of protectedDirectSymbolUnresolved) {
+    actions.push({ kind: 'diagnostic', key: diag.key });
+  }
+
+  // Phase 9: remaining operation contracts (non-seed operations first, then seed operations)
+  const nonSeedOps = [...allOperations]
+    .reverse()
+    .filter((item) => !seedOperationIds.has(item.nodeId));
+  const seedOps = [...allOperations].reverse().filter((item) => seedOperationIds.has(item.nodeId));
+  for (const op of nonSeedOps) actions.push({ kind: 'operation', key: op.key });
+  for (const op of seedOps) actions.push({ kind: 'operation', key: op.key });
+
+  return actions;
+}
+
+/**
+ * Identifies 1-indexed steps `k` (`k - 1 -> k`) where dropping a node could theoretically
+ * increase serialized size because a surviving diagnostic in the same file re-binds its
+ * `ownerNodeId` from a shorter dropped node ID to a longer enclosing span ID or `null`.
+ */
+function findPotentialBumpSteps(
+  allNodes: readonly WorkingNode[],
+  diagIndex: DiagnosticIndex,
+  actions: readonly DropAction[],
+): number[] {
+  if (!diagIndex.symbolSpansAvailable) return [];
+  const nodeById = new Map(allNodes.map((node) => [node.graph.id, node]));
+  const maxOwnerBytesByFile = new Map<string, number>();
+  for (const [file, spans] of diagIndex.spansByFile) {
+    let maxBytes = 4; // JSON `null`
+    for (const span of spans) {
+      const len = Buffer.byteLength(JSON.stringify(span.nodeId), 'utf8');
+      if (len > maxBytes) maxBytes = len;
+    }
+    maxOwnerBytesByFile.set(file, maxBytes);
+  }
+
+  // Track which diagnostics are still undropped at each step of the drop plan,
+  // and count how many live diagnostics live inside each node's span.
+  const droppedDiagKeys = new Set<string>();
+  const diagDropStep = new Map<string, number>();
+  for (let i = 0; i < actions.length; i += 1) {
+    const action = actions[i]!;
+    if (action.kind === 'diagnostic') diagDropStep.set(action.key, i);
+  }
+  const ownedDiagsByNode = new Map<string, string[]>();
+  for (const item of diagIndex.fullPrepared) {
+    const owner = item.value.ownerNodeId;
+    if (owner === null) continue;
+    const list = ownedDiagsByNode.get(owner);
+    if (list) list.push(item.key);
+    else ownedDiagsByNode.set(owner, [item.key]);
+  }
+
+  const bumpSteps: number[] = [];
+  for (let i = 0; i < actions.length; i += 1) {
+    const action = actions[i]!;
+    if (action.kind === 'diagnostic') {
+      droppedDiagKeys.add(action.key);
+      continue;
+    }
+    if (action.kind !== 'node') continue;
+    const node = nodeById.get(action.id);
+    if (!node?.graph.filePath) continue;
+    const ownedKeys = ownedDiagsByNode.get(node.graph.id);
+    if (!ownedKeys || ownedKeys.length === 0) continue;
+    let liveOwnedCount = 0;
+    for (const key of ownedKeys) {
+      if (!droppedDiagKeys.has(key) && (diagDropStep.get(key) ?? Number.POSITIVE_INFINITY) > i) {
+        liveOwnedCount += 1;
+      }
+    }
+    if (liveOwnedCount === 0) continue;
+    const maxBytes = maxOwnerBytesByFile.get(node.graph.filePath) ?? 4;
+    const nodeIdBytes = Buffer.byteLength(JSON.stringify(node.graph.id), 'utf8');
+    if (maxBytes <= nodeIdBytes) continue;
+    const maxGrowthBytes = liveOwnedCount * (maxBytes - nodeIdBytes);
+    // Conservative lower bound on bytes removed by dropping the node object itself
+    // (excludes relationships, provenance, and evidence pruning).
+    const minNodeBytes = nodeIdBytes + Buffer.byteLength(node.graph.name, 'utf8') + 80;
+    if (maxGrowthBytes >= minNodeBytes) {
+      bumpSteps.push(i + 1);
+    }
+  }
+  return bumpSteps;
+}
+
+/**
+ * Fits the envelope within characterBudget (and optional maxUtf8Bytes) using partitioned
+ * binary search over provably monotonically non-increasing intervals of the drop plan.
+ *
+ * Returns the exact smallest prefix `s` that satisfies both character and UTF-8 byte limits
+ * (equivalent to exhaustive prefix search) while performing O(B + log K) serializations,
+ * where B is the number of span-fallback bump steps (typically 0).
+ */
+function fit(prepared: PreparedContext): TaskContextEnvelope {
+  const uncapped = seal(materializeAtStep(prepared, 0));
+  if (overLimit(uncapped.text, prepared) === null) {
+    return uncapped.envelope;
+  }
+
+  const totalSteps = prepared.actions.length;
+  if (totalSteps === 0) {
+    throw new TaskContextError(minimumEnvelopeMessage(uncapped.text, prepared));
+  }
+
+  // Partition [1, totalSteps] at any potential bump steps so every interval [start, end]
+  // is guaranteed monotonically non-increasing in serialized characters and UTF-8 bytes.
+  const intervals: { start: number; end: number }[] = [];
+  let start = 1;
+  for (const bump of prepared.bumpSteps) {
+    if (bump > start && bump <= totalSteps) {
+      intervals.push({ start, end: bump - 1 });
+      start = bump;
+    }
+  }
+  if (start <= totalSteps) {
+    intervals.push({ start, end: totalSteps });
+  }
+
+  let lastChecked = uncapped;
+  for (const interval of intervals) {
+    const endResult = seal(materializeAtStep(prepared, interval.end));
+    lastChecked = endResult;
+    if (overLimit(endResult.text, prepared) !== null) {
+      continue;
+    }
+    let lo = interval.start;
+    let hi = interval.end;
+    let best = endResult;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      const candidate = seal(materializeAtStep(prepared, mid));
+      if (overLimit(candidate.text, prepared) === null) {
+        hi = mid;
+        best = candidate;
+      } else {
+        lo = mid + 1;
+      }
+    }
+    return best.envelope;
+  }
+
+  throw new TaskContextError(minimumEnvelopeMessage(lastChecked.text, prepared));
+}
+
+function materializeAtStep(prepared: PreparedContext, step: number): TaskContextEnvelope {
+  const droppedDiagnostics = new Set<string>();
+  const droppedOmissions = new Set<string>();
+  const droppedNodeIds = new Set<string>();
+  const droppedOperationKeys = new Set<string>();
+
+  for (let i = 0; i < step; i += 1) {
+    const action = prepared.actions[i]!;
+    if (action.kind === 'diagnostic') droppedDiagnostics.add(action.key);
+    else if (action.kind === 'omission') droppedOmissions.add(action.key);
+    else if (action.kind === 'node') droppedNodeIds.add(action.id);
+    else droppedOperationKeys.add(action.key);
+  }
+
+  const keptNodes: WorkingNode[] = [];
+  const keptNodeIds = new Set<string>();
+  for (const node of prepared.allNodes) {
+    if (!droppedNodeIds.has(node.graph.id)) {
+      keptNodes.push(node);
+      keptNodeIds.add(node.graph.id);
+    }
+  }
+
+  // Filter provenance to kept nodes and collect referenced relationships.
+  const usedRelIds = new Set<string>();
+  const publicNodes: ContextNode[] = [];
+  let keptRetrievedCount = 0;
+
+  for (const node of keptNodes) {
+    if (node.role === 'retrieved') keptRetrievedCount += 1;
+    const validProv: ContextProvenance[] = [];
+    for (const prov of node.provenance) {
+      if (prov.pathIds.every((id) => keptNodeIds.has(id))) {
+        validProv.push({
+          seedRef: prov.seedRef,
+          direction: prov.direction,
+          distance: prov.distance,
+          relationshipIds: prov.relationshipIds,
+        });
+        for (const relId of prov.relationshipIds) usedRelIds.add(relId);
+      }
+    }
+    const pub: ContextNode = {
+      ref: node.ref,
+      id: node.graph.id,
+      type: node.graph.type,
+      name: node.graph.name,
+      role: node.role,
+      distance: node.distance,
+      provenance: validProv,
+    };
+    if (node.graph.filePath !== undefined) pub.filePath = node.graph.filePath;
+    if (node.graph.location) pub.location = { ...node.graph.location };
+    publicNodes.push(pub);
+  }
+
+  const relationships: ContextRelationship[] = [];
+  const usedEvidenceIds = new Set<string>();
+  for (const [relId, rel] of prepared.relationshipsById) {
+    if (!usedRelIds.has(relId)) continue;
+    relationships.push(rel);
+    for (const evId of rel.evidenceIds) usedEvidenceIds.add(evId);
+  }
+
+  const keptFiles = new Set<string>();
+  for (const node of keptNodes) {
+    if (node.graph.filePath) keptFiles.add(node.graph.filePath);
+  }
+
+  const preparedDiags = materializeIndexedDiagnostics(
+    prepared.diagIndex,
+    keptFiles,
+    keptNodeIds,
+    droppedDiagnostics,
+    (text) => prepared.evidenceIdByText.get(text)!,
+  );
+  const diagnostics: ContextDiagnostic[] = [];
+  let symbolOwnedCount = 0;
+  let fileOwnedCount = 0;
+  for (const item of preparedDiags) {
+    diagnostics.push(item.value);
+    if (item.value.ownership === 'symbol') symbolOwnedCount += 1;
+    else fileOwnedCount += 1;
+    for (const evId of item.value.classificationEvidenceIds) usedEvidenceIds.add(evId);
+  }
+
+  const omissions: ContextAnalysisOmission[] = [];
+  for (const item of prepared.allOmissions) {
+    if (keptFiles.has(item.value.file) && !droppedOmissions.has(item.key)) {
+      omissions.push(item.value);
+    }
+  }
+
+  const operations: TaskOperationContract[] = [];
+  for (const item of prepared.allOperations) {
+    if (keptNodeIds.has(item.nodeId) && !droppedOperationKeys.has(item.key)) {
+      operations.push(item.value);
+    }
+  }
+
+  // Deterministic sorted evidence table containing ONLY evidence referenced by retained items.
+  const sortedEvidenceIds = [...usedEvidenceIds].sort((a, b) => a.localeCompare(b));
+  const evidence: Record<string, string> = {};
+  for (const evId of sortedEvidenceIds) {
+    evidence[evId] = prepared.evidenceById.get(evId)!;
+  }
+
+  const omittedNodes = prepared.totalRetrievedCount - keptRetrievedCount;
+  const omittedRelationships = Math.max(0, prepared.allRelationshipsCount - relationships.length);
+  const omittedDiagnostics = prepared.diagIndex.fullPrepared.length - diagnostics.length;
+  const omittedOperations = prepared.allOperations.length - operations.length;
+  const omittedOmissions = prepared.allOmissions.length - omissions.length;
+
+  return {
+    ok: true,
+    contextVersion: CONTEXT_VERSION,
+    graphSchemaVersion: prepared.snapshot.schemaVersion,
+    description: prepared.request.description,
+    descriptionUsedForRetrieval: false,
+    direction: prepared.request.direction,
+    relation: prepared.request.relation,
+    edgeType: prepared.request.edgeType ?? null,
+    maxDepth: prepared.request.maxDepth,
+    note: CONTEXT_NOTE,
+    rankingPolicy: RANKING_POLICY,
+    seeds: {
+      resolved: prepared.resolved,
+      ambiguous: prepared.ambiguous,
+      missing: prepared.missing,
+    },
+    nodes: publicNodes,
+    relationships,
+    evidence,
+    operations,
+    diagnostics,
+    analysisOmissions: omissions,
+    diagnosticSummary: {
+      globalCount: prepared.snapshot.diagnostics.length,
+      globalStructuralCounts: { ...prepared.snapshot.diagnosticCounts },
+      taskScopedCount: prepared.diagIndex.inScope.length,
+      taskScopedStructuralCounts: { ...prepared.taskScopedStructuralCounts },
+      returnedCount: diagnostics.length,
+      excludedByScope: prepared.snapshot.diagnostics.length - prepared.diagIndex.inScope.length,
+      excludedByClassification: prepared.diagIndex.excludedByClassification,
+      excludedByBudget: omittedDiagnostics,
+      symbolOwnedCount,
+      fileOwnedCount,
+      symbolSpansAvailable: prepared.diagIndex.symbolSpansAvailable,
+    },
+    retrieval: {
+      boundedByDepth: prepared.boundedByDepth,
+      unretrievedBeyondDepth: prepared.unretrievedBeyondDepth,
+      budgetTruncated:
+        omittedNodes > 0 ||
+        omittedRelationships > 0 ||
+        omittedDiagnostics > 0 ||
+        omittedOperations > 0 ||
+        omittedOmissions > 0,
+      characterBudget: prepared.request.characterBudget,
+      serializedCharacters: 0,
+      omittedByBudget: {
+        nodes: omittedNodes,
+        relationships: omittedRelationships,
+        diagnostics: omittedDiagnostics,
+        operations: omittedOperations,
+        analysisOmissions: omittedOmissions,
+      },
+    },
+    timing: prepared.timing,
+    limitations: prepared.limitations,
+  };
+}
+
+function overLimit(text: string, prepared: PreparedContext): 'characters' | 'bytes' | null {
+  if (text.length > prepared.request.characterBudget) return 'characters';
+  if (
+    prepared.maxUtf8Bytes !== undefined &&
+    Buffer.byteLength(text, 'utf8') > prepared.maxUtf8Bytes
+  ) {
+    return 'bytes';
+  }
+  return null;
+}
+
+function minimumEnvelopeMessage(text: string, prepared: PreparedContext): string {
+  const reason = overLimit(text, prepared);
+  if (reason === 'bytes' && prepared.maxUtf8Bytes !== undefined) {
+    return `UTF-8 response limit of ${prepared.maxUtf8Bytes} bytes cannot hold the minimum context envelope (${Buffer.byteLength(text, 'utf8')} bytes).`;
+  }
+  return `characterBudget of ${prepared.request.characterBudget} cannot hold the minimum context envelope (${text.length} characters).`;
+}
+
+function assignStableIds(
+  sortedUniqueValues: readonly string[],
+  prefix: 'ev' | 'rel' | 'n',
+  hexLen: number,
+): { idByText: Map<string, string>; textById: Map<string, string> } {
+  const idByText = new Map<string, string>();
+  const textById = new Map<string, string>();
+  for (const value of sortedUniqueValues) {
+    const hash = createHash('sha256').update(value, 'utf8').digest('hex').slice(0, hexLen);
+    let candidate = `${prefix}:${hash}`;
+    let suffix = 2;
+    while (textById.has(candidate)) {
+      candidate = `${prefix}:${hash}-${suffix}`;
+      suffix += 1;
+    }
+    idByText.set(value, candidate);
+    textById.set(candidate, value);
+  }
+  return { idByText, textById };
+}
+
+function edgeCanonicalKey(edge: StepEdge, evidenceIds: readonly string[]): string {
+  return `${edge.source}\0${edge.target}\0${edge.type}\0${evidenceIds.join(',')}`;
+}
+
+function compareRelationshipData(
+  left: { source: string; target: string; type: EdgeType; evidenceIds: readonly string[] },
+  right: { source: string; target: string; type: EdgeType; evidenceIds: readonly string[] },
+): number {
+  return (
+    left.source.localeCompare(right.source) ||
+    left.target.localeCompare(right.target) ||
+    left.type.localeCompare(right.type) ||
+    left.evidenceIds.join(',').localeCompare(right.evidenceIds.join(','))
   );
 }
 
@@ -427,19 +1039,22 @@ function limitationLines(spansAvailable: boolean): string[] {
   ];
 }
 
-function fileSet(nodes: readonly WorkingNode[]): Set<string> {
-  const files = new Set<string>();
-  for (const node of nodes) {
-    if (node.graph.filePath) files.add(node.graph.filePath);
-  }
-  return files;
-}
-
 function compareNodes(left: WorkingNode, right: WorkingNode): number {
   return (
     roleRank(left.role) - roleRank(right.role) ||
+    right.effectivePriority - left.effectivePriority ||
     left.distance - right.distance ||
+    TYPE_RANK[left.graph.type] - TYPE_RANK[right.graph.type] ||
     left.graph.id.localeCompare(right.graph.id)
+  );
+}
+
+function compareDropFirst(left: WorkingNode, right: WorkingNode): number {
+  return (
+    left.effectivePriority - right.effectivePriority ||
+    right.distance - left.distance ||
+    TYPE_RANK[right.graph.type] - TYPE_RANK[left.graph.type] ||
+    right.graph.id.localeCompare(left.graph.id)
   );
 }
 
@@ -470,10 +1085,6 @@ function operationKey(operation: TaskOperationContract): string {
   return `${operation.method} ${operation.path}`;
 }
 
-function diagnosticKey(diagnostic: ContextDiagnostic): string {
-  return `${diagnostic.file}:${diagnostic.line}:${diagnostic.column}:${diagnostic.reason}:${diagnostic.detail}`;
-}
-
 function omissionKey(omission: ContextAnalysisOmission): string {
   return `${omission.file}:${omission.line}:${omission.column}:${omission.reason}:${omission.detail}`;
 }
@@ -491,4 +1102,57 @@ function seal(envelope: TaskContextEnvelope): { envelope: TaskContextEnvelope; t
     text = JSON.stringify(next);
   }
   return { envelope: next, text };
+}
+
+class MinHeap<T> {
+  private readonly items: T[] = [];
+  constructor(private readonly compare: (a: T, b: T) => number) {}
+
+  get size(): number {
+    return this.items.length;
+  }
+
+  push(value: T): void {
+    this.items.push(value);
+    this.siftUp(this.items.length - 1);
+  }
+
+  pop(): T | undefined {
+    const first = this.items[0];
+    const last = this.items.pop();
+    if (this.items.length > 0 && last !== undefined) {
+      this.items[0] = last;
+      this.siftDown(0);
+    }
+    return first;
+  }
+
+  private siftUp(index: number): void {
+    let i = index;
+    while (i > 0) {
+      const parent = (i - 1) >>> 1;
+      if (this.compare(this.items[i]!, this.items[parent]!) >= 0) break;
+      [this.items[i], this.items[parent]] = [this.items[parent]!, this.items[i]!];
+      i = parent;
+    }
+  }
+
+  private siftDown(index: number): void {
+    let i = index;
+    const len = this.items.length;
+    while (true) {
+      const left = 2 * i + 1;
+      const right = left + 1;
+      let smallest = i;
+      if (left < len && this.compare(this.items[left]!, this.items[smallest]!) < 0) {
+        smallest = left;
+      }
+      if (right < len && this.compare(this.items[right]!, this.items[smallest]!) < 0) {
+        smallest = right;
+      }
+      if (smallest === i) break;
+      [this.items[i], this.items[smallest]] = [this.items[smallest]!, this.items[i]!];
+      i = smallest;
+    }
+  }
 }

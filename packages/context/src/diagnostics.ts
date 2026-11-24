@@ -15,79 +15,189 @@ const CLASS_RANK: Record<DiagnosticClassification, number> = {
   'framework-boundary': 4,
 };
 
+export interface IndexedDiagnosticEntry {
+  key: string;
+  source: ProjectGraphDiagnostic['source'];
+  file: string;
+  line: number;
+  column: number;
+  reason: string;
+  detail: string;
+  classification: DiagnosticClassification | null;
+  classificationEvidence: string[];
+  classRank: number;
+}
+
+export interface DiagnosticIndex {
+  symbolSpansAvailable: boolean;
+  inScope: ProjectGraphDiagnostic[];
+  excludedByClassification: number;
+  eligibleByFile: Map<string, IndexedDiagnosticEntry[]>;
+  spansByFile: Map<string, SymbolSpan[]>;
+  fullPrepared: PreparedDiagnostic[];
+}
+
 export interface PreparedDiagnostic {
+  key: string;
   value: ContextDiagnostic;
   ownershipRank: number;
   classRank: number;
 }
 
-export interface ScopedDiagnostics {
-  symbolSpansAvailable: boolean;
-  inScope: ProjectGraphDiagnostic[];
-  prepared: PreparedDiagnostic[];
-  excludedByClassification: number;
+export function diagnosticRecordKey(item: {
+  file: string;
+  line: number;
+  column: number;
+  reason: string;
+  detail: string;
+}): string {
+  return `${item.file}:${item.line}:${item.column}:${item.reason}:${item.detail}`;
 }
 
-export function scopeDiagnostics(
+/**
+ * Precomputes in-scope, classification-filtered, redacted diagnostics and symbol spans
+ * indexed by file so budget fitting never rescans global diagnostics or spans.
+ */
+export function buildDiagnosticIndex(
   snapshot: ProjectGraphSnapshot,
-  files: ReadonlySet<string>,
-  ownerIds: ReadonlySet<string>,
+  allFiles: ReadonlySet<string>,
+  allOwnerIds: ReadonlySet<string>,
   spans: readonly SymbolSpan[] | undefined,
   classifications: readonly DiagnosticClassification[] | undefined,
-): ScopedDiagnostics {
+  registerEvidence: (text: string) => string,
+): DiagnosticIndex {
   const symbolSpansAvailable = spans !== undefined;
-  const relevantSpans = (spans ?? []).filter(
-    (span) => ownerIds.has(span.nodeId) && files.has(span.file),
-  );
+  const spansByFile = new Map<string, SymbolSpan[]>();
+  if (spans) {
+    for (const span of spans) {
+      if (!allOwnerIds.has(span.nodeId) || !allFiles.has(span.file)) continue;
+      const list = spansByFile.get(span.file);
+      if (list) list.push(span);
+      else spansByFile.set(span.file, [span]);
+    }
+  }
+
   const allowed = classifications === undefined ? null : new Set(classifications);
-  const inScope = snapshot.diagnostics.filter((item) => files.has(item.file));
-  const prepared: PreparedDiagnostic[] = [];
+  const inScope: ProjectGraphDiagnostic[] = [];
+  const eligibleByFile = new Map<string, IndexedDiagnosticEntry[]>();
   let excludedByClassification = 0;
-  for (const item of inScope) {
-    if (item.classification && allowed && !allowed.has(item.classification)) {
-      excludedByClassification += 1;
-      continue;
+
+  for (const item of snapshot.diagnostics) {
+    if (!allFiles.has(item.file)) continue;
+    inScope.push(item);
+    if (allowed !== null) {
+      if (!item.classification || !allowed.has(item.classification)) {
+        excludedByClassification += 1;
+        continue;
+      }
     }
-    if (!item.classification && allowed) {
-      excludedByClassification += 1;
-      continue;
-    }
-    const owner = symbolSpansAvailable
-      ? innermost(relevantSpans, item.file, item.line, item.column)
-      : undefined;
-    const value: ContextDiagnostic = {
+    const detail = redactContextText(item.detail);
+    const classificationEvidence = (item.classificationEvidence ?? []).map((entry) =>
+      redactContextText(entry),
+    );
+    const entry: IndexedDiagnosticEntry = {
+      key: diagnosticRecordKey({
+        file: item.file,
+        line: item.line,
+        column: item.column,
+        reason: item.reason,
+        detail,
+      }),
       source: item.source,
       file: item.file,
       line: item.line,
       column: item.column,
       reason: item.reason,
-      detail: redactContextText(item.detail),
+      detail,
       classification: item.classification ?? null,
-      classificationEvidence: (item.classificationEvidence ?? []).map((entry) =>
-        redactContextText(entry),
-      ),
-      ownership: owner ? 'symbol' : 'file',
-      ownerNodeId: owner?.nodeId ?? null,
-    };
-    prepared.push({
-      value,
-      ownershipRank: owner ? 0 : 1,
+      classificationEvidence,
       classRank: item.classification ? (CLASS_RANK[item.classification] ?? 1) : 1,
-    });
+    };
+    const list = eligibleByFile.get(item.file);
+    if (list) list.push(entry);
+    else eligibleByFile.set(item.file, [entry]);
   }
+
+  const fullPrepared = materializeIndexedDiagnostics(
+    {
+      symbolSpansAvailable,
+      inScope,
+      excludedByClassification,
+      eligibleByFile,
+      spansByFile,
+      fullPrepared: [],
+    },
+    allFiles,
+    allOwnerIds,
+    new Set(),
+    registerEvidence,
+  );
+
+  return {
+    symbolSpansAvailable,
+    inScope,
+    excludedByClassification,
+    eligibleByFile,
+    spansByFile,
+    fullPrepared,
+  };
+}
+
+export function materializeIndexedDiagnostics(
+  index: DiagnosticIndex,
+  keptFiles: ReadonlySet<string>,
+  keptOwnerIds: ReadonlySet<string>,
+  droppedKeys: ReadonlySet<string>,
+  resolveEvidenceId: (text: string) => string,
+): PreparedDiagnostic[] {
+  const prepared: PreparedDiagnostic[] = [];
+
+  for (const file of keptFiles) {
+    const entries = index.eligibleByFile.get(file);
+    if (!entries || entries.length === 0) continue;
+    const fileSpans = index.symbolSpansAvailable
+      ? (index.spansByFile.get(file) ?? []).filter((span) => keptOwnerIds.has(span.nodeId))
+      : [];
+
+    for (const entry of entries) {
+      if (droppedKeys.has(entry.key)) continue;
+      const owner =
+        index.symbolSpansAvailable && fileSpans.length > 0
+          ? innermost(fileSpans, entry.line, entry.column)
+          : undefined;
+      const value: ContextDiagnostic = {
+        source: entry.source,
+        file: entry.file,
+        line: entry.line,
+        column: entry.column,
+        reason: entry.reason,
+        detail: entry.detail,
+        classification: entry.classification,
+        classificationEvidenceIds: entry.classificationEvidence.map(resolveEvidenceId),
+        ownership: owner ? 'symbol' : 'file',
+        ownerNodeId: owner?.nodeId ?? null,
+      };
+      prepared.push({
+        key: entry.key,
+        value,
+        ownershipRank: owner ? 0 : 1,
+        classRank: entry.classRank,
+      });
+    }
+  }
+
   prepared.sort(comparePrepared);
-  return { symbolSpansAvailable, inScope, prepared, excludedByClassification };
+  return prepared;
 }
 
 function innermost(
   spans: readonly SymbolSpan[],
-  file: string,
   line: number,
   column: number,
 ): SymbolSpan | undefined {
   let best: SymbolSpan | undefined;
   for (const span of spans) {
-    if (span.file !== file || !contains(span, line, column)) continue;
+    if (!contains(span, line, column)) continue;
     if (!best || tighter(span, best)) best = span;
   }
   return best;

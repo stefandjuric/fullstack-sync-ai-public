@@ -1,6 +1,12 @@
 import type { GraphEdge, GraphNode, ProjectGraphSnapshot, SymbolSpan } from '@fssync/core';
 import { describe, expect, it } from 'vitest';
-import { assembleTaskContext, TaskContextError } from './index.js';
+import {
+  assembleTaskContext,
+  resolveDiagnosticEvidence,
+  resolveNodeProvenance,
+  TaskContextError,
+  validateEnvelopeIntegrity,
+} from './index.js';
 
 const PAGE = 'web/src/ExplorePage.tsx';
 const COVER = 'web/src/BookCover.tsx';
@@ -146,10 +152,11 @@ describe('task context', () => {
       characterBudget: 100_000,
     });
     const page = result.nodes.find((node) => node.id === 'component:ExplorePage');
-    expect(page?.provenance.map((item) => item.seedId).sort()).toEqual([
-      'function:getFeed',
-      'operation:GET /api/items',
-    ]);
+    expect(
+      resolveNodeProvenance(result, page!)
+        .map((item) => item.seedId)
+        .sort(),
+    ).toEqual(['function:getFeed', 'operation:GET /api/items']);
     expect(page?.role).toBe('retrieved');
     expect(result.nodes.filter((node) => node.id === 'component:ExplorePage')).toHaveLength(1);
   });
@@ -193,7 +200,7 @@ describe('task context', () => {
       'unresolved-local',
     ]);
     expect(result.diagnosticSummary.excludedByClassification).toBe(1);
-    expect(result.diagnostics[0]?.classificationEvidence).toEqual(['local call']);
+    expect(resolveDiagnosticEvidence(result, result.diagnostics[0]!)).toEqual(['local call']);
   });
 
   it('ranks seeds before farther nodes and unresolved-local before framework-boundary', () => {
@@ -381,7 +388,9 @@ describe('task context', () => {
     expect(tight.retrieval.budgetTruncated).toBe(true);
     expect(tight.nodes.some((node) => node.id === 'function:n4')).toBe(false);
     const evidences = tight.nodes.flatMap((node) =>
-      node.provenance.flatMap((item) => item.edges.flatMap((edge) => edge.evidence)),
+      resolveNodeProvenance(tight, node).flatMap((item) =>
+        item.edges.flatMap((edge) => edge.evidence),
+      ),
     );
     expect(evidences.length).toBeGreaterThan(0);
     expect(evidences.every((item) => item === evidence)).toBe(true);
@@ -701,27 +710,9 @@ function edge(
 }
 
 function expectClosed(result: ReturnType<typeof assemble>): void {
-  const ids = new Set(result.nodes.map((node) => node.id));
-  for (const node of result.nodes) {
-    for (const item of node.provenance) {
-      for (const step of item.path) expect(ids.has(step.id)).toBe(true);
-      for (const edge of item.edges) {
-        expect(ids.has(edge.source)).toBe(true);
-        expect(ids.has(edge.target)).toBe(true);
-      }
-    }
-  }
-  for (const relation of result.relationships) {
-    expect(ids.has(relation.source)).toBe(true);
-    expect(ids.has(relation.target)).toBe(true);
-  }
-  for (const item of result.diagnostics) {
-    if (item.ownerNodeId !== null) expect(ids.has(item.ownerNodeId)).toBe(true);
-  }
-  expect(result.retrieval.serializedCharacters).toBe(JSON.stringify(result).length);
-  expect(result.retrieval.serializedCharacters).toBeLessThanOrEqual(
-    result.retrieval.characterBudget,
-  );
+  const integrity = validateEnvelopeIntegrity(result);
+  expect(integrity.errors).toEqual([]);
+  expect(integrity.valid).toBe(true);
 }
 
 function accounted(result: ReturnType<typeof assemble>): number {

@@ -8,6 +8,7 @@ import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { InMemoryTransport } from '@modelcontextprotocol/client';
 import { scanProject, loadConfig } from '@fssync/core';
+import { validateEnvelopeIntegrity, type TaskContextEnvelope } from '@fssync/context';
 import { afterEach, describe, expect, it } from 'vitest';
 import { boundOutput } from './limits.js';
 import { createFssyncServer } from './server.js';
@@ -52,6 +53,10 @@ describe('MCP server', () => {
     expect(impactSchema).toContain('ENCLOSED_BY');
     expect(impactTool?.description).toMatch(/ENCLOSED_BY is lexical containment/);
     expect(impactTool?.description).toMatch(/IMPORTS is import reachability/);
+    const contextTool = listed.tools.find((tool) => tool.name === 'get_task_context');
+    expect(contextTool?.description).toMatch(/contextVersion 2\.0\.0/);
+    expect(contextTool?.description).toMatch(/evidence\[id\]/);
+    expect(contextTool?.description).toMatch(/relationshipIds/);
   });
 
   it('scans a project without writing a report and matches the core scanner', async () => {
@@ -900,8 +905,14 @@ describe('MCP server', () => {
       characterBudget: 100_000,
     });
     expect(first.isError).toBeFalsy();
+    expect(first.json?.contextVersion).toBe('2.0.0');
+    expect(first.json?.graphSchemaVersion).toBe('1.1.0');
     expect(first.json?.descriptionUsedForRetrieval).toBe(false);
     expect(first.json?.relation).toBe('semantic');
+    expect(validateEnvelopeIntegrity(first.json as unknown as TaskContextEnvelope)).toEqual({
+      valid: true,
+      errors: [],
+    });
     expect(first.text).not.toContain(root);
     expect((first.json?.timing as { cached?: boolean } | undefined)?.cached).toBe(false);
     expect((second.json?.timing as { cached?: boolean } | undefined)?.cached).toBe(true);

@@ -13,6 +13,7 @@ export {
   type EvaluateRunOptions,
 } from './metrics.js';
 export { formatEvalJson, formatEvalMarkdown } from './report.js';
+export { createLocalBpeTokenizer } from './tokenizer.js';
 export {
   contractToTaskOperations,
   runBenchmark,
@@ -43,6 +44,7 @@ export {
   type LabelProvenance,
   type LabeledUnit,
   type LatencyStats,
+  type PayloadTokenizer,
   type RecordedLiveMcpObservation,
   type RelevanceUnitKind,
   type RetrievalStrategy,
@@ -51,6 +53,8 @@ export {
   type StrategyResult,
   type TaskEvaluationMetrics,
   type TaskStrategyRun,
+  type TokenizerEncoding,
+  type TokenizerMetadata,
 } from './types.js';
 export {
   behaviorUnit,

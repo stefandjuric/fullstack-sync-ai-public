@@ -31,22 +31,28 @@ export function formatEvalMarkdown(report: EvalReport): string {
   lines.push(
     `- Cached timing settings: ${report.settings.warmupRuns} warm-up runs, ${report.settings.measuredRuns} measured runs`,
   );
+  if (report.settings.tokenizer) {
+    lines.push(
+      `- Payload tokenizer (eval-only): \`${report.settings.tokenizer.packageName}@${report.settings.tokenizer.packageVersion}\` (\`${report.settings.tokenizer.encoding}\`, scope: \`${report.settings.tokenizer.scope}\`)`,
+    );
+  }
   for (const strategy of report.settings.strategies) {
     lines.push(`- Strategy \`${strategy.id}\`: ${strategy.note}`);
   }
   lines.push('');
 
+  const hasTokens = report.settings.tokenizer !== null;
   lines.push('## Aggregate strategy comparison (macro means + micro recall/counts)');
   lines.push('');
   lines.push(
-    '| Strategy | Budget | MRR | Disc MRR | P@5 | P@10 | Disc P@10 | R@10 | Disc R@10 | Micro R | Micro Snap R | Disc Evid | Budget Ret | Ops Kept | Diags Kept | Chars | UTF-8 Bytes | Median ms |',
+    `| Strategy | Budget | MRR | Disc MRR | P@5 | P@10 | Disc P@10 | R@10 | Disc R@10 | Micro R | Micro Snap R | Disc Evid | Budget Ret | Ops Kept | Diags Kept | Chars | UTF-8 Bytes |${hasTokens ? ' Payload Tokens |' : ''} Median ms |`,
   );
   lines.push(
-    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    `| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |${hasTokens ? ' ---: |' : ''} ---: |`,
   );
   for (const row of report.aggregates) {
     lines.push(
-      `| ${row.strategyLabel} | ${formatBudget(row.characterBudget)} | ${fmtNum(row.meanMrr)} | ${fmtNum(row.meanDiscoveryMrr)} | ${fmtNum(row.meanPrecisionAt5)} | ${fmtNum(row.meanPrecisionAt10)} | ${fmtNum(row.meanDiscoveryPrecisionAt10)} | ${fmtNum(row.meanRecallAt10)} | ${fmtNum(row.meanDiscoveryRecallAt10)} | ${fmtNum(row.microRecall)} | ${fmtNullable(row.microSnapshotRecall)} | ${fmtNullable(row.meanDiscoveryEvidenceCoverage)} | ${fmtNullable(row.meanBudgetRetentionRatio)} | ${row.totalRelevantOperationsRetained}/${row.totalRelevantOperationsExpected} | ${row.totalRelevantDiagnosticsRetained}/${row.totalRelevantDiagnosticsExpected} | ${row.meanSerializedCharacters} | ${row.meanUtf8Bytes} | ${row.medianLatencyMs} |`,
+      `| ${row.strategyLabel} | ${formatBudget(row.characterBudget)} | ${fmtNum(row.meanMrr)} | ${fmtNum(row.meanDiscoveryMrr)} | ${fmtNum(row.meanPrecisionAt5)} | ${fmtNum(row.meanPrecisionAt10)} | ${fmtNum(row.meanDiscoveryPrecisionAt10)} | ${fmtNum(row.meanRecallAt10)} | ${fmtNum(row.meanDiscoveryRecallAt10)} | ${fmtNum(row.microRecall)} | ${fmtNullable(row.microSnapshotRecall)} | ${fmtNullable(row.meanDiscoveryEvidenceCoverage)} | ${fmtNullable(row.meanBudgetRetentionRatio)} | ${row.totalRelevantOperationsRetained}/${row.totalRelevantOperationsExpected} | ${row.totalRelevantDiagnosticsRetained}/${row.totalRelevantDiagnosticsExpected} | ${row.meanSerializedCharacters} | ${row.meanUtf8Bytes} |${hasTokens ? ` ${row.meanPayloadTokens ?? 'n/a'} |` : ''} ${row.medianLatencyMs} |`,
     );
   }
   lines.push('');

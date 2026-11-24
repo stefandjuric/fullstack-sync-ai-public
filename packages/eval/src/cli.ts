@@ -4,7 +4,8 @@ import path from 'node:path';
 import { SYNPRIVX_EVAL_DATASET } from './dataset.js';
 import { formatEvalJson, formatEvalMarkdown } from './report.js';
 import { runProjectBenchmark } from './runner.js';
-import { DEFAULT_EVAL_BUDGETS } from './types.js';
+import { createLocalBpeTokenizer } from './tokenizer.js';
+import { DEFAULT_EVAL_BUDGETS, type TokenizerEncoding } from './types.js';
 
 interface CliArgs {
   projectRoot: string;
@@ -14,6 +15,7 @@ interface CliArgs {
   warmupRuns: number;
   measuredRuns: number;
   budgets: number[];
+  tokenizerEncoding?: TokenizerEncoding;
 }
 
 function parseArgs(argv: readonly string[]): CliArgs {
@@ -24,6 +26,7 @@ function parseArgs(argv: readonly string[]): CliArgs {
   let warmupRuns = 3;
   let measuredRuns = 20;
   let budgets: number[] = [...DEFAULT_EVAL_BUDGETS];
+  let tokenizerEncoding: TokenizerEncoding | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -52,12 +55,18 @@ function parseArgs(argv: readonly string[]): CliArgs {
         .map((item) => Number.parseInt(item.trim(), 10))
         .filter((value) => Number.isFinite(value) && value > 0);
       i += 1;
+    } else if (arg === '--tokenizer' && next) {
+      if (next !== 'o200k_base' && next !== 'cl100k_base') {
+        throw new Error(`Unsupported tokenizer encoding "${next}". Use o200k_base or cl100k_base.`);
+      }
+      tokenizerEncoding = next;
+      i += 1;
     }
   }
 
   if (!projectRoot) {
     throw new Error(
-      'Usage: fssync-eval --project <dir> [--config <path>] [--output-json <file>] [--output-md <file>] [--warmup <n>] [--runs <n>]',
+      'Usage: fssync-eval --project <dir> [--config <path>] [--output-json <file>] [--output-md <file>] [--warmup <n>] [--runs <n>] [--tokenizer o200k_base|cl100k_base]',
     );
   }
 
@@ -69,6 +78,7 @@ function parseArgs(argv: readonly string[]): CliArgs {
     warmupRuns,
     measuredRuns,
     budgets,
+    ...(tokenizerEncoding ? { tokenizerEncoding } : {}),
   };
 }
 
@@ -81,6 +91,9 @@ function main(): void {
     budgets: args.budgets,
     warmupRuns: args.warmupRuns,
     measuredRuns: args.measuredRuns,
+    ...(args.tokenizerEncoding
+      ? { tokenizer: createLocalBpeTokenizer(args.tokenizerEncoding) }
+      : {}),
   });
 
   const json = formatEvalJson(report);

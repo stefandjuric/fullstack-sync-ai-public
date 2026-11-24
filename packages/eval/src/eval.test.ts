@@ -12,6 +12,7 @@ import {
   aggregateRuns,
   behaviorUnit,
   computeLatencyStats,
+  createLocalBpeTokenizer,
   diagnosticUnit,
   evaluateStrategyResult,
   fileUnit,
@@ -238,7 +239,8 @@ describe('@fssync/eval', () => {
     expect(emptyMetrics.unjudgedRatio).toBeNull();
     expect(emptyMetrics.cutoffs[0]?.precisionAtK).toBe(0);
     expect(emptyMetrics.cutoffs[0]?.judgedPrecisionAtK).toBeNull();
-    expect(emptyMetrics.cutoffs[0]?.f1AtK).toBeNull();
+    // Precision (0) and Recall (0) are both defined for a non-empty relevance set, so F1 is 0 (not null).
+    expect(emptyMetrics.cutoffs[0]?.f1AtK).toBe(0);
   });
 
   it('keeps unjudged results distinct from confirmed irrelevant results', () => {
@@ -558,6 +560,99 @@ describe('@fssync/eval', () => {
     expect(legacy.rankedItems[0]?.isSeed).toBe(true);
     expect(context.rankedItems[0]?.isSeed).toBe(true);
     expect(legacy.rankedItems[0]?.hasEvidence).toBe(context.rankedItems[0]?.hasEvidence);
+  });
+
+  it('reports F1 as 0 when precision and recall are defined and zero, and null only when relevance set is empty', () => {
+    const task = syntheticTask();
+    const snapshot = syntheticSnapshot();
+    const snapshotUnits = snapshotUnitSet(snapshot, syntheticOperations());
+
+    // Non-empty retrieved items with zero relevant hits: P=0, R=0 (both defined) => F1 must be 0.
+    const zeroHit = fakeResult([
+      { unitId: symbolUnit(UI, 'Button'), kind: 'symbol', hasEvidence: true },
+    ]);
+    const zeroMetrics = evaluateStrategyResult({
+      task,
+      result: zeroHit,
+      snapshotUnits,
+      kValues: [5],
+    });
+    expect(zeroMetrics.cutoffs[0]?.precisionAtK).toBe(0);
+    expect(zeroMetrics.cutoffs[0]?.recallAtK).toBe(0);
+    expect(zeroMetrics.cutoffs[0]?.f1AtK).toBe(0);
+
+    // Positive precision and recall => exact harmonic mean.
+    const oneHit = fakeResult([
+      { unitId: symbolUnit(PAGE, 'SavedPage'), kind: 'symbol', hasEvidence: true, isSeed: true },
+      { unitId: symbolUnit(UI, 'Button'), kind: 'symbol', hasEvidence: true },
+    ]);
+    const hitMetrics = evaluateStrategyResult({
+      task,
+      result: oneHit,
+      snapshotUnits,
+      kValues: [5],
+    });
+    // P = 1/2 = 0.5, R = 1/5 = 0.2 => F1 = 2*0.5*0.2 / 0.7 = 0.2857
+    expect(hitMetrics.cutoffs[0]?.precisionAtK).toBe(0.5);
+    expect(hitMetrics.cutoffs[0]?.recallAtK).toBe(0.2);
+    expect(hitMetrics.cutoffs[0]?.f1AtK).toBe(0.2857);
+  });
+
+  it('measures exact serialized payload tokens with an optional local BPE tokenizer without estimating', () => {
+    const snapshot = syntheticSnapshot();
+    const operations = syntheticOperations();
+    const task = syntheticTask();
+    const dataset: EvalDataset = {
+      ...SYNPRIVX_EVAL_DATASET,
+      id: 'synthetic-tokenizer-v1',
+      tasks: [task],
+    };
+    const tokenizer = createLocalBpeTokenizer('o200k_base');
+    expect(tokenizer.metadata.packageName).toBe('gpt-tokenizer');
+    expect(tokenizer.metadata.encoding).toBe('o200k_base');
+    expect(tokenizer.metadata.scope).toBe('serialized-payload-only');
+
+    const withTokens = runBenchmark({
+      dataset,
+      snapshot,
+      operations,
+      coldBuildDurationMs: 1,
+      verification: {
+        projectCommitActual: 'abc',
+        projectCommitMatches: true,
+        openapiSha256Actual: 'sha',
+        openapiSha256Matches: true,
+        openapiOperationCountActual: 1,
+        openapiOperationCountMatches: true,
+        verified: true,
+        warnings: [],
+      },
+      budgets: [16_000, 64_000],
+      warmupRuns: 0,
+      measuredRuns: 1,
+      tokenizer,
+    });
+    expect(withTokens.settings.tokenizer?.encoding).toBe('o200k_base');
+    expect(withTokens.runs.every((run) => (run.metrics.payloadTokens ?? 0) > 0)).toBe(true);
+    expect(withTokens.aggregates.every((agg) => (agg.meanPayloadTokens ?? 0) > 0)).toBe(true);
+    const md = formatEvalMarkdown(withTokens);
+    expect(md).toContain('Payload Tokens');
+    expect(md).toContain('o200k_base');
+    expect(md).toContain('distinct from Cursor or provider-billed');
+
+    // Without tokenizer, payloadTokens stays null.
+    const withoutTokens = runBenchmark({
+      dataset,
+      snapshot,
+      operations,
+      coldBuildDurationMs: 1,
+      verification: withTokens.verification,
+      budgets: [64_000],
+      warmupRuns: 0,
+      measuredRuns: 1,
+    });
+    expect(withoutTokens.settings.tokenizer).toBeNull();
+    expect(withoutTokens.runs.every((run) => run.metrics.payloadTokens === null)).toBe(true);
   });
 });
 

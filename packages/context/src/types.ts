@@ -6,7 +6,7 @@ import type {
   ProjectGraphDiagnostic,
 } from '@fssync/core';
 
-export const CONTEXT_VERSION = '1.0.0' as const;
+export const CONTEXT_VERSION = '2.0.0' as const;
 
 export const TASK_DIRECTIONS = ['dependents', 'dependencies', 'both'] as const;
 
@@ -18,7 +18,7 @@ export const CONTEXT_NOTE =
   'Nodes are included by static graph reachability in the requested direction. Reachability does not mean the code runs, and it does not mean a change will break a dependent. The task description is metadata and is not used for retrieval.';
 
 export const RANKING_POLICY =
-  'Resolved seeds rank first, then ambiguous name matches, then retrieved nodes by shorter semantic distance, then by node id. Diagnostics rank unresolved-local, unknown, unsupported-pattern, external-boundary, and framework-boundary, then symbol ownership before file ownership, then by file, line, column, and detail. Framework boundaries remain available when the classification filter includes them or when no filter is set.';
+  'Seeds first, then ambiguous matches, then retrieved nodes by category priority (contract nodes/paths, direct unresolved-local owners, behavioral symbols, non-leaf renders, modules/tests, leaf renders), shorter distance, type, and id. Tight budgets drop low-signal diagnostics, omissions, and leaf/peripheral nodes before contract paths and direct unresolved-local diagnostics.';
 
 export interface SymbolSeed {
   name: string;
@@ -115,13 +115,27 @@ export interface ContextPathNode {
 }
 
 export interface ContextPathEdge {
+  id: string;
   source: string;
   target: string;
   type: EdgeType;
   evidence: string[];
 }
 
+/**
+ * Normalized provenance entry referencing `envelope.nodes` (by `seedRef`) and `envelope.relationships`.
+ * Use `resolveNodeProvenance` to reconstruct the full path of nodes, edges, and evidence strings.
+ */
 export interface ContextProvenance {
+  /** Stable node ref (`n:<6-hex>`) matching a seed entry in `envelope.nodes`. */
+  seedRef: string;
+  direction: WalkDirection;
+  distance: number;
+  /** Ordered relationship IDs along the path from the seed to this node. */
+  relationshipIds: string[];
+}
+
+export interface ResolvedProvenance {
   seedId: string;
   direction: WalkDirection;
   distance: number;
@@ -130,6 +144,8 @@ export interface ContextProvenance {
 }
 
 export interface ContextNode {
+  /** Stable short node ref (`n:<6-hex>`) used by `relationships` and `provenance` to avoid repeating long node IDs. */
+  ref: string;
   id: string;
   type: NodeType;
   name: string;
@@ -141,11 +157,15 @@ export interface ContextNode {
 }
 
 export interface ContextRelationship {
-  source: string;
-  target: string;
+  /** Stable deterministic relationship identifier (`rel:<8-hex>`). */
+  id: string;
+  /** Stable node ref (`n:<6-hex>`) of the source node in `envelope.nodes`. */
+  sourceRef: string;
+  /** Stable node ref (`n:<6-hex>`) of the target node in `envelope.nodes`. */
+  targetRef: string;
   type: EdgeType;
-  evidence: string[];
-  usedBy: { seedId: string; direction: WalkDirection }[];
+  /** Stable evidence identifiers referencing `envelope.evidence`. */
+  evidenceIds: string[];
 }
 
 export interface ContextDiagnostic {
@@ -156,7 +176,8 @@ export interface ContextDiagnostic {
   reason: string;
   detail: string;
   classification: DiagnosticClassification | null;
-  classificationEvidence: string[];
+  /** Stable evidence identifiers referencing `envelope.evidence`. */
+  classificationEvidenceIds: string[];
   ownership: 'symbol' | 'file';
   ownerNodeId: string | null;
 }
@@ -167,6 +188,11 @@ export interface ContextAnalysisOmission {
   column: number;
   reason: string;
   detail: string;
+}
+
+export interface EnvelopeIntegrityResult {
+  valid: boolean;
+  errors: string[];
 }
 
 export interface TaskContextEnvelope {
@@ -188,6 +214,8 @@ export interface TaskContextEnvelope {
   };
   nodes: ContextNode[];
   relationships: ContextRelationship[];
+  /** Deduplicated redacted evidence strings keyed by stable `ev:<8-hex>` identifiers. */
+  evidence: Record<string, string>;
   operations: TaskOperationContract[];
   diagnostics: ContextDiagnostic[];
   analysisOmissions: ContextAnalysisOmission[];

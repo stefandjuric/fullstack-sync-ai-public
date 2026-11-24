@@ -154,6 +154,21 @@ export interface StrategyInput {
   characterBudget?: number;
 }
 
+export type TokenizerEncoding = 'o200k_base' | 'cl100k_base';
+
+export interface TokenizerMetadata {
+  packageName: string;
+  packageVersion: string;
+  encoding: TokenizerEncoding;
+  scope: 'serialized-payload-only';
+  note: string;
+}
+
+export interface PayloadTokenizer {
+  readonly metadata: TokenizerMetadata;
+  countTokens(serializedPayload: string): number;
+}
+
 export interface StrategyResult {
   strategyId: string;
   strategyLabel: string;
@@ -179,6 +194,8 @@ export interface StrategyResult {
   };
   serializedCharacters: number;
   utf8Bytes: number;
+  /** Exact serialized JSON string, used by optional eval-only tokenizer without re-serializing. */
+  serializedPayload?: string;
   rawPayload: unknown;
 }
 
@@ -274,6 +291,8 @@ export interface TaskEvaluationMetrics {
   failureAttribution: FailureAttribution;
   serializedCharacters: number;
   utf8Bytes: number;
+  /** Optional local BPE token count of the exact serialized payload (`null` when no tokenizer is enabled). */
+  payloadTokens: number | null;
   ambiguousSeedCount: number;
   missingSeedCount: number;
   boundedByDepth: boolean;
@@ -329,6 +348,7 @@ export interface AggregateStrategySummary {
   totalRelevantDiagnosticsExpected: number;
   meanSerializedCharacters: number;
   meanUtf8Bytes: number;
+  meanPayloadTokens: number | null;
   medianLatencyMs: number;
 }
 
@@ -351,6 +371,7 @@ export interface EvalReport {
     kValues: readonly number[];
     warmupRuns: number;
     measuredRuns: number;
+    tokenizer: TokenizerMetadata | null;
     strategies: readonly {
       id: string;
       label: string;

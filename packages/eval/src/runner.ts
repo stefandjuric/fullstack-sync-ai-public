@@ -14,6 +14,7 @@ import {
   type CheckpointVerification,
   type EvalDataset,
   type EvalReport,
+  type PayloadTokenizer,
   type RetrievalStrategy,
   type StrategyResult,
   type TaskStrategyRun,
@@ -31,6 +32,8 @@ export interface RunBenchmarkOptions {
   kValues?: readonly number[];
   warmupRuns?: number;
   measuredRuns?: number;
+  /** Optional local tokenizer used strictly for reporting serialized payload token counts. */
+  tokenizer?: PayloadTokenizer;
 }
 
 export interface RunProjectBenchmarkOptions {
@@ -41,6 +44,7 @@ export interface RunProjectBenchmarkOptions {
   kValues?: readonly number[];
   warmupRuns?: number;
   measuredRuns?: number;
+  tokenizer?: PayloadTokenizer;
 }
 
 const EVAL_LIMITATIONS = [
@@ -95,6 +99,7 @@ export function runBenchmark(options: RunBenchmarkOptions): EvalReport {
           snapshotUnits,
           uncappedResult: measured.result,
           kValues,
+          ...(options.tokenizer ? { tokenizer: options.tokenizer } : {}),
         });
         runs.push({
           taskId: task.id,
@@ -142,6 +147,7 @@ export function runBenchmark(options: RunBenchmarkOptions): EvalReport {
           snapshotUnits,
           uncappedResult: uncappedMeasured.result,
           kValues,
+          ...(options.tokenizer ? { tokenizer: options.tokenizer } : {}),
         });
         runs.push({
           taskId: task.id,
@@ -175,6 +181,7 @@ export function runBenchmark(options: RunBenchmarkOptions): EvalReport {
       kValues,
       warmupRuns,
       measuredRuns,
+      tokenizer: options.tokenizer ? options.tokenizer.metadata : null,
       strategies: strategies.map((strategy) => ({
         id: strategy.id,
         label: strategy.label,
@@ -182,13 +189,18 @@ export function runBenchmark(options: RunBenchmarkOptions): EvalReport {
         note:
           strategy.id === 'legacy-graph-impact'
             ? 'Uses get_dependency_graph seed lookup + analyzeChangeImpact (dependents only) + project-wide diagnostics. Cannot walk incoming dependency edges; asymmetric on dependency tasks.'
-            : 'Uses F6.1 assembleTaskContext with explicit direction, semantic relation default, task-scoped diagnostics, and character/UTF-8 budget fitting.',
+            : 'Uses deterministic assembleTaskContext with explicit direction, semantic relation default, task-scoped diagnostics, and character/UTF-8 budget fitting.',
       })),
     },
     aggregates: aggregateRuns(runs),
     runs,
     recordedLiveEvidence: dataset.recordedLiveEvidence,
-    limitations: [...EVAL_LIMITATIONS],
+    limitations: options.tokenizer
+      ? [
+          ...EVAL_LIMITATIONS.filter((line) => !line.includes('No tokenizer is used')),
+          options.tokenizer.metadata.note,
+        ]
+      : [...EVAL_LIMITATIONS],
   };
 }
 
@@ -217,6 +229,7 @@ export function runProjectBenchmark(options: RunProjectBenchmarkOptions): EvalRe
     ...(options.kValues ? { kValues: options.kValues } : {}),
     ...(options.warmupRuns !== undefined ? { warmupRuns: options.warmupRuns } : {}),
     ...(options.measuredRuns !== undefined ? { measuredRuns: options.measuredRuns } : {}),
+    ...(options.tokenizer ? { tokenizer: options.tokenizer } : {}),
   });
 }
 

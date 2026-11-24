@@ -6,6 +6,7 @@ import {
   type DiscoveryMetrics,
   type EvalTask,
   type LatencyStats,
+  type PayloadTokenizer,
   type RetrievedItem,
   type StrategyResult,
   type TaskEvaluationMetrics,
@@ -19,6 +20,8 @@ export interface EvaluateRunOptions {
   /** Uncapped result from the same strategy to separate retrieval misses from budget losses. */
   uncappedResult?: StrategyResult;
   kValues?: readonly number[];
+  /** Optional local tokenizer used strictly inside evaluation to count exact serialized payload tokens. */
+  tokenizer?: PayloadTokenizer;
 }
 
 export function deduplicateItems(items: readonly RetrievedItem[]): {
@@ -217,6 +220,9 @@ export function evaluateStrategyResult(options: EvaluateRunOptions): TaskEvaluat
     },
     serializedCharacters: result.serializedCharacters,
     utf8Bytes: result.utf8Bytes,
+    payloadTokens: options.tokenizer
+      ? options.tokenizer.countTokens(result.serializedPayload ?? JSON.stringify(result.rawPayload))
+      : null,
     ambiguousSeedCount: result.ambiguousSeedCount,
     missingSeedCount: result.missingSeedCount,
     boundedByDepth: result.boundedByDepth,
@@ -302,6 +308,14 @@ export function aggregateRuns(runs: readonly TaskStrategyRun[]): AggregateStrate
       0,
     );
 
+    const tokenValues = group
+      .map((run) => run.metrics.payloadTokens)
+      .filter((value): value is number => value !== null);
+    const meanPayloadTokens =
+      tokenValues.length === n
+        ? Math.round(tokenValues.reduce((sum, value) => sum + value, 0) / n)
+        : null;
+
     summaries.push({
       strategyId: first.strategyId,
       strategyLabel: first.strategyLabel,
@@ -365,6 +379,7 @@ export function aggregateRuns(runs: readonly TaskStrategyRun[]): AggregateStrate
         group.reduce((sum, run) => sum + run.metrics.serializedCharacters, 0) / n,
       ),
       meanUtf8Bytes: Math.round(group.reduce((sum, run) => sum + run.metrics.utf8Bytes, 0) / n),
+      meanPayloadTokens,
       medianLatencyMs,
     });
   }
@@ -397,9 +412,11 @@ function computeCutoffs(
     const snapshotRecallAtK =
       snapshotPresentSet.size === 0 ? null : round4(relevantInTopK / snapshotPresentSet.size);
     const f1AtK =
-      precisionAtK + recallAtK === 0
+      relevantSet.size === 0
         ? null
-        : round4((2 * precisionAtK * recallAtK) / (precisionAtK + recallAtK));
+        : precisionAtK === 0 || recallAtK === 0
+          ? 0
+          : round4((2 * precisionAtK * recallAtK) / (precisionAtK + recallAtK));
     return {
       k,
       precisionAtK,

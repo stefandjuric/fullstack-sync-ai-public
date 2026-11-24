@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "fssync": "node apps/cli/dist/main.js",
-    "fssync-mcp": "node apps/mcp-server/dist/main.js"
+    "fssync-mcp": "node apps/mcp-server/dist/main.js",
+    "fssync-eval": "node packages/eval/dist/cli.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

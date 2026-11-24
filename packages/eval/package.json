@@ -1,0 +1,33 @@
+{
+  "name": "@fssync/eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic retrieval evaluation harness for FullStack Sync AI.",
+  "bin": {
+    "fssync-eval": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fssync/context": "workspace:*",
+    "@fssync/core": "workspace:*",
+    "@fssync/openapi": "workspace:*",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "5.9.3"
+  }
+}

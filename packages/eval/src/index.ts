@@ -1,0 +1,66 @@
+export {
+  EvalDatasetError,
+  SYNPRIVX_EVAL_DATASET,
+  evalDatasetSchema,
+  validateEvalDataset,
+  verifyDatasetCheckpoints,
+} from './dataset.js';
+export {
+  aggregateRuns,
+  computeLatencyStats,
+  deduplicateItems,
+  evaluateStrategyResult,
+  type EvaluateRunOptions,
+} from './metrics.js';
+export { formatEvalJson, formatEvalMarkdown } from './report.js';
+export {
+  contractToTaskOperations,
+  runBenchmark,
+  runProjectBenchmark,
+  type RunBenchmarkOptions,
+  type RunProjectBenchmarkOptions,
+} from './runner.js';
+export { legacyGraphImpactStrategy, taskContextStrategy } from './strategies.js';
+export {
+  DEFAULT_EVAL_BUDGETS,
+  DEFAULT_EVAL_K_VALUES,
+  EVAL_DATASET_VERSION,
+  EVAL_REPORT_VERSION,
+  LABEL_PROVENANCE_KINDS,
+  RELEVANCE_UNIT_KINDS,
+  type AggregateStrategySummary,
+  type CanonicalUnitId,
+  type CheckpointMetadata,
+  type CheckpointVerification,
+  type CutoffMetrics,
+  type DiscoveryMetrics,
+  type EvalDataset,
+  type EvalReport,
+  type EvalTask,
+  type EvalTaskQuery,
+  type FailureAttribution,
+  type IrrelevantUnit,
+  type LabelProvenance,
+  type LabeledUnit,
+  type LatencyStats,
+  type RecordedLiveMcpObservation,
+  type RelevanceUnitKind,
+  type RetrievalStrategy,
+  type RetrievedItem,
+  type StrategyInput,
+  type StrategyResult,
+  type TaskEvaluationMetrics,
+  type TaskStrategyRun,
+} from './types.js';
+export {
+  behaviorUnit,
+  contractToUnitId,
+  diagnosticToUnitId,
+  diagnosticUnit,
+  fileUnit,
+  nodeToUnitId,
+  operationUnit,
+  snapshotUnitSet,
+  symbolUnit,
+  unitKindOf,
+} from './units.js';

@@ -1,0 +1,117 @@
+import type { EvalReport, TaskStrategyRun } from './types.js';
+
+export function formatEvalJson(report: EvalReport): string {
+  return `${JSON.stringify(report, null, 2)}\n`;
+}
+
+export function formatEvalMarkdown(report: EvalReport): string {
+  const lines: string[] = [];
+  lines.push(`# Retrieval Evaluation Report — ${report.datasetId}`);
+  lines.push('');
+  lines.push(
+    `Dataset version \`${report.datasetVersion}\`, report version \`${report.reportVersion}\`, graph schema \`${report.snapshotSummary.schemaVersion}\`.`,
+  );
+  lines.push('');
+  lines.push('## Checkpoints and snapshot');
+  lines.push('');
+  lines.push(`- Target project: \`${report.checkpoints.projectName}\``);
+  lines.push(
+    `- Expected project commit: \`${report.checkpoints.expectedCommit}\` (actual: \`${report.verification.projectCommitActual ?? 'not checked'}\`, match: ${String(report.verification.projectCommitMatches ?? 'n/a')})`,
+  );
+  lines.push(`- Scanner base commit: \`${report.checkpoints.scannerBaseCommit}\``);
+  lines.push(
+    `- OpenAPI SHA-256: \`${report.verification.openapiSha256Actual}\` (match: ${String(report.verification.openapiSha256Matches)})`,
+  );
+  lines.push(
+    `- OpenAPI operations: ${report.verification.openapiOperationCountActual} (expected: ${report.checkpoints.openapiArtifact.expectedOperationCount})`,
+  );
+  lines.push(
+    `- Cold snapshot build: ${report.snapshotSummary.coldBuildDurationMs} ms (${report.snapshotSummary.nodeCount} nodes, ${report.snapshotSummary.edgeCount} edges, ${report.snapshotSummary.diagnosticCount} diagnostics, ${report.snapshotSummary.symbolSpansCount} spans)`,
+  );
+  lines.push(
+    `- Cached timing settings: ${report.settings.warmupRuns} warm-up runs, ${report.settings.measuredRuns} measured runs`,
+  );
+  for (const strategy of report.settings.strategies) {
+    lines.push(`- Strategy \`${strategy.id}\`: ${strategy.note}`);
+  }
+  lines.push('');
+
+  lines.push('## Aggregate strategy comparison (macro means + micro recall/counts)');
+  lines.push('');
+  lines.push(
+    '| Strategy | Budget | MRR | Disc MRR | P@5 | P@10 | Disc P@10 | R@10 | Disc R@10 | Micro R | Micro Snap R | Disc Evid | Budget Ret | Ops Kept | Diags Kept | Chars | UTF-8 Bytes | Median ms |',
+  );
+  lines.push(
+    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  );
+  for (const row of report.aggregates) {
+    lines.push(
+      `| ${row.strategyLabel} | ${formatBudget(row.characterBudget)} | ${fmtNum(row.meanMrr)} | ${fmtNum(row.meanDiscoveryMrr)} | ${fmtNum(row.meanPrecisionAt5)} | ${fmtNum(row.meanPrecisionAt10)} | ${fmtNum(row.meanDiscoveryPrecisionAt10)} | ${fmtNum(row.meanRecallAt10)} | ${fmtNum(row.meanDiscoveryRecallAt10)} | ${fmtNum(row.microRecall)} | ${fmtNullable(row.microSnapshotRecall)} | ${fmtNullable(row.meanDiscoveryEvidenceCoverage)} | ${fmtNullable(row.meanBudgetRetentionRatio)} | ${row.totalRelevantOperationsRetained}/${row.totalRelevantOperationsExpected} | ${row.totalRelevantDiagnosticsRetained}/${row.totalRelevantDiagnosticsExpected} | ${row.meanSerializedCharacters} | ${row.meanUtf8Bytes} | ${row.medianLatencyMs} |`,
+    );
+  }
+  lines.push('');
+
+  lines.push('## Failure attribution (aggregate counts)');
+  lines.push('');
+  lines.push(
+    '| Strategy | Budget | Analyzer coverage missing | Retrieval missed | Budget dropped |',
+  );
+  lines.push('| --- | ---: | ---: | ---: | ---: |');
+  for (const row of report.aggregates) {
+    lines.push(
+      `| ${row.strategyLabel} | ${formatBudget(row.characterBudget)} | ${row.totalAnalyzerCoverageMissing} | ${row.totalRetrievalMissed} | ${row.totalBudgetDropped} |`,
+    );
+  }
+  lines.push('');
+
+  lines.push('## Per-task results');
+  lines.push('');
+  lines.push(
+    '| Task | Strategy | Budget | MRR | Disc MRR | P@10 | Judged P@10 | R@10 | Disc R@10 | Snap Cov | Ops Kept | Diags Kept | Analyzer Miss | Retr Miss | Budget Drop | Unjudged | Chars | Med ms | p95 ms |',
+  );
+  lines.push(
+    '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  );
+  for (const run of report.runs) {
+    lines.push(formatRunRow(run));
+  }
+  lines.push('');
+
+  if (report.recordedLiveEvidence.length > 0) {
+    lines.push('## Recorded live MCP evidence (separate from controlled benchmark)');
+    lines.push('');
+    for (const item of report.recordedLiveEvidence) {
+      lines.push(
+        `- \`${item.taskId}\` on \`${item.server}\` (${item.recordedAt}): ${item.seedInput}, ${item.direction}/${item.relation}, maxDepth ${item.maxDepth}, budget ${item.characterBudget} -> ${item.serializedCharacters} chars, ${item.returnedNodes} nodes (${item.budgetOmittedNodes} omitted), ${item.returnedDiagnostics}/${item.taskScopedDiagnostics} task diagnostics (${item.globalDiagnostics} global), ${item.returnedOperations} operations, ${item.nodesBeyondDepth} beyond depth, \`descriptionUsedForRetrieval: ${String(item.descriptionUsedForRetrieval)}\`.`,
+      );
+    }
+    lines.push('');
+  }
+
+  lines.push('## Limitations');
+  lines.push('');
+  for (const line of report.limitations) {
+    lines.push(`- ${line}`);
+  }
+  lines.push('');
+
+  return lines.join('\n');
+}
+
+function formatRunRow(run: TaskStrategyRun): string {
+  const c10 = run.metrics.cutoffs.find((item) => item.k === 10);
+  const d10 = run.metrics.discovery.cutoffs.find((item) => item.k === 10);
+  return `| ${run.taskId} | ${run.strategyId} | ${formatBudget(run.characterBudget)} | ${fmtNum(run.metrics.mrr)} | ${fmtNum(run.metrics.discovery.mrr)} | ${fmtNum(c10?.precisionAtK ?? 0)} | ${fmtNullable(c10?.judgedPrecisionAtK ?? null)} | ${fmtNum(c10?.recallAtK ?? 0)} | ${fmtNum(d10?.recallAtK ?? 0)} | ${fmtNullable(run.metrics.snapshotCoverage)} | ${run.metrics.operationRetention.retainedAtBudget}/${run.metrics.operationRetention.relevantOperations} | ${run.metrics.diagnosticRetention.retainedAtBudget}/${run.metrics.diagnosticRetention.relevantDiagnostics} | ${run.metrics.failureAttribution.analyzerCoverageMissing.length} | ${run.metrics.failureAttribution.retrievalMissed.length} | ${run.metrics.failureAttribution.budgetDropped.length} | ${run.metrics.unjudgedRetrievedCount} | ${run.metrics.serializedCharacters} | ${run.latency.medianMs} | ${run.latency.p95Ms === null ? 'n/a' : String(run.latency.p95Ms)} |`;
+}
+
+function formatBudget(budget: number | null): string {
+  return budget === null ? 'uncapped' : String(budget);
+}
+
+function fmtNum(value: number): string {
+  return value.toFixed(3);
+}
+
+function fmtNullable(value: number | null): string {
+  return value === null ? 'n/a' : value.toFixed(3);
+}

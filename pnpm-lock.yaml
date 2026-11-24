@@ -267,6 +267,28 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/eval:
+    dependencies:
+      '@fssync/context':
+        specifier: workspace:*
+        version: link:../context
+      '@fssync/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fssync/openapi':
+        specifier: workspace:*
+        version: link:../openapi
+      zod:
+        specifier: ^4.6.0
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: ^24.10.0
+        version: 24.19.2
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/graph:
     devDependencies:
       typescript:

@@ -13,6 +13,7 @@ export default defineConfig({
       '@fssync/reporter': path.join(root, 'packages/reporter/src/index.ts'),
       '@fssync/graph': path.join(root, 'packages/graph/src/index.ts'),
       '@fssync/context': path.join(root, 'packages/context/src/index.ts'),
+      '@fssync/eval': path.join(root, 'packages/eval/src/index.ts'),
     },
   },
   test: {

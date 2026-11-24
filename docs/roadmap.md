@@ -109,6 +109,12 @@ Completed. The record is [iterations/f6-1-deterministic-task-context.md](iterati
 
 `@fssync/context` resolves explicit seeds against an existing snapshot, walks dependencies or dependents, and returns a character-budgeted envelope. It does not embed text or parse a free-form task description. This does not replace the explanation step below.
 
+## F6.2 — retrieval evaluation harness
+
+Completed. The records are [iterations/f6-2-retrieval-evaluation.md](iterations/f6-2-retrieval-evaluation.md) and [iterations/f6-2-budget-retention-baseline.md](iterations/f6-2-budget-retention-baseline.md).
+
+`@fssync/eval` evaluates the pre-F6.1 graph+impact workflow against deterministic task context across six independently labeled Synprivx tasks and budgets of 8,000, 16,000, 32,000, and 262,144 characters, separating analyzer coverage gaps, retrieval misses, and budget-related losses without changing F6.1 retrieval or ranking.
+
 ## Iteration 6 — explanations, still optional
 
 Add an optional local explanation step for findings that already exist. It must not be required to produce a report, must not upload source, and must not change a finding's rule id. Cloud AI providers are out of scope until a separate decision says otherwise.

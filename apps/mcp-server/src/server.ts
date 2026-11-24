@@ -1,7 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/server';
+import { TASK_DIRECTIONS } from '@fssync/context';
 import {
   DEFAULT_IMPACT_DEPTH,
   DEFAULT_IMPACT_LIMIT,
+  DIAGNOSTIC_CLASSIFICATIONS,
   EDGE_TYPES,
   IMPACT_RELATIONS,
   MAX_IMPACT_DEPTH,
@@ -20,6 +22,7 @@ const INSTRUCTIONS = [
   'A later get_findings, get_contract_operation, or get_scan_summary reads the latest successful scan in this process.',
   'get_dependency_graph builds the dependency graph from the same project and config. It does not require scan_project and pages its result.',
   'get_change_impact lists static dependents of one graph node. Reachability is not a runtime or breakage prediction.',
+  'get_task_context assembles a bounded context for explicit seeds from the cached graph. A description is metadata and is not used for retrieval.',
   'The MCP client receives findings and may send them to its own model provider. This workflow is not fully local.',
   'Do not pass .env files, credentials, or secret files as configPath.',
 ].join(' ');
@@ -314,6 +317,143 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
               ...(relation ? { relation } : {}),
               ...(offset !== undefined ? { offset } : {}),
               ...(limit !== undefined ? { limit } : {}),
+            },
+            maxOutputChars,
+          ),
+        maxOutputChars,
+      ),
+  );
+
+  server.registerTool(
+    'get_task_context',
+    {
+      title: 'Get task context',
+      description:
+        'Assemble a deterministic context envelope for explicit node, symbol, file, or API operation seeds. Looks up exact names and project-relative files, walks semantic dependencies or dependents to maxDepth, and returns task-scoped diagnostics. relation defaults to semantic and does not cross IMPORTS. Ambiguous symbols are listed and are not expanded. A description is stored and is not parsed or used for retrieval. characterBudget is a character limit for the JSON envelope, not a token limit. The same numeric cap is also enforced as a UTF-8 byte limit. Does not modify source, execute project code, call the network, or infer runtime behavior.',
+      annotations: readOnly,
+      inputSchema: z.object({
+        projectPath: z.string().min(1).max(4096).describe('Absolute path to the project root.'),
+        configPath: z
+          .string()
+          .min(1)
+          .max(4096)
+          .optional()
+          .describe(
+            'Optional fssync.config.json path. Relative paths resolve from projectPath. Defaults to fssync.config.json in the project root.',
+          ),
+        description: z
+          .string()
+          .max(2000)
+          .optional()
+          .describe('Optional task label. Stored as metadata and not used for retrieval.'),
+        nodeIds: z
+          .array(z.string().min(1).max(1024))
+          .max(32)
+          .optional()
+          .describe('Exact graph node ids.'),
+        symbols: z
+          .array(
+            z.union([
+              z.string().min(1).max(200),
+              z.object({
+                name: z.string().min(1).max(200),
+                file: z.string().min(1).max(1024).optional(),
+              }),
+            ]),
+          )
+          .max(32)
+          .optional()
+          .describe('Exact symbol names. Add file for a file-qualified lookup.'),
+        files: z
+          .array(z.string().min(1).max(1024))
+          .max(32)
+          .optional()
+          .describe('Project-relative files. Every node in the file is a seed.'),
+        operations: z
+          .array(
+            z.union([
+              z.string().min(1).max(2048),
+              z.object({
+                method: z.string().min(1).max(16),
+                path: z.string().min(1).max(2048),
+              }),
+            ]),
+          )
+          .max(32)
+          .optional()
+          .describe('Exact API operations, such as GET /api/feed or { method, path }.'),
+        direction: z
+          .enum(TASK_DIRECTIONS)
+          .describe(
+            'dependents walks toward callers. dependencies walks toward callees and operations. both walks each way and records the direction.',
+          ),
+        maxDepth: z
+          .number()
+          .int()
+          .min(1)
+          .max(MAX_IMPACT_DEPTH)
+          .optional()
+          .describe(`Maximum edge distance. Defaults to ${DEFAULT_IMPACT_DEPTH}.`),
+        relation: z
+          .enum(IMPACT_RELATIONS)
+          .optional()
+          .describe(
+            'semantic is the default and does not cross IMPORTS. module walks IMPORTS only. all walks every edge type.',
+          ),
+        edgeType: z
+          .enum(EDGE_TYPES)
+          .optional()
+          .describe('Intersect the relation with this edge type.'),
+        classifications: z
+          .array(z.enum(DIAGNOSTIC_CLASSIFICATIONS))
+          .max(DIAGNOSTIC_CLASSIFICATIONS.length)
+          .optional()
+          .describe(
+            'Keep in-scope diagnostics with these classifications. Omit to keep every classification.',
+          ),
+        characterBudget: z
+          .number()
+          .int()
+          .min(1)
+          .max(maxOutputChars)
+          .optional()
+          .describe(
+            `Maximum JSON length in characters, including metadata. Defaults to ${maxOutputChars}. Not a token budget.`,
+          ),
+      }),
+    },
+    async ({
+      projectPath,
+      configPath,
+      description,
+      nodeIds,
+      symbols,
+      files,
+      operations,
+      direction,
+      maxDepth,
+      relation,
+      edgeType,
+      classifications,
+      characterBudget,
+    }) =>
+      runTool(
+        () =>
+          session.taskContext(
+            projectPath,
+            configPath,
+            {
+              ...(description !== undefined ? { description } : {}),
+              ...(nodeIds ? { nodeIds } : {}),
+              ...(symbols ? { symbols } : {}),
+              ...(files ? { files } : {}),
+              ...(operations ? { operations } : {}),
+              direction,
+              ...(maxDepth !== undefined ? { maxDepth } : {}),
+              ...(relation ? { relation } : {}),
+              ...(edgeType ? { edgeType } : {}),
+              ...(classifications ? { classifications } : {}),
+              characterBudget: characterBudget ?? maxOutputChars,
             },
             maxOutputChars,
           ),

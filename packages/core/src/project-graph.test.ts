@@ -53,6 +53,9 @@ describe('buildProjectDependencyGraph', () => {
     expect(second.edges).toEqual(first.edges);
     expect(second.omissions).toEqual(first.omissions);
     expect(second.diagnostics).toEqual(first.diagnostics);
+    expect(second.symbolSpans).toEqual(first.symbolSpans);
+    expect(first.symbolSpans?.some((span) => span.nodeId.includes(':load'))).toBe(true);
+    expect(first.nodes.every((node) => !('endLine' in node))).toBe(true);
     expect(projectGraphFingerprint(options(root), path.join(root, 'fssync.config.json'))).toBe(
       projectGraphFingerprint(options(root), path.join(root, 'fssync.config.json')),
     );

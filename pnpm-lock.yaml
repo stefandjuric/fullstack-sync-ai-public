@@ -206,6 +206,9 @@ importers:
 
   apps/mcp-server:
     dependencies:
+      '@fssync/context':
+        specifier: workspace:*
+        version: link:../../packages/context
       '@fssync/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -225,6 +228,19 @@ importers:
       '@types/node':
         specifier: ^24.10.0
         version: 24.19.2
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/context:
+    dependencies:
+      '@fssync/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fssync/graph':
+        specifier: workspace:*
+        version: link:../graph
+    devDependencies:
       typescript:
         specifier: 5.9.3
         version: 5.9.3

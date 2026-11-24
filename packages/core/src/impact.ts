@@ -57,6 +57,17 @@ export function impactRelationNote(relation: ImpactRelation): string {
   return `${RELATION_DISTINCTION} ${RELATION_MODE_NOTE[relation]} ${RELATION_INTERSECTION}`;
 }
 
+/** Edge types a relation allows. An `edgeType` intersects that set and does not fall back. */
+export function edgesForRelation(
+  relation: ImpactRelation,
+  edgeType?: EdgeType,
+): ReadonlySet<EdgeType> {
+  const allowed = RELATION_EDGE_TYPES[relation];
+  if (edgeType === undefined) return new Set(allowed);
+  if (!allowed.includes(edgeType)) return new Set();
+  return new Set([edgeType]);
+}
+
 export class ImpactQueryError extends Error {
   override readonly name = 'ImpactQueryError';
 

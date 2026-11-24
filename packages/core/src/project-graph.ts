@@ -16,6 +16,19 @@ import { evaluateCalls } from './compare.js';
 import { analyzeOptions, resolveScanLayout, type ScanProjectOptions } from './scan.js';
 import { buildCodeDependencyGraph } from './structure-graph.js';
 
+/**
+ * Start and exclusive end of a function, hook, or component.
+ * Module spans are omitted. This is not part of graph schema 1.1.0.
+ */
+export interface SymbolSpan {
+  nodeId: string;
+  file: string;
+  line: number;
+  column: number;
+  endLine: number;
+  endColumn: number;
+}
+
 export interface ProjectGraphDiagnostic {
   source: 'structure' | 'api-link';
   file: string;
@@ -49,6 +62,11 @@ export interface ProjectGraphSnapshot {
    * and are not included.
    */
   diagnosticCounts: DiagnosticClassificationCounts;
+  /**
+   * Spans for functions, hooks, and components. Absent when the caller built a
+   * snapshot without structure. Not stored in the graph document.
+   */
+  symbolSpans?: readonly SymbolSpan[];
 }
 
 /**
@@ -113,6 +131,17 @@ export function buildProjectDependencyGraph(options: ScanProjectOptions): Projec
     omissions: [...result.omissions].sort(compareOmissions),
     diagnostics,
     diagnosticCounts: countDiagnosticClassifications(structure.diagnostics),
+    symbolSpans: structure.nodes
+      .filter((node) => node.kind !== 'MODULE')
+      .map((node) => ({
+        nodeId: node.id,
+        file: node.file,
+        line: node.line,
+        column: node.column,
+        endLine: node.endLine,
+        endColumn: node.endColumn,
+      }))
+      .sort((left, right) => left.nodeId.localeCompare(right.nodeId)),
   };
 }
 

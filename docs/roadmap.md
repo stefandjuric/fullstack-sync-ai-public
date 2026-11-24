@@ -90,7 +90,7 @@ Synprivx is the primary real-world project for development and evaluation. Later
 
 These items are not implemented. None of them is part of the current scanner, CLI, or MCP server.
 
-- Hybrid RAG and context engineering. Task-scoped diagnostic retrieval belongs here: fetch the structural diagnostics for the files or symbols in one task, and use classification to separate framework boundaries from unresolved project relationships. It is not implemented.
+- Hybrid RAG beyond F6.1. Task-scoped retrieval is implemented in [iterations/f6-1-deterministic-task-context.md](iterations/f6-1-deterministic-task-context.md). Keyword indexing, BM25, embeddings, and vector search are not.
 - Documentation Intelligence and documentation drift detection.
 - Requirements Intelligence and business-rule traceability.
 - Test Intelligence and coverage-gap detection.
@@ -102,6 +102,12 @@ These items are not implemented. None of them is part of the current scanner, CL
 ## Iteration 5 — CI for a real frontend
 
 The Synprivx pilot itself is iteration 1. What remains from this item is a CI job that fails on error findings, after the unsupported patterns in that report are either analyzed or explicitly allowed.
+
+## F6.1 — deterministic task context
+
+Completed. The record is [iterations/f6-1-deterministic-task-context.md](iterations/f6-1-deterministic-task-context.md).
+
+`@fssync/context` resolves explicit seeds against an existing snapshot, walks dependencies or dependents, and returns a character-budgeted envelope. It does not embed text or parse a free-form task description. This does not replace the explanation step below.
 
 ## Iteration 6 — explanations, still optional
 

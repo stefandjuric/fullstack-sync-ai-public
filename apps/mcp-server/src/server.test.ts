@@ -39,6 +39,7 @@ describe('MCP server', () => {
       'get_dependency_graph',
       'get_findings',
       'get_scan_summary',
+      'get_task_context',
       'scan_project',
     ]);
     const graphTool = listed.tools.find((tool) => tool.name === 'get_dependency_graph');
@@ -732,7 +733,7 @@ describe('MCP server', () => {
     clients.push(client);
     await client.connect(transport);
     const listed = await client.listTools();
-    expect(listed.tools).toHaveLength(6);
+    expect(listed.tools).toHaveLength(7);
     const impactTool = listed.tools.find((tool) => tool.name === 'get_change_impact');
     expect(JSON.stringify(impactTool?.inputSchema ?? {})).toContain('ENCLOSED_BY');
     const root = writeMiniProject({
@@ -865,6 +866,90 @@ describe('MCP server', () => {
       unknown: 0,
     });
     await client.close();
+  });
+
+  it('rejects an unknown task direction and reuses the graph cache', async () => {
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'mini', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      },
+      source: `
+        export function load() { return fetch("/api/items"); }
+        export function other() { return load(); }
+      `,
+    });
+    const client = await connect();
+    const invalid = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'sideways',
+      symbols: ['load'],
+    });
+    expect(invalid.isError).toBe(true);
+    const first = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependents',
+      symbols: ['load'],
+      characterBudget: 100_000,
+    });
+    const second = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependents',
+      symbols: ['load'],
+      characterBudget: 100_000,
+    });
+    expect(first.isError).toBeFalsy();
+    expect(first.json?.descriptionUsedForRetrieval).toBe(false);
+    expect(first.json?.relation).toBe('semantic');
+    expect(first.text).not.toContain(root);
+    expect((first.json?.timing as { cached?: boolean } | undefined)?.cached).toBe(false);
+    expect((second.json?.timing as { cached?: boolean } | undefined)?.cached).toBe(true);
+    const impact = await call(client, 'get_change_impact', {
+      projectPath: root,
+      nodeId: 'operation:GET /api/items',
+      relation: 'semantic',
+    });
+    expect(impact.isError).toBeFalsy();
+    expect(impact.json?.schemaVersion).toBe('1.1.0');
+    const secret = 'fssync_syn_secret_taskdescription';
+    const sentinel = '/tmp/fssync-secret-task-path';
+    const redacted = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependents',
+      symbols: ['load'],
+      description: `Bearer ${secret} ${sentinel}`,
+      characterBudget: 100_000,
+    });
+    expect(redacted.isError).toBeFalsy();
+    expect(redacted.text).not.toContain(secret);
+    expect(redacted.text).not.toContain(sentinel);
+    expect(redacted.text).toContain('[redacted-path]');
+    expect(redacted.json?.descriptionUsedForRetrieval).toBe(false);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  it('rejects a task context that cannot fit the byte cap without slicing JSON', async () => {
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'mini', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      },
+      source: `export function load() { return fetch("/api/items"); }`,
+    });
+    const client = await connect({ maxOutputChars: 400 });
+    const result = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependents',
+      symbols: ['load'],
+      characterBudget: 400,
+    });
+    expect(result.isError).toBe(true);
+    expect(result.text).toMatch(/minimum context envelope/);
+    expect(result.text).not.toContain('"contextVersion"');
+    expect(result.json).toBeNull();
+    fs.rmSync(root, { recursive: true, force: true });
   });
 
   async function connect(options?: { maxOutputChars?: number }): Promise<Client> {

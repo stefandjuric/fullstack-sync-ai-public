@@ -1,6 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  assembleTaskContext,
+  TaskContextError,
+  type TaskContextEnvelope,
+  type TaskContextRequest,
+} from '@fssync/context';
+import {
   analyzeChangeImpact,
   buildProjectDependencyGraph,
   formatError,
@@ -49,6 +55,7 @@ interface GraphCache {
   configPath: string;
   fingerprint: string;
   snapshot: ProjectGraphSnapshot;
+  contract: ApiContract;
 }
 
 export class ScanSession {
@@ -155,6 +162,52 @@ export class ScanSession {
   }
 
   /**
+   * Assembles a task context from the cached project graph.
+   * A cache hit does not analyze the frontend again.
+   */
+  taskContext(
+    projectPath: string,
+    configPath: string | undefined,
+    request: TaskContextRequest,
+    maxOutputChars: number,
+  ): TaskContextEnvelope {
+    const loaded = this.loadGraph(projectPath, configPath);
+    const operations = loaded.contract.operations.map(taskOperation);
+    const timing = {
+      cached: loaded.cached,
+      analysisDurationMs: loaded.snapshot.analysisDurationMs,
+    };
+    let envelope: TaskContextEnvelope;
+    try {
+      const started = Date.now();
+      assembleTaskContext(loaded.snapshot, request, {
+        operations,
+        maxSerializedChars: maxOutputChars,
+        maxUtf8Bytes: maxOutputChars,
+        timing: { ...timing, assemblyDurationMs: 0 },
+      });
+      const assemblyDurationMs = Date.now() - started;
+      envelope = assembleTaskContext(loaded.snapshot, request, {
+        operations,
+        maxSerializedChars: maxOutputChars,
+        maxUtf8Bytes: maxOutputChars,
+        timing: { ...timing, assemblyDurationMs },
+      });
+    } catch (error) {
+      if (error instanceof TaskContextError) throw new ToolInputError(error.message);
+      throw error;
+    }
+    const text = JSON.stringify(envelope);
+    const bytes = Buffer.byteLength(text, 'utf8');
+    if (text.length > maxOutputChars || bytes > maxOutputChars) {
+      throw new ToolInputError(
+        `Task context exceeds the ${maxOutputChars} byte output limit (${text.length} characters, ${bytes} UTF-8 bytes). Lower characterBudget or maxDepth.`,
+      );
+    }
+    return envelope;
+  }
+
+  /**
    * Builds or reuses the dependency graph for a project.
    *
    * The cache key is the resolved project and config. It is reused only when
@@ -228,7 +281,7 @@ export class ScanSession {
   private loadGraph(
     projectPath: string,
     configPath: string | undefined,
-  ): { snapshot: ProjectGraphSnapshot; cached: boolean } {
+  ): { snapshot: ProjectGraphSnapshot; contract: ApiContract; cached: boolean } {
     const projectRoot = resolveProjectPath(projectPath);
     const resolvedConfig = resolveConfigPath(projectRoot, configPath);
     const options = { projectRoot, config: loadConfig(resolvedConfig) };
@@ -240,15 +293,21 @@ export class ScanSession {
       cache.configPath === resolvedConfig &&
       cache.fingerprint === fingerprint;
     const snapshot = hit ? cache.snapshot : buildProjectDependencyGraph(options);
+    const contract = hit
+      ? cache.contract
+      : parseOpenApi(
+          fs.readFileSync(path.resolve(projectRoot, options.config.backend.openapi), 'utf8'),
+        );
     if (!hit) {
       this.graphCache = {
         projectPath: projectRoot,
         configPath: resolvedConfig,
         fingerprint,
         snapshot,
+        contract,
       };
     }
-    return { snapshot, cached: hit };
+    return { snapshot, contract, cached: hit };
   }
 
   private requireScan(): ScanState {
@@ -303,6 +362,22 @@ function publicFinding(finding: Finding): Record<string, unknown> {
     confidence: finding.confidence,
     evidence: finding.evidence,
     suggestion: finding.suggestion,
+  };
+}
+
+function taskOperation(operation: ContractOperation) {
+  return {
+    method: operation.method,
+    path: operation.path,
+    operationId: operation.operationId,
+    parameters: operation.parameters.map((parameter) => ({
+      name: parameter.name,
+      in: parameter.in,
+      required: parameter.required,
+      schemaKind: parameter.schema.kind,
+    })),
+    requestBodyRequired: operation.requestBody?.required ?? null,
+    responseStatuses: operation.responses.map((response) => response.status),
   };
 }
 

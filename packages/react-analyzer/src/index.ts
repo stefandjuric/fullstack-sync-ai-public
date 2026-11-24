@@ -1,7 +1,11 @@
 export { AnalyzerError } from './errors.js';
 export { analyzeFrontend } from './analyze.js';
 export { listFrontendFiles } from './files.js';
-export { analyzeStructure, countDiagnosticClassifications } from './structure.js';
+export {
+  analyzeStructure,
+  countDiagnosticClassifications,
+  DIAGNOSTIC_CLASSIFICATIONS,
+} from './structure.js';
 export type {
   DiagnosticClassification,
   DiagnosticClassificationCounts,

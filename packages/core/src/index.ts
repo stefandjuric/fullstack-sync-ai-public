@@ -31,6 +31,7 @@ export {
   DEFAULT_IMPACT_DEPTH,
   DEFAULT_IMPACT_LIMIT,
   DEFAULT_IMPACT_RELATION,
+  edgesForRelation,
   impactRelationNote,
   IMPACT_NOTE,
   IMPACT_RELATIONS,
@@ -40,6 +41,8 @@ export {
 } from './impact.js';
 export type { ChangeImpact, ImpactedNode, ImpactQuery, ImpactRelation } from './impact.js';
 export { buildProjectDependencyGraph, projectGraphFingerprint } from './project-graph.js';
-export type { ProjectGraphDiagnostic, ProjectGraphSnapshot } from './project-graph.js';
+export type { ProjectGraphDiagnostic, ProjectGraphSnapshot, SymbolSpan } from './project-graph.js';
+export { DIAGNOSTIC_CLASSIFICATIONS } from '@fssync/react-analyzer';
+export type { DiagnosticClassification } from '@fssync/react-analyzer';
 export { scanProject, resolveScanLayout } from './scan.js';
 export type { ScanLayout, ScanProjectOptions } from './scan.js';

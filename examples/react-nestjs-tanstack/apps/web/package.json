@@ -1,0 +1,11 @@
+{
+  "name": "example-react-web",
+  "private": true,
+  "dependencies": {
+    "react": "^19.0.0",
+    "@tanstack/react-query": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

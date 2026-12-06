@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "publicReleaseVerdict": "NOT_READY",
+  "targetLabel": "v0.1.0-alpha",
+  "repositoryVisibility": "PRIVATE",
+  "f11_2Verdict": "COMPLETE",
+  "f11_3Verdict": "COMPLETE",
+  "f11_4Verdict": "COMPLETE",
+  "f11_5Verdict": "COMPLETE",
+  "blockers": [
+    {
+      "id": "LICENSE_UNAPPROVED",
+      "severity": "critical",
+      "status": "resolved-decision-a",
+      "summary": "F13.2b: owner Decision A approved Apache-2.0. LICENSE/NOTICE applied; preview stamps Apache-2.0 with private:true. Publication still blocked by remaining owner gates B–J.",
+      "ownerIteration": "F13.2b",
+      "evidence": [
+        "LICENSE",
+        "NOTICE",
+        "docs/iterations/f13-2b-final-license-and-owner-gate.md",
+        "tools/release-export/license-decision-checklist.md"
+      ]
+    },
+    {
+      "id": "PRIVATE_PROJECT_REFERENCES",
+      "severity": "critical",
+      "status": "mitigated",
+      "summary": "F12 excludes historical F11 iteration narratives from the public export allowlist (kept as private-repo evidence), sanitizes public blockers wording, and adds reviewed public docs. Detector/tests still intentionally contain private markers for sanitization regression. Owner review of residual risk remains required.",
+      "ownerIteration": "F12",
+      "evidence": [
+        "tools/release-export/policy.v1.json",
+        "tools/release-export/sanitization-classification-report.md",
+        "docs/iterations/f12-public-documentation-structure.md"
+      ]
+    },
+    {
+      "id": "MCP_TOOL_COUNT_DOCS_DRIFT",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "F12 rewrote public README/integrations/quickstart/CLI/MCP docs to the nineteen-tool + status/refresh surface. Residual historical iteration narratives remain repo-internal evidence.",
+      "ownerIteration": "F12",
+      "evidence": [
+        "docs/mcp-integration.md",
+        "README.md",
+        "docs/mcp/tool-reference.md",
+        "apps/mcp-server/src/tool-names.ts"
+      ]
+    },
+    {
+      "id": "HEURISTIC_SECRET_REVIEW",
+      "severity": "high",
+      "status": "open",
+      "summary": "Export heuristics still report 55 token-like patterns in tests; classified synthetic with 0 confirmed secrets. Owner Decision D acknowledgement required; heuristics do not prove absence of secrets.",
+      "ownerIteration": "F13.2b",
+      "evidence": [
+        "docs/iterations/f13-2b-sanitization-findings.md",
+        "tools/release-export/sanitization-classification-report.md"
+      ]
+    },
+    {
+      "id": "F11_6_CLEAN_ENVIRONMENT_INSTALL",
+      "severity": "critical",
+      "status": "resolved",
+      "summary": "F11.6 verified independent npm install (host disposable + Docker node:22), installed CLI/MCP, Roslyn via disposable build, and sanitized source build. Public publication remains NOT READY for other blockers.",
+      "ownerIteration": "F11.6",
+      "evidence": [
+        "docs/iterations/f11-6-clean-environment-verification.md",
+        "docs/iterations/f11-6-acceptance-matrix.json",
+        "docs/iterations/f11-6-clean-environment-evaluation.json"
+      ]
+    },
+    {
+      "id": "CONTROLLED_EXECUTION_MUST_STAY_DISABLED",
+      "severity": "critical",
+      "status": "accepted-constraint",
+      "summary": "Public alpha must keep controlled target execution disabled; passive report inspection only.",
+      "ownerIteration": "F11.5/F13",
+      "evidence": [
+        "docs/architecture/test-execution-adr.md",
+        "docs/architecture/public-distribution-adr.md"
+      ]
+    },
+    {
+      "id": "PLANNING_GENERATION_STILL_PARTIAL_FOR_MESSAGING",
+      "severity": "high",
+      "status": "accepted-constraint",
+      "summary": "After F11.4, planning/generation remain experimental: deterministic mode requires complete GenerationSemantics; advertise limitations, not full reliability.",
+      "ownerIteration": "F11.5/F12 messaging",
+      "evidence": [
+        "docs/iterations/f11-4-acceptance-matrix.json",
+        "docs/iterations/f11-4-critical-intelligence-remediation.md"
+      ]
+    },
+    {
+      "id": "V26_ABSOLUTE_OUTPUT_PATH_POLICY",
+      "severity": "medium",
+      "status": "resolved",
+      "summary": "F13.1 hardened scan --output / config output.path to fail closed under --project (absolute, traversal, and symlink escapes rejected). Tests cover unit + CLI e2e.",
+      "ownerIteration": "F13.1",
+      "evidence": [
+        "docs/iterations/f13-1-v26-output-path-investigation.md",
+        "apps/cli/src/lifecycle/paths.ts",
+        "apps/cli/src/main.ts",
+        "apps/cli/src/cli.test.ts"
+      ]
+    },
+    {
+      "id": "PACKAGE_NAME_AVAILABILITY_UNVERIFIED",
+      "severity": "high",
+      "status": "verified-available",
+      "summary": "npm view fullstack-sync-ai returned 404 Not Found on 2026-12-06 (name not currently published). Availability is not a reservation; publish remains owner-authorized.",
+      "ownerIteration": "F13.1",
+      "evidence": [
+        "docs/iterations/f13-1-blocker-reconciliation.md",
+        "docs/architecture/public-distribution-adr.md"
+      ]
+    }
+  ],
+  "resolvedInF11_5": [
+    {
+      "id": "PACK_PREVIEW_STALE",
+      "summary": "pack:preview now includes @fssync/docs, @fssync/test-intelligence, and @fssync/test-execution/passive with relative rewrite closure."
+    },
+    {
+      "id": "PACK_PREVIEW_MIT_STAMP",
+      "summary": "Preview packaging stamps license UNLICENSED; MIT/Apache stamps rejected by closure detection."
+    }
+  ],
+  "resolvedInF11_4": [
+    {
+      "id": "PUBLISH_ENDPOINT_NO_IMPACT",
+      "summary": "Synthetic remediation: HTTP assertion route evidence associates tests to publish operations/endpoints; endpoint change seeds expand to implemented operations. Prior private real-world P/R was not recomputed."
+    },
+    {
+      "id": "GAP_TECHNICAL_GUARD_NOISE",
+      "summary": "Technical-relevance business rules are not expanded into product gap scenario spam."
+    },
+    {
+      "id": "MISSING_GRAPH_MEMBERSHIP_SILENT",
+      "summary": "Source-backed rules without graphNodeId now carry an explicit analysis limitation; nodes are not fabricated."
+    }
+  ],
+  "resolvedInF11_3": [
+    {
+      "id": "MISSING_DOCS_TI_CLI",
+      "summary": "User-facing fssync status/refresh generate and inspect Living Documentation and Test Intelligence artifacts without requiring internal package APIs."
+    }
+  ],
+  "resolvedInF11_2": [
+    {
+      "id": "NO_SANITIZED_EXPORT_PROCESS",
+      "summary": "Deterministic allowlist export tooling, policy, manifests, and frozen S01\u2013S24 verification now exist."
+    }
+  ],
+  "f11_6Notes": [
+    "COMPLETE pending architect acceptance",
+    "Candidate checksum unchanged from F11.5",
+    "CLEAN_ENVIRONMENT_PARTIAL due to host .NET for Roslyn (Docker covered npm install)"
+  ],
+  "f11_6Verdict": "COMPLETE",
+  "resolvedInF11_6": [
+    {
+      "id": "F11_6_CLEAN_ENVIRONMENT_INSTALL",
+      "summary": "Independent registry install of local preview tarball succeeded; CLI/MCP/Roslyn/source-build verified on Linux. Do not treat as publication readiness."
+    }
+  ],
+  "f12Notes": [
+    "Public documentation and DX materials prepared",
+    "Historical F11 iteration narratives removed from public export allowlist",
+    "License / heuristic acknowledgement / publication authorization remain owner gates",
+    "No publish, outreach, LICENSE file, or private:true removal",
+    "V26 absolute --output documented as soft safety limitation"
+  ],
+  "f12Verdict": "COMPLETE_DOCS_PENDING_OWNER_GATES",
+  "f13_1Verdict": "COMPLETE_TECHNICAL_GATE_PENDING_OWNER",
+  "f13_1Notes": [
+    "V26 scan output containment hardened",
+    "npm name fullstack-sync-ai currently unpublished (404)",
+    "License / heuristic acknowledgement / publication authorization remain owner gates",
+    "No publish, LICENSE file, private:true removal, or outreach"
+  ],
+  "resolvedInF13_1": [
+    {
+      "id": "V26_ABSOLUTE_OUTPUT_PATH_POLICY",
+      "summary": "Project-root containment for scan report output paths."
+    },
+    {
+      "id": "PACKAGE_NAME_AVAILABILITY_UNVERIFIED",
+      "summary": "Registry availability checked (404); not published/reserved."
+    }
+  ],
+  "f13_2Verdict": "COMPLETE_INTERNAL_RC_PENDING_OWNER",
+  "f13_2Notes": [
+    "Regenerated package SHA-256 9997d8414d2a31666f48e10d0231d00413d3fc0ddafa7b93ed566aea5a44926e (supersedes 90eeea7b…)",
+    "Packaged V26 containment verified in disposable install",
+    "Owner decisions A–J were PENDING at F13.2 close",
+    "No publish, private:true removal, or outreach"
+  ],
+  "resolvedInF13_2": [
+    {
+      "id": "STALE_PRE_V26_PACKAGE_CANDIDATE",
+      "summary": "Internal preview tarball regenerated after V26 harden; prior checksum must not be used as final RC."
+    }
+  ],
+  "f13_2bVerdict": "COMPLETE_LICENSE_APPLIED_PENDING_OWNER_B_J",
+  "f13_2bNotes": [
+    "Decision A APPROVED — Apache-2.0 LICENSE/NOTICE applied",
+    "Regenerated package SHA-256 029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866 (supersedes 9997d841…)",
+    "private:true retained; publication NOT_READY_FOR_PUBLICATION",
+    "Owner decisions B–J remain PENDING",
+    "No publish, visibility change, pilot contact, or automatic B–J approvals"
+  ],
+  "resolvedInF13_2b": [
+    {
+      "id": "LICENSE_UNAPPROVED",
+      "summary": "Apache-2.0 selected and applied; remaining publication blockers are ownership/heuristic/residual/authorization gates."
+    }
+  ]
+}

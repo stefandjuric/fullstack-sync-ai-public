@@ -1,0 +1,90 @@
+{
+  "expectations": [
+    {
+      "id": "content-create",
+      "nameIncludes": "admin content",
+      "mustIncludeOperations": ["POST /api/admin/content"],
+      "mustNotIncludeOperations": ["POST /api/billing/orders", "POST /api/admin/content/{id}/publish"],
+      "groupWith": ["content-publish"],
+      "mustRemainSeparateFrom": ["billing-orders"],
+      "note": "Admin content creation workflow"
+    },
+    {
+      "id": "content-publish",
+      "nameIncludes": "publish",
+      "mustIncludeOperations": ["POST /api/admin/content/{id}/publish"],
+      "mustNotIncludeOperations": ["POST /api/billing/orders"],
+      "groupWith": ["content-create"],
+      "mustRemainSeparateFrom": ["billing-orders"],
+      "note": "Admin content publishing workflow"
+    },
+    {
+      "id": "billing-orders",
+      "nameIncludes": "orders",
+      "mustIncludeOperations": ["POST /api/billing/orders"],
+      "mustNotIncludeOperations": [
+        "POST /api/admin/content/{id}/publish",
+        "POST /api/admin/content"
+      ],
+      "mustRemainSeparateFrom": ["content-create", "content-publish"],
+      "note": "Unrelated billing workflow"
+    },
+    {
+      "id": "frontend-draft-preview",
+      "nameIncludes": "DraftPreview",
+      "note": "Frontend-only capability without API consumer"
+    },
+    {
+      "id": "backend-reports-export",
+      "nameIncludes": "export",
+      "mustIncludeOperations": ["GET /api/admin/reports/export"],
+      "mustRemainSeparateFrom": ["billing-orders"],
+      "note": "Backend-anchored report export workflow"
+    }
+  ],
+  "associations": [
+    {
+      "ruleDescriptionIncludes": "ContentStatus.Published",
+      "featureNameIncludes": "publish",
+      "membership": "direct",
+      "mustNotFeatureNameIncludes": "orders"
+    },
+    {
+      "ruleDescriptionIncludes": "OwnerId",
+      "featureNameIncludes": "publish",
+      "membership": "direct"
+    },
+    {
+      "ruleDescriptionIncludes": "Quantity <= 0",
+      "featureNameIncludes": "orders",
+      "membership": "direct",
+      "mustNotFeatureNameIncludes": "publish"
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "no-merge-shared-util",
+      "description": "Shared validationHelper must not merge content and billing features"
+    },
+    {
+      "id": "no-merge-shared-auth",
+      "description": "Shared AuthService must not merge unrelated workflows"
+    },
+    {
+      "id": "no-merge-shared-dto",
+      "description": "Shared NoteDto must not merge unrelated endpoints"
+    },
+    {
+      "id": "ui-not-backend-enforcement",
+      "description": "UI-only restrictions must retain backend-enforcement limitation notes"
+    },
+    {
+      "id": "technical-not-domain-invariant",
+      "description": "Technical guards must not be classified as business-invariant"
+    },
+    {
+      "id": "ambiguous-not-forced",
+      "description": "Ambiguous observations must not be forced into a single feature"
+    }
+  ]
+}

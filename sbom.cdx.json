@@ -1,0 +1,136 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:fssync-0.1.0-alpha.1-basic",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-06T01:55:57Z",
+    "component": {
+      "type": "application",
+      "name": "fullstack-sync-ai",
+      "version": "0.1.0-alpha.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    "tools": [
+      {
+        "vendor": "FullStack Sync AI",
+        "name": "f13-4b-basic-sbom",
+        "version": "1.0.0"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Stefan \u0110uri\u0107"
+      }
+    ],
+    "properties": [
+      {
+        "name": "fssync:sbomDepth",
+        "value": "basic"
+      },
+      {
+        "name": "fssync:notLegalClearance",
+        "value": "true"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "typescript",
+      "version": "5.9.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/typescript@5.9.3"
+    },
+    {
+      "type": "library",
+      "name": "@modelcontextprotocol/server",
+      "version": "2.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40modelcontextprotocol/server@2.4.0"
+    },
+    {
+      "type": "library",
+      "name": "zod",
+      "version": "4.6.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/zod@4.6.7"
+    },
+    {
+      "type": "library",
+      "name": "ts-morph",
+      "version": "28.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ts-morph@28.0.0"
+    },
+    {
+      "type": "library",
+      "name": "@modelcontextprotocol/core",
+      "version": "2.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40modelcontextprotocol/core@2.4.0"
+    },
+    {
+      "type": "library",
+      "name": "@ts-morph/common",
+      "version": "0.29.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40ts-morph/common@0.29.0"
+    },
+    {
+      "type": "library",
+      "name": "code-block-writer",
+      "version": "13.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/code-block-writer@13.0.3"
+    }
+  ]
+}

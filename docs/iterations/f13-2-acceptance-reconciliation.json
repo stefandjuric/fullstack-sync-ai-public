@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F13.2",
+  "title": "F13.1 acceptance reconciliation (T01–T18 vs G01–G30)",
+  "reconciledAt": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "notes": [
+    "The authorizing F13.1 user prompt was truncated mid–Phase B; the literal G01–G30 scenario list never arrived in that session.",
+    "F13.1 recorded substitute scenarios T01–T18 (18 PASS) covering the recovered technical-gate objective.",
+    "G01–G30 below are reconstructed from the recovered F13.1 objective phases, F11.6 V26 PARTIAL carry-forward, and T01–T18 evidence. They are not claimed to be verbatim from the truncated prompt.",
+    "Do not treat T* PASS as automatic equivalent coverage for every G* scenario."
+  ],
+  "f13_1Reported": {
+    "scenarios": "T01–T18",
+    "PASS": 18,
+    "PARTIAL": 0,
+    "FAIL": 0
+  },
+  "scenarios": [
+    {
+      "id": "G01",
+      "statement": "Repository identity / branch / HEAD match reported baseline",
+      "classification": "PASS",
+      "mappedEvidence": ["T01"],
+      "notes": "Verified again in F13.2 session start."
+    },
+    {
+      "id": "G02",
+      "statement": "Working tree preserved (no reset/clean/stash)",
+      "classification": "PASS",
+      "mappedEvidence": ["T02"],
+      "notes": "Preserved again in F13.2; no destructive git ops."
+    },
+    {
+      "id": "G03",
+      "statement": "Remaining publication blockers classified with evidence",
+      "classification": "PASS",
+      "mappedEvidence": ["T03", "docs/iterations/f13-1-blocker-reconciliation.md"]
+    },
+    {
+      "id": "G04",
+      "statement": "V26 investigated against documented contract",
+      "classification": "PASS",
+      "mappedEvidence": ["T04", "docs/iterations/f13-1-v26-output-path-investigation.md"]
+    },
+    {
+      "id": "G05",
+      "statement": "Absolute scan --output outside project is rejected",
+      "classification": "PASS",
+      "mappedEvidence": ["T05", "apps/cli/src/cli.test.ts", "apps/cli/src/lifecycle/lifecycle.test.ts"],
+      "f13_2Reverification": "PASS (source tests + packaged install)"
+    },
+    {
+      "id": "G06",
+      "statement": "Relative traversal escape for scan --output is rejected",
+      "classification": "PASS",
+      "mappedEvidence": ["T06"],
+      "f13_2Reverification": "PASS (source tests + packaged install)"
+    },
+    {
+      "id": "G07",
+      "statement": "In-project relative scan report output still works",
+      "classification": "PASS",
+      "mappedEvidence": ["T07"],
+      "f13_2Reverification": "PASS (packaged install wrote ./fssync-report.json)"
+    },
+    {
+      "id": "G08",
+      "statement": "Symlink escape for contained paths is rejected",
+      "classification": "PASS",
+      "mappedEvidence": ["T08", "apps/cli/src/lifecycle/lifecycle.test.ts"]
+    },
+    {
+      "id": "G09",
+      "statement": "Lifecycle path containment remains fail-closed",
+      "classification": "PASS",
+      "mappedEvidence": ["T09"]
+    },
+    {
+      "id": "G10",
+      "statement": "Public docs updated for hardened output policy",
+      "classification": "PASS",
+      "mappedEvidence": ["T10", "docs/cli-reference.md", "SECURITY.md", "README.md"]
+    },
+    {
+      "id": "G11",
+      "statement": "npm package name availability checked without publishing",
+      "classification": "PASS",
+      "mappedEvidence": ["T11"],
+      "f13_2Reverification": "PASS — npm view fullstack-sync-ai → HTTP 404 at 2026-12-06T01:03:04Z"
+    },
+    {
+      "id": "G12",
+      "statement": "Owner decision package prepared without claiming owner approval",
+      "classification": "PASS",
+      "mappedEvidence": ["T12", "docs/iterations/f13-1-owner-decision-package.md"]
+    },
+    {
+      "id": "G13",
+      "statement": "License remains unapproved / no LICENSE file added",
+      "classification": "PASS",
+      "mappedEvidence": ["T13"]
+    },
+    {
+      "id": "G14",
+      "statement": "private:true / UNLICENSED preview posture preserved",
+      "classification": "PASS",
+      "mappedEvidence": ["T14"],
+      "f13_2Reverification": "PASS on regenerated tarball package.json"
+    },
+    {
+      "id": "G15",
+      "statement": "Controlled execution remains DISABLED_FOR_PUBLIC_ALPHA",
+      "classification": "PASS",
+      "mappedEvidence": ["T15"],
+      "f13_2Reverification": "PASS (help + refresh.controlledExecution + execute.js absent from pack)"
+    },
+    {
+      "id": "G16",
+      "statement": "No new MCP tools or CLI commands introduced",
+      "classification": "PASS",
+      "mappedEvidence": ["T16"],
+      "f13_2Reverification": "PASS — 8 CLI commands; 19 MCP tools"
+    },
+    {
+      "id": "G17",
+      "statement": "No external outreach or pilot contact performed",
+      "classification": "PASS",
+      "mappedEvidence": ["T17"]
+    },
+    {
+      "id": "G18",
+      "statement": "Public release readiness remains NOT_READY_FOR_PUBLICATION",
+      "classification": "PASS",
+      "mappedEvidence": ["T18"],
+      "f13_2Reverification": "PASS — export verify status=NOT_READY_FOR_PUBLICATION"
+    },
+    {
+      "id": "G19",
+      "statement": "Packaged CLI contains V26 containment after rebuild (prior tarball predates harden)",
+      "classification": "PASS",
+      "mappedEvidence": [
+        "F13.2 regenerated tarball SHA-256 9997d8414d2a31666f48e10d0231d00413d3fc0ddafa7b93ed566aea5a44926e",
+        "<disposable-verify-root>/evidence/v26-abs.meta.txt",
+        "<disposable-verify-root>/evidence/v26-trav.meta.txt",
+        "<disposable-verify-root>/evidence/v26-symbols.txt"
+      ],
+      "priorF13_1": "NOT_VERIFIED — F13.1 kept SHA 90eeea7b…104e4 unchanged after V26 harden",
+      "notes": "Critical missing release check completed in F13.2."
+    },
+    {
+      "id": "G20",
+      "statement": "Config output.path containment matches --output policy",
+      "classification": "PASS",
+      "mappedEvidence": [
+        "apps/cli/src/main.ts writeReport uses resolveContainedPath",
+        "installed resolveContainedPath rejects absolute/traversal escapes"
+      ],
+      "priorF13_1": "PARTIAL — shared helper covered; dedicated config e2e not in T*",
+      "notes": "Same writeReport path resolves both CLI --output and config output.path."
+    },
+    {
+      "id": "G21",
+      "statement": "Eight CLI commands unchanged in help/installed binary",
+      "classification": "PASS",
+      "mappedEvidence": ["T16", "F13.2 installed --help"]
+    },
+    {
+      "id": "G22",
+      "statement": "Nineteen MCP tools unchanged in installed server",
+      "classification": "PASS",
+      "mappedEvidence": ["T16", "F13.2 tools/list = 19"]
+    },
+    {
+      "id": "G23",
+      "statement": "Sanitized export verification remains NOT_READY_FOR_PUBLICATION",
+      "classification": "PASS",
+      "mappedEvidence": ["T18", "pnpm release:export:verify ok=true status=NOT_READY_FOR_PUBLICATION"]
+    },
+    {
+      "id": "G24",
+      "statement": "No LICENSE / NOTICE introduced without owner approval",
+      "classification": "PASS",
+      "mappedEvidence": ["T13"]
+    },
+    {
+      "id": "G25",
+      "statement": "Preview package remains private, UNLICENSED, unpublished",
+      "classification": "PASS",
+      "mappedEvidence": ["T14", "F13.2 package metadata + npm 404"]
+    },
+    {
+      "id": "G26",
+      "statement": "F11.6 clean-environment evidence reused without full campaign rerun",
+      "classification": "PASS",
+      "mappedEvidence": [
+        "docs/iterations/f11-6-clean-environment-verification.md",
+        "F13.2 targeted install verification only"
+      ]
+    },
+    {
+      "id": "G27",
+      "statement": "Sanitization heuristics not weakened / no broad exceptions added",
+      "classification": "PASS",
+      "mappedEvidence": ["tools/release-export/policy.v1.json", "F13.2 export findings still reported"]
+    },
+    {
+      "id": "G28",
+      "statement": "Roslyn remains source-build prerequisite (not bundled DLL in npm tarball)",
+      "classification": "PASS",
+      "mappedEvidence": ["docs/architecture/public-distribution-adr.md", "F11.6 evidence reused"]
+    },
+    {
+      "id": "G29",
+      "statement": "Planning/generation EXPERIMENTAL messaging preserved",
+      "classification": "PASS",
+      "mappedEvidence": ["accepted-constraint blockers", "public docs"]
+    },
+    {
+      "id": "G30",
+      "statement": "Owner decisions remain PENDING; no approval claimed on behalf of owner",
+      "classification": "PASS",
+      "mappedEvidence": ["T12", "docs/iterations/f13-2-owner-decision-form.md"]
+    }
+  ],
+  "summary": {
+    "PASS": 30,
+    "PARTIAL": 0,
+    "NOT_VERIFIED": 0,
+    "BLOCKED": 0,
+    "criticalGapsClosedInF13_2": ["G19"],
+    "reconstructionCaveat": true
+  }
+}

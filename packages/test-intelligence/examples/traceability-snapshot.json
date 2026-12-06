@@ -1,0 +1,3271 @@
+{
+  "executionMetadata": {
+    "analyzedAt": "2026-12-05T00:00:00.000Z",
+    "durationMs": 44,
+    "host": "f10-3-export"
+  },
+  "snapshot": {
+    "assertions": [
+      {
+        "actualExpression": "labelB.formatLabel('x')",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:80504d6bda1f2647"
+        ],
+        "expectedValueOrCondition": "'alt'",
+        "id": "tassert:091e8a256e00b469",
+        "polarity": "positive",
+        "target": "toContain",
+        "testCaseId": "tc:d0d48b568310333d"
+      },
+      {
+        "actualExpression": "title.length",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:38bbbdaa14b7d931"
+        ],
+        "expectedValueOrCondition": "3",
+        "id": "tassert:421a2839b9106263",
+        "polarity": "positive",
+        "target": "toBeGreaterThanOrEqual",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "actualExpression": "true",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:7740660e6153e3dc"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:550442a48d9de7c3",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:7fb87f474ca895d9"
+      },
+      {
+        "actualExpression": "title",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:8be6be6b8f99d637"
+        ],
+        "expectedValueOrCondition": "''",
+        "id": "tassert:5be4661f5537ad32",
+        "polarity": "negative",
+        "target": "toBe",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "actualExpression": "validateTitle('ab')",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:4a2cdf95e03c0b23"
+        ],
+        "expectedValueOrCondition": "false",
+        "id": "tassert:723f88d40abe5e24",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "actualExpression": "fetch",
+        "analysisClassification": "observed-source",
+        "category": "mock-interaction",
+        "evidenceIds": [
+          "tev:d75bd4cc1b47525f"
+        ],
+        "expectedMockInteraction": "expect(fetch).toHaveBeenCalled()",
+        "id": "tassert:86442483ff00327a",
+        "polarity": "positive",
+        "target": "toHaveBeenCalled",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "actualExpression": "result.current.canPublish",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:d2962506a10fcb84"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:90f587f7f51a00b6",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "actualExpression": "validateTitle(title)",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:2725a1804d624886"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:ac2f23d568eda935",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "actualExpression": "validateTitle(draft.title)",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:4cf7f5e0d4ac7e7d"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:bd8521ade517b1ba",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "actualExpression": "1 + 1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:7b7325b9b12943e8"
+        ],
+        "expectedValueOrCondition": "2",
+        "id": "tassert:cbfcb0b71c5e02d0",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:12e7891aa5adc89a"
+      },
+      {
+        "actualExpression": "result.ok",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:9f45ea480c0dfb4e"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:d5458cbdd38f5207",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "actualExpression": "disabled",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:69c8553fd5944955"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:dfe33c6623955a47",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "actualExpression": "CreateContentForm",
+        "analysisClassification": "unresolved-semantics",
+        "analysisLimitations": [
+          "Custom matchers are not executed or interpreted."
+        ],
+        "category": "unsupported",
+        "evidenceIds": [
+          "tev:3915c07e5669f50d"
+        ],
+        "expectedValueOrCondition": "'function'",
+        "id": "tassert:ef627c05e1be8ccf",
+        "polarity": "positive",
+        "target": "toBeTypeOf",
+        "testCaseId": "tc:6784e599bc6e22e5",
+        "unresolvedReason": "Unknown or custom matcher: toBeTypeOf"
+      },
+      {
+        "actualExpression": "labelA.formatLabel('x')",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:7b0468b732124c55"
+        ],
+        "expectedValueOrCondition": "'title'",
+        "id": "tassert:f728321c149d3310",
+        "polarity": "positive",
+        "target": "toContain",
+        "testCaseId": "tc:c8831408d7ce9053"
+      }
+    ],
+    "associations": [
+      {
+        "analysisLimitations": [
+          "Feature association is not a feature coverage claim",
+          "Do not merge distinct features that only share infrastructure"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:rule-draft",
+          "ev:rule-archived",
+          "tev:8f0ca2f4c5fc8ef2"
+        ],
+        "freshness": "current",
+        "id": "tassoc:07979e13bcc71bc9",
+        "reason": "Subject operation:POST /api/content/{id}/publish carries feature id; API operation POST /api/content/{id}/publish in feature scope; Subject fn:web/src/api/contentClient.ts:publishContent carries feature id",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:e6f80d7bd319bfe7",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "analysisLimitations": [
+          "Feature association is not a feature coverage claim",
+          "Do not merge distinct features that only share infrastructure"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:rule-title",
+          "tev:39592650f873e996"
+        ],
+        "freshness": "current",
+        "id": "tassoc:11d68ee172249de1",
+        "reason": "Subject rule:title-min-length carries feature id; Business rule rule:title-min-length listed on feature; Rule rule:title-min-length membership includes feature",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:7dddd41ac95d1666",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "analysisLimitations": [
+          "Lexical similarity alone is not proof of requirement satisfaction",
+          "Do not treat natural-language-only requirements as machine-verifiable"
+        ],
+        "behavioralEvidenceKind": "unsupported-semantic",
+        "classification": "UNRESOLVED",
+        "evidenceIds": [
+          "tev:7c6567ee7120df0a"
+        ],
+        "freshness": "current",
+        "id": "tassoc:1694c78e0cc9c6e2",
+        "reason": "Natural-language requirement without reliably comparable structured criteria — not machine-verifiable",
+        "relationshipType": "related-to-requirement-revision",
+        "requirementRevision": 1,
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:744d83e05d798786",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "behavioralEvidenceKind": "ambiguous",
+        "candidateCanonicalIds": [
+          "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+          "fn:web/src/lib/validateTitle.ts:formatLabel"
+        ],
+        "classification": "AMBIGUOUS",
+        "evidenceIds": [
+          "tev:18c86ea46f8b1a62"
+        ],
+        "freshness": "current",
+        "id": "tassoc:1e903eff727f7ebd",
+        "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:a1903cc53e39e97e",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "analysisLimitations": [
+          "Incomplete evidence — not a confirmed scenario match"
+        ],
+        "assertionId": "tassert:dfe33c6623955a47",
+        "behavioralEvidenceKind": "potential-behavioral",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "tev:69c8553fd5944955",
+          "ev:rule-frontend-disabled"
+        ],
+        "freshness": "current",
+        "id": "tassoc:21efbec7a127b5cc",
+        "reason": "Potential behavioral relationship to rule rule:frontend-publish-disabled; evidence incomplete",
+        "relationshipType": "related-to-business-rule",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:49e5b59b7f8e6047",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "assertionId": "tassert:90f587f7f51a00b6",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:d2962506a10fcb84"
+        ],
+        "freshness": "current",
+        "id": "tassoc:24f1f11d12f6e91a",
+        "reason": "Assertion equality owned by test; structural link to hook:web/src/hooks/usePublishStatus.ts:usePublishStatus",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:2eca9ce62fe61403",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "assertionId": "tassert:ac2f23d568eda935",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:2725a1804d624886"
+        ],
+        "freshness": "current",
+        "id": "tassoc:32828df21feb58af",
+        "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "assertionId": "tassert:bd8521ade517b1ba",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:4cf7f5e0d4ac7e7d"
+        ],
+        "freshness": "current",
+        "id": "tassoc:335fe33ecc4fb925",
+        "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "behavioralEvidenceKind": "ambiguous",
+        "candidateCanonicalIds": [
+          "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+          "fn:web/src/lib/validateTitle.ts:formatLabel"
+        ],
+        "classification": "AMBIGUOUS",
+        "evidenceIds": [
+          "tev:796b4adf51ea9862"
+        ],
+        "freshness": "current",
+        "id": "tassoc:3406958623a35493",
+        "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:a1903cc53e39e97e",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:d0d48b568310333d"
+      },
+      {
+        "behavioralEvidenceKind": "ambiguous",
+        "candidateCanonicalIds": [
+          "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+          "fn:web/src/lib/validateTitle.ts:formatLabel"
+        ],
+        "classification": "AMBIGUOUS",
+        "evidenceIds": [
+          "tev:796b4adf51ea9862"
+        ],
+        "freshness": "current",
+        "id": "tassoc:50c22757528ceade",
+        "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:b23f21f3e3d4182b",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:d0d48b568310333d"
+      },
+      {
+        "assertionId": "tassert:86442483ff00327a",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:d75bd4cc1b47525f"
+        ],
+        "freshness": "current",
+        "id": "tassoc:51287a73b06a4719",
+        "reason": "Assertion mock-interaction owned by test; structural link to fn:web/src/api/contentClient.ts:publishContent",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:30179a59979c1555",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "behavioralEvidenceKind": "ambiguous",
+        "candidateCanonicalIds": [
+          "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+          "fn:web/src/lib/validateTitle.ts:formatLabel"
+        ],
+        "classification": "AMBIGUOUS",
+        "evidenceIds": [
+          "tev:18c86ea46f8b1a62"
+        ],
+        "freshness": "current",
+        "id": "tassoc:524ccb36d31816b4",
+        "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:b23f21f3e3d4182b",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "analysisLimitations": [
+          "Lexical similarity alone is not proof of requirement satisfaction",
+          "Do not treat natural-language-only requirements as machine-verifiable"
+        ],
+        "behavioralEvidenceKind": "unsupported-semantic",
+        "classification": "UNRESOLVED",
+        "evidenceIds": [
+          "tev:39592650f873e996"
+        ],
+        "freshness": "current",
+        "id": "tassoc:576d4880adf5c8c9",
+        "reason": "Natural-language requirement without reliably comparable structured criteria — not machine-verifiable",
+        "relationshipType": "related-to-requirement-revision",
+        "requirementRevision": 1,
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:744d83e05d798786",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "analysisLimitations": [
+          "Indirect relationship establishes relevance, not verification of every dependency"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INDIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:1940f8da1404a2a7"
+        ],
+        "freshness": "current",
+        "id": "tassoc:690850a2153338f7",
+        "reason": "Bounded indirect relevance via COMPONENT:web/src/components/PublishButton.tsx:PublishButton → HOOK:web/src/hooks/usePublishStatus.ts:usePublishStatus → operation:POST /api/content/{id}/publish (not behavioral verification)",
+        "relationshipPath": [
+          "COMPONENT:web/src/components/PublishButton.tsx:PublishButton",
+          "HOOK:web/src/hooks/usePublishStatus.ts:usePublishStatus",
+          "operation:POST /api/content/{id}/publish"
+        ],
+        "relationshipType": "indirect-dependency",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:80dafe5dc1ccf426",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "analysisLimitations": [
+          "Indirect relationship establishes relevance, not verification of every dependency"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INDIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:1940f8da1404a2a7"
+        ],
+        "freshness": "current",
+        "id": "tassoc:6e7249bb96908b4c",
+        "reason": "Bounded indirect relevance via COMPONENT:web/src/components/PublishButton.tsx:PublishButton → HOOK:web/src/hooks/usePublishStatus.ts:usePublishStatus (not behavioral verification)",
+        "relationshipPath": [
+          "COMPONENT:web/src/components/PublishButton.tsx:PublishButton",
+          "HOOK:web/src/hooks/usePublishStatus.ts:usePublishStatus"
+        ],
+        "relationshipType": "indirect-dependency",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:2eca9ce62fe61403",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:ec32d14fda4b1cc2"
+        ],
+        "freshness": "current",
+        "id": "tassoc:78615d0b6e4c16e2",
+        "reason": "Hook render of usePublishStatus",
+        "relationshipType": "renders-hook",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:2eca9ce62fe61403",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "analysisLimitations": [
+          "Historical evidence must not be presented as current",
+          "Historical/stale evidence must not be presented as current",
+          "Original sourceSnapshotId was snap:historical-old"
+        ],
+        "classification": "STALE",
+        "evidenceIds": [
+          "tev:d0a2a2833ea25586"
+        ],
+        "freshness": "historical",
+        "id": "tassoc:7b28adaf6c6da711",
+        "reason": "Stale evidence for removed symbol",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "stale",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:eee2788445bfc5ef",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:c73de8c39264d155"
+        ],
+        "freshness": "current",
+        "id": "tassoc:8592f772cb8db68f",
+        "reason": "Direct static invocation of validateTitle via function-call",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "assertionId": "tassert:dfe33c6623955a47",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:69c8553fd5944955"
+        ],
+        "freshness": "current",
+        "id": "tassoc:91b9cd578140982d",
+        "reason": "Assertion equality owned by test; structural link to component:web/src/components/PublishButton.tsx:PublishButton",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:03e445893a4a5388",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "analysisLimitations": [
+          "Feature association is not a feature coverage claim",
+          "Do not merge distinct features that only share infrastructure"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:rule-title",
+          "tev:3dc86d8363f32a7f"
+        ],
+        "freshness": "current",
+        "id": "tassoc:9343f3f3f47b9bbe",
+        "reason": "Subject fn:web/src/lib/validateTitle.ts:validateTitle carries feature id; Feature frontend symbol ref fn:web/src/lib/validateTitle.ts:validateTitle; Subject rule:title-min-length carries feature id",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:7dddd41ac95d1666",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "assertionId": "tassert:723f88d40abe5e24",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:4a2cdf95e03c0b23"
+        ],
+        "freshness": "current",
+        "id": "tassoc:939c874ab2aa65c3",
+        "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "analysisLimitations": [
+          "Feature association is not a feature coverage claim",
+          "Do not merge distinct features that only share infrastructure"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:rule-draft",
+          "ev:rule-archived",
+          "tev:82e40a575fc079bf"
+        ],
+        "freshness": "current",
+        "id": "tassoc:97cdb727d6fb9ebc",
+        "reason": "Subject hook:web/src/hooks/usePublishStatus.ts:usePublishStatus carries feature id; Feature frontend symbol ref hook:web/src/hooks/usePublishStatus.ts:usePublishStatus; Subject operation:POST /api/content/{id}/publish carries feature id",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:e6f80d7bd319bfe7",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "analysisLimitations": [
+          "Feature association is not a feature coverage claim",
+          "Do not merge distinct features that only share infrastructure"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:rule-title",
+          "tev:7c6567ee7120df0a"
+        ],
+        "freshness": "current",
+        "id": "tassoc:9b34fb3fd66a4b16",
+        "reason": "Subject fn:web/src/lib/validateTitle.ts:validateTitle carries feature id; Feature frontend symbol ref fn:web/src/lib/validateTitle.ts:validateTitle; Subject rule:title-min-length carries feature id",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:7dddd41ac95d1666",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "analysisLimitations": [
+          "Incomplete evidence — not a confirmed scenario match"
+        ],
+        "assertionId": "tassert:f728321c149d3310",
+        "behavioralEvidenceKind": "potential-behavioral",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "tev:7b0468b732124c55",
+          "ev:rule-title"
+        ],
+        "freshness": "current",
+        "id": "tassoc:9fe3985df86fdd34",
+        "reason": "Potential behavioral relationship to rule rule:title-min-length; evidence incomplete",
+        "relationshipType": "related-to-business-rule",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:30a356c6dae70a2e",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "analysisLimitations": [
+          "Lexical similarity alone is not proof of requirement satisfaction",
+          "Do not treat natural-language-only requirements as machine-verifiable"
+        ],
+        "behavioralEvidenceKind": "unsupported-semantic",
+        "classification": "UNRESOLVED",
+        "evidenceIds": [
+          "tev:3dc86d8363f32a7f"
+        ],
+        "freshness": "current",
+        "id": "tassoc:a7a507c3333c7ffd",
+        "reason": "Natural-language requirement without reliably comparable structured criteria — not machine-verifiable",
+        "relationshipType": "related-to-requirement-revision",
+        "requirementRevision": 1,
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:744d83e05d798786",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "analysisLimitations": [
+          "Setup helper is not classified as the primary subject under test"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INDIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:ef7a2ac7eb2bcd85"
+        ],
+        "freshness": "current",
+        "id": "tassoc:a945fc7e082ca0da",
+        "reason": "Setup helper invocation of createDraftFixture (function-call) — not primary SUT",
+        "relationshipType": "setup-only",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:96b2a58778d05e65",
+        "subjectRole": "setup-helper",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "analysisLimitations": [
+          "One matched acceptance criterion must not be treated as full requirement satisfaction",
+          "Proposed associations are not auto-approved",
+          "Approved requirement text is not mutated"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "PROPOSED",
+        "evidenceIds": [
+          "tev:8f0ca2f4c5fc8ef2"
+        ],
+        "freshness": "current",
+        "id": "tassoc:ac5e04a22b8c4a57",
+        "reason": "Proposed requirement relevance via reviewed rule/feature links; matched structured criteria 0/2 — not full satisfaction",
+        "relationshipType": "related-to-requirement-revision",
+        "requirementRevision": 2,
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:918e4324742793b3",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "analysisLimitations": [
+          "Incomplete evidence — not a confirmed scenario match"
+        ],
+        "assertionId": "tassert:723f88d40abe5e24",
+        "behavioralEvidenceKind": "potential-behavioral",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "tev:4a2cdf95e03c0b23",
+          "ev:rule-title"
+        ],
+        "freshness": "current",
+        "id": "tassoc:ac7b31c8093a3325",
+        "reason": "Potential behavioral relationship to rule rule:title-min-length; evidence incomplete",
+        "relationshipType": "related-to-business-rule",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:30a356c6dae70a2e",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "analysisLimitations": [
+          "Feature association is not a feature coverage claim",
+          "Do not merge distinct features that only share infrastructure"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:rule-title",
+          "tev:d0a2a2833ea25586"
+        ],
+        "freshness": "current",
+        "id": "tassoc:b18156e30a076a06",
+        "reason": "Subject fn:web/src/lib/validateTitle.ts:validateTitle carries feature id; Feature frontend symbol ref fn:web/src/lib/validateTitle.ts:validateTitle; Subject rule:title-min-length carries feature id",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:7dddd41ac95d1666",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "analysisLimitations": [
+          "Supported assertion match does not prove implementation correctness"
+        ],
+        "assertionId": "tassert:bd8521ade517b1ba",
+        "behavioralEvidenceKind": "assertion-outcome-supported",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:4cf7f5e0d4ac7e7d",
+          "ev:rule-title"
+        ],
+        "freshness": "current",
+        "id": "tassoc:b8b0a50307d9f741",
+        "reason": "Assertion operands consistent with structured condition on rule rule:title-min-length",
+        "relationshipType": "related-to-business-rule",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:30a356c6dae70a2e",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "analysisLimitations": [
+          "One matched acceptance criterion must not be treated as full requirement satisfaction",
+          "Proposed associations are not auto-approved",
+          "Approved requirement text is not mutated"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "PROPOSED",
+        "evidenceIds": [
+          "tev:82e40a575fc079bf"
+        ],
+        "freshness": "current",
+        "id": "tassoc:b91517cc6d283edd",
+        "reason": "Proposed requirement relevance via reviewed rule/feature links; matched structured criteria 0/2 — not full satisfaction",
+        "relationshipType": "related-to-requirement-revision",
+        "requirementRevision": 2,
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:918e4324742793b3",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:5f5a8567e54c17e5"
+        ],
+        "freshness": "current",
+        "id": "tassoc:bf119057091c5310",
+        "reason": "Direct static invocation of validateTitle via function-call",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "assertionId": "tassert:5be4661f5537ad32",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:8be6be6b8f99d637"
+        ],
+        "freshness": "current",
+        "id": "tassoc:c2ff6ae2b15aa95b",
+        "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:47cb6a430a4319d5"
+        ],
+        "freshness": "current",
+        "id": "tassoc:c626161a6732ba62",
+        "reason": "Component render of PublishButton",
+        "relationshipType": "renders-component",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:03e445893a4a5388",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INDIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:b192b2a05a22eef1"
+        ],
+        "freshness": "current",
+        "id": "tassoc:cbb5567c8eebb075",
+        "reason": "API client publishContent maps to POST /api/content/{id}/publish",
+        "relationshipType": "calls-api-operation",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:80dafe5dc1ccf426",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "analysisLimitations": [
+          "Supported assertion match does not prove implementation correctness"
+        ],
+        "assertionId": "tassert:ac2f23d568eda935",
+        "behavioralEvidenceKind": "assertion-outcome-supported",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:2725a1804d624886",
+          "ev:rule-title"
+        ],
+        "freshness": "current",
+        "id": "tassoc:ccbee63387006fdb",
+        "reason": "Assertion operands consistent with structured condition on rule rule:title-min-length",
+        "relationshipType": "related-to-business-rule",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:30a356c6dae70a2e",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:b192b2a05a22eef1"
+        ],
+        "freshness": "current",
+        "id": "tassoc:d1fd5918505ba2c1",
+        "reason": "Direct static invocation of publishContent via function-call",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:30179a59979c1555",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "analysisLimitations": [
+          "Lexical similarity alone is not proof of requirement satisfaction",
+          "Do not treat natural-language-only requirements as machine-verifiable"
+        ],
+        "behavioralEvidenceKind": "unsupported-semantic",
+        "classification": "UNRESOLVED",
+        "evidenceIds": [
+          "tev:d0a2a2833ea25586"
+        ],
+        "freshness": "current",
+        "id": "tassoc:d50ecae2b8479760",
+        "reason": "Natural-language requirement without reliably comparable structured criteria — not machine-verifiable",
+        "relationshipType": "related-to-requirement-revision",
+        "requirementRevision": 1,
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:744d83e05d798786",
+        "subjectRole": "unresolved",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "analysisLimitations": [
+          "Preserved reviewed/rejected association; current analyzer output incomplete for this link",
+          "Freshness marks evidence as non-current"
+        ],
+        "classification": "REJECTED",
+        "evidenceIds": [
+          "tev:d0a2a2833ea25586"
+        ],
+        "freshness": "stale",
+        "id": "tassoc:d6eeea033e5283eb",
+        "reason": "Rejected unrelated billing feature association",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "rejected",
+        "reviewedAt": "2026-12-01T00:00:00.000Z",
+        "reviewedBy": "architect",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:59d965f6ef9b3df1",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "analysisLimitations": [
+          "Feature association is not a feature coverage claim",
+          "Do not merge distinct features that only share infrastructure"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:rule-draft",
+          "ev:rule-archived",
+          "tev:1940f8da1404a2a7"
+        ],
+        "freshness": "current",
+        "id": "tassoc:d94ad3168c850826",
+        "reason": "Subject hook:web/src/hooks/usePublishStatus.ts:usePublishStatus carries feature id; Feature frontend symbol ref hook:web/src/hooks/usePublishStatus.ts:usePublishStatus; Subject operation:POST /api/content/{id}/publish carries feature id",
+        "relationshipType": "related-to-feature",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:e6f80d7bd319bfe7",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:344788079115831f"
+        ],
+        "freshness": "current",
+        "id": "tassoc:d9e0b1d832fb6288",
+        "reason": "Direct static invocation of usePublishStatus via function-call",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:2eca9ce62fe61403",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "HUMAN_REVIEWED",
+        "evidenceIds": [
+          "tev:4ee5e8544b23771c"
+        ],
+        "freshness": "current",
+        "id": "tassoc:deb031ece6451f94",
+        "reason": "Direct static invocation of validateTitle via function-call",
+        "relationshipType": "invokes-symbol",
+        "reviewStatus": "accepted",
+        "reviewedAt": "2026-12-01T00:00:00.000Z",
+        "reviewedBy": "architect",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "assertionId": "tassert:421a2839b9106263",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:38bbbdaa14b7d931"
+        ],
+        "freshness": "current",
+        "id": "tassoc:e8930145066a2068",
+        "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:rule-draft",
+          "tev:82e40a575fc079bf"
+        ],
+        "freshness": "current",
+        "id": "tassoc:e9e41d49ca078584",
+        "reason": "Structural relationship: tested subject overlaps rule owner evidence for rule:draft-only-publish",
+        "relationshipType": "related-to-business-rule",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:a60fdfe59a6e8a65",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "analysisLimitations": [
+          "Indirect relationship establishes relevance, not verification of every dependency"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "INDIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:82e40a575fc079bf"
+        ],
+        "freshness": "current",
+        "id": "tassoc:f8fc597777916a71",
+        "reason": "Bounded indirect relevance via HOOK:web/src/hooks/usePublishStatus.ts:usePublishStatus → operation:POST /api/content/{id}/publish (not behavioral verification)",
+        "relationshipPath": [
+          "HOOK:web/src/hooks/usePublishStatus.ts:usePublishStatus",
+          "operation:POST /api/content/{id}/publish"
+        ],
+        "relationshipType": "indirect-dependency",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:80dafe5dc1ccf426",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "assertionId": "tassert:d5458cbdd38f5207",
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "tev:9f45ea480c0dfb4e"
+        ],
+        "freshness": "current",
+        "id": "tassoc:fa0fa87b33a109d0",
+        "reason": "Assertion equality owned by test; structural link to fn:web/src/api/contentClient.ts:publishContent",
+        "relationshipType": "asserts-observed-outcome",
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:30179a59979c1555",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "analysisLimitations": [
+          "One matched acceptance criterion must not be treated as full requirement satisfaction",
+          "Proposed associations are not auto-approved",
+          "Approved requirement text is not mutated"
+        ],
+        "behavioralEvidenceKind": "structural-only",
+        "classification": "PROPOSED",
+        "evidenceIds": [
+          "tev:1940f8da1404a2a7"
+        ],
+        "freshness": "current",
+        "id": "tassoc:fbd1c17141a05dd6",
+        "reason": "Proposed requirement relevance via reviewed rule/feature links; matched structured criteria 0/2 — not full satisfaction",
+        "relationshipType": "related-to-requirement-revision",
+        "requirementRevision": 2,
+        "reviewStatus": "proposed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "subjectRefId": "tsubj:918e4324742793b3",
+        "subjectRole": "subject-under-test",
+        "testCaseId": "tc:ceedcbbfd829c588"
+      }
+    ],
+    "compatibility": {
+      "analyzerCompatibilityNotes": [
+        "F10.2 static discovery from react-analyzer test path + Roslyn tests",
+        "Protocol additive fields on Roslyn tests; version remains 1.0.0-roslyn"
+      ],
+      "documentationSchemaVersion": "1.0.0",
+      "graphSchemaVersion": "1.1.0",
+      "sourceChunkSchemaVersion": "1.0.0"
+    },
+    "completeness": {
+      "assertionExtraction": "partial",
+      "associations": "partial",
+      "execution": "none",
+      "limitations": [
+        "No requirement associations or satisfaction claims",
+        "No test execution results",
+        "Dynamic parameterized expansion unresolved",
+        "Helper-mediated assertion ownership may be unresolved",
+        "E2E frameworks unsupported beyond identification",
+        "F10.3 associations are evidence-backed proposals — not requirement satisfaction",
+        "Static associations are not execution results",
+        "Indirect associations establish relevance, not behavioral verification"
+      ],
+      "staticDiscovery": "partial"
+    },
+    "configuration": {
+      "frameworks": [
+        {
+          "displayName": "react-testing-library",
+          "id": "react-testing-library",
+          "supportStatus": "partial-observation"
+        },
+        {
+          "displayName": "vitest",
+          "id": "vitest",
+          "supportStatus": "partial-observation"
+        }
+      ],
+      "includeManuallyConstructed": false,
+      "notes": [
+        "Static discovery only — no target test execution"
+      ]
+    },
+    "coverage": {
+      "facets": {
+        "assertion-evidence": {
+          "count": 14,
+          "present": true
+        },
+        "execution-results": {
+          "count": 0,
+          "present": false
+        },
+        "instrumented-code-coverage": {
+          "present": false
+        },
+        "mutation-testing": {
+          "present": false
+        },
+        "requirement-satisfaction": {
+          "notes": "Never claimed from test traceability",
+          "present": false
+        },
+        "requirement-traceability": {
+          "count": 7,
+          "notes": "Proposed associations only; satisfaction never claimed",
+          "present": true
+        },
+        "scenario-association": {
+          "count": 0,
+          "present": false
+        },
+        "static-associations": {
+          "count": 47,
+          "present": true
+        },
+        "test-inventory": {
+          "count": 11,
+          "present": true
+        }
+      },
+      "forbiddenClaims": {
+        "aggregateCoveragePercent": null,
+        "associatedTestPasses": false,
+        "businessRuleCompletelyCovered": false,
+        "featureFullyTested": false,
+        "requirementSatisfied": false
+      }
+    },
+    "diagnostics": [
+      {
+        "code": "NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "id": "diag:traceability:0:NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "message": "Requirement req:title-quality@1 lacks structured comparable criteria",
+        "severity": "info",
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "code": "NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "id": "diag:traceability:1:NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "message": "Requirement req:title-quality@1 lacks structured comparable criteria",
+        "severity": "info",
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "code": "NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "id": "diag:traceability:2:NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "message": "Requirement req:title-quality@1 lacks structured comparable criteria",
+        "severity": "info",
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "code": "UNRESOLVED_INVOCATION",
+        "id": "diag:traceability:3:UNRESOLVED_INVOCATION",
+        "message": "No catalog match for invocation target labelA",
+        "severity": "info",
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "code": "NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "id": "diag:traceability:4:NON_MACHINE_COMPARABLE_REQUIREMENT",
+        "message": "Requirement req:title-quality@1 lacks structured comparable criteria",
+        "severity": "info",
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "code": "UNRESOLVED_INVOCATION",
+        "id": "diag:traceability:5:UNRESOLVED_INVOCATION",
+        "message": "No catalog match for invocation target labelB",
+        "severity": "info",
+        "testCaseId": "tc:d0d48b568310333d"
+      }
+    ],
+    "evidence": [
+      {
+        "confidence": "high",
+        "contentHash": "911e96cfde0be3fc3847f5622a1b487daeb37c758d339876afa3918dfbec438f",
+        "directness": "direct",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:0b5ad03f035c7291",
+        "kind": "file-span",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 3,
+          "endLine": 14,
+          "startColumn": 1,
+          "startLine": 5
+        },
+        "symbolName": "validateTitle",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "6b56152c633eb1c5d90955a6a41dd2d7f40ee8a994e0bd5ceeed6c7486f43b5e",
+        "directness": "indirect",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:18c86ea46f8b1a62",
+        "kind": "file-span",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 35,
+          "endLine": 18,
+          "startColumn": 12,
+          "startLine": 18
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "7b40808ab763ea378fb47c7b5192904af286728bf24dfab4c7fde17eedb800d2",
+        "directness": "direct",
+        "file": "src/__tests__/publish-button.test.tsx",
+        "freshness": "current",
+        "id": "tev:1940f8da1404a2a7",
+        "kind": "test",
+        "sourceFileHash": "b9da332af646da3484bff059c34936f491e89c7cc909a21c75837b6f6adc0dce",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 6
+        },
+        "symbolName": "disables publish when not draft",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "aee908d34c79f95053c42ef9acdef517724dd799e34982bd696640e4655aa924",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:2022c5453cd23ecd",
+        "kind": "test",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 23,
+          "startColumn": 3,
+          "startLine": 21
+        },
+        "symbolName": "ambiguous formatLabel B",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "1cfeffdfd734be26b667d6ab434eb5dcf1276675eec4008ed927053abfbeaf75",
+        "directness": "direct",
+        "file": "src/__tests__/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:2725a1804d624886",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(validateTitle(title)).toBe(true)",
+        "sourceFileHash": "9231fae09a0e4f310dc57deb5ae4a216bfef79915775f595afe063f645c317fb",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 44,
+          "endLine": 8,
+          "startColumn": 5,
+          "startLine": 8
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "464dea3f879461f30ffbda85df9d6bbb78108adaf3a7a33f401e11c566b2423d",
+        "directness": "direct",
+        "file": "src/__tests__/publish-button.test.tsx",
+        "freshness": "current",
+        "id": "tev:3184d5b3c1fc887a",
+        "kind": "file-span",
+        "sourceFileHash": "b9da332af646da3484bff059c34936f491e89c7cc909a21c75837b6f6adc0dce",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 3,
+          "endLine": 11,
+          "startColumn": 1,
+          "startLine": 5
+        },
+        "symbolName": "PublishButton",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "1b92cd33ecfe2760676592df846bd79981ef35a0d0e3e21556fd868f1e0934be",
+        "directness": "indirect",
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "freshness": "current",
+        "id": "tev:344788079115831f",
+        "kind": "file-span",
+        "sourceFileHash": "47b500779b3545e5480296cd6c02fc0d02b3d974370ffde28d26a9ffea3abf59",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 66,
+          "endLine": 7,
+          "startColumn": 41,
+          "startLine": 7
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "7bfed815e58992be2f76818a42cd3eff8ddc6a405a95dca5f41a8ce55b1f4ed5",
+        "directness": "direct",
+        "file": "src/__tests__/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:38bbbdaa14b7d931",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(title.length).toBeGreaterThanOrEqual(3)",
+        "sourceFileHash": "9231fae09a0e4f310dc57deb5ae4a216bfef79915775f595afe063f645c317fb",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 51,
+          "endLine": 7,
+          "startColumn": 5,
+          "startLine": 7
+        },
+        "symbolName": "toBeGreaterThanOrEqual",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "low",
+        "contentHash": "eea7ee6cce0b1197d822c2ffdc6366bb54cdb2ebcd2cdc29ed7b389fee982822",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:3915c07e5669f50d",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(CreateContentForm).toBeTypeOf('function')",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 53,
+          "endLine": 27,
+          "startColumn": 5,
+          "startLine": 27
+        },
+        "symbolName": "toBeTypeOf",
+        "unresolvedReason": "Unknown or custom matcher: toBeTypeOf",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "ffd04eac2109a3d80da392a05b4686751525343c6ba13d801544e78a32bbebc0",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:39592650f873e996",
+        "kind": "test",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 19,
+          "startColumn": 3,
+          "startLine": 15
+        },
+        "symbolName": "ambiguous formatLabel A",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b7d5975df5dcc7d3f93ebf172f82e4dad07fe1c2740692a7dc56f92410b95e60",
+        "directness": "direct",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:3dc86d8363f32a7f",
+        "kind": "test",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 13,
+          "startColumn": 3,
+          "startLine": 11
+        },
+        "symbolName": "rejects short titles",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "4d25b8b185a28868e2c71bb119bcafe48571b172e26d5d29325594213d1b4cdf",
+        "directness": "indirect",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "freshness": "current",
+        "id": "tev:455e4ed43f71d988",
+        "kind": "file-span",
+        "sourceFileHash": "b7f16746b9cc951cdb7acba83724a9d648d5d6a8bf418dfd0e9aef77a031aa0d",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 64,
+          "endLine": 8,
+          "startColumn": 7,
+          "startLine": 8
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "8da06e92035d87fa70ad4d84637fe984aa739443243955875c23ef8a302bab3c",
+        "directness": "indirect",
+        "file": "src/__tests__/publish-button.test.tsx",
+        "freshness": "current",
+        "id": "tev:47cb6a430a4319d5",
+        "kind": "file-span",
+        "sourceFileHash": "b9da332af646da3484bff059c34936f491e89c7cc909a21c75837b6f6adc0dce",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 55,
+          "endLine": 7,
+          "startColumn": 5,
+          "startLine": 7
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "d5b04e4aac3f025a7f87c2749f803da27732a0d0b174f1b458bf10216cf46624",
+        "directness": "direct",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:4a2cdf95e03c0b23",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(validateTitle('ab')).toBe(false)",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 44,
+          "endLine": 12,
+          "startColumn": 5,
+          "startLine": 12
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "7d1d8990f3706905bc5207fefb074c23b71d9ed5e9bd4f727a41261c0cf38303",
+        "directness": "direct",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:4cf7f5e0d4ac7e7d",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(validateTitle(draft.title)).toBe(true)",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 50,
+          "endLine": 8,
+          "startColumn": 5,
+          "startLine": 8
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "595f2d87cb7ae55e668708437c3e1cf147cb4d6fbffeba72e715544cff4e2b46",
+        "directness": "indirect",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:4ee5e8544b23771c",
+        "kind": "file-span",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 38,
+          "endLine": 8,
+          "startColumn": 12,
+          "startLine": 8
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "2423722254f9ba24eedfdcaf283000e297e018c4a9d7d772e58060246c026b04",
+        "directness": "indirect",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:5f5a8567e54c17e5",
+        "kind": "file-span",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 31,
+          "endLine": 12,
+          "startColumn": 12,
+          "startLine": 12
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "2e6ca0ae6ac0c5455f6b7fa5e1635bc274b1d92f317e892acd1a8222150fe34f",
+        "directness": "direct",
+        "file": "src/__tests__/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:63cbc6c8a328d513",
+        "kind": "file-span",
+        "sourceFileHash": "9231fae09a0e4f310dc57deb5ae4a216bfef79915775f595afe063f645c317fb",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 3,
+          "endLine": 11,
+          "startColumn": 1,
+          "startLine": 4
+        },
+        "symbolName": "multi assertion test",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "353674a44ee56ff8d624b5037c57b79c45c0baf8bf2402948348d03b272fdeea",
+        "directness": "direct",
+        "file": "src/__tests__/publish-button.test.tsx",
+        "freshness": "current",
+        "id": "tev:69c8553fd5944955",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(disabled).toBe(true)",
+        "sourceFileHash": "b9da332af646da3484bff059c34936f491e89c7cc909a21c75837b6f6adc0dce",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 32,
+          "endLine": 9,
+          "startColumn": 5,
+          "startLine": 9
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "d75413a934530f5e8a404093f451d9e206fbab02a25a39987fe6b07671c4f6ae",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:77248ee971aa4cc1",
+        "kind": "test",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 32,
+          "startColumn": 3,
+          "startLine": 30
+        },
+        "symbolName": "unassigned smoke",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b7a322e21312477cd7c56ef3d5be0ac39b1ef11541ea8e535a015fc999e91908",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:7740660e6153e3dc",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(true).toBe(true)",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 28,
+          "endLine": 12,
+          "startColumn": 5,
+          "startLine": 12
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "737a6482ffbf5cc530769a2b9a8fc6665d6162d78672b1e8fb73bb4d7eee5468",
+        "directness": "indirect",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:796b4adf51ea9862",
+        "kind": "file-span",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 35,
+          "endLine": 22,
+          "startColumn": 12,
+          "startLine": 22
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "64371157ac81132511b0cb624741e0cdb59ba4287ffc926b945779ed6c6ba58e",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:7b0468b732124c55",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(labelA.formatLabel('x')).toContain('title')",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 55,
+          "endLine": 18,
+          "startColumn": 5,
+          "startLine": 18
+        },
+        "symbolName": "toContain",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "caf741ab970ecb5f9e7821e3a55f47b0534c0dfda4d17ae37020a863d088f8d5",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:7b7325b9b12943e8",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(1 + 1).toBe(2)",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 26,
+          "endLine": 31,
+          "startColumn": 5,
+          "startLine": 31
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "203f3dfd9e45286546fddad904add65569447c3b6b84b09557678d8c405d844c",
+        "directness": "direct",
+        "file": "src/__tests__/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:7c6567ee7120df0a",
+        "kind": "test",
+        "sourceFileHash": "9231fae09a0e4f310dc57deb5ae4a216bfef79915775f595afe063f645c317fb",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 5
+        },
+        "symbolName": "checks length and truthiness separately",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "a7e16fbf45d84a2dec8ffb615f003ed436ae74c229331877ddabeb8106c62260",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:80504d6bda1f2647",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(labelB.formatLabel('x')).toContain('alt')",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 53,
+          "endLine": 22,
+          "startColumn": 5,
+          "startLine": 22
+        },
+        "symbolName": "toContain",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "8da4bcfcad9674fa72865ad9d02c1e6d778c21ad8da9ebd280dff0e6eb700e02",
+        "directness": "direct",
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "freshness": "current",
+        "id": "tev:82e40a575fc079bf",
+        "kind": "test",
+        "sourceFileHash": "47b500779b3545e5480296cd6c02fc0d02b3d974370ffde28d26a9ffea3abf59",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 6
+        },
+        "symbolName": "allows publish only for Draft",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "aad55feae9f69b091cb2828171e5cef3fedb1b578ea21e7810944d787033e223",
+        "directness": "direct",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "freshness": "current",
+        "id": "tev:89350fb6c546408f",
+        "kind": "file-span",
+        "sourceFileHash": "b7f16746b9cc951cdb7acba83724a9d648d5d6a8bf418dfd0e9aef77a031aa0d",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 3,
+          "endLine": 14,
+          "startColumn": 1,
+          "startLine": 4
+        },
+        "symbolName": "publishContent mock",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "abe11042ff7addf9c393526554099c63c5214e0a45db707497db01057f5c330c",
+        "directness": "direct",
+        "file": "src/__tests__/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:8be6be6b8f99d637",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(title).not.toBe('')",
+        "sourceFileHash": "9231fae09a0e4f310dc57deb5ae4a216bfef79915775f595afe063f645c317fb",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 31,
+          "endLine": 9,
+          "startColumn": 5,
+          "startLine": 9
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "85f70e4546462ecdb49c3ade1e4512dd2a2f9abfb5c764c02fd319500a987b3b",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:8d1e5b0658f52e7f",
+        "kind": "file-span",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 3,
+          "endLine": 33,
+          "startColumn": 1,
+          "startLine": 10
+        },
+        "symbolName": "negative controls",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b44310de1bfb12647cf505a0a9e8ab638b8a0875b26ca960ded62ce076e5d28a",
+        "directness": "direct",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "freshness": "current",
+        "id": "tev:8f0ca2f4c5fc8ef2",
+        "kind": "test",
+        "sourceFileHash": "b7f16746b9cc951cdb7acba83724a9d648d5d6a8bf418dfd0e9aef77a031aa0d",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 13,
+          "startColumn": 3,
+          "startLine": 5
+        },
+        "symbolName": "returns ok from mocked fetch",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "d95e85c57924ba64ded755bfc0602b9ec08d03351f76967d42d5850de04fe659",
+        "directness": "direct",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "freshness": "current",
+        "id": "tev:9f45ea480c0dfb4e",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(result.ok).toBe(true)",
+        "sourceFileHash": "b7f16746b9cc951cdb7acba83724a9d648d5d6a8bf418dfd0e9aef77a031aa0d",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 33,
+          "endLine": 11,
+          "startColumn": 5,
+          "startLine": 11
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "cb00b985fa5c7fc31d5d484eb2b8f2db3a9839183ce89ade7d33f7fef731f9e8",
+        "directness": "indirect",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "freshness": "current",
+        "id": "tev:b192b2a05a22eef1",
+        "kind": "file-span",
+        "sourceFileHash": "b7f16746b9cc951cdb7acba83724a9d648d5d6a8bf418dfd0e9aef77a031aa0d",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 46,
+          "endLine": 10,
+          "startColumn": 26,
+          "startLine": 10
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "0d7dd7bd623caae9834dcc420cafee90e9dc4885bc8ce0e7ce561d858c8bc615",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:c0d94d058159f6e4",
+        "kind": "test",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 28,
+          "startColumn": 3,
+          "startLine": 25
+        },
+        "symbolName": "create form unrelated to publish rules",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "a816399e01ca7e0e63a4bf91dbd6037946e6ad4c514acf57889849b9a1f6f192",
+        "directness": "indirect",
+        "file": "src/__tests__/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:c73de8c39264d155",
+        "kind": "file-span",
+        "sourceFileHash": "9231fae09a0e4f310dc57deb5ae4a216bfef79915775f595afe063f645c317fb",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 32,
+          "endLine": 8,
+          "startColumn": 12,
+          "startLine": 8
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "e2eaf8ca1542aca8a3bbac6cb0cb502dfc0c57884f6066b4b0af2972e5cc9740",
+        "directness": "direct",
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "freshness": "current",
+        "id": "tev:cd07fcb4ec9ae760",
+        "kind": "file-span",
+        "sourceFileHash": "47b500779b3545e5480296cd6c02fc0d02b3d974370ffde28d26a9ffea3abf59",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 3,
+          "endLine": 10,
+          "startColumn": 1,
+          "startLine": 5
+        },
+        "symbolName": "usePublishStatus",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "ae6959701c5949fe3acdb5cb9b1011f1bfea41a7334950c1b1e9e5b52a2efbb6",
+        "directness": "direct",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:d0a2a2833ea25586",
+        "kind": "test",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 6
+        },
+        "symbolName": "accepts titles with length >= 3",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "f446d111a02f081a63042a566414124c5dba808c8920d7f3af5ea1eec7b9ef69",
+        "directness": "direct",
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "freshness": "current",
+        "id": "tev:d2962506a10fcb84",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(result.current.canPublish).toBe(true)",
+        "sourceFileHash": "47b500779b3545e5480296cd6c02fc0d02b3d974370ffde28d26a9ffea3abf59",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 49,
+          "endLine": 8,
+          "startColumn": 5,
+          "startLine": 8
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "1e669c66ccde3dd11b589ee9138f0ffd0929e28a01d68bd6c564cf034feb05a1",
+        "directness": "direct",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "freshness": "current",
+        "id": "tev:d75bd4cc1b47525f",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(fetch).toHaveBeenCalled()",
+        "sourceFileHash": "b7f16746b9cc951cdb7acba83724a9d648d5d6a8bf418dfd0e9aef77a031aa0d",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 37,
+          "endLine": 12,
+          "startColumn": 5,
+          "startLine": 12
+        },
+        "symbolName": "toHaveBeenCalled",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "7c8fae47d0d464257edb322a6b6127b8318e2022d356b64d69d24b10261b89e8",
+        "directness": "direct",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "freshness": "current",
+        "id": "tev:ea517a1abdf2d6e3",
+        "kind": "test",
+        "sourceFileHash": "6012128eb0ed3740cb6645bde94d8a8a20e9112b4391cc40c2b7843e22f73363",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 13,
+          "startColumn": 3,
+          "startLine": 11
+        },
+        "symbolName": "imports helper without invoking it",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "b0dfcb4a2b115ef7481961118125d25c89737759262bd6230c8be6e093822184",
+        "directness": "indirect",
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "freshness": "current",
+        "id": "tev:ec32d14fda4b1cc2",
+        "kind": "file-span",
+        "sourceFileHash": "47b500779b3545e5480296cd6c02fc0d02b3d974370ffde28d26a9ffea3abf59",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 67,
+          "endLine": 7,
+          "startColumn": 24,
+          "startLine": 7
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "b7293bfcfc27637689a4e6bf467a06da5d2a35e2f27e0b975aecd4d087846d01",
+        "directness": "indirect",
+        "file": "src/__tests__/validate-title.test.ts",
+        "freshness": "current",
+        "id": "tev:ef7a2ac7eb2bcd85",
+        "kind": "file-span",
+        "sourceFileHash": "e5e0389ee853a093345b4ae4d904699aa1097d078d31a846dd576dee138ebd74",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 46,
+          "endLine": 7,
+          "startColumn": 19,
+          "startLine": 7
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "h-title",
+        "directness": "direct",
+        "file": "web/src/lib/validateTitle.ts",
+        "freshness": "current",
+        "id": "ev:rule-title",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "symbolName": "validateTitle"
+      },
+      {
+        "confidence": "high",
+        "contentHash": "h-draft",
+        "directness": "direct",
+        "file": "api/Services/ContentService.cs",
+        "freshness": "current",
+        "id": "ev:rule-draft",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "symbolName": "ContentService"
+      },
+      {
+        "confidence": "high",
+        "contentHash": "h-archived",
+        "directness": "direct",
+        "file": "api/Handlers/PublishContentHandler.cs",
+        "freshness": "current",
+        "id": "ev:rule-archived",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "symbolName": "PublishContentHandler"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "h-ui",
+        "directness": "direct",
+        "file": "web/src/components/PublishButton.tsx",
+        "freshness": "current",
+        "id": "ev:rule-frontend-disabled",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "symbolName": "PublishButton"
+      },
+      {
+        "confidence": "high",
+        "contentHash": "h-owner",
+        "directness": "direct",
+        "file": "api/Authorization/OwnershipGuard.cs",
+        "freshness": "current",
+        "id": "ev:rule-owner",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "symbolName": "OwnershipGuard"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "h-orphan",
+        "directness": "direct",
+        "file": "api/Validation/orphan-editorial.ts",
+        "freshness": "current",
+        "id": "ev:rule-orphan",
+        "kind": "file-span",
+        "note": "No graph membership — source-backed only",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "symbolName": "orphanEditorialGuard"
+      }
+    ],
+    "evidenceLinks": [
+      {
+        "evidenceId": "tev:d2962506a10fcb84",
+        "id": "tevl:05c0183d51139235",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:d0a2a2833ea25586",
+        "id": "tevl:08ee23acf10ab259",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:8f0ca2f4c5fc8ef2",
+        "id": "tevl:0efe206e87a19003",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:7b7325b9b12943e8",
+        "id": "tevl:13a7557babd5cbf7",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:8be6be6b8f99d637",
+        "id": "tevl:20baddc7b5a1ab75",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:ea517a1abdf2d6e3",
+        "id": "tevl:2359e31b04d30c02",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:3184d5b3c1fc887a",
+        "id": "tevl:27f529cae774377d",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:4a2cdf95e03c0b23",
+        "id": "tevl:2c5e0d8bb0697e1d",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:7740660e6153e3dc",
+        "id": "tevl:376a0ecfc4c7b3e7",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:80504d6bda1f2647",
+        "id": "tevl:38b27b9e44a8e03d",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:89350fb6c546408f",
+        "id": "tevl:3b81469d86305a33",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:38bbbdaa14b7d931",
+        "id": "tevl:4d94c76c06b1448d",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:39592650f873e996",
+        "id": "tevl:5350284220dd3f3a",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:3dc86d8363f32a7f",
+        "id": "tevl:551b237dc46057cb",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:7c6567ee7120df0a",
+        "id": "tevl:589f34118a735dbc",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:2022c5453cd23ecd",
+        "id": "tevl:5e73159dc28d8068",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:9f45ea480c0dfb4e",
+        "id": "tevl:740c6fccbc61da36",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:d75bd4cc1b47525f",
+        "id": "tevl:80e8c32468840d9c",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:63cbc6c8a328d513",
+        "id": "tevl:86ded00113f7cef3",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:1940f8da1404a2a7",
+        "id": "tevl:92ea234ee5e00a23",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:3915c07e5669f50d",
+        "id": "tevl:978c18ab749a9a6c",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:7b0468b732124c55",
+        "id": "tevl:9c02f280bbad7d9d",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:0b5ad03f035c7291",
+        "id": "tevl:9d726fe923068e91",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:cd07fcb4ec9ae760",
+        "id": "tevl:9e283aba5c91ce16",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:c0d94d058159f6e4",
+        "id": "tevl:a396e21c2bba3fcb",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:8d1e5b0658f52e7f",
+        "id": "tevl:b3381c117584c499",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:4cf7f5e0d4ac7e7d",
+        "id": "tevl:b39bb871806b3cd0",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:2725a1804d624886",
+        "id": "tevl:c7f6a8a5c0daee03",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:82e40a575fc079bf",
+        "id": "tevl:d0c39a09eebd1f9c",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:77248ee971aa4cc1",
+        "id": "tevl:e23199497d7547c0",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:69c8553fd5944955",
+        "id": "tevl:f78ea83a179d875b",
+        "role": "assertion"
+      }
+    ],
+    "executionReferences": [],
+    "frameworkSupportMatrix": [
+      {
+        "assertions": "supported",
+        "fileDiscovery": "supported",
+        "frameworkId": "vitest",
+        "invocationObservations": "partial",
+        "mockInteractions": "partial",
+        "notes": "Static Vitest imports, describe/it/test, common matchers, vi.fn/spyOn. Dynamic each tables unresolved.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "supported",
+        "suiteDiscovery": "supported",
+        "testCaseDiscovery": "supported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "supported",
+        "fileDiscovery": "supported",
+        "frameworkId": "jest",
+        "invocationObservations": "partial",
+        "mockInteractions": "partial",
+        "notes": "Same adapter path as Vitest when @jest/globals imports establish identity.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "supported",
+        "suiteDiscovery": "supported",
+        "testCaseDiscovery": "supported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "supported",
+        "frameworkId": "react-testing-library",
+        "invocationObservations": "partial",
+        "mockInteractions": "unsupported",
+        "notes": "RTL/jest-dom matchers and render/renderHook when imports confirm library identity.",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "supported",
+        "frameworkId": "xunit",
+        "invocationObservations": "partial",
+        "mockInteractions": "partial",
+        "notes": "Roslyn Fact/Theory/InlineData; MemberData/ClassData referenced not executed. Moq Verify bounded.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "partial",
+        "suiteDiscovery": "supported",
+        "testCaseDiscovery": "supported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "partial",
+        "frameworkId": "nunit",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "partial",
+        "notes": "Bounded Test/TestCase discovery and common Assert APIs where Roslyn evidence allows.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "partial",
+        "suiteDiscovery": "partial",
+        "testCaseDiscovery": "partial",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "partial",
+        "frameworkId": "mstest",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "notes": "Bounded TestClass/TestMethod/DataRow discovery; DynamicData referenced not executed.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "partial",
+        "suiteDiscovery": "partial",
+        "testCaseDiscovery": "partial",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "unsupported",
+        "fileDiscovery": "partial",
+        "frameworkId": "playwright",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "notes": "Import may be identified; comprehensive E2E analysis is out of F10.2 scope.",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "unsupported",
+        "fileDiscovery": "partial",
+        "frameworkId": "unknown",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "unsupported",
+        "fileDiscovery": "unsupported",
+        "frameworkId": "unsupported",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      }
+    ],
+    "frameworks": [
+      {
+        "displayName": "react-testing-library",
+        "id": "react-testing-library",
+        "supportStatus": "partial-observation"
+      },
+      {
+        "displayName": "vitest",
+        "id": "vitest",
+        "supportStatus": "partial-observation"
+      }
+    ],
+    "identity": {
+      "projectId": "fixture-test-intelligence-traceability",
+      "sourceSnapshotContentHash": "hash-f10-3-traceability",
+      "sourceSnapshotId": "snap:f10-3-traceability"
+    },
+    "invocationObservations": [
+      {
+        "evidenceIds": [
+          "tev:47cb6a430a4319d5"
+        ],
+        "expression": "render(<PublishButton disabled label=\"Publish\" />)",
+        "file": "src/__tests__/publish-button.test.tsx",
+        "id": "tinv:0ccf085d3e09829c",
+        "kind": "render",
+        "limitations": [
+          "Render call observed; runtime DOM not executed."
+        ],
+        "span": {
+          "endColumn": 55,
+          "endLine": 7,
+          "startColumn": 5,
+          "startLine": 7
+        },
+        "testCaseId": "tc:ceedcbbfd829c588"
+      },
+      {
+        "evidenceIds": [
+          "tev:18c86ea46f8b1a62"
+        ],
+        "expression": "labelA.formatLabel('x')",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "id": "tinv:214446c62f6beca8",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol property invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 35,
+          "endLine": 18,
+          "startColumn": 12,
+          "startLine": 18
+        },
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "evidenceIds": [
+          "tev:ec32d14fda4b1cc2"
+        ],
+        "expression": "renderHook(() => usePublishStatus('Draft'))",
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "id": "tinv:48597b5f5bd3a5fb",
+        "kind": "hook-render",
+        "limitations": [
+          "renderHook observed; hooks are not executed."
+        ],
+        "span": {
+          "endColumn": 67,
+          "endLine": 7,
+          "startColumn": 24,
+          "startLine": 7
+        },
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "evidenceIds": [
+          "tev:796b4adf51ea9862"
+        ],
+        "expression": "labelB.formatLabel('x')",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "id": "tinv:4eb22d2e004ac730",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol property invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 35,
+          "endLine": 22,
+          "startColumn": 12,
+          "startLine": 22
+        },
+        "testCaseId": "tc:d0d48b568310333d"
+      },
+      {
+        "evidenceIds": [
+          "tev:4ee5e8544b23771c"
+        ],
+        "expression": "validateTitle(draft.title)",
+        "file": "src/__tests__/validate-title.test.ts",
+        "id": "tinv:79a4e729f6ed5751",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 38,
+          "endLine": 8,
+          "startColumn": 12,
+          "startLine": 8
+        },
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "evidenceIds": [
+          "tev:5f5a8567e54c17e5"
+        ],
+        "expression": "validateTitle('ab')",
+        "file": "src/__tests__/validate-title.test.ts",
+        "id": "tinv:802d9722ab2f7d25",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 31,
+          "endLine": 12,
+          "startColumn": 12,
+          "startLine": 12
+        },
+        "testCaseId": "tc:ab5731caa6220647"
+      },
+      {
+        "evidenceIds": [
+          "tev:b192b2a05a22eef1"
+        ],
+        "expression": "publishContent('c1')",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "id": "tinv:b634ccc977e87a7c",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 46,
+          "endLine": 10,
+          "startColumn": 26,
+          "startLine": 10
+        },
+        "testCaseId": "tc:a92e334f1dd3b886"
+      },
+      {
+        "evidenceIds": [
+          "tev:c73de8c39264d155"
+        ],
+        "expression": "validateTitle(title)",
+        "file": "src/__tests__/multi-assert.test.ts",
+        "id": "tinv:bd496c624cbab924",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 32,
+          "endLine": 8,
+          "startColumn": 12,
+          "startLine": 8
+        },
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "evidenceIds": [
+          "tev:344788079115831f"
+        ],
+        "expression": "usePublishStatus('Draft')",
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "id": "tinv:c5a0d5853f2c64fc",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 66,
+          "endLine": 7,
+          "startColumn": 41,
+          "startLine": 7
+        },
+        "testCaseId": "tc:9fb56e740e81710f"
+      },
+      {
+        "evidenceIds": [
+          "tev:ef7a2ac7eb2bcd85"
+        ],
+        "expression": "createDraftFixture('Hello')",
+        "file": "src/__tests__/validate-title.test.ts",
+        "id": "tinv:c929e008505a0cd0",
+        "kind": "function-call",
+        "limitations": [
+          "Imported symbol invocation observed; not executed."
+        ],
+        "span": {
+          "endColumn": 46,
+          "endLine": 7,
+          "startColumn": 19,
+          "startLine": 7
+        },
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "evidenceIds": [
+          "tev:455e4ed43f71d988"
+        ],
+        "expression": "vi.fn(async () => ({ ok: true, json: async () => ({}) }))",
+        "file": "src/__tests__/mocked-api.test.ts",
+        "id": "tinv:f51f3900eac7170e",
+        "kind": "mock-setup",
+        "limitations": [
+          "Mock setup is not proof of real dependency execution."
+        ],
+        "span": {
+          "endColumn": 64,
+          "endLine": 8,
+          "startColumn": 7,
+          "startLine": 8
+        },
+        "testCaseId": "tc:a92e334f1dd3b886"
+      }
+    ],
+    "lifecycleObservations": [],
+    "scenarios": [],
+    "schemaVersion": "1.0.0",
+    "subjects": [
+      {
+        "businessRuleId": "rule:frontend-publish-disabled",
+        "canonicalId": "component:web/src/components/PublishButton.tsx:PublishButton",
+        "displayName": "PublishButton",
+        "featureId": "feat:content-publish",
+        "graphNodeId": "COMPONENT:web/src/components/PublishButton.tsx:PublishButton",
+        "id": "tsubj:03e445893a4a5388",
+        "kind": "react-component"
+      },
+      {
+        "canonicalId": "feat:billing-unrelated",
+        "displayName": "Billing Unrelated",
+        "id": "tsubj:59d965f6ef9b3df1",
+        "kind": "feature"
+      },
+      {
+        "canonicalId": "feat:content-create",
+        "displayName": "Content Create",
+        "featureId": "feat:content-create",
+        "id": "tsubj:7dddd41ac95d1666",
+        "kind": "feature"
+      },
+      {
+        "canonicalId": "feat:content-publish",
+        "displayName": "Content Publish",
+        "featureId": "feat:content-publish",
+        "id": "tsubj:e6f80d7bd319bfe7",
+        "kind": "feature"
+      },
+      {
+        "canonicalId": "fn:removed-historical-symbol",
+        "displayName": "removedHistorical",
+        "id": "tsubj:eee2788445bfc5ef",
+        "kind": "function",
+        "unresolvedReason": "Subject removed from current catalog"
+      },
+      {
+        "apiOperation": "POST /api/content/{id}/publish",
+        "canonicalId": "fn:web/src/api/contentClient.ts:publishContent",
+        "displayName": "publishContent",
+        "featureId": "feat:content-publish",
+        "id": "tsubj:30179a59979c1555",
+        "kind": "function"
+      },
+      {
+        "canonicalId": "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+        "displayName": "formatLabel",
+        "id": "tsubj:b23f21f3e3d4182b",
+        "kind": "function",
+        "unresolvedReason": "Ambiguous unqualified name"
+      },
+      {
+        "canonicalId": "fn:web/src/lib/setupHelpers.ts:createDraftFixture",
+        "displayName": "createDraftFixture",
+        "id": "tsubj:96b2a58778d05e65",
+        "kind": "function"
+      },
+      {
+        "canonicalId": "fn:web/src/lib/validateTitle.ts:formatLabel",
+        "displayName": "formatLabel",
+        "id": "tsubj:a1903cc53e39e97e",
+        "kind": "function",
+        "unresolvedReason": "Ambiguous unqualified name"
+      },
+      {
+        "businessRuleId": "rule:title-min-length",
+        "canonicalId": "fn:web/src/lib/validateTitle.ts:validateTitle",
+        "displayName": "validateTitle",
+        "featureId": "feat:content-create",
+        "graphNodeId": "FUNCTION:web/src/lib/validateTitle.ts:validateTitle",
+        "id": "tsubj:f4a4c22f9a5a80b0",
+        "kind": "function"
+      },
+      {
+        "businessRuleId": "rule:draft-only-publish",
+        "canonicalId": "hook:web/src/hooks/usePublishStatus.ts:usePublishStatus",
+        "displayName": "usePublishStatus",
+        "featureId": "feat:content-publish",
+        "graphNodeId": "HOOK:web/src/hooks/usePublishStatus.ts:usePublishStatus",
+        "id": "tsubj:2eca9ce62fe61403",
+        "kind": "react-hook"
+      },
+      {
+        "apiOperation": "POST /api/content/{id}/publish",
+        "canonicalId": "operation:POST /api/content/{id}/publish",
+        "displayName": "POST /api/content/{id}/publish",
+        "featureId": "feat:content-publish",
+        "graphNodeId": "operation:POST /api/content/{id}/publish",
+        "id": "tsubj:80dafe5dc1ccf426",
+        "kind": "api-operation"
+      },
+      {
+        "canonicalId": "req:only-draft-may-publish@2",
+        "displayName": "Draft-only publish (rev 2)",
+        "id": "tsubj:918e4324742793b3",
+        "kind": "approved-requirement",
+        "requirementId": "req:only-draft-may-publish"
+      },
+      {
+        "canonicalId": "req:title-quality@1",
+        "displayName": "Natural-language-only title quality",
+        "id": "tsubj:744d83e05d798786",
+        "kind": "approved-requirement",
+        "requirementId": "req:title-quality"
+      },
+      {
+        "businessRuleId": "rule:draft-only-publish",
+        "canonicalId": "rule:draft-only-publish",
+        "displayName": "Only Draft may be published",
+        "featureId": "feat:content-publish",
+        "id": "tsubj:a60fdfe59a6e8a65",
+        "kind": "state-transition"
+      },
+      {
+        "businessRuleId": "rule:frontend-publish-disabled",
+        "canonicalId": "rule:frontend-publish-disabled",
+        "displayName": "Publish button disabled when not draft",
+        "featureId": "feat:content-publish",
+        "id": "tsubj:49e5b59b7f8e6047",
+        "kind": "validation-rule"
+      },
+      {
+        "businessRuleId": "rule:title-min-length",
+        "canonicalId": "rule:title-min-length",
+        "displayName": "Title length must be at least 3",
+        "featureId": "feat:content-create",
+        "id": "tsubj:30a356c6dae70a2e",
+        "kind": "validation-rule"
+      }
+    ],
+    "suites": [
+      {
+        "file": "src/__tests__/multi-assert.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:45df6255c8c639eb",
+        "name": "multi assertion test",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "symbolName": "multi assertion test",
+        "testCaseIds": [
+          "tc:3aeedf4d15e732e8"
+        ]
+      },
+      {
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:baacf8c3c845da82",
+        "name": "usePublishStatus",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "symbolName": "usePublishStatus",
+        "testCaseIds": [
+          "tc:9fb56e740e81710f"
+        ]
+      },
+      {
+        "file": "src/__tests__/mocked-api.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:d33696e5c1a709ad",
+        "name": "publishContent mock",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "symbolName": "publishContent mock",
+        "testCaseIds": [
+          "tc:a92e334f1dd3b886"
+        ]
+      },
+      {
+        "file": "src/__tests__/publish-button.test.tsx",
+        "framework": "vitest",
+        "id": "tsuite:dc8622b2b01c4183",
+        "name": "PublishButton",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "symbolName": "PublishButton",
+        "testCaseIds": [
+          "tc:ceedcbbfd829c588"
+        ]
+      },
+      {
+        "file": "src/__tests__/negative-controls.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:e6c77615878f63c6",
+        "name": "negative controls",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "symbolName": "negative controls",
+        "testCaseIds": [
+          "tc:12e7891aa5adc89a",
+          "tc:6784e599bc6e22e5",
+          "tc:7fb87f474ca895d9",
+          "tc:c8831408d7ce9053",
+          "tc:d0d48b568310333d"
+        ]
+      },
+      {
+        "file": "src/__tests__/validate-title.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:f9d8594ebc1491cf",
+        "name": "validateTitle",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "symbolName": "validateTitle",
+        "testCaseIds": [
+          "tc:139e51612340e97a",
+          "tc:ab5731caa6220647"
+        ]
+      }
+    ],
+    "summary": {
+      "ambiguousAssociationCount": 4,
+      "assertionCount": 14,
+      "associationCount": 47,
+      "executionReferenceCount": 0,
+      "frameworkIds": [
+        "react-testing-library",
+        "vitest"
+      ],
+      "manuallyConstructedRecordCount": 0,
+      "notes": [
+        "F10.2 analyzer-derived inventory",
+        "Static modifiers are not execution results",
+        "Requirement satisfaction NOT claimed",
+        "F10.3 evidence-backed associations",
+        "Requirement satisfaction NOT claimed",
+        "No execution references fabricated"
+      ],
+      "scenarioCount": 0,
+      "suiteCount": 6,
+      "testCaseCount": 11,
+      "unassignedTestCount": 3
+    },
+    "testCases": [
+      {
+        "assertionIds": [
+          "tassert:cbfcb0b71c5e02d0"
+        ],
+        "contentHash": "d75413a934530f5e8a404093f451d9e206fbab02a25a39987fe6b07671c4f6ae",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:77248ee971aa4cc1"
+        ],
+        "file": "src/__tests__/negative-controls.test.ts",
+        "framework": "vitest",
+        "id": "tc:12e7891aa5adc89a",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000unassigned smoke\u0000\u0000",
+        "name": "unassigned smoke",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 32,
+          "startColumn": 3,
+          "startLine": 30
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "symbolName": "unassigned smoke"
+      },
+      {
+        "assertionIds": [
+          "tassert:bd8521ade517b1ba"
+        ],
+        "contentHash": "ae6959701c5949fe3acdb5cb9b1011f1bfea41a7334950c1b1e9e5b52a2efbb6",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:d0a2a2833ea25586"
+        ],
+        "file": "src/__tests__/validate-title.test.ts",
+        "framework": "vitest",
+        "id": "tc:139e51612340e97a",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:f9d8594ebc1491cf\u0000accepts titles with length >= 3\u0000\u0000",
+        "name": "accepts titles with length >= 3",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 6
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:30a356c6dae70a2e",
+          "tsubj:744d83e05d798786",
+          "tsubj:7dddd41ac95d1666",
+          "tsubj:96b2a58778d05e65",
+          "tsubj:eee2788445bfc5ef",
+          "tsubj:f4a4c22f9a5a80b0"
+        ],
+        "suiteId": "tsuite:f9d8594ebc1491cf",
+        "symbolName": "accepts titles with length >= 3"
+      },
+      {
+        "assertionIds": [
+          "tassert:421a2839b9106263",
+          "tassert:5be4661f5537ad32",
+          "tassert:ac2f23d568eda935"
+        ],
+        "contentHash": "203f3dfd9e45286546fddad904add65569447c3b6b84b09557678d8c405d844c",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:7c6567ee7120df0a"
+        ],
+        "file": "src/__tests__/multi-assert.test.ts",
+        "framework": "vitest",
+        "id": "tc:3aeedf4d15e732e8",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:45df6255c8c639eb\u0000checks length and truthiness separately\u0000\u0000",
+        "name": "checks length and truthiness separately",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 5
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:30a356c6dae70a2e",
+          "tsubj:744d83e05d798786",
+          "tsubj:7dddd41ac95d1666",
+          "tsubj:f4a4c22f9a5a80b0"
+        ],
+        "suiteId": "tsuite:45df6255c8c639eb",
+        "symbolName": "checks length and truthiness separately"
+      },
+      {
+        "assertionIds": [
+          "tassert:ef627c05e1be8ccf"
+        ],
+        "contentHash": "0d7dd7bd623caae9834dcc420cafee90e9dc4885bc8ce0e7ce561d858c8bc615",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:c0d94d058159f6e4"
+        ],
+        "file": "src/__tests__/negative-controls.test.ts",
+        "framework": "vitest",
+        "id": "tc:6784e599bc6e22e5",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000create form unrelated to publish rules\u0000\u0000",
+        "name": "create form unrelated to publish rules",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 28,
+          "startColumn": 3,
+          "startLine": 25
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "symbolName": "create form unrelated to publish rules"
+      },
+      {
+        "assertionIds": [
+          "tassert:550442a48d9de7c3"
+        ],
+        "contentHash": "7c8fae47d0d464257edb322a6b6127b8318e2022d356b64d69d24b10261b89e8",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:ea517a1abdf2d6e3"
+        ],
+        "file": "src/__tests__/negative-controls.test.ts",
+        "framework": "vitest",
+        "id": "tc:7fb87f474ca895d9",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000imports helper without invoking it\u0000\u0000",
+        "name": "imports helper without invoking it",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 13,
+          "startColumn": 3,
+          "startLine": 11
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "symbolName": "imports helper without invoking it"
+      },
+      {
+        "assertionIds": [
+          "tassert:90f587f7f51a00b6"
+        ],
+        "contentHash": "8da4bcfcad9674fa72865ad9d02c1e6d778c21ad8da9ebd280dff0e6eb700e02",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:82e40a575fc079bf"
+        ],
+        "file": "src/__tests__/use-publish-status.test.ts",
+        "framework": "vitest",
+        "id": "tc:9fb56e740e81710f",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:baacf8c3c845da82\u0000allows publish only for draft\u0000\u0000",
+        "name": "allows publish only for Draft",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 6
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:2eca9ce62fe61403",
+          "tsubj:80dafe5dc1ccf426",
+          "tsubj:918e4324742793b3",
+          "tsubj:a60fdfe59a6e8a65",
+          "tsubj:e6f80d7bd319bfe7"
+        ],
+        "suiteId": "tsuite:baacf8c3c845da82",
+        "symbolName": "allows publish only for Draft"
+      },
+      {
+        "assertionIds": [
+          "tassert:86442483ff00327a",
+          "tassert:d5458cbdd38f5207"
+        ],
+        "contentHash": "b44310de1bfb12647cf505a0a9e8ab638b8a0875b26ca960ded62ce076e5d28a",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:8f0ca2f4c5fc8ef2"
+        ],
+        "file": "src/__tests__/mocked-api.test.ts",
+        "framework": "vitest",
+        "id": "tc:a92e334f1dd3b886",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:d33696e5c1a709ad\u0000returns ok from mocked fetch\u0000\u0000",
+        "name": "returns ok from mocked fetch",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 13,
+          "startColumn": 3,
+          "startLine": 5
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:30179a59979c1555",
+          "tsubj:80dafe5dc1ccf426",
+          "tsubj:918e4324742793b3",
+          "tsubj:e6f80d7bd319bfe7"
+        ],
+        "suiteId": "tsuite:d33696e5c1a709ad",
+        "symbolName": "returns ok from mocked fetch"
+      },
+      {
+        "assertionIds": [
+          "tassert:723f88d40abe5e24"
+        ],
+        "contentHash": "b7d5975df5dcc7d3f93ebf172f82e4dad07fe1c2740692a7dc56f92410b95e60",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:3dc86d8363f32a7f"
+        ],
+        "file": "src/__tests__/validate-title.test.ts",
+        "framework": "vitest",
+        "id": "tc:ab5731caa6220647",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:f9d8594ebc1491cf\u0000rejects short titles\u0000\u0000",
+        "name": "rejects short titles",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 13,
+          "startColumn": 3,
+          "startLine": 11
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:30a356c6dae70a2e",
+          "tsubj:744d83e05d798786",
+          "tsubj:7dddd41ac95d1666",
+          "tsubj:f4a4c22f9a5a80b0"
+        ],
+        "suiteId": "tsuite:f9d8594ebc1491cf",
+        "symbolName": "rejects short titles"
+      },
+      {
+        "assertionIds": [
+          "tassert:f728321c149d3310"
+        ],
+        "contentHash": "ffd04eac2109a3d80da392a05b4686751525343c6ba13d801544e78a32bbebc0",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:39592650f873e996"
+        ],
+        "file": "src/__tests__/negative-controls.test.ts",
+        "framework": "vitest",
+        "id": "tc:c8831408d7ce9053",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000ambiguous formatlabel a\u0000\u0000",
+        "name": "ambiguous formatLabel A",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 19,
+          "startColumn": 3,
+          "startLine": 15
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:30a356c6dae70a2e",
+          "tsubj:744d83e05d798786",
+          "tsubj:7dddd41ac95d1666",
+          "tsubj:a1903cc53e39e97e",
+          "tsubj:b23f21f3e3d4182b"
+        ],
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "symbolName": "ambiguous formatLabel A"
+      },
+      {
+        "assertionIds": [
+          "tassert:dfe33c6623955a47"
+        ],
+        "contentHash": "7b40808ab763ea378fb47c7b5192904af286728bf24dfab4c7fde17eedb800d2",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:1940f8da1404a2a7"
+        ],
+        "file": "src/__tests__/publish-button.test.tsx",
+        "framework": "vitest",
+        "id": "tc:ceedcbbfd829c588",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:dc8622b2b01c4183\u0000disables publish when not draft\u0000\u0000",
+        "name": "disables publish when not draft",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 6
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:03e445893a4a5388",
+          "tsubj:2eca9ce62fe61403",
+          "tsubj:49e5b59b7f8e6047",
+          "tsubj:80dafe5dc1ccf426",
+          "tsubj:918e4324742793b3",
+          "tsubj:e6f80d7bd319bfe7"
+        ],
+        "suiteId": "tsuite:dc8622b2b01c4183",
+        "symbolName": "disables publish when not draft"
+      },
+      {
+        "assertionIds": [
+          "tassert:091e8a256e00b469"
+        ],
+        "contentHash": "aee908d34c79f95053c42ef9acdef517724dd799e34982bd696640e4655aa924",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:2022c5453cd23ecd"
+        ],
+        "file": "src/__tests__/negative-controls.test.ts",
+        "framework": "vitest",
+        "id": "tc:d0d48b568310333d",
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000ambiguous formatlabel b\u0000\u0000",
+        "name": "ambiguous formatLabel B",
+        "projectId": "fixture-test-intelligence-traceability",
+        "revision": 1,
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "span": {
+          "endColumn": 5,
+          "endLine": 23,
+          "startColumn": 3,
+          "startLine": 21
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [
+          "tsubj:a1903cc53e39e97e",
+          "tsubj:b23f21f3e3d4182b"
+        ],
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "symbolName": "ambiguous formatLabel B"
+      }
+    ]
+  }
+}
+

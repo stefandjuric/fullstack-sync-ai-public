@@ -1,0 +1,113 @@
+{
+  "fixtureId": "docs-business-rules-v1",
+  "expectations": [
+    {
+      "id": "fe-disabled-canpublish",
+      "layer": "frontend",
+      "category": "other",
+      "match": "canpublish",
+      "classification": "observed"
+    },
+    {
+      "id": "fe-empty-title",
+      "layer": "frontend",
+      "category": "validation",
+      "match": "title.trim",
+      "classification": "observed"
+    },
+    {
+      "id": "fe-loading-busy",
+      "layer": "frontend",
+      "category": "workflow-prerequisite",
+      "match": "loading/submission",
+      "classification": "observed"
+    },
+    {
+      "id": "fe-admin-render",
+      "layer": "frontend",
+      "category": "authorization",
+      "match": "isadmin",
+      "classification": "observed"
+    },
+    {
+      "id": "fe-zod-title",
+      "layer": "frontend",
+      "category": "validation",
+      "match": "z.string()",
+      "classification": "observed"
+    },
+    {
+      "id": "fe-zod-quantity",
+      "layer": "frontend",
+      "category": "validation",
+      "match": "z.number()",
+      "classification": "observed"
+    },
+    {
+      "id": "be-title-guard",
+      "layer": "backend",
+      "category": "validation",
+      "match": "isnullorwhitespace(request.title)",
+      "classification": "observed"
+    },
+    {
+      "id": "be-quantity-guard",
+      "layer": "backend",
+      "category": "validation",
+      "match": "request.quantity <= 0",
+      "classification": "observed"
+    },
+    {
+      "id": "be-owner-check",
+      "layer": "backend",
+      "category": "ownership",
+      "match": "ownerid",
+      "classification": "observed"
+    },
+    {
+      "id": "be-state-published",
+      "layer": "backend",
+      "category": "state-transition",
+      "match": "published",
+      "classification": "observed"
+    },
+    {
+      "id": "be-authorize-admin",
+      "layer": "backend",
+      "category": "authorization",
+      "match": "roles=admin",
+      "classification": "observed"
+    },
+    {
+      "id": "be-dto-required-title",
+      "layer": "backend",
+      "category": "validation",
+      "match": "publishrequest.title",
+      "classification": "observed"
+    },
+    {
+      "id": "neg-loading-as-invariant",
+      "layer": "frontend",
+      "category": "business-invariant",
+      "match": "loading/submission",
+      "negativeControl": true,
+      "negativeKind": "loading-guard-as-invariant"
+    },
+    {
+      "id": "neg-comment-observed",
+      "layer": "frontend",
+      "category": "unresolved",
+      "match": "owners always bypass",
+      "negativeControl": true,
+      "negativeKind": "comment-as-observed"
+    },
+    {
+      "id": "neg-named-policy",
+      "layer": "backend",
+      "category": "authorization",
+      "match": "candeletecontent",
+      "negativeControl": true,
+      "negativeKind": "policy-fully-resolved"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "execution": {
+    "generatedAt": "2026-12-05T00:00:00.000Z",
+    "generator": "@fssync/docs/fixture"
+  },
+  "snapshot": {
+    "analysisLimitations": [
+      "F9.1 foundation fixture — records are manually constructed, not auto-extracted.",
+      "Static analysis does not prove runtime authorization or test passage."
+    ],
+    "businessRules": [
+      {
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "truthy",
+          "raw": "not null/whitespace",
+          "subject": "request.Title"
+        },
+        "confidence": "high",
+        "description": "Publish handler rejects empty titles.",
+        "evidenceIds": [
+          "ev:3a2944fe9e727ff5"
+        ],
+        "featureIds": [
+          "feat:4a61b93e75747783"
+        ],
+        "id": "rule:c580e4b402018de5",
+        "observationClassification": "observed",
+        "rejectionOutcome": "ValidationProblem",
+        "revision": 1,
+        "trigger": "POST publish"
+      },
+      {
+        "actor": "Admin",
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "equals",
+          "subject": "role",
+          "value": "Admin"
+        },
+        "confidence": "high",
+        "description": "Publish endpoint requires Admin role.",
+        "evidenceIds": [
+          "ev:b4a6a700d5c52aaf"
+        ],
+        "featureIds": [
+          "feat:4a61b93e75747783"
+        ],
+        "id": "rule:384007ae6047b181",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "approvalStatus": "not-applicable",
+        "category": "state-transition",
+        "condition": {
+          "kind": "equals",
+          "raw": "reject-when-already-published",
+          "subject": "entity.Status",
+          "value": "Published"
+        },
+        "confidence": "high",
+        "description": "Observed implementation rejects publish when content is already Published.",
+        "evidenceIds": [
+          "ev:73fa43251aeaff04"
+        ],
+        "featureIds": [
+          "feat:4a61b93e75747783"
+        ],
+        "id": "rule:d79e3850534ff284",
+        "observationClassification": "observed",
+        "observedOutcome": "Conflict",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "No direct authorization evidence for ownership edit path."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "ownership",
+        "confidence": "low",
+        "description": "Inferred: draft owner may edit — naming-only signal.",
+        "evidenceIds": [],
+        "featureIds": [
+          "feat:4a61b93e75747783"
+        ],
+        "id": "rule:4d3d12d078a40285",
+        "observationClassification": "inferred",
+        "revision": 1
+      },
+      {
+        "approvalStatus": "not-applicable",
+        "category": "unresolved",
+        "confidence": "unknown",
+        "description": "Unresolved policy hook mentioned near handler.",
+        "evidenceIds": [
+          "ev:33a665ae65538732"
+        ],
+        "featureIds": [
+          "feat:4a61b93e75747783"
+        ],
+        "id": "rule:bc5b18c802e50513",
+        "observationClassification": "unresolved",
+        "revision": 1
+      }
+    ],
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "diagnostics": [],
+    "documentationRevision": 1,
+    "evidence": [
+      {
+        "confidence": "high",
+        "contentHash": "126dee79ee0c233db80071430611fd8354adaec1df94d1fc536cefed6fd2557a",
+        "directness": "direct",
+        "file": "web/src/features/admin/PublishForm.tsx",
+        "freshness": "current",
+        "graphNodeId": "n:fe:PublishForm",
+        "id": "ev:ac33e4e947af787c",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "export function PublishForm({ canPublish, title }: Props) {\n  const disabled = !canPublish || !title.trim();\n  return <button disabled={disabled}>Publish</button>;\n}",
+        "sourceFileHash": "3d2bd9ea9af2e91f06622354b5b3874caadabd1ec1a4007b36a030dfb1258c22",
+        "sourceSnapshotId": "docs-fixture-admin-publish-v1",
+        "span": {
+          "endColumn": 2,
+          "endLine": 4,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "symbolName": "PublishForm",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "3fbb55b91c9890ba38801683dbbbd46656ae3b22e8c4a85c141ee044a59494b3",
+        "directness": "direct",
+        "file": "api/Admin/PublishContentHandler.cs",
+        "freshness": "current",
+        "graphNodeId": "n:be:PublishContentHandler",
+        "id": "ev:3a2944fe9e727ff5",
+        "kind": "file-span",
+        "redactedExcerpt": "if (string.IsNullOrWhiteSpace(request.Title))\n    return Results.ValidationProblem(...);",
+        "sourceFileHash": "7e5a78704b273e3f112dc216a16befbb2df2929ab941765d1c0aee8a41b983d7",
+        "sourceSnapshotId": "docs-fixture-admin-publish-v1",
+        "span": {
+          "endColumn": 40,
+          "endLine": 12,
+          "startColumn": 1,
+          "startLine": 10
+        },
+        "symbolName": "PublishContentHandler",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "25cf3b45143e09176e315146eae2d07cd9f7a262dffed5de7e2e228816f04ec1",
+        "directness": "direct",
+        "file": "api/Admin/PublishContentHandler.cs",
+        "freshness": "current",
+        "graphNodeId": "n:be:PublishContentHandler",
+        "id": "ev:b4a6a700d5c52aaf",
+        "kind": "file-span",
+        "redactedExcerpt": "[Authorize(Roles = \"Admin\")]\npublic async Task<IResult> Handle(...)",
+        "sourceFileHash": "7e5a78704b273e3f112dc216a16befbb2df2929ab941765d1c0aee8a41b983d7",
+        "sourceSnapshotId": "docs-fixture-admin-publish-v1",
+        "symbolName": "PublishContentHandler",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "9476bd31c01c3a2f93e4b30f297f872b4bef7a2103855f694ea10f49f205305d",
+        "directness": "direct",
+        "file": "api/Admin/PublishContentHandler.cs",
+        "freshness": "current",
+        "graphNodeId": "n:be:PublishContentHandler",
+        "id": "ev:73fa43251aeaff04",
+        "kind": "file-span",
+        "redactedExcerpt": "if (entity.Status == ContentStatus.Published)\n    return Results.Conflict(\"Already published\");",
+        "sourceFileHash": "7e5a78704b273e3f112dc216a16befbb2df2929ab941765d1c0aee8a41b983d7",
+        "sourceSnapshotId": "docs-fixture-admin-publish-v1",
+        "symbolName": "PublishContentHandler",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "unknown",
+        "directness": "unresolved",
+        "file": "api/Admin/PublishContentHandler.cs",
+        "freshness": "unknown",
+        "id": "ev:33a665ae65538732",
+        "kind": "symbol",
+        "sourceSnapshotId": "docs-fixture-admin-publish-v1",
+        "symbolName": "UnknownPolicyHook",
+        "unresolvedReason": "Symbol referenced in comments but not resolved in graph."
+      }
+    ],
+    "features": [
+      {
+        "actors": [
+          "Admin"
+        ],
+        "apiOperations": [
+          "POST /api/admin/content/{id}/publish"
+        ],
+        "backendSymbolRefs": [
+          "PublishContentHandler"
+        ],
+        "businessRuleIds": [
+          "rule:c580e4b402018de5",
+          "rule:384007ae6047b181",
+          "rule:d79e3850534ff284",
+          "rule:4d3d12d078a40285",
+          "rule:bc5b18c802e50513"
+        ],
+        "confidence": "high",
+        "description": "Admin publishes content from the React editor through the ASP.NET publish handler.",
+        "domain": "editorial",
+        "dtoRefs": [
+          "PublishContentRequest"
+        ],
+        "entryPoints": [
+          "PublishForm",
+          "POST /api/admin/content/{id}/publish"
+        ],
+        "evidenceIds": [
+          "ev:ac33e4e947af787c",
+          "ev:3a2944fe9e727ff5",
+          "ev:b4a6a700d5c52aaf",
+          "ev:73fa43251aeaff04"
+        ],
+        "frontendSymbolRefs": [
+          "PublishForm"
+        ],
+        "id": "feat:4a61b93e75747783",
+        "module": "admin",
+        "name": "Admin content publish",
+        "observationClassification": "observed",
+        "persistenceRefs": [
+          "ContentEntity"
+        ],
+        "requirementIds": [
+          "req:admin-publish-no-republish-v1"
+        ],
+        "revision": 1,
+        "scope": "cross-layer",
+        "testIds": [
+          "test:4586cf80fa678e3e"
+        ]
+      }
+    ],
+    "identity": {
+      "analyzerVersions": {
+        "docs-foundation": "f9.1"
+      },
+      "graphSchemaVersion": "1.1.0",
+      "projectId": "proj:docs-foundation-fixture",
+      "projectName": "docs-foundation-fixture",
+      "sourceChunkSchemaVersion": "1.0.0",
+      "sourceSnapshotContentHash": "8a9e53fb8f960e2bc15e7a4f394a85b4a434f8ec1fb2e0000ae62cf15a9d6dd3",
+      "sourceSnapshotId": "docs-fixture-admin-publish-v1"
+    },
+    "relationships": [
+      {
+        "confidence": "high",
+        "fromId": "feat:4a61b93e75747783",
+        "id": "rel:64e8a9bb5ad04214",
+        "kind": "feature-contains-rule",
+        "origin": "source-backed",
+        "toId": "rule:d79e3850534ff284"
+      },
+      {
+        "confidence": "high",
+        "fromId": "feat:4a61b93e75747783",
+        "id": "rel:a73fbbbfaa51b055",
+        "kind": "feature-references-operation",
+        "note": "Operation linkage via handler evidence (foundation; F9.3 may refine).",
+        "origin": "source-backed",
+        "toId": "ev:3a2944fe9e727ff5"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:d79e3850534ff284",
+        "id": "rel:c1995ba35f47f5ca",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:73fa43251aeaff04"
+      },
+      {
+        "confidence": "high",
+        "fromId": "req:admin-publish-no-republish-v1",
+        "id": "rel:ceb07cab18a9bb73",
+        "kind": "requirement-associated-with-feature",
+        "origin": "human-approved",
+        "toId": "feat:4a61b93e75747783"
+      },
+      {
+        "claimsRequirementSatisfaction": false,
+        "confidence": "medium",
+        "fromId": "rule:d79e3850534ff284",
+        "id": "rel:57f9b14e5bdd9348",
+        "kind": "observed-rule-associated-with-requirement",
+        "note": "Association for drift prep; does not claim satisfaction.",
+        "origin": "human-approved",
+        "toId": "req:admin-publish-no-republish-v1"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "test:4586cf80fa678e3e",
+        "id": "rel:60f8bbbcf713b7d9",
+        "kind": "test-associated-with-requirement",
+        "origin": "source-backed",
+        "toId": "req:admin-publish-no-republish-v1"
+      }
+    ],
+    "requirements": [
+      {
+        "acceptanceCriteria": [
+          "When Status is Published, publish returns a conflict or equivalent rejection.",
+          "No silent transition that leaves Status Published after a second publish call."
+        ],
+        "approval": {
+          "approvedAt": "2026-12-05T00:00:00.000Z",
+          "approvedBy": "architect@example.com",
+          "note": "Explicit F9.1 foundation approval for fixture.",
+          "source": "human"
+        },
+        "businessRuleIds": [
+          "rule:d79e3850534ff284"
+        ],
+        "createdAt": "2026-12-05T00:00:00.000Z",
+        "featureIds": [
+          "feat:4a61b93e75747783"
+        ],
+        "id": "req:admin-publish-no-republish-v1",
+        "revision": 1,
+        "statement": "A content item that is already in Published status must not be published again via the admin publish operation.",
+        "status": "approved",
+        "testIds": [
+          "test:4586cf80fa678e3e"
+        ],
+        "updatedAt": "2026-12-05T00:00:00.000Z"
+      }
+    ],
+    "schemaVersion": "1.0.0",
+    "tests": [
+      {
+        "assertionNotes": [
+          "Expects HTTP conflict when already published"
+        ],
+        "confidence": "medium",
+        "coverageClaim": "discovered-only",
+        "evidenceIds": [
+          "ev:73fa43251aeaff04"
+        ],
+        "featureIds": [
+          "feat:4a61b93e75747783"
+        ],
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "framework": "xunit",
+        "id": "test:4586cf80fa678e3e",
+        "requirementIds": [
+          "req:admin-publish-no-republish-v1"
+        ],
+        "ruleIds": [
+          "rule:d79e3850534ff284"
+        ],
+        "symbolName": "Rejects_when_already_published"
+      }
+    ],
+    "unresolvedNotes": [
+      "UnknownPolicyHook could not be resolved to a graph node."
+    ]
+  }
+}

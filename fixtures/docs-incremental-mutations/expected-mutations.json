@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixture": "docs-feature-discovery-fixture (disposable copies)",
+  "frozenAt": "2026-12-05",
+  "mutations": [
+    {
+      "id": "M01_no_source_changes",
+      "expectedMode": "NO_CHANGE",
+      "expectedAnalyzerScope": "none",
+      "expectEquivalence": true,
+      "expectRequirementPreservation": true
+    },
+    {
+      "id": "M02_react_validation_condition",
+      "target": "web/src/features/admin/PublishContentPage.tsx",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK",
+      "expectedAnalyzerScope": "full-project",
+      "expectEquivalence": true,
+      "expectRequirementPreservation": true
+    },
+    {
+      "id": "M03_react_presentation_only",
+      "target": "web/src/features/admin/PublishContentPage.tsx",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK",
+      "expectedAnalyzerScope": "full-project",
+      "note": "Presentation-only edits still invalidate file hashes; analyzer runs full-project."
+    },
+    {
+      "id": "M04_aspnet_handler_guard",
+      "target": "api/Admin/ContentApi.cs",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK",
+      "expectedAnalyzerScope": "full-project",
+      "expectEquivalence": true
+    },
+    {
+      "id": "M05_shared_validation_helper",
+      "target": "web/src/shared/validationHelper.ts",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK",
+      "expectedInvalidation": "shared-helper-impact",
+      "expectEquivalence": true
+    },
+    {
+      "id": "M06_dto_field_change",
+      "target": "api/Shared/NoteDto.cs",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK"
+    },
+    {
+      "id": "M07_openapi_operation_change",
+      "target": "openapi.json",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK",
+      "expectedReasons": ["openapi-changed"]
+    },
+    {
+      "id": "M08_new_endpoint",
+      "target": "openapi.json + api",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK"
+    },
+    {
+      "id": "M09_deleted_endpoint",
+      "target": "openapi.json + api",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK"
+    },
+    {
+      "id": "M10_source_file_rename",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK",
+      "expectedReasons": ["source-file-renamed"]
+    },
+    {
+      "id": "M11_authorization_policy",
+      "target": "api/Admin/ContentApi.cs",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK"
+    },
+    {
+      "id": "M12_test_add_remove",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK"
+    },
+    {
+      "id": "M13_requirement_only",
+      "expectedMode": "REQUIREMENT_ONLY_UPDATE",
+      "expectedAnalyzerScope": "none",
+      "expectRequirementPreservation": true
+    },
+    {
+      "id": "M14_analysis_config_change",
+      "target": "fssync.config.json",
+      "expectedMode": "FULL_ANALYSIS_FALLBACK",
+      "expectedReasons": ["project-config-changed", "analysis-config-changed"]
+    },
+    {
+      "id": "M15_failed_analyzer",
+      "analysisCompleteness": "failed",
+      "expectNoObservationDeletion": true
+    },
+    {
+      "id": "M16_stale_cached_evidence",
+      "expectFreshnessRejection": true
+    }
+  ]
+}

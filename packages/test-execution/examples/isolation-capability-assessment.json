@@ -1,0 +1,19 @@
+{
+  "overallVerdict": "PARTIAL",
+  "dockerAvailable": true,
+  "hostNamespaceSandboxAvailable": false,
+  "trustedFixtureExecutionPermitted": true,
+  "untrustedExecutionPermitted": true,
+  "controls": [
+    { "id": "docker-network-none", "status": "verified" },
+    { "id": "docker-memory-pids-no-new-privs", "status": "verified" },
+    { "id": "docker-socket-not-mounted", "status": "verified" },
+    { "id": "bubblewrap", "status": "unavailable" },
+    { "id": "unshare-net", "status": "unavailable" },
+    { "id": "tmpdir-not-sandbox", "status": "verified" }
+  ],
+  "limitations": [
+    "Host-native bwrap/unshare isolation unavailable or unusable on this host",
+    "TRUSTED_FIXTURE execution is not a security sandbox for untrusted code"
+  ]
+}

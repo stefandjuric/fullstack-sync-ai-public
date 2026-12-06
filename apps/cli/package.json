@@ -1,0 +1,29 @@
+{
+  "name": "@fssync/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Command-line interface for FullStack Sync AI.",
+  "bin": {
+    "fssync": "./dist/main.js",
+    "fullstack-sync-ai": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fssync/core": "workspace:*",
+    "@fssync/docs": "workspace:*",
+    "@fssync/reporter": "workspace:*",
+    "@fssync/test-intelligence": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0"
+}

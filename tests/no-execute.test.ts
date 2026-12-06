@@ -1,0 +1,407 @@
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { assembleTaskContext, validateCompactEnvelopeIntegrity } from '@fssync/context';
+import {
+  analyzeAspNetCoreSubset,
+  analyzeNestJsBackend,
+  analyzeTanStackQuery,
+  buildProjectDependencyGraph,
+  createProjectSourceProvider,
+  discoverProject,
+  extractProjectSourceChunks,
+  runDoctor,
+  scanProject,
+} from '@fssync/core';
+import { analyzeStructure } from '@fssync/react-analyzer';
+import {
+  buildFoundationTestIntelligenceArtifact,
+  discoverTestsToIntelligence,
+  validateTestIntelligenceArtifact,
+} from '@fssync/test-intelligence';
+import { refreshLifecycleArtifacts } from '../apps/cli/src/lifecycle/index.js';
+import { describe, expect, it } from 'vitest';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+describe('scanner execution boundary', () => {
+  it('does not execute scanned source, shell out, or call fetch', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-noexec-'));
+    const sentinel = path.join(root, 'executed.txt');
+    const frontend = path.join(root, 'web');
+    fs.mkdirSync(path.join(frontend, 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(frontend, 'src/trap.ts'),
+      `
+        import { execFileSync } from "node:child_process";
+        import { writeFileSync } from "node:fs";
+        writeFileSync(${JSON.stringify(sentinel)}, "executed");
+        execFileSync("touch", [${JSON.stringify(sentinel + '.shell')}]);
+        process.exit(97);
+        export async function run() {
+          await fetch("/api/items");
+        }
+      `,
+    );
+    fs.writeFileSync(
+      path.join(root, 'openapi.json'),
+      JSON.stringify({
+        openapi: '3.0.3',
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      }),
+    );
+    fs.writeFileSync(
+      path.join(root, 'package.json'),
+      JSON.stringify({
+        scripts: { postinstall: `node -e "require('fs').writeFileSync('${sentinel}','npm')"` },
+      }),
+    );
+
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+
+    try {
+      const report = scanProject({
+        projectRoot: root,
+        config: { frontend: { root: './web' }, backend: { openapi: './openapi.json' } },
+      });
+      const structure = analyzeStructure({ projectRoot: root, frontendRoot: frontend });
+      expect(structure.nodes.some((node) => node.name === 'run')).toBe(true);
+      const snapshot = buildProjectDependencyGraph({
+        projectRoot: root,
+        config: { frontend: { root: './web' }, backend: { openapi: './openapi.json' } },
+      });
+      const provider = createProjectSourceProvider({
+        projectRoot: root,
+        fileHashes: snapshot.fileHashes,
+      });
+      const compactWithSnippets = assembleTaskContext(
+        snapshot,
+        {
+          format: 'compact',
+          includeSnippets: true,
+          symbols: ['run'],
+          direction: 'dependencies',
+          characterBudget: 16000,
+        },
+        { sourceProvider: provider },
+      );
+      expect(validateCompactEnvelopeIntegrity(compactWithSnippets)).toEqual({
+        valid: true,
+        errors: [],
+      });
+      expect(compactWithSnippets.snippets?.some((s) => s.code.includes('fetch("/api/items")'))).toBe(
+        true,
+      );
+      const chunkResult = extractProjectSourceChunks({
+        projectRoot: root,
+        config: { frontend: { root: './web' }, backend: { openapi: './openapi.json' } },
+        graphSnapshot: snapshot,
+      });
+      const disc = discoverProject(root);
+      expect(disc.openapiCandidates).toHaveLength(1);
+      const doc = runDoctor({ projectRoot: root });
+      expect(doc.checks.length).toBeGreaterThan(0);
+      const nest = analyzeNestJsBackend({ projectRoot: root, backendRoot: frontend });
+      expect(nest.filesScanned.length).toBeGreaterThan(0);
+      const tq = analyzeTanStackQuery({ projectRoot: root, frontendRoot: frontend });
+      expect(tq.filesScanned.length).toBeGreaterThan(0);
+      const asp = analyzeAspNetCoreSubset({ projectRoot: root, backendRoot: frontend });
+      expect(asp.routes).toEqual([]);
+      expect(chunkResult.issues).toEqual([]);
+      expect(chunkResult.chunks.some((c) => c.symbolName === 'run')).toBe(true);
+      expect(report.summary.totalCalls).toBe(1);
+      expect(fetches).toBe(0);
+      expect(fs.existsSync(sentinel)).toBe(false);
+      expect(fs.existsSync(`${sentinel}.shell`)).toBe(false);
+      expect(process.exitCode).not.toBe(97);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('rejects a remote OpenAPI URL instead of downloading it', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-remote-'));
+    fs.mkdirSync(path.join(root, 'web'));
+    expect(() =>
+      scanProject({
+        projectRoot: root,
+        config: {
+          frontend: { root: './web' },
+          backend: { openapi: 'https://example.com/openapi.json' },
+        },
+      }),
+    ).toThrow(/not fetched/);
+    expect(fs.readdirSync(path.join(root, 'web'))).toEqual([]);
+  });
+});
+
+describe('cli binary', () => {
+  const cli = path.join(repoRoot, 'apps/cli/dist/main.js');
+
+  function run(args: string[], cwd = repoRoot) {
+    return spawnSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8' });
+  }
+
+  it('shows help', () => {
+    const result = run(['--help']);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('fssync scan');
+    expect(result.stdout).toContain('fssync status');
+    expect(result.stdout).toContain('fssync refresh');
+    expect(result.stdout).toContain('read-only');
+  });
+
+  it('initializes a config without touching an existing one unless forced', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-init-'));
+    const first = run(['init', '--project', root]);
+    expect(first.status).toBe(0);
+    const config = JSON.parse(fs.readFileSync(path.join(root, 'fssync.config.json'), 'utf8')) as {
+      frontend: { root: string };
+      backend: { openapi: string };
+    };
+    expect(config.frontend.root).toBe('./apps/web');
+    expect(config.backend.openapi).toBe('./openapi.json');
+    const second = run(['init', '--project', root]);
+    expect(second.status).toBe(2);
+    expect(second.stderr).toContain('--force');
+  });
+
+  it('scans fixtures to console, JSON, and Markdown without modifying source', () => {
+    const output = path.join(os.tmpdir(), `fssync-valid-${process.pid}.json`);
+    const valid = run([
+      'scan',
+      '--project',
+      path.join(repoRoot, 'fixtures/valid-project'),
+      '--format',
+      'json',
+      '--output',
+      output,
+    ]);
+    expect(valid.status).toBe(0);
+    const report = JSON.parse(valid.stdout) as {
+      summary: { errors: number };
+      schemaVersion: string;
+    };
+    expect(report.schemaVersion).toBe('1.1.0');
+    expect(report.summary.errors).toBe(0);
+    expect(JSON.parse(fs.readFileSync(output, 'utf8'))).toMatchObject({ schemaVersion: '1.1.0' });
+
+    const markdown = path.join(os.tmpdir(), `fssync-broken-${process.pid}.md`);
+    const broken = run([
+      'scan',
+      '--project',
+      path.join(repoRoot, 'fixtures/broken-project'),
+      '--format',
+      'markdown',
+      '--output',
+      markdown,
+    ]);
+    expect(broken.status).toBe(1);
+    expect(broken.stdout).toContain('ENDPOINT_NOT_FOUND');
+    expect(broken.stdout).toContain('HTTP_METHOD_MISMATCH');
+    expect(fs.readFileSync(markdown, 'utf8')).toContain('# FullStack Sync AI report');
+    expect(
+      fs.existsSync(
+        path.join(repoRoot, 'fixtures/broken-project/apps/web/src/scanner-executed.txt'),
+      ),
+    ).toBe(false);
+  });
+
+  it('test intelligence foundation does not execute fixture application tests', () => {
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+    try {
+      const artifact = buildFoundationTestIntelligenceArtifact();
+      validateTestIntelligenceArtifact(artifact);
+      expect(artifact.snapshot.completeness.execution).toBe('historical-refs-only');
+      expect(artifact.snapshot.testCases.every((t) => t.coverageClaim === 'discovered-only')).toBe(
+        true,
+      );
+      expect(fetches).toBe(0);
+      expect(
+        fs.existsSync(
+          path.join(
+            repoRoot,
+            'fixtures/test-intelligence-foundation/web/src/scanner-executed.txt',
+          ),
+        ),
+      ).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('scan and TI packages do not import test-execution; MCP may only use /passive', () => {
+    const forbidMain = [
+      path.join(repoRoot, 'packages/core/src'),
+      path.join(repoRoot, 'packages/test-intelligence/src'),
+    ];
+    for (const root of forbidMain) {
+      const stack = [root];
+      while (stack.length > 0) {
+        const current = stack.pop()!;
+        for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+          const full = path.join(current, entry.name);
+          if (entry.isDirectory()) {
+            if (entry.name === 'dist' || entry.name === 'node_modules') continue;
+            stack.push(full);
+            continue;
+          }
+          if (!entry.name.endsWith('.ts')) continue;
+          const text = fs.readFileSync(full, 'utf8');
+          expect(text).not.toMatch(/@fssync\/test-execution/);
+        }
+      }
+    }
+
+    const mcpRoot = path.join(repoRoot, 'apps/mcp-server/src');
+    const stack = [mcpRoot];
+    while (stack.length > 0) {
+      const current = stack.pop()!;
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        const full = path.join(current, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === 'dist' || entry.name === 'node_modules') continue;
+          stack.push(full);
+          continue;
+        }
+        if (!entry.name.endsWith('.ts') || entry.name.endsWith('.test.ts')) continue;
+        const text = fs.readFileSync(full, 'utf8');
+        // Production handlers may import the passive report-reader only.
+        // Fixture preparers may import write helpers from the main package for synthetic reports.
+        if (full.includes(`${path.sep}prepare-fixture.ts`)) continue;
+        expect(text).not.toMatch(/\bexecuteAuthorizedTests\b/);
+        expect(text).not.toMatch(/from ['"]@fssync\/test-execution['"]/);
+        // Importing the package is allowed only via the /passive subpath.
+        const importMatches = text.matchAll(/from ['"](@fssync\/test-execution(?:\/[^'"]*)?)['"]/g);
+        for (const match of importMatches) {
+          expect(match[1]).toBe('@fssync/test-execution/passive');
+        }
+      }
+    }
+  });
+
+  it('test intelligence discovery does not execute target tests or write sentinels', () => {
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+    const discoveryRoot = path.join(repoRoot, 'fixtures/test-intelligence-discovery');
+    const sentinel = path.join(discoveryRoot, 'web/src/scanner-executed.txt');
+    try {
+      if (fs.existsSync(sentinel)) fs.unlinkSync(sentinel);
+      const result = discoverTestsToIntelligence({
+        projectRoot: discoveryRoot,
+        projectId: 'no-exec-f10-2',
+        sourceSnapshotId: 'snap-no-exec-f10-2',
+        frontendRoot: 'web',
+        frontendTsconfig: 'web/tsconfig.json',
+      });
+      expect(result.snapshot.testCases.length).toBeGreaterThan(0);
+      expect(result.snapshot.executionReferences.length).toBe(0);
+      expect(result.snapshot.testCases.every((t) => t.coverageClaim === 'discovered-only')).toBe(
+        true,
+      );
+      expect(fetches).toBe(0);
+      expect(fs.existsSync(sentinel)).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('refresh lifecycle does not execute scanned traps or target tests', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-lifecycle-noexec-'));
+    const frontend = path.join(root, 'web');
+    const sentinel = path.join(root, 'executed.txt');
+    fs.mkdirSync(path.join(frontend, 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(frontend, 'src/trap.ts'),
+      `
+        import { writeFileSync } from "node:fs";
+        writeFileSync(${JSON.stringify(sentinel)}, "executed");
+        process.exit(97);
+        export async function run() {
+          await fetch("/api/items");
+        }
+      `,
+    );
+    fs.writeFileSync(
+      path.join(frontend, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: {
+          target: 'ES2022',
+          module: 'ESNext',
+          moduleResolution: 'Bundler',
+          jsx: 'react-jsx',
+          strict: true,
+          noEmit: true,
+        },
+        include: ['src/**/*'],
+      }),
+    );
+    fs.writeFileSync(
+      path.join(root, 'openapi.json'),
+      JSON.stringify({
+        openapi: '3.0.3',
+        info: { title: 't', version: '1' },
+        paths: { '/api/items': { get: { responses: { '200': { description: 'ok' } } } } },
+      }),
+    );
+    fs.writeFileSync(
+      path.join(root, 'fssync.config.json'),
+      JSON.stringify({
+        frontend: { root: './web', tsconfig: './web/tsconfig.json' },
+        backend: { openapi: './openapi.json' },
+      }),
+    );
+
+    const result = refreshLifecycleArtifacts({ projectRoot: root });
+    expect(result.ok).toBe(true);
+    expect(result.controlledExecution).toBe('DISABLED_FOR_PUBLIC_ALPHA');
+    expect(fs.existsSync(sentinel)).toBe(false);
+    expect(process.exitCode).not.toBe(97);
+    expect(fs.existsSync(path.join(root, '.fssync/test-intelligence/generation-latest.json'))).toBe(
+      false,
+    );
+  });
+
+  it('fails clearly on an invalid OpenAPI document', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-bad-openapi-'));
+    fs.mkdirSync(path.join(root, 'apps/web/src'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'apps/web/src/api.ts'), 'export const value = 1;\n');
+    fs.writeFileSync(path.join(root, 'apps/web/tsconfig.json'), '{}\n');
+    fs.writeFileSync(path.join(root, 'openapi.json'), '{ "swagger": "2.0", "paths": {} }\n');
+    fs.writeFileSync(
+      path.join(root, 'fssync.config.json'),
+      JSON.stringify({
+        frontend: { root: './apps/web', tsconfig: './apps/web/tsconfig.json' },
+        backend: { openapi: './openapi.json' },
+      }),
+    );
+    const result = run([
+      'scan',
+      '--project',
+      root,
+      '--format',
+      'json',
+      '--output',
+      path.join(root, 'out.json'),
+    ]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toMatch(/not supported|OpenAPI/);
+    expect(fs.existsSync(path.join(root, 'out.json'))).toBe(false);
+  });
+});

@@ -1,0 +1,24 @@
+{
+  "name": "@fssync/graph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "In-memory directed dependency graph for FullStack Sync AI.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,12 @@
+{
+  "frontend": {
+    "root": "web",
+    "tsconfig": "web/tsconfig.json"
+  },
+  "backend": {
+    "root": "api"
+  },
+  "openapi": {
+    "path": "openapi.json"
+  }
+}

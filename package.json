@@ -1,0 +1,38 @@
+{
+  "name": "fullstack-sync-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Detect integration mismatches between React/TypeScript frontends and OpenAPI contracts.",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "pretest": "pnpm build",
+    "test": "vitest run",
+    "test:release": "pnpm build && vitest run --maxWorkers=2",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "fssync": "node apps/cli/dist/main.js",
+    "fssync-mcp": "node apps/mcp-server/dist/main.js",
+    "fssync-eval": "node packages/eval/dist/cli.js",
+    "pack:preview": "pnpm build && node scripts/pack-preview.mjs",
+    "release:export:plan": "node --experimental-strip-types tools/release-export/src/cli.ts plan",
+    "release:export": "node --experimental-strip-types tools/release-export/src/cli.ts export",
+    "release:export:verify": "node --experimental-strip-types tools/release-export/src/cli.ts verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.10.0",
+    "eslint": "^10.14.0",
+    "prettier": "^3.6.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.46.2",
+    "vitest": "^5.1.0"
+  },
+  "license": "Apache-2.0"
+}

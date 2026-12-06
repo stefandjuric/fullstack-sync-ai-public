@@ -1,0 +1,16 @@
+{
+  "id": "req:admin-publish-no-republish-v1",
+  "revision": 1,
+  "statement": "A content item that is already in Published status must not be published again via the admin publish operation.",
+  "acceptanceCriteria": [
+    "When Status is Published, publish returns a conflict or equivalent rejection.",
+    "No silent transition that leaves Status Published after a second publish call."
+  ],
+  "status": "approved",
+  "approval": {
+    "approvedBy": "architect@example.com",
+    "approvedAt": "2026-12-05T00:00:00.000Z",
+    "source": "human",
+    "note": "Explicit F9.1 foundation approval for fixture."
+  }
+}

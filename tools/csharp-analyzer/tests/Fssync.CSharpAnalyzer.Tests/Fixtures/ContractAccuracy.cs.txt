@@ -1,0 +1,91 @@
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+using FluentValidation;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+
+public static class ContractAccuracyEndpoints
+{
+    public static RouteGroupBuilder MapContractAccuracy(this RouteGroupBuilder group)
+    {
+        var users = group.MapGroup("/admin/users");
+        users.MapGet("/", ListUsers)
+            .Produces<IReadOnlyList<UserItemResponse>>();
+        users.MapPost("/notes", CreateNote)
+            .Produces<NoteResponse>(StatusCodes.Status201Created)
+            .WithValidation<CreateNoteRequest>();
+        return group;
+    }
+
+    private static IResult ListUsers() => Results.Ok(Array.Empty<UserItemResponse>());
+
+    private static IResult CreateNote(CreateNoteRequest request, CancellationToken cancellationToken) =>
+        Results.Created("/admin/users/notes/1", new NoteResponse(request.Title, NoteState.Draft, NoteState.Draft, new[] { "a" }));
+}
+
+public static class ContractValidationExtensions
+{
+    public static RouteHandlerBuilder WithValidation<T>(this RouteHandlerBuilder builder) => builder;
+}
+
+public static class DecoyDtos
+{
+    public sealed record NoteResponse(string OnlyNested);
+}
+
+public static class UnresolvedHandlerEndpoints
+{
+    public static void Map(WebApplication app)
+    {
+        app.MapPut("/roles/{id}", Update);
+    }
+
+    private static IResult Update(string id, RoleChange body, NotARealType service) => Results.Ok(body);
+}
+
+public sealed record RoleChange(bool IsAuthor);
+
+public record NamedEntity(string Name);
+
+public sealed record UserItemResponse(string Id, string DisplayName, DateTime CreatedAt) : NamedEntity("");
+
+public sealed record CreateNoteRequest(
+    string Title,
+    string? Summary,
+    Guid CategoryId,
+    int Priority,
+    bool? Featured = null,
+    string? Kind = null,
+    [property: JsonPropertyName("sku")] string Sku = "",
+    [property: JsonIgnore] string InternalNote = "");
+
+public enum NoteState
+{
+    Draft,
+    Published,
+}
+
+public sealed record NoteResponse(
+    string Title,
+    [property: JsonConverter(typeof(JsonStringEnumConverter))] NoteState State,
+    NoteState UnconfirmedState,
+    IReadOnlyList<string> Tags);
+
+public sealed class CreateNoteRequestValidator : AbstractValidator<CreateNoteRequest>
+{
+    public CreateNoteRequestValidator()
+    {
+        RuleFor(request => request.Title).NotEmpty().MinimumLength(3).MaximumLength(80);
+        RuleFor(request => request.Summary).MaximumLength(400);
+    }
+}
+
+public sealed class AnnotationBody
+{
+    [Required]
+    [MinLength(2)]
+    [EmailAddress]
+    public string Email { get; set; } = "";
+
+    public string? Nickname { get; set; }
+}

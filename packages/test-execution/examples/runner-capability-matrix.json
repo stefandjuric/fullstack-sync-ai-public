@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Discovery/generation support does not imply execution support.",
+  "rows": [
+    {
+      "frameworkId": "vitest",
+      "executionSupport": "supported",
+      "structuredResultIngestion": "supported",
+      "mutationEvaluationSupport": "supported",
+      "verifiedIsolationSupport": "partial"
+    },
+    {
+      "frameworkId": "xunit",
+      "executionSupport": "partial",
+      "structuredResultIngestion": "supported",
+      "mutationEvaluationSupport": "unsupported",
+      "verifiedIsolationSupport": "partial",
+      "notes": ["BLOCKED_DEPENDENCY without pre-restored NuGet packages"]
+    },
+    {
+      "frameworkId": "jest",
+      "executionSupport": "unsupported"
+    },
+    {
+      "frameworkId": "nunit",
+      "executionSupport": "unsupported"
+    },
+    {
+      "frameworkId": "mstest",
+      "executionSupport": "unsupported"
+    }
+  ]
+}

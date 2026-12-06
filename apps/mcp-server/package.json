@@ -1,0 +1,34 @@
+{
+  "name": "@fssync/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP stdio adapter for FullStack Sync AI scanning, graph/impact/context, Living Documentation, and read-only Test Intelligence tools.",
+  "bin": {
+    "fssync-mcp": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fssync/context": "workspace:*",
+    "@fssync/core": "workspace:*",
+    "@fssync/docs": "workspace:*",
+    "@fssync/openapi": "workspace:*",
+    "@fssync/retrieval": "workspace:*",
+    "@fssync/test-execution": "workspace:*",
+    "@fssync/test-intelligence": "workspace:*",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0"
+}

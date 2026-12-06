@@ -1,0 +1,49 @@
+{
+  "status": "NOT_READY_FOR_PUBLICATION",
+  "totals": {
+    "plannedIncludeCount": 645,
+    "plannedIncludeBytes": 6030121,
+    "reviewRequiredCount": 119
+  },
+  "excludedCategories": [
+    "GENERATED_ARTIFACT",
+    "GIT_HISTORY",
+    "IGNORED",
+    "INTERNAL_DOCUMENTATION",
+    "LOCAL_SNAPSHOT",
+    "PRIVATE_EVALUATION",
+    "PRIVATE_PROJECT_MATERIAL",
+    "SENSITIVE_OR_REVIEW_REQUIRED",
+    "UNKNOWN"
+  ],
+  "packageClosure": {
+    "requiredPresent": [
+      "@fssync/openapi",
+      "@fssync/graph",
+      "@fssync/react-analyzer",
+      "@fssync/core",
+      "@fssync/context",
+      "@fssync/retrieval",
+      "@fssync/reporter",
+      "@fssync/docs",
+      "@fssync/test-intelligence",
+      "@fssync/test-execution",
+      "@fssync/cli",
+      "@fssync/mcp-server"
+    ],
+    "requiredMissing": [],
+    "optionalPresent": [
+      "@fssync/eval"
+    ],
+    "optionalMissing": [],
+    "passiveImportPathPresent": true,
+    "packagingBlockersForF11_5": []
+  },
+  "licenseStatus": {
+    "approved": true,
+    "preferredCandidate": "Apache-2.0",
+    "licenseFilePresent": true,
+    "incorrectMitStampDetected": false
+  },
+  "findingCount": 107
+}

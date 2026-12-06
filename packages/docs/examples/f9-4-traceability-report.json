@@ -1,0 +1,73 @@
+{
+  "generatedForSourceSnapshotId": "docs-feature-discovery-v1",
+  "requirements": [
+    {
+      "requirementId": "req:admin-publish-no-republish-v1",
+      "revision": 1,
+      "status": "approved",
+      "associatedFeatureIds": [],
+      "implementationEvidenceAvailable": false,
+      "ruleAssociationAvailable": false,
+      "testAssociationAvailable": false,
+      "associationReviewStatuses": [],
+      "staleEvidenceIds": [],
+      "ambiguousEvidenceIds": [],
+      "unresolvedAcceptanceCriteria": [],
+      "notes": [
+        "Traceability coverage is not requirement satisfaction.",
+        "Test association is not complete acceptance-criteria verification."
+      ],
+      "satisfactionClaim": "unverified",
+      "verificationClaim": "unverified"
+    },
+    {
+      "requirementId": "req:publish-draft-only-v1",
+      "revision": 1,
+      "status": "approved",
+      "associatedFeatureIds": [
+        "feat:186fe54b09f74aee",
+        "feat:51399cef1dd9f987",
+        "feat:c545dae29fb037b3"
+      ],
+      "implementationEvidenceAvailable": true,
+      "ruleAssociationAvailable": true,
+      "testAssociationAvailable": false,
+      "associationReviewStatuses": [
+        "accepted",
+        "proposed",
+        "rejected"
+      ],
+      "staleEvidenceIds": [],
+      "ambiguousEvidenceIds": [],
+      "unresolvedAcceptanceCriteria": [
+        "UX copy quality is reviewer judgment (non-machine-comparable)."
+      ],
+      "notes": [
+        "Traceability coverage is not requirement satisfaction.",
+        "Test association is not complete acceptance-criteria verification.",
+        "One or more associations were explicitly rejected and preserved."
+      ],
+      "satisfactionClaim": "unverified",
+      "verificationClaim": "unverified"
+    }
+  ],
+  "totals": {
+    "requirementCount": 2,
+    "withFeature": 1,
+    "withImplementationEvidence": 1,
+    "withRuleAssociation": 1,
+    "withTestAssociation": 0,
+    "withAcceptedReview": 1,
+    "withStaleEvidence": 0,
+    "withAmbiguousEvidence": 0
+  },
+  "analysisLimitations": [
+    "No single requirement coverage percentage is computed.",
+    "satisfactionClaim and verificationClaim remain unverified unless independently established.",
+    "Local approval provenance is not cryptographic human identity verification.",
+    "Association is not proof of requirement satisfaction.",
+    "F9.4: file-level proximity is not proof of direct feature membership.",
+    "F9.4: span/handler ownership preferred; unresolved owners emit diagnostics.",
+    "Local approval metadata is not cryptographic identity verification."
+  ]
+}

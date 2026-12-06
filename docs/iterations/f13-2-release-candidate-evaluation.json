@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F13.2",
+  "title": "Owner approval preparation and final internal release candidate",
+  "evaluatedAt": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "workingTree": "preserved-uncommitted-F1-F13.2",
+  "remoteVisibility": "PRIVATE",
+  "technicalCandidateVerdict": "INTERNAL_RC_PREPARED_PENDING_OWNER",
+  "publicReleaseVerdict": "NOT_READY_FOR_PUBLICATION",
+  "ownerDecisions": "ALL_PENDING",
+  "priorPackageSha256": "90eeea7bc7df2b8273ec13c5184ce431b8a3052bde6b64691bab69c2fe8104e4",
+  "packageCandidate": {
+    "path": ".local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz",
+    "sha256": "9997d8414d2a31666f48e10d0231d00413d3fc0ddafa7b93ed566aea5a44926e",
+    "sizeBytes": 691272,
+    "fileCount": 431,
+    "version": "0.1.0-preview.1",
+    "private": true,
+    "license": "UNLICENSED",
+    "unpublished": true,
+    "containsV26": true,
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+  },
+  "sourceCandidate": {
+    "path": ".local/release-export/candidate",
+    "copiedFiles": 637,
+    "copiedBytes": 5980614,
+    "contentManifestSha256": "eadd4e71724701790a1783e7545633f872c5e1516854b6cec7b112f655e2149a",
+    "exportVerify": {
+      "ok": true,
+      "status": "NOT_READY_FOR_PUBLICATION",
+      "findings": 0
+    },
+    "planSummary": {
+      "plannedIncludeCount": 637,
+      "plannedIncludeBytes": 5980614,
+      "reviewRequiredCount": 125,
+      "findingCount": 112,
+      "licenseApproved": false
+    },
+    "sanitizationAudit": {
+      "HEURISTIC_SECRET_INDICATOR": 55,
+      "PRIVATE_PROJECT_MATERIAL": 38,
+      "ABSOLUTE_DEVELOPER_PATH": 12,
+      "UNKNOWN_CONTENT": 2,
+      "HUMAN_REVIEW_REQUIRED": 2,
+      "UNAPPROVED_LICENSE": 1,
+      "LOCAL_SNAPSHOT": 1,
+      "GIT_HISTORY": 1,
+      "confirmedSensitive": 0,
+      "note": "Counts are audit classifications; excluded roots/files may still appear as observational findings. No secret values recorded here. F13.2 docs redacted disposable absolute paths."
+    }
+  },
+  "npmNameCheck": {
+    "name": "fullstack-sync-ai",
+    "command": "npm view fullstack-sync-ai",
+    "result": "HTTP 404 Not Found",
+    "checkedAt": "2026-12-06T01:03:04Z",
+    "reservesName": false,
+    "publicationRights": false
+  },
+  "v26": {
+    "sourceTests": "15/15 PASS (lifecycle.test.ts + cli.test.ts)",
+    "packagedAbsoluteEscape": "exit 2; no write outside project",
+    "packagedTraversalEscape": "exit 2; no write outside project",
+    "inProjectOutput": "PASS",
+    "symbolsPresentInTarball": true
+  },
+  "targetedInstallVerification": {
+    "root": "<disposable-verify-root>",
+    "installExit": 0,
+    "installMs": 2822,
+    "cliVersion": "0.1.0-preview.1",
+    "cliCommands": [
+      "init",
+      "doctor",
+      "scan",
+      "status",
+      "refresh",
+      "explain",
+      "impact",
+      "mcp"
+    ],
+    "cliCommandResults": {
+      "init": 0,
+      "doctor": 0,
+      "scan": 0,
+      "status": 0,
+      "refresh": 0,
+      "explain": 0,
+      "impact": 0
+    },
+    "mcpToolCount": 19,
+    "mcpPassive": [
+      "get_documentation_status",
+      "list_features"
+    ],
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA",
+    "testExecutionExecuteJsAbsent": true,
+    "developmentWorkspaceResolution": false,
+    "unintendedOutsideWrites": false,
+    "reusedF11_6Evidence": true,
+    "fullF11_6CampaignRerun": false,
+    "targetAppBuildOrTest": false
+  },
+  "acceptanceReconciliation": {
+    "artifact": "docs/iterations/f13-2-acceptance-reconciliation.json",
+    "G01_G30": {
+      "PASS": 30,
+      "PARTIAL": 0,
+      "NOT_VERIFIED": 0,
+      "BLOCKED": 0
+    },
+    "reconstructionCaveat": true,
+    "criticalGapClosed": "G19 packaged V26"
+  },
+  "namingConsistency": {
+    "packageJsonName": "fullstack-sync-ai",
+    "packPreviewName": "fullstack-sync-ai",
+    "docsName": "fullstack-sync-ai",
+    "consistent": true
+  },
+  "recommendedArchitectDecision": "ACCEPT_F13_2_INTERNAL_RC_PREPARATION_AND_STOP_FOR_OWNER_REVIEW"
+}

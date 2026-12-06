@@ -1,0 +1,7 @@
+{
+  "name": "broken-fixture",
+  "private": true,
+  "scripts": {
+    "postinstall": "node -e \"require('fs').writeFileSync('ran.txt','executed')\""
+  }
+}

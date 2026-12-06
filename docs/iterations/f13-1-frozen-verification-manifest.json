@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F13.1",
+  "title": "Final technical release gate and safety hardening",
+  "frozenAt": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "publicReleaseVerdict": "NOT_READY_FOR_PUBLICATION",
+  "productCapabilityChanges": false,
+  "scenarios": [
+    {
+      "id": "T01",
+      "statement": "Repository identity/branch/HEAD match reported baseline",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f13-1-blocker-reconciliation.md"]
+    },
+    {
+      "id": "T02",
+      "statement": "Working tree preserved (no reset/clean/stash)",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f13-1-technical-release-gate-evaluation.md"]
+    },
+    {
+      "id": "T03",
+      "statement": "Remaining blockers classified with evidence",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f13-1-blocker-reconciliation.md"]
+    },
+    {
+      "id": "T04",
+      "statement": "V26 investigated against documented contract",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f13-1-v26-output-path-investigation.md"]
+    },
+    {
+      "id": "T05",
+      "statement": "Absolute scan --output outside project is rejected",
+      "result": "PASS",
+      "evidence": ["apps/cli/src/cli.test.ts", "apps/cli/src/lifecycle/lifecycle.test.ts"]
+    },
+    {
+      "id": "T06",
+      "statement": "Relative traversal escape is rejected",
+      "result": "PASS",
+      "evidence": ["apps/cli/src/cli.test.ts", "apps/cli/src/lifecycle/lifecycle.test.ts"]
+    },
+    {
+      "id": "T07",
+      "statement": "In-project relative report output still works",
+      "result": "PASS",
+      "evidence": ["apps/cli/src/cli.test.ts"]
+    },
+    {
+      "id": "T08",
+      "statement": "Symlink escape for contained paths is rejected",
+      "result": "PASS",
+      "evidence": ["apps/cli/src/lifecycle/lifecycle.test.ts"]
+    },
+    {
+      "id": "T09",
+      "statement": "Lifecycle path containment remains fail-closed",
+      "result": "PASS",
+      "evidence": ["apps/cli/src/lifecycle/lifecycle.test.ts"]
+    },
+    {
+      "id": "T10",
+      "statement": "Public docs updated for hardened output policy",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "SECURITY.md", "README.md"]
+    },
+    {
+      "id": "T11",
+      "statement": "npm package name availability checked without publishing",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f13-1-blocker-reconciliation.md"]
+    },
+    {
+      "id": "T12",
+      "statement": "Owner decision package prepared",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f13-1-owner-decision-package.md"]
+    },
+    {
+      "id": "T13",
+      "statement": "License remains unapproved / no LICENSE file added",
+      "result": "PASS",
+      "evidence": ["docs/owner-release-decision-checklist.md"]
+    },
+    {
+      "id": "T14",
+      "statement": "private:true / UNLICENSED preview posture preserved",
+      "result": "PASS",
+      "evidence": ["docs/architecture/public-distribution-adr.md"]
+    },
+    {
+      "id": "T15",
+      "statement": "Controlled execution remains DISABLED_FOR_PUBLIC_ALPHA",
+      "result": "PASS",
+      "evidence": ["apps/cli/src/help.ts", "docs/architecture/test-execution-adr.md"]
+    },
+    {
+      "id": "T16",
+      "statement": "No new MCP tools or CLI commands introduced",
+      "result": "PASS",
+      "evidence": ["apps/mcp-server/src/tool-names.ts", "apps/cli/src/help.ts"]
+    },
+    {
+      "id": "T17",
+      "statement": "No external outreach or pilot contact performed",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f13-1-technical-release-gate-evaluation.md"]
+    },
+    {
+      "id": "T18",
+      "statement": "Public release readiness remains NOT_READY_FOR_PUBLICATION",
+      "result": "PASS",
+      "evidence": ["docs/roadmap/open-source-release-blockers.json"]
+    }
+  ],
+  "summary": {
+    "PASS": 18,
+    "PARTIAL": 0,
+    "FAIL": 0
+  }
+}

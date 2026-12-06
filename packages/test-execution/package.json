@@ -1,0 +1,31 @@
+{
+  "name": "@fssync/test-execution",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "F10.8 controlled test execution and evidence-backed quality evaluation. Explicit authorization required. Static Test Intelligence must not depend on this package. Importing this package does not start processes.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./passive": {
+      "types": "./dist/passive.d.ts",
+      "import": "./dist/passive.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fssync/test-intelligence": "workspace:*",
+    "typescript": "5.9.3",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {},
+  "license": "Apache-2.0"
+}

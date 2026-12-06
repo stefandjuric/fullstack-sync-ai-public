@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F13.2b",
+  "title": "Final license application and owner gate closure",
+  "evaluatedAt": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "workingTree": "preserved-uncommitted-F1-F13.2b",
+  "remoteVisibility": "PRIVATE",
+  "technicalCandidateVerdict": "INTERNAL_RC_REGENERATED_PENDING_OWNER_B_J",
+  "publicReleaseVerdict": "NOT_READY_FOR_PUBLICATION",
+  "ownerDecisions": {
+    "A": "APPROVED",
+    "B": "PENDING",
+    "C": "PENDING",
+    "D": "PENDING",
+    "E": "PENDING",
+    "F": "PENDING",
+    "G": "PENDING",
+    "H": "PENDING",
+    "I": "PENDING",
+    "J": "PENDING"
+  },
+  "priorPackageSha256": "9997d8414d2a31666f48e10d0231d00413d3fc0ddafa7b93ed566aea5a44926e",
+  "packageCandidate": {
+    "path": ".local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz",
+    "sha256": "029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866",
+    "sizeBytes": 696275,
+    "fileCount": 434,
+    "version": "0.1.0-preview.1",
+    "private": true,
+    "license": "Apache-2.0",
+    "unpublished": true,
+    "containsV26": true,
+    "containsLicenseNotice": true,
+    "testExecutionExecuteJsAbsent": true,
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+  },
+  "sourceCandidate": {
+    "path": ".local/release-export/candidate",
+    "copiedFiles": 645,
+    "copiedBytes": 6030121,
+    "contentManifestSha256": "cd6fa029cc8eabe64c780fc267a86cc5cd4061e4b818081cb8c4246c34bbf54e",
+    "exportVerify": {
+      "ok": true,
+      "status": "NOT_READY_FOR_PUBLICATION",
+      "findings": 0
+    },
+    "licenseStatus": "APACHE_2_0_APPLIED_PUBLICATION_PENDING",
+    "sanitizationAudit": {
+      "before": {
+        "HEURISTIC_SECRET_INDICATOR": 55,
+        "PRIVATE_PROJECT_MATERIAL": 38,
+        "ABSOLUTE_DEVELOPER_PATH": 12,
+        "UNAPPROVED_LICENSE": 1,
+        "confirmedSensitive": 0
+      },
+      "after": {
+        "HEURISTIC_SECRET_INDICATOR": 55,
+        "PRIVATE_PROJECT_MATERIAL": 34,
+        "ABSOLUTE_DEVELOPER_PATH": 12,
+        "UNAPPROVED_LICENSE": 0,
+        "UNKNOWN_CONTENT": 2,
+        "HUMAN_REVIEW_REQUIRED": 2,
+        "LOCAL_SNAPSHOT": 1,
+        "GIT_HISTORY": 1,
+        "confirmedSensitive": 0
+      },
+      "remediation": [
+        "Replaced private API path names in packages/retrieval/src/seed-discovery.test.ts with synthetic Demo.Api",
+        "Applied Apache-2.0 LICENSE/NOTICE; removed UNAPPROVED_LICENSE finding"
+      ],
+      "note": "Counts are audit classifications; excluded roots may still appear as observational findings. No secret values recorded."
+    }
+  },
+  "licenseApplication": {
+    "decisionA": "APPROVED",
+    "licenseId": "Apache-2.0",
+    "licenseFile": "LICENSE",
+    "noticeFiles": ["NOTICE", "THIRD_PARTY_NOTICES.md"],
+    "copyrightHolderInvented": false,
+    "policyLicenseApproved": true,
+    "packPreviewStampsApache20": true,
+    "keepsPrivateTrue": true
+  },
+  "provenance": {
+    "report": "docs/iterations/f13-2b-provenance-and-redistribution.md",
+    "roslynPolicy": "source-build-prerequisite",
+    "runtimeDepsLocalManifestLicenses": {
+      "typescript@5.9.3": "Apache-2.0",
+      "@modelcontextprotocol/server@2.4.0": "Apache-2.0",
+      "zod@4.6.7": "MIT",
+      "ts-morph@28.0.0": "MIT"
+    },
+    "legalClearanceClaimed": false
+  },
+  "v26": {
+    "packagedAbsoluteEscape": "exit 2; no write outside project",
+    "packagedTraversalEscape": "exit 2; no write outside project",
+    "inProjectOutput": "PASS",
+    "symbolsPresentInTarball": true
+  },
+  "targetedInstallVerification": {
+    "root": "<disposable-verify-root>",
+    "installExit": 0,
+    "cliVersion": "0.1.0-preview.1",
+    "cliCommands": ["init", "doctor", "scan", "status", "refresh", "explain", "impact", "mcp"],
+    "mcpToolCount": 19,
+    "mcpPassive": ["get_documentation_status"],
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA",
+    "unintendedOutsideWrites": false,
+    "reusedF11_6Evidence": true,
+    "fullF11_6CampaignRerun": false,
+    "targetAppBuildOrTest": false
+  },
+  "f13_3Prerequisites": [
+    "Owner decisions B–H as required, then I",
+    "Pilot runbook points at SHA 029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866",
+    "Explicit pilot contact authorization",
+    "Controlled execution remains DISABLED_FOR_PUBLIC_ALPHA",
+    "No public publish unless J authorized"
+  ],
+  "recommendedArchitectDecision": "ACCEPT_F13_2B_LICENSE_APPLICATION_AND_STOP_FOR_OWNER_REVIEW"
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "FULL_ANALYSIS_FALLBACK",
+  "completeness": "complete",
+  "persisted": false,
+  "analyzerExecutionScope": "full-project",
+  "regenerationKind": "full-source-analysis-incremental-documentation-merge",
+  "mutatesApprovedRequirements": false,
+  "equivalence": {
+    "compared": true,
+    "equivalent": true,
+    "mismatches": [],
+    "note": "Compared canonical semantic state; excluded documentationRevision, createdAt, and execution timings."
+  },
+  "regeneratedRecordIds": [
+    "feat:51399cef1dd9f987",
+    "feat:c545dae29fb037b3",
+    "rule:023736de429e4130",
+    "rule:0374396c18886291",
+    "rule:1066de54c31eb4c1",
+    "rule:141ddb2e9fbcc60e",
+    "rule:1652d127238ee15b",
+    "rule:179ed2a6b600bee5",
+    "rule:1c7042b21fe549aa",
+    "rule:286da73cf0142979",
+    "rule:2e35dad1e3c8e185",
+    "rule:3b6d438a7d6dd945",
+    "rule:42f0138d65f96726",
+    "rule:43d7a0b07dbc9216",
+    "rule:479fd47b6249d0a8",
+    "rule:5e0596d6d136fb52",
+    "rule:63e56671da4ffd9e",
+    "rule:74ac4ba75e8d4d2f",
+    "rule:825f9bde05bdb5a0",
+    "rule:9a0497d57f0a15eb"
+  ],
+  "reusedRecordSample": [
+    {
+      "id": "ev:022ad600b8ad9cfd",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:24bb3aeca8a86634",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:41d9891b40c78662",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:45b0e689b6cc4ec5",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:52831e6fd90d30fd",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:5477f12e019e19eb",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:55ae868666852ea4",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:5bf8928f29742187",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:5c0f4ee333def6d1",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    },
+    {
+      "id": "ev:60306332b6caacf9",
+      "kind": "evidence",
+      "freshnessVerified": true,
+      "previousSourceSnapshotId": "snap-a",
+      "currentSourceSnapshotId": "snap-b",
+      "note": "Source file hash verified against current inventory."
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "MODE_FULL_ANALYSIS_FALLBACK",
+      "severity": "info",
+      "message": "Source or analysis inputs changed; React and ASP.NET analyzers require full-project analysis. Required graph relationships are unavailable."
+    },
+    {
+      "code": "ANALYZER_EXECUTION_SCOPE",
+      "severity": "info",
+      "message": "analyzerExecutionScope=full-project; regenerationKind=full-source-analysis-incremental-documentation-merge"
+    }
+  ],
+  "metrics": {
+    "changeDetectionMs": 4,
+    "impactPlanningMs": 4,
+    "graphRefreshMs": 2094,
+    "documentationExtractionMs": 1869,
+    "filesAnalyzed": 11,
+    "mergeValidationMs": 3,
+    "recordsRegenerated": 32,
+    "recordsReused": 32,
+    "driftDetectionMs": 3,
+    "fullRegenerationMs": 4635,
+    "totalUpdateMs": 8609
+  }
+}

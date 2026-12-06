@@ -1,0 +1,1269 @@
+{
+  "executionMetadata": {
+    "analyzedAt": "2026-12-05T00:00:00.000Z",
+    "durationMs": 0,
+    "host": "fixture"
+  },
+  "snapshot": {
+    "approvedRequirementSnapshots": [
+      {
+        "acceptanceCriteria": [
+          "Archived content is rejected",
+          "Published content is rejected",
+          "Draft content may be published by Admin"
+        ],
+        "id": "req:only-draft-may-publish-v1",
+        "revision": 1,
+        "statement": "Only Draft content may be published.",
+        "status": "approved"
+      }
+    ],
+    "assertions": [
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "ui-behavior",
+        "evidenceIds": [
+          "ev:ti-component-test"
+        ],
+        "expectedUiBehavior": "Publish button visible",
+        "id": "tassert:321599f2d53fbfd0",
+        "polarity": "positive",
+        "testCaseId": "tc:47ecabdb067e2027"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "validation",
+        "evidenceIds": [
+          "ev:ti-validation-test"
+        ],
+        "expectedValueOrCondition": "title non-empty",
+        "id": "tassert:f7c00f89fd62f43b",
+        "polarity": "negative",
+        "testCaseId": "tc:5a5e94d6c433c13d"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "http-status",
+        "evidenceIds": [
+          "ev:ti-handler-test"
+        ],
+        "expectedHttpStatus": 400,
+        "expectedState": "Archived",
+        "id": "tassert:ae25120ce7f47759",
+        "polarity": "positive",
+        "testCaseId": "tc:36614d46d982698a"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "state",
+        "evidenceIds": [
+          "ev:ti-biz-test"
+        ],
+        "expectedState": "remains Archived",
+        "id": "tassert:f2bd9aae887764d5",
+        "polarity": "positive",
+        "testCaseId": "tc:36614d46d982698a"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "authorization",
+        "evidenceIds": [
+          "ev:ti-auth-test"
+        ],
+        "expectedHttpStatus": 403,
+        "id": "tassert:b77cfaf7525e8ab3",
+        "polarity": "positive",
+        "testCaseId": "tc:f61df47e541cdeec"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "http-status",
+        "evidenceIds": [
+          "ev:ti-multi-assert"
+        ],
+        "expectedHttpStatus": 200,
+        "id": "tassert:208d94af3599daa5",
+        "polarity": "positive",
+        "testCaseId": "tc:7c57bfa9e5aa4a99"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "state",
+        "evidenceIds": [
+          "ev:ti-multi-assert"
+        ],
+        "expectedState": "Published",
+        "id": "tassert:4ceb963bfc3f4d8c",
+        "polarity": "positive",
+        "testCaseId": "tc:7c57bfa9e5aa4a99"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "mock-interaction",
+        "evidenceIds": [
+          "ev:ti-multi-subject"
+        ],
+        "expectedMockInteraction": "POST /api/admin/content/{id}/publish",
+        "id": "tassert:95f950848ac3bbe7",
+        "polarity": "positive",
+        "testCaseId": "tc:650f3de6fa6a9b61"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "truthiness",
+        "evidenceIds": [
+          "ev:ti-unassigned"
+        ],
+        "expectedValueOrCondition": "root renders",
+        "id": "tassert:75f64bfc85891823",
+        "polarity": "positive",
+        "testCaseId": "tc:b95b7ddb32d61278"
+      },
+      {
+        "analysisClassification": "unresolved-semantics",
+        "category": "unresolved",
+        "evidenceIds": [
+          "ev:ti-ambiguous"
+        ],
+        "id": "tassert:30f03ce2a8ba21fa",
+        "polarity": "positive",
+        "testCaseId": "tc:ff86cda0fb2591af",
+        "unresolvedReason": "Cannot determine which helper is asserted"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "http-status",
+        "evidenceIds": [
+          "ev:ti-parameterized"
+        ],
+        "expectedHttpStatus": 400,
+        "id": "tassert:5e479ba99f666f3d",
+        "polarity": "positive",
+        "testCaseId": "tc:649e558858302e89"
+      },
+      {
+        "analysisClassification": "manually-constructed",
+        "category": "authorization",
+        "evidenceIds": [
+          "ev:ti-auth-test"
+        ],
+        "expectedHttpStatus": 403,
+        "id": "tassert:1dbf559c69398038",
+        "polarity": "positive",
+        "testCaseId": "tc:7e96051af405f333"
+      }
+    ],
+    "associations": [
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-component-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:b29f75c8b08e3569",
+        "reason": "Component under test import",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:a0d156a674f1a99d",
+        "testCaseId": "tc:47ecabdb067e2027"
+      },
+      {
+        "classification": "INFERRED",
+        "evidenceIds": [
+          "ev:ti-validation-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:d7fced046a09724d",
+        "reason": "Asserts title validation UX",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:88d20fb0ba010f74",
+        "testCaseId": "tc:5a5e94d6c433c13d"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-handler-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:c78dba124b8d3366",
+        "reason": "Handler type under test",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:05d9fac8de1a6677",
+        "testCaseId": "tc:36614d46d982698a"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-biz-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:d5857f22a2c8ffbd",
+        "reason": "Asserts archived rejection",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:edc87aae1f0cb266",
+        "testCaseId": "tc:36614d46d982698a"
+      },
+      {
+        "analysisLimitations": [
+          "Must not treat requirement as satisfied",
+          "Published-state outcome still requires verification"
+        ],
+        "classification": "PROPOSED",
+        "evidenceIds": [
+          "ev:ti-handler-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:c04ba5c60b295957",
+        "reason": "Test covers Archived rejection only; Published-state criterion unverified",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:2f9718f9d4df8cfa",
+        "testCaseId": "tc:36614d46d982698a"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-auth-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:6f86156406a4af5e",
+        "reason": "Authorization assertion",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:f03adba23778260b",
+        "testCaseId": "tc:f61df47e541cdeec"
+      },
+      {
+        "classification": "INDIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-auth-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:7e8f8ccbfbc22234",
+        "reason": "API operation under auth gate",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:43522e60976cd7b6",
+        "testCaseId": "tc:f61df47e541cdeec"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-multi-assert"
+        ],
+        "freshness": "current",
+        "id": "tassoc:798d1407db7dd25b",
+        "reason": "Handler success path",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:05d9fac8de1a6677",
+        "testCaseId": "tc:7c57bfa9e5aa4a99"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-multi-subject"
+        ],
+        "freshness": "current",
+        "id": "tassoc:2c5882c413f743ee",
+        "reason": "Form submit",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:a0d156a674f1a99d",
+        "testCaseId": "tc:650f3de6fa6a9b61"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-multi-subject"
+        ],
+        "freshness": "current",
+        "id": "tassoc:e54d46383245a56b",
+        "reason": "Mocked API call",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:43522e60976cd7b6",
+        "testCaseId": "tc:650f3de6fa6a9b61"
+      },
+      {
+        "classification": "AMBIGUOUS",
+        "evidenceIds": [
+          "ev:ti-ambiguous"
+        ],
+        "freshness": "current",
+        "id": "tassoc:06bf7f55a08ac11d",
+        "reason": "Possible HelperA target",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:152bce989e9e21d4",
+        "testCaseId": "tc:ff86cda0fb2591af"
+      },
+      {
+        "classification": "AMBIGUOUS",
+        "evidenceIds": [
+          "ev:ti-ambiguous"
+        ],
+        "freshness": "current",
+        "id": "tassoc:80d8da9842226118",
+        "reason": "Possible HelperB target",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:f2615c7f81061232",
+        "testCaseId": "tc:ff86cda0fb2591af"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-auth-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:d925ecd6676792eb",
+        "reason": "Auth suite duplicate-named test",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:f03adba23778260b",
+        "testCaseId": "tc:7e96051af405f333"
+      },
+      {
+        "classification": "DIRECT_STATIC_EVIDENCE",
+        "evidenceIds": [
+          "ev:ti-parameterized"
+        ],
+        "freshness": "current",
+        "id": "tassoc:025d71a8cc8f44a4",
+        "reason": "Theory cases",
+        "reviewStatus": "not-reviewed",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:05d9fac8de1a6677",
+        "testCaseId": "tc:649e558858302e89"
+      },
+      {
+        "classification": "UNRESOLVED",
+        "evidenceIds": [
+          "ev:ti-validation-test"
+        ],
+        "freshness": "current",
+        "id": "tassoc:9fdb92c1cedc3b94",
+        "reason": "Business rule has no feature membership; association kept",
+        "reviewStatus": "unresolved",
+        "satisfactionClaim": "unverified",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "subjectRefId": "tsubj:dcb690b4aa5d0a84",
+        "testCaseId": "tc:5a5e94d6c433c13d"
+      }
+    ],
+    "compatibility": {
+      "analyzerCompatibilityNotes": [
+        "F10.1 foundation fixture — manually constructed records",
+        "Roslyn test observations exist separately; not claimed as F10 discovery"
+      ],
+      "documentationSchemaVersion": "1.0.0",
+      "graphSchemaVersion": "1.1.0",
+      "sourceChunkSchemaVersion": "1.0.0"
+    },
+    "completeness": {
+      "assertionExtraction": "fixture-only",
+      "associations": "fixture-only",
+      "execution": "historical-refs-only",
+      "limitations": [
+        "No automatic discovery",
+        "No assertion extraction engine",
+        "No target application test execution"
+      ],
+      "staticDiscovery": "fixture-only"
+    },
+    "configuration": {
+      "frameworks": [
+        {
+          "displayName": "Vitest",
+          "id": "vitest",
+          "notes": "F10.1 model only — no Vitest discovery adapter yet",
+          "supportStatus": "model-only"
+        },
+        {
+          "displayName": "React Testing Library",
+          "id": "react-testing-library",
+          "supportStatus": "planned-adapter"
+        },
+        {
+          "displayName": "xUnit",
+          "id": "xunit",
+          "notes": "Roslyn emits string assertion notes; not full assertion intelligence",
+          "supportStatus": "partial-observation"
+        }
+      ],
+      "includeManuallyConstructed": true,
+      "notes": [
+        "All test records in this fixture are manually constructed"
+      ]
+    },
+    "coverage": {
+      "facets": {
+        "assertion-evidence": {
+          "count": 12,
+          "present": true
+        },
+        "execution-results": {
+          "count": 1,
+          "notes": "Historical manually constructed ref only",
+          "present": true
+        },
+        "instrumented-code-coverage": {
+          "present": false
+        },
+        "mutation-testing": {
+          "present": false
+        },
+        "requirement-satisfaction": {
+          "notes": "Never claimed from associations",
+          "present": false
+        },
+        "requirement-traceability": {
+          "count": 1,
+          "notes": "Traceability present; satisfaction unverified",
+          "present": true
+        },
+        "scenario-association": {
+          "count": 1,
+          "present": true
+        },
+        "static-associations": {
+          "count": 15,
+          "present": true
+        },
+        "test-inventory": {
+          "count": 10,
+          "present": true
+        }
+      },
+      "forbiddenClaims": {
+        "aggregateCoveragePercent": null,
+        "associatedTestPasses": false,
+        "businessRuleCompletelyCovered": false,
+        "featureFullyTested": false,
+        "requirementSatisfied": false
+      }
+    },
+    "diagnostics": [
+      {
+        "analysisLimitations": [
+          "Semantic comparison unsupported in F10.1"
+        ],
+        "code": "UNRESOLVED_REQUIREMENT_ASSERTION_COMPARISON",
+        "id": "diag:ti-unresolved-comparison",
+        "message": "Cannot conclude requirement satisfaction: assertion covers Archived→BadRequest only; approved requirement also requires Published rejection",
+        "severity": "warning",
+        "subjectRefId": "tsubj:2f9718f9d4df8cfa",
+        "testCaseId": "tc:36614d46d982698a"
+      }
+    ],
+    "evidence": [
+      {
+        "confidence": "medium",
+        "contentHash": "hash-component-test",
+        "directness": "direct",
+        "file": "web/src/features/admin/PublishForm.test.tsx",
+        "freshness": "current",
+        "id": "ev:ti-component-test",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "renders publish button"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-validation-test",
+        "directness": "direct",
+        "file": "web/src/features/admin/PublishForm.test.tsx",
+        "freshness": "current",
+        "id": "ev:ti-validation-test",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "blocks empty title"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-handler-test",
+        "directness": "direct",
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "freshness": "current",
+        "id": "ev:ti-handler-test",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Publish_rejects_archived"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-biz-assert",
+        "directness": "direct",
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "freshness": "current",
+        "id": "ev:ti-biz-test",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Publish_rejects_archived"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-auth-test",
+        "directness": "direct",
+        "file": "api.Tests/AuthorizationTests.cs",
+        "freshness": "current",
+        "id": "ev:ti-auth-test",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Publish_requires_admin"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-multi-assert",
+        "directness": "direct",
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "freshness": "current",
+        "id": "ev:ti-multi-assert",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Publish_success_sets_status_and_returns_ok"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-multi-subject",
+        "directness": "direct",
+        "file": "web/src/features/admin/PublishForm.test.tsx",
+        "freshness": "current",
+        "id": "ev:ti-multi-subject",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "submit calls publish API"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-unassigned",
+        "directness": "direct",
+        "file": "web/src/misc/smoke.test.ts",
+        "freshness": "current",
+        "id": "ev:ti-unassigned",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "app boots"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-ambiguous",
+        "directness": "direct",
+        "file": "api.Tests/AmbiguousHelperTests.cs",
+        "freshness": "current",
+        "id": "ev:ti-ambiguous",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Invokes_shared_helper"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-parameterized",
+        "directness": "direct",
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "freshness": "current",
+        "id": "ev:ti-parameterized",
+        "kind": "test",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Rejects_invalid_status"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-impl-archived",
+        "directness": "direct",
+        "file": "api/Admin/PublishContentHandler.cs",
+        "freshness": "current",
+        "id": "ev:ti-impl-rule",
+        "kind": "symbol",
+        "note": "Observed: Archived content returns BadRequest",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Handle"
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "hash-historical",
+        "directness": "direct",
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "freshness": "stale",
+        "id": "ev:ti-historical-fail",
+        "kind": "test",
+        "note": "Historical failure excerpt — manually constructed",
+        "redacted": true,
+        "redactedExcerpt": "[redacted failure message]",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "symbolName": "Publish_rejects_archived",
+        "untrustedSourceData": true
+      }
+    ],
+    "evidenceLinks": [
+      {
+        "evidenceId": "ev:ti-component-test",
+        "id": "tevl:450ebbb5343a28c9",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-validation-test",
+        "id": "tevl:1c8a30adf9828516",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-handler-test",
+        "id": "tevl:fc2dd15974ccdbbe",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-biz-test",
+        "id": "tevl:f0489c53a78cdff3",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-auth-test",
+        "id": "tevl:47bf8d9a9160e513",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-multi-assert",
+        "id": "tevl:afc183624abcb80f",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-multi-subject",
+        "id": "tevl:a0daea37933ec8e5",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-unassigned",
+        "id": "tevl:c91fe79b43d32092",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-ambiguous",
+        "id": "tevl:580082c7b31547d2",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-parameterized",
+        "id": "tevl:7e69da296badaa8a",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-impl-rule",
+        "id": "tevl:9fbba7ced01e0123",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "ev:ti-historical-fail",
+        "id": "tevl:2a58164783be1c6c",
+        "role": "identity"
+      }
+    ],
+    "executionReferences": [
+      {
+        "durationMs": 42,
+        "environment": "ci-historical-fixture",
+        "executedAt": "2026-11-01T12:00:00.000Z",
+        "executionLimitations": [
+          "Not produced by F10.1; foundation contract sample only"
+        ],
+        "failureEvidenceIds": [
+          "ev:ti-historical-fail"
+        ],
+        "framework": "xunit",
+        "id": "texec:de75d879cf6d1a76",
+        "manuallyConstructed": true,
+        "runnerProvenance": "manually-constructed-historical-reference",
+        "selection": "PublishContentHandlerTests.Publish_rejects_archived",
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "status": "FAILED",
+        "testCaseId": "tc:36614d46d982698a",
+        "testRunId": "run:historical-2026-11-01"
+      }
+    ],
+    "frameworks": [
+      {
+        "displayName": "Vitest",
+        "id": "vitest",
+        "notes": "F10.1 model only — no Vitest discovery adapter yet",
+        "supportStatus": "model-only"
+      },
+      {
+        "displayName": "React Testing Library",
+        "id": "react-testing-library",
+        "supportStatus": "planned-adapter"
+      },
+      {
+        "displayName": "xUnit",
+        "id": "xunit",
+        "notes": "Roslyn emits string assertion notes; not full assertion intelligence",
+        "supportStatus": "partial-observation"
+      }
+    ],
+    "identity": {
+      "projectId": "fixtures/test-intelligence-foundation",
+      "sourceSnapshotContentHash": "sha256:ti-foundation-fixture-content-hash-placeholder",
+      "sourceSnapshotId": "ti-foundation-20261205"
+    },
+    "observedImplementationRules": [
+      {
+        "approvalStatus": "not-applicable",
+        "description": "Archived content is rejected with BadRequest on publish.",
+        "id": "rule:reject-archived-publish",
+        "observationClassification": "observed"
+      }
+    ],
+    "scenarios": [
+      {
+        "actor": "Admin",
+        "analysisLimitations": [
+          "Proposed scenario is not an approved requirement",
+          "Existing test does not cover Published-state rejection"
+        ],
+        "associatedTestCaseIds": [
+          "tc:36614d46d982698a"
+        ],
+        "boundaryConditions": [
+          "Archived rejection already tested; Published still open"
+        ],
+        "expectedOutcome": "Rejected — only Draft may publish",
+        "id": "tscene:f21e89429c4c0752",
+        "input": "Content in Published state",
+        "normativeStatus": "not-a-requirement",
+        "origin": "human-approved-requirement",
+        "preconditions": [
+          "Content exists",
+          "Actor is Admin"
+        ],
+        "proposedTestLevel": "UNIT",
+        "rejectedOutcome": "Content becomes Published again",
+        "relatedBusinessRuleIds": [
+          "rule:reject-archived-publish"
+        ],
+        "relatedImplementationEvidenceIds": [
+          "ev:ti-impl-rule"
+        ],
+        "relatedRequirementIds": [
+          "req:only-draft-may-publish-v1"
+        ],
+        "reviewStatus": "proposed",
+        "revision": 1,
+        "riskDimensions": [
+          "state-transitions",
+          "workflow-correctness"
+        ],
+        "title": "Draft-only publish including Published rejection",
+        "trigger": "Publish"
+      }
+    ],
+    "schemaVersion": "1.0.0",
+    "subjects": [
+      {
+        "canonicalId": "PublishForm",
+        "displayName": "PublishForm",
+        "graphNodeId": "func:web/src/features/admin/PublishForm.tsx:PublishForm",
+        "id": "tsubj:a0d156a674f1a99d",
+        "kind": "react-component"
+      },
+      {
+        "businessRuleId": "rule:title-required",
+        "canonicalId": "rule:title-required",
+        "displayName": "Title required",
+        "id": "tsubj:88d20fb0ba010f74",
+        "kind": "validation-rule"
+      },
+      {
+        "canonicalId": "PublishContentHandler",
+        "displayName": "PublishContentHandler",
+        "graphNodeId": "aspnet:PublishContentHandler",
+        "id": "tsubj:05d9fac8de1a6677",
+        "kind": "backend-service"
+      },
+      {
+        "apiOperation": "POST /api/admin/content/{id}/publish",
+        "canonicalId": "POST /api/admin/content/{id}/publish",
+        "id": "tsubj:43522e60976cd7b6",
+        "kind": "api-operation"
+      },
+      {
+        "businessRuleId": "rule:reject-archived-publish",
+        "canonicalId": "rule:reject-archived-publish",
+        "displayName": "Reject archived publish (observed)",
+        "id": "tsubj:edc87aae1f0cb266",
+        "kind": "business-rule"
+      },
+      {
+        "businessRuleId": "rule:admin-only-publish",
+        "canonicalId": "rule:admin-only-publish",
+        "displayName": "Admin-only publish",
+        "id": "tsubj:f03adba23778260b",
+        "kind": "authorization-rule"
+      },
+      {
+        "canonicalId": "req:only-draft-may-publish-v1",
+        "displayName": "Only Draft may be published",
+        "id": "tsubj:2f9718f9d4df8cfa",
+        "kind": "approved-requirement",
+        "requirementId": "req:only-draft-may-publish-v1"
+      },
+      {
+        "businessRuleId": "rule:orphan-editorial-guard",
+        "canonicalId": "rule:orphan-editorial-guard",
+        "displayName": "Unassigned business rule (no feature membership)",
+        "id": "tsubj:dcb690b4aa5d0a84",
+        "kind": "business-rule"
+      },
+      {
+        "canonicalId": "HelperA",
+        "displayName": "HelperA",
+        "graphNodeId": "func:HelperA",
+        "id": "tsubj:152bce989e9e21d4",
+        "kind": "function"
+      },
+      {
+        "canonicalId": "HelperB",
+        "displayName": "HelperB",
+        "graphNodeId": "func:HelperB",
+        "id": "tsubj:f2615c7f81061232",
+        "kind": "function"
+      }
+    ],
+    "suites": [
+      {
+        "file": "web/src/features/admin/PublishForm.test.tsx",
+        "framework": "vitest",
+        "id": "tsuite:27a43f40c2af6f2c",
+        "name": "PublishForm",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "revision": 1,
+        "testCaseIds": [
+          "tc:47ecabdb067e2027",
+          "tc:5a5e94d6c433c13d",
+          "tc:650f3de6fa6a9b61"
+        ]
+      },
+      {
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "framework": "xunit",
+        "id": "tsuite:8010fa018230b476",
+        "name": "PublishContentHandlerTests",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "revision": 1,
+        "testCaseIds": [
+          "tc:36614d46d982698a",
+          "tc:7c57bfa9e5aa4a99",
+          "tc:ff86cda0fb2591af",
+          "tc:649e558858302e89"
+        ]
+      },
+      {
+        "file": "api.Tests/AuthorizationTests.cs",
+        "framework": "xunit",
+        "id": "tsuite:dee264747f7e8231",
+        "name": "AuthorizationTests",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "revision": 1,
+        "testCaseIds": [
+          "tc:f61df47e541cdeec",
+          "tc:7e96051af405f333"
+        ]
+      }
+    ],
+    "summary": {
+      "ambiguousAssociationCount": 2,
+      "assertionCount": 12,
+      "associationCount": 15,
+      "executionReferenceCount": 1,
+      "frameworkIds": [
+        "vitest",
+        "react-testing-library",
+        "xunit"
+      ],
+      "manuallyConstructedRecordCount": 10,
+      "notes": [
+        "Manually constructed foundation fixture",
+        "Requirement req:only-draft-may-publish-v1 is NOT represented as satisfied"
+      ],
+      "scenarioCount": 1,
+      "suiteCount": 3,
+      "testCaseCount": 10,
+      "unassignedTestCount": 1
+    },
+    "testCases": [
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery"
+        ],
+        "assertionIds": [
+          "tassert:321599f2d53fbfd0"
+        ],
+        "contentHash": "content:renders publish button",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-component-test"
+        ],
+        "file": "web/src/features/admin/PublishForm.test.tsx",
+        "framework": "vitest",
+        "id": "tc:47ecabdb067e2027",
+        "logicalKey": "testcase\u0000vitest\u0000fixtures/test-intelligence-foundation\u0000tsuite:27a43f40c2af6f2c\u0000renders publish button\u0000\u0000",
+        "name": "renders publish button",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "COMPONENT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:a0d156a674f1a99d"
+        ],
+        "suiteId": "tsuite:27a43f40c2af6f2c",
+        "symbolName": "renders publish button"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery"
+        ],
+        "assertionIds": [
+          "tassert:f7c00f89fd62f43b"
+        ],
+        "contentHash": "content:blocks empty title",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-validation-test"
+        ],
+        "file": "web/src/features/admin/PublishForm.test.tsx",
+        "framework": "vitest",
+        "id": "tc:5a5e94d6c433c13d",
+        "logicalKey": "testcase\u0000vitest\u0000fixtures/test-intelligence-foundation\u0000tsuite:27a43f40c2af6f2c\u0000blocks empty title\u0000\u0000",
+        "name": "blocks empty title",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "COMPONENT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:88d20fb0ba010f74"
+        ],
+        "suiteId": "tsuite:27a43f40c2af6f2c",
+        "symbolName": "blocks empty title"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery",
+          "Associated with approved requirement but verifies only Archived rejection — not full Draft-only publish rule"
+        ],
+        "assertionIds": [
+          "tassert:ae25120ce7f47759",
+          "tassert:f2bd9aae887764d5"
+        ],
+        "contentHash": "content:Publish_rejects_archived",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-handler-test",
+          "ev:ti-biz-test"
+        ],
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "framework": "xunit",
+        "id": "tc:36614d46d982698a",
+        "logicalKey": "testcase\u0000xunit\u0000fixtures/test-intelligence-foundation\u0000tsuite:8010fa018230b476\u0000publish_rejects_archived\u0000\u0000",
+        "name": "Publish_rejects_archived",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "UNIT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:05d9fac8de1a6677",
+          "tsubj:edc87aae1f0cb266",
+          "tsubj:2f9718f9d4df8cfa"
+        ],
+        "suiteId": "tsuite:8010fa018230b476",
+        "symbolName": "Publish_rejects_archived"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery"
+        ],
+        "assertionIds": [
+          "tassert:b77cfaf7525e8ab3"
+        ],
+        "contentHash": "content:Publish_requires_admin",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-auth-test"
+        ],
+        "file": "api.Tests/AuthorizationTests.cs",
+        "framework": "xunit",
+        "id": "tc:f61df47e541cdeec",
+        "logicalKey": "testcase\u0000xunit\u0000fixtures/test-intelligence-foundation\u0000tsuite:dee264747f7e8231\u0000publish_requires_admin\u0000\u0000",
+        "name": "Publish_requires_admin",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "UNIT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:f03adba23778260b",
+          "tsubj:43522e60976cd7b6"
+        ],
+        "suiteId": "tsuite:dee264747f7e8231",
+        "symbolName": "Publish_requires_admin"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery"
+        ],
+        "assertionIds": [
+          "tassert:208d94af3599daa5",
+          "tassert:4ceb963bfc3f4d8c"
+        ],
+        "contentHash": "content:Publish_success_sets_status_and_returns_ok",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-multi-assert"
+        ],
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "framework": "xunit",
+        "id": "tc:7c57bfa9e5aa4a99",
+        "logicalKey": "testcase\u0000xunit\u0000fixtures/test-intelligence-foundation\u0000tsuite:8010fa018230b476\u0000publish_success_sets_status_and_returns_ok\u0000\u0000",
+        "name": "Publish_success_sets_status_and_returns_ok",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "UNIT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:05d9fac8de1a6677"
+        ],
+        "suiteId": "tsuite:8010fa018230b476",
+        "symbolName": "Publish_success_sets_status_and_returns_ok"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery"
+        ],
+        "assertionIds": [
+          "tassert:95f950848ac3bbe7"
+        ],
+        "contentHash": "content:submit calls publish API",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-multi-subject"
+        ],
+        "file": "web/src/features/admin/PublishForm.test.tsx",
+        "framework": "vitest",
+        "id": "tc:650f3de6fa6a9b61",
+        "logicalKey": "testcase\u0000vitest\u0000fixtures/test-intelligence-foundation\u0000tsuite:27a43f40c2af6f2c\u0000submit calls publish api\u0000\u0000",
+        "name": "submit calls publish API",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "COMPONENT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:a0d156a674f1a99d",
+          "tsubj:43522e60976cd7b6"
+        ],
+        "suiteId": "tsuite:27a43f40c2af6f2c",
+        "symbolName": "submit calls publish API"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery",
+          "No subject association"
+        ],
+        "assertionIds": [
+          "tassert:75f64bfc85891823"
+        ],
+        "contentHash": "content:app boots",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-unassigned"
+        ],
+        "file": "web/src/misc/smoke.test.ts",
+        "framework": "vitest",
+        "id": "tc:b95b7ddb32d61278",
+        "logicalKey": "testcase\u0000vitest\u0000fixtures/test-intelligence-foundation\u0000\u0000app boots\u0000web/src/misc/smoke.test.ts\u0000",
+        "name": "app boots",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "UNKNOWN",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [],
+        "symbolName": "app boots"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery",
+          "Call target ambiguous between HelperA and HelperB"
+        ],
+        "assertionIds": [
+          "tassert:30f03ce2a8ba21fa"
+        ],
+        "contentHash": "content:Invokes_shared_helper",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "ambiguous-identity",
+        "evidenceIds": [
+          "ev:ti-ambiguous"
+        ],
+        "file": "api.Tests/AmbiguousHelperTests.cs",
+        "framework": "xunit",
+        "id": "tc:ff86cda0fb2591af",
+        "logicalKey": "testcase\u0000xunit\u0000fixtures/test-intelligence-foundation\u0000tsuite:8010fa018230b476\u0000invokes_shared_helper\u0000\u0000",
+        "name": "Invokes_shared_helper",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "UNIT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:152bce989e9e21d4",
+          "tsubj:f2615c7f81061232"
+        ],
+        "suiteId": "tsuite:8010fa018230b476",
+        "symbolName": "Invokes_shared_helper"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery",
+          "Same method name as handler suite test; suite distinguishes identity"
+        ],
+        "assertionIds": [
+          "tassert:1dbf559c69398038"
+        ],
+        "contentHash": "content:Publish_rejects_archived",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-auth-test"
+        ],
+        "file": "api.Tests/AuthorizationTests.cs",
+        "framework": "xunit",
+        "id": "tc:7e96051af405f333",
+        "logicalKey": "testcase\u0000xunit\u0000fixtures/test-intelligence-foundation\u0000tsuite:dee264747f7e8231\u0000publish_rejects_archived\u0000\u0000",
+        "name": "Publish_rejects_archived",
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "UNIT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:f03adba23778260b"
+        ],
+        "suiteId": "tsuite:dee264747f7e8231",
+        "symbolName": "Publish_rejects_archived"
+      },
+      {
+        "analysisLimitations": [
+          "Manually constructed — not automatic discovery"
+        ],
+        "assertionIds": [
+          "tassert:5e479ba99f666f3d"
+        ],
+        "contentHash": "content:Rejects_invalid_status",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "manually-constructed",
+        "evidenceIds": [
+          "ev:ti-parameterized"
+        ],
+        "file": "api.Tests/PublishContentHandlerTests.cs",
+        "framework": "xunit",
+        "id": "tc:649e558858302e89",
+        "logicalKey": "testcase\u0000xunit\u0000fixtures/test-intelligence-foundation\u0000tsuite:8010fa018230b476\u0000rejects_invalid_status\u0000\u0000string:status",
+        "name": "Rejects_invalid_status",
+        "parameterized": {
+          "caseCountKnown": 3,
+          "isParameterized": true,
+          "parameterNames": [
+            "status"
+          ],
+          "parameterShapeFingerprint": "string:status",
+          "theoryOrEachLabel": "InlineData"
+        },
+        "projectId": "fixtures/test-intelligence-foundation",
+        "proposedTestLevel": "UNIT",
+        "revision": 1,
+        "sourceSnapshotId": "ti-foundation-20261205",
+        "span": {
+          "endColumn": 1,
+          "endLine": 20,
+          "startColumn": 1,
+          "startLine": 1
+        },
+        "subjectRefIds": [
+          "tsubj:05d9fac8de1a6677"
+        ],
+        "suiteId": "tsuite:8010fa018230b476",
+        "symbolName": "Rejects_invalid_status"
+      }
+    ]
+  }
+}

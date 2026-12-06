@@ -1,0 +1,525 @@
+{
+  "summary": {
+    "schemaVersion": "1.0.0",
+    "projectId": "fixture-test-intelligence-gaps",
+    "sourceSnapshotId": "snap:gap-eval-1",
+    "testIntelligenceSnapshotId": "snap:gap-eval-1",
+    "completeness": "partial",
+    "coverage": {
+      "derivedScenarioCount": 25,
+      "omittedScenarioCount": 0,
+      "truncatedDerivation": false,
+      "unsupportedCombinationCount": 0,
+      "findingsCount": 25,
+      "matchingEvidenceCount": 13,
+      "partialEvidenceCount": 3,
+      "potentialGapCount": 4,
+      "conflictingExpectationCount": 2,
+      "unresolvedScenarioCount": 3,
+      "analysisComplete": true,
+      "notes": [
+        "Truncated or unresolved scenario derivation does not imply exhaustive behavioral coverage",
+        "Matching static assertion evidence does not imply execution PASSED",
+        "Potential gaps do not imply defects or requirement dissatisfaction"
+      ]
+    },
+    "classificationCounts": {
+      "MATCHING_STATIC_ASSERTION_EVIDENCE": 13,
+      "PARTIAL_SCENARIO_EVIDENCE": 3,
+      "STRUCTURAL_TEST_ASSOCIATION_ONLY": 0,
+      "POTENTIAL_TEST_GAP": 2,
+      "NO_MATCHING_TEST_EVIDENCE_IN_ANALYZED_SCOPE": 2,
+      "CONFLICTING_TEST_EXPECTATION": 2,
+      "INSUFFICIENT_TEST_DISCOVERY": 0,
+      "STALE_EVIDENCE": 0,
+      "AMBIGUOUS_ASSOCIATION": 0,
+      "UNSUPPORTED_SEMANTIC_COMPARISON": 0,
+      "UNRESOLVED_SCENARIO": 3
+    },
+    "note": "Gap analysis identifies potential missing or conflicting static assertion evidence for derived scenarios. Matching static evidence does not mean tests passed. Potential gaps are not defects. Derived scenarios are not approved requirements. Requirement satisfaction remains unverified."
+  },
+  "findingsForRequiredTitle": {
+    "items": [
+      {
+        "id": "gfind:2b3b0ef91be32fd7",
+        "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+        "scenarioId": "gscene:1df92be355f3f401",
+        "scenarioOrigin": "observed-business-rule",
+        "scenarioAuthority": "observed-implementation",
+        "relatedBusinessRuleIds": [
+          "rule:required-title"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [
+          "feat:content-create"
+        ],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [
+          "tc:required-neg",
+          "tc:required-pos"
+        ],
+        "relevantAssertionIds": [
+          "ta:required-pos"
+        ],
+        "missingEvidenceDimensions": [],
+        "evidenceIds": [
+          "ev:gap-generic",
+          "ev:gap-required",
+          "ev:rule:required-title"
+        ],
+        "reasons": [
+          "Static assertion evidence matches scenario input and outcome dimensions",
+          "Matching static assertion evidence does not mean the test passed"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "layer": "unknown",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      },
+      {
+        "id": "gfind:9e7dd79eecc6969d",
+        "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+        "scenarioId": "gscene:58feb098161d0fa7",
+        "scenarioOrigin": "observed-business-rule",
+        "scenarioAuthority": "observed-implementation",
+        "relatedBusinessRuleIds": [
+          "rule:required-title"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [
+          "feat:content-create"
+        ],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [
+          "tc:required-neg",
+          "tc:required-pos"
+        ],
+        "relevantAssertionIds": [
+          "ta:required-neg"
+        ],
+        "missingEvidenceDimensions": [],
+        "evidenceIds": [
+          "ev:gap-generic",
+          "ev:gap-required",
+          "ev:rule:required-title"
+        ],
+        "reasons": [
+          "Static assertion evidence matches scenario input and outcome dimensions",
+          "Matching static assertion evidence does not mean the test passed"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "layer": "unknown",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Empty-string rejection does not imply whitespace rejection unless source supports it",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      }
+    ],
+    "totalCount": 2,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-gaps",
+      "sourceSnapshotId": "snap:gap-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:gap-eval-1"
+    },
+    "completeness": "partial"
+  },
+  "partialEvidence": {
+    "items": [
+      {
+        "id": "gfind:53224ed12460cbb0",
+        "classification": "PARTIAL_SCENARIO_EVIDENCE",
+        "scenarioId": "gscene:d5195913a0d27de3",
+        "scenarioOrigin": "observed-business-rule",
+        "scenarioAuthority": "observed-implementation",
+        "relatedBusinessRuleIds": [
+          "rule:save-persists"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [
+          "tc:mock-repo"
+        ],
+        "relevantAssertionIds": [
+          "ta:mock-repo"
+        ],
+        "missingEvidenceDimensions": [
+          "input",
+          "outcome",
+          "persistence"
+        ],
+        "evidenceIds": [
+          "ev:gap-generic",
+          "ev:gap-persist",
+          "ev:rule:save-persists"
+        ],
+        "reasons": [
+          "Existing tests verify only part of the scenario"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "layer": "persistence",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Persistence rule",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      },
+      {
+        "id": "gfind:5eb2fe1a3de5272f",
+        "classification": "PARTIAL_SCENARIO_EVIDENCE",
+        "scenarioId": "gscene:da60bf4ab5535968",
+        "scenarioOrigin": "observed-business-rule",
+        "scenarioAuthority": "observed-implementation",
+        "relatedBusinessRuleIds": [
+          "rule:owner-can-edit"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [
+          "tc:owner-missing-actor"
+        ],
+        "relevantAssertionIds": [
+          "ta:owner-outcome"
+        ],
+        "missingEvidenceDimensions": [
+          "input",
+          "actor"
+        ],
+        "evidenceIds": [
+          "ev:gap-generic",
+          "ev:gap-owner",
+          "ev:rule:owner-can-edit"
+        ],
+        "reasons": [
+          "Existing tests verify only part of the scenario",
+          "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "layer": "backend",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Guard on one literal does not establish complementary allowed states",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      },
+      {
+        "id": "gfind:8a11333c75538bf8",
+        "classification": "PARTIAL_SCENARIO_EVIDENCE",
+        "scenarioId": "gscene:7a0da23e6fdcb428",
+        "scenarioOrigin": "observed-business-rule",
+        "scenarioAuthority": "observed-implementation",
+        "relatedBusinessRuleIds": [
+          "rule:shared-validation"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [
+          "feat:content-create",
+          "feat:content-publish"
+        ],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [
+          "tc:shared-rule"
+        ],
+        "relevantAssertionIds": [
+          "ta:shared"
+        ],
+        "missingEvidenceDimensions": [
+          "input"
+        ],
+        "evidenceIds": [
+          "ev:gap-generic",
+          "ev:gap-shared",
+          "ev:rule:shared-validation"
+        ],
+        "reasons": [
+          "Existing tests verify only part of the scenario",
+          "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "layer": "unknown",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      }
+    ],
+    "totalCount": 3,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-gaps",
+      "sourceSnapshotId": "snap:gap-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:gap-eval-1"
+    },
+    "completeness": "partial"
+  },
+  "conflicts": {
+    "items": [
+      {
+        "id": "gfind:3d3b4543253e5670",
+        "classification": "CONFLICTING_TEST_EXPECTATION",
+        "scenarioId": "gscene:1f036fd0e4de9a1c",
+        "scenarioOrigin": "observed-business-rule",
+        "scenarioAuthority": "observed-implementation",
+        "relatedBusinessRuleIds": [
+          "rule:reject-archived-publish"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [
+          "feat:content-publish"
+        ],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [
+          "tc:conflict-approved",
+          "tc:input-only",
+          "tc:multi-dim",
+          "tc:stale",
+          "tc:wrong-input"
+        ],
+        "relevantAssertionIds": [
+          "ta:conflict-approved",
+          "ta:input-only",
+          "ta:multi-state",
+          "ta:multi-status",
+          "ta:stale",
+          "ta:wrong-input"
+        ],
+        "missingEvidenceDimensions": [
+          "outcome"
+        ],
+        "evidenceIds": [
+          "ev:gap-archived",
+          "ev:gap-conflict",
+          "ev:gap-generic",
+          "ev:gap-stale",
+          "ev:rule:reject-archived-publish"
+        ],
+        "reasons": [
+          "Assertion expectation diverges from observed implementation outcome (neither auto-rewritten)",
+          "Other assertions also match; conflict retained without auto-correction"
+        ],
+        "freshness": "mixed",
+        "originalSourceSnapshotIds": [
+          "snap:historical-gap"
+        ],
+        "layer": "backend",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Guard on one literal does not establish complementary allowed states",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      },
+      {
+        "id": "gfind:4ad7ead0c3e2a046",
+        "classification": "CONFLICTING_TEST_EXPECTATION",
+        "scenarioId": "gscene:ea15e8815f0b2b0f",
+        "scenarioOrigin": "approved-structured-acceptance",
+        "scenarioAuthority": "approved-expectation",
+        "relatedBusinessRuleIds": [
+          "rule:draft-only-publish",
+          "rule:reject-archived-publish"
+        ],
+        "relatedRequirementIds": [
+          "req:only-draft-may-publish"
+        ],
+        "relatedRequirementRevision": 2,
+        "relatedFeatureIds": [
+          "feat:content-publish"
+        ],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [
+          "tc:conflict-approved",
+          "tc:conflict-observed",
+          "tc:draft-ok",
+          "tc:input-only",
+          "tc:multi-dim",
+          "tc:req-match",
+          "tc:req-partial",
+          "tc:stale",
+          "tc:wrong-input"
+        ],
+        "relevantAssertionIds": [
+          "ta:conflict-approved",
+          "ta:input-only",
+          "ta:multi-state",
+          "ta:multi-status",
+          "ta:stale",
+          "ta:wrong-input"
+        ],
+        "missingEvidenceDimensions": [
+          "outcome"
+        ],
+        "evidenceIds": [
+          "ev:gap-archived",
+          "ev:gap-conflict",
+          "ev:gap-draft",
+          "ev:gap-generic",
+          "ev:gap-req",
+          "ev:gap-stale"
+        ],
+        "reasons": [
+          "Assertion expectation conflicts with approved structured criterion (neither auto-rewritten)",
+          "Other assertions also match; conflict retained without auto-correction"
+        ],
+        "freshness": "mixed",
+        "originalSourceSnapshotIds": [
+          "snap:historical-gap"
+        ],
+        "layer": "unknown",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Matching a derived scenario does not claim full requirement satisfaction",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      }
+    ],
+    "totalCount": 2,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-gaps",
+      "sourceSnapshotId": "snap:gap-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:gap-eval-1"
+    },
+    "completeness": "partial"
+  },
+  "unresolved": {
+    "items": [
+      {
+        "id": "gfind:54795391de46d81c",
+        "classification": "UNRESOLVED_SCENARIO",
+        "scenarioId": "gscene:6ef335edf86537b5",
+        "scenarioOrigin": "observed-business-rule",
+        "scenarioAuthority": "observed-implementation",
+        "relatedBusinessRuleIds": [
+          "rule:price-min-decimal"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [],
+        "relevantAssertionIds": [],
+        "missingEvidenceDimensions": [],
+        "evidenceIds": [
+          "ev:rule:price-min-decimal"
+        ],
+        "reasons": [
+          "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+          "Non-integer numeric domain — epsilon/increment not invented",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ],
+        "freshness": "unknown",
+        "originalSourceSnapshotIds": [],
+        "layer": "unknown",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Non-integer numeric domain — epsilon/increment not invented",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      },
+      {
+        "id": "gfind:c62e59b3d05142ca",
+        "classification": "UNRESOLVED_SCENARIO",
+        "scenarioId": "gscene:eb2e2911679c984e",
+        "scenarioOrigin": "approved-natural-language-requirement",
+        "scenarioAuthority": "approved-expectation",
+        "relatedBusinessRuleIds": [
+          "rule:draft-only-publish",
+          "rule:reject-archived-publish"
+        ],
+        "relatedRequirementIds": [
+          "req:only-draft-may-publish"
+        ],
+        "relatedRequirementRevision": 2,
+        "relatedFeatureIds": [
+          "feat:content-publish"
+        ],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [],
+        "relevantAssertionIds": [],
+        "missingEvidenceDimensions": [],
+        "evidenceIds": [],
+        "reasons": [
+          "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+          "Acceptance criterion text is not machine-structured: Published state also rejected",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ],
+        "freshness": "unknown",
+        "originalSourceSnapshotIds": [],
+        "layer": "unknown",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Acceptance criterion text is not machine-structured: Published state also rejected",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      },
+      {
+        "id": "gfind:df70af5d76f6575c",
+        "classification": "UNRESOLVED_SCENARIO",
+        "scenarioId": "gscene:9f1313e84376b4a1",
+        "scenarioOrigin": "approved-natural-language-requirement",
+        "scenarioAuthority": "approved-expectation",
+        "relatedBusinessRuleIds": [
+          "rule:title-min-length"
+        ],
+        "relatedRequirementIds": [
+          "req:title-quality"
+        ],
+        "relatedRequirementRevision": 1,
+        "relatedFeatureIds": [
+          "feat:content-create"
+        ],
+        "relatedApiOperations": [],
+        "candidateTestCaseIds": [],
+        "relevantAssertionIds": [],
+        "missingEvidenceDimensions": [],
+        "evidenceIds": [],
+        "reasons": [
+          "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+          "Natural-language-only requirement is not machine-comparable without structured evidence",
+          "Lexical guessing into structured conditions is forbidden",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ],
+        "freshness": "unknown",
+        "originalSourceSnapshotIds": [],
+        "layer": "unknown",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Natural-language-only requirement is not machine-comparable without structured evidence",
+          "Lexical guessing into structured conditions is forbidden",
+          "Derived scenario is not an approved requirement and is never auto-promoted"
+        ]
+      }
+    ],
+    "totalCount": 3,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-gaps",
+      "sourceSnapshotId": "snap:gap-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:gap-eval-1"
+    },
+    "completeness": "partial"
+  }
+}

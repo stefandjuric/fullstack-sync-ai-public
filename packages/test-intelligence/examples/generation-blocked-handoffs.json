@@ -1,0 +1,75 @@
+[
+  {
+    "itemId": "plan:create_new_test:96a3bd4742e3",
+    "action": "CREATE_NEW_TEST",
+    "generation": {
+      "readiness": "generation-blocked",
+      "targetTestLevel": "UNIT",
+      "scenarioOrigin": "inferred-proposal-requiring-review",
+      "requirementRevision": 2,
+      "relatedRequirementIds": [
+        "req:status-policy"
+      ],
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length"
+      ],
+      "sourceSymbolIds": [],
+      "preconditions": [
+        "Expected behavior sufficiently specified"
+      ],
+      "inputs": [
+        "Planning dependency requiring expectation review first"
+      ],
+      "expectedOutcomes": [],
+      "requiredAssertions": [],
+      "mockBoundaries": [],
+      "existingTestConventions": [],
+      "evidenceIds": [
+        "ev:gf:review-first-gap"
+      ],
+      "blockingUncertainties": [
+        "Depends on plan:review_expectation:03b5ff353ac6"
+      ],
+      "humanReviewRequired": true,
+      "characterizationOnly": false,
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    }
+  },
+  {
+    "itemId": "plan:create_new_test:57769f40df84",
+    "action": "CREATE_NEW_TEST",
+    "generation": {
+      "readiness": "generation-blocked",
+      "targetTestLevel": "UNIT",
+      "scenarioOrigin": "inferred-proposal-requiring-review",
+      "relatedRequirementIds": [],
+      "relatedBusinessRuleIds": [
+        "rule:misc"
+      ],
+      "sourceSymbolIds": [],
+      "preconditions": [
+        "Expected behavior sufficiently specified"
+      ],
+      "inputs": [
+        "Unknown business criticality scenario"
+      ],
+      "expectedOutcomes": [],
+      "requiredAssertions": [],
+      "mockBoundaries": [],
+      "existingTestConventions": [],
+      "evidenceIds": [
+        "ev:gf:unknown-crit"
+      ],
+      "blockingUncertainties": [
+        "Depends on plan:investigate:a79a4add6cd9"
+      ],
+      "humanReviewRequired": true,
+      "characterizationOnly": false,
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    }
+  }
+]

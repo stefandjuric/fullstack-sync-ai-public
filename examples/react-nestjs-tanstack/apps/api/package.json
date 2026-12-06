@@ -1,0 +1,11 @@
+{
+  "name": "example-nest-api",
+  "private": true,
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

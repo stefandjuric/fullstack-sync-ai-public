@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "run:example-vitest-completed",
+  "projectId": "fixture-test-execution-vitest",
+  "sourceSnapshotId": "snap:exec-vitest-1",
+  "authorizationId": "auth:example",
+  "lifecycle": "COMPLETED",
+  "mode": "TRUSTED_FIXTURE",
+  "framework": "vitest",
+  "runKind": "proposal",
+  "environment": {
+    "mode": "TRUSTED_FIXTURE",
+    "isolationClassification": "trusted-fixture",
+    "runnerIdentity": "vitest@f10.8.0",
+    "workingDirectoryRelative": ".",
+    "networkPolicy": "disabled",
+    "environmentRedacted": true
+  },
+  "counts": { "passed": 5, "failed": 0, "skipped": 0, "notExecuted": 0 },
+  "requirementSatisfactionClaim": "unverified",
+  "approvedRequirementsMutated": false,
+  "automaticRepairPerformed": false,
+  "originalSourceIntegrityPreserved": true,
+  "limitations": [
+    "TRUSTED_FIXTURE execution is not a security sandbox for untrusted code"
+  ]
+}

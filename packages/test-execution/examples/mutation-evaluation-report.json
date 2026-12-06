@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "pairedComparison": {
+    "operator": "BOUNDARY_GTE_TO_GT",
+    "rule": "quantity >= 1",
+    "mutated": "quantity > 1",
+    "existingOnlyOutcome": "SURVIVED",
+    "withGeneratedOutcome": "KILLED",
+    "denominator": 1,
+    "effectivenessExistingOnly": 0,
+    "effectivenessWithGenerated": 1,
+    "improved": true
+  },
+  "notes": [
+    "Compilation failures are not counted as killed mutants",
+    "Surviving mutants are not automatically declared defects",
+    "Mutation effectiveness is not requirement satisfaction"
+  ]
+}

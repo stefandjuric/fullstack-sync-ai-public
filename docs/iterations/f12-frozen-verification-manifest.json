@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F12",
+  "title": "Public documentation, developer experience, and adoption readiness",
+  "frozenAt": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "publicReleaseVerdict": "NOT_READY_FOR_PUBLICATION",
+  "productCapabilityChanges": false,
+  "scenarios": [
+    {
+      "id": "D01",
+      "statement": "README explains actual product value",
+      "result": "PASS",
+      "evidence": ["README.md"]
+    },
+    {
+      "id": "D02",
+      "statement": "Supported stack is accurate",
+      "result": "PASS",
+      "evidence": ["README.md", "docs/capability-matrix.md", "docs/quickstart.md"]
+    },
+    {
+      "id": "D03",
+      "statement": "Alpha status is explicit",
+      "result": "PASS",
+      "evidence": ["README.md"]
+    },
+    {
+      "id": "D04",
+      "statement": "Installation commands match verified evidence",
+      "result": "PASS",
+      "evidence": ["docs/quickstart.md", "docs/iterations/f11-6-clean-environment-verification.md"]
+    },
+    {
+      "id": "D05",
+      "statement": "Unpublished package status is accurate",
+      "result": "PASS",
+      "evidence": ["README.md", "docs/quickstart.md"]
+    },
+    {
+      "id": "D06",
+      "statement": "Roslyn prerequisites are explicit",
+      "result": "PASS",
+      "evidence": ["README.md", "docs/quickstart.md", "docs/capability-matrix.md"]
+    },
+    {
+      "id": "D07",
+      "statement": "Platform verification claims are accurate",
+      "result": "PASS",
+      "evidence": ["docs/quickstart.md", "docs/capability-matrix.md"]
+    },
+    {
+      "id": "D08",
+      "statement": "All eight CLI commands documented",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "apps/cli/src/help.ts"]
+    },
+    {
+      "id": "D09",
+      "statement": "CLI examples match actual argument schemas",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "apps/cli/src/help.ts"]
+    },
+    {
+      "id": "D10",
+      "statement": "All nineteen MCP tools documented",
+      "result": "PASS",
+      "evidence": ["docs/mcp/tool-reference.md", "apps/mcp-server/src/tool-names.ts"]
+    },
+    {
+      "id": "D11",
+      "statement": "MCP examples match actual tool schemas",
+      "result": "PASS",
+      "evidence": ["docs/mcp/tool-reference.md", "docs/mcp-integration.md"]
+    },
+    {
+      "id": "D12",
+      "statement": "Experimental capabilities clearly marked",
+      "result": "PASS",
+      "evidence": ["README.md", "docs/mcp/tool-reference.md", "docs/capability-matrix.md"]
+    },
+    {
+      "id": "D13",
+      "statement": "Controlled execution disabled",
+      "result": "PASS",
+      "evidence": ["README.md", "SECURITY.md", "docs/cli-reference.md"]
+    },
+    {
+      "id": "D14",
+      "statement": "Artifact freshness documented",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "docs/cli-artifact-lifecycle.md"]
+    },
+    {
+      "id": "D15",
+      "statement": "Refresh behavior documented",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "docs/quickstart.md"]
+    },
+    {
+      "id": "D16",
+      "statement": "Reviewed knowledge preservation explained accurately",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "docs/architecture/application-intelligence-artifact-lifecycle.md"]
+    },
+    {
+      "id": "D17",
+      "statement": "Static observations distinguished from approved requirements",
+      "result": "PASS",
+      "evidence": ["docs/use-cases.md", "docs/developer-onboarding.md"]
+    },
+    {
+      "id": "D18",
+      "statement": "Static assertions distinguished from execution evidence",
+      "result": "PASS",
+      "evidence": ["docs/use-cases.md", "docs/mcp/test-intelligence-tools.md"]
+    },
+    {
+      "id": "D19",
+      "statement": "Potential gaps distinguished from confirmed missing tests",
+      "result": "PASS",
+      "evidence": ["docs/use-cases.md", "docs/capability-matrix.md"]
+    },
+    {
+      "id": "D20",
+      "statement": "Impact limitations documented",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "docs/use-cases.md"]
+    },
+    {
+      "id": "D21",
+      "statement": "Privacy and external AI client boundaries explained",
+      "result": "PASS",
+      "evidence": ["SECURITY.md", "README.md"]
+    },
+    {
+      "id": "D22",
+      "statement": "No unsupported performance claims",
+      "result": "PASS",
+      "evidence": ["README.md", "docs/quickstart.md"]
+    },
+    {
+      "id": "D23",
+      "statement": "No invented demo output",
+      "result": "PASS",
+      "evidence": ["docs/demonstration-fixture.md", "fixtures/valid-project"]
+    },
+    {
+      "id": "D24",
+      "statement": "Existing synthetic demonstration reproducible",
+      "result": "PASS",
+      "evidence": ["docs/demonstration-fixture.md"]
+    },
+    {
+      "id": "D25",
+      "statement": "Contributor setup matches actual repository",
+      "result": "PASS",
+      "evidence": ["CONTRIBUTING.md", "AGENTS.md"]
+    },
+    {
+      "id": "D26",
+      "statement": "Troubleshooting uses actual recovery commands",
+      "result": "PASS",
+      "evidence": ["docs/troubleshooting.md"]
+    },
+    {
+      "id": "D27",
+      "statement": "V26 limitation accurately represented",
+      "result": "PASS",
+      "evidence": ["docs/cli-reference.md", "docs/roadmap/open-source-release-blockers.json"]
+    },
+    {
+      "id": "D28",
+      "statement": "Public documentation links resolve",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f12-public-documentation-evaluation.md"]
+    },
+    {
+      "id": "D29",
+      "statement": "Residual private references removed or explicitly blocked",
+      "result": "PASS",
+      "evidence": ["tools/release-export/policy.v1.json", "docs/roadmap/open-source-release-blockers.json"]
+    },
+    {
+      "id": "D30",
+      "statement": "Export safety policy preserved",
+      "result": "PASS",
+      "evidence": ["tools/release-export/policy.v1.json"]
+    },
+    {
+      "id": "D31",
+      "statement": "License remains an owner approval gate",
+      "result": "PASS",
+      "evidence": ["README.md", "docs/owner-release-decision-checklist.md"]
+    },
+    {
+      "id": "D32",
+      "statement": "Launch material remains unpublished",
+      "result": "PASS",
+      "evidence": ["docs/launch/README.md"]
+    },
+    {
+      "id": "D33",
+      "statement": "Pilot runbook does not claim actual pilot results",
+      "result": "PASS",
+      "evidence": ["docs/pilot/f13-independent-user-pilot-runbook.md"]
+    },
+    {
+      "id": "D34",
+      "statement": "No new product capabilities introduced",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f12-public-documentation-evaluation.md"]
+    },
+    {
+      "id": "D35",
+      "statement": "No external publication or outreach",
+      "result": "PASS",
+      "evidence": ["docs/iterations/f12-public-documentation-evaluation.md"]
+    },
+    {
+      "id": "D36",
+      "statement": "Final public release readiness remains accurate",
+      "result": "PASS",
+      "evidence": ["README.md", "docs/roadmap/open-source-release-blockers.json"]
+    }
+  ],
+  "summary": {
+    "PASS": 36,
+    "PARTIAL": 0,
+    "FAIL": 0
+  }
+}

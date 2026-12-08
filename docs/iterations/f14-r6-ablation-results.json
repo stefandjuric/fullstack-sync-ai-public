@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R6",
+  "generatedAt": "2026-12-08T19:27:06.846Z",
+  "arms": {
+    "A": {
+      "policy": "off",
+      "packingPolicy": "adaptive-combined",
+      "totalSerialized": 22370,
+      "duplicateFraction": 0.8234702093397746,
+      "duplicateSourceChars": 4091,
+      "uniqueSourceChars": 877,
+      "totalSourceChars": 4968,
+      "suppressedTotal": 0,
+      "detectedDuplicatesTotal": 0,
+      "p50AssemblyMs": 1.4023520000000644,
+      "storeSize": 0
+    },
+    "B": {
+      "policy": "detect-only",
+      "packingPolicy": "adaptive-combined",
+      "totalSerialized": 22370,
+      "duplicateFraction": 0.8234702093397746,
+      "duplicateSourceChars": 4091,
+      "uniqueSourceChars": 877,
+      "totalSourceChars": 4968,
+      "suppressedTotal": 0,
+      "detectedDuplicatesTotal": 19,
+      "p50AssemblyMs": 1.7817999999997483,
+      "storeSize": 5
+    },
+    "C": {
+      "policy": "ack-pointer",
+      "packingPolicy": "adaptive-combined",
+      "totalSerialized": 26006,
+      "duplicateFraction": 0.6848724398131513,
+      "duplicateSourceChars": 1906,
+      "uniqueSourceChars": 877,
+      "totalSourceChars": 2783,
+      "suppressedTotal": 11,
+      "detectedDuplicatesTotal": 19,
+      "p50AssemblyMs": 1.3210370000001603,
+      "storeSize": 5
+    },
+    "D": {
+      "policy": "ack-realloc",
+      "packingPolicy": "adaptive-combined",
+      "totalSerialized": 26006,
+      "duplicateFraction": 0.6848724398131513,
+      "duplicateSourceChars": 1906,
+      "uniqueSourceChars": 877,
+      "totalSourceChars": 2783,
+      "suppressedTotal": 11,
+      "detectedDuplicatesTotal": 19,
+      "p50AssemblyMs": 1.2844679999998334,
+      "storeSize": 5
+    },
+    "E": {
+      "policy": "ack-reserved",
+      "packingPolicy": "adaptive-combined-reserved",
+      "totalSerialized": 26606,
+      "duplicateFraction": 0.6848724398131513,
+      "duplicateSourceChars": 1906,
+      "uniqueSourceChars": 877,
+      "totalSourceChars": 2783,
+      "suppressedTotal": 11,
+      "detectedDuplicatesTotal": 19,
+      "p50AssemblyMs": 1.4639200000001438,
+      "storeSize": 5
+    },
+    "unsafeHistoryDiagnostic": {
+      "policy": "unsafe-history",
+      "duplicateFraction": 0,
+      "suppressedTotal": 19,
+      "acceptedFeature": false
+    }
+  },
+  "r5Close": {
+    "acceptedVerdict": "F14_R5_STRUCTURAL_PACKING_PARTIAL",
+    "restarted": false,
+    "serializedSavingsSignConvention": "savingsFraction = (control - treatment) / control; positive means smaller than control",
+    "budget8000": {
+      "controlArmA_serializedCharacters": 3531,
+      "combinedArmF_serializedCharacters": 3672,
+      "deltaChars_F_minus_A": 141,
+      "savingsFraction": -0.03993203058623619,
+      "interpretation": "Arm F was 141 characters larger than control A (~3.99% size increase; savingsFraction ≈ -0.0399). The previously reported “approximately -4% serialized savings” used this same sign convention (negative = no savings / size increase)."
+    },
+    "findings": [
+      "Production candidate extraction and packing already prevent most within-packet line duplication",
+      "Synthetic overlap-heavy cases demonstrated duplicate reduction",
+      "Serialized context savings target was not achieved",
+      "Retention comparable to reserved control, not demonstrably improved",
+      "Structural packing remains experimental and disabled by default"
+    ]
+  }
+}

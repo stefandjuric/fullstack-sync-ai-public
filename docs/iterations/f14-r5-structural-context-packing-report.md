@@ -74,7 +74,15 @@ Artifacts: `docs/iterations/f14-r5-ablation-results.json`, `f14-r5-packing-evalu
 
 ## 7–9. Serialized savings / unique & duplicate retention / critical evidence
 
-- **Serialized savings ≥15% at parity:** **not met** on production-candidate assembly (observed ~−4%).
+**Serialized savings sign convention:** `savingsFraction = (control − treatment) / control`. Positive means smaller than control.
+
+| Budget 8k | Arm A (control) | Arm F (combined) | F − A | savingsFraction |
+| --- | ---: | ---: | ---: | ---: |
+| `serializedCharacters` | **3531** | **3672** | **+141** | **−0.0399** |
+
+Interpretation: Arm F was **141 characters larger** (~3.99% size increase). The phrase “approximately −4% serialized savings” means **no savings** (negative savings = larger than control), not a 4% reduction.
+
+- **Serialized savings ≥15% at parity:** **not met**.
 - **Duplicate source ≥50% reduction:** **met** on synthetic overlap-heavy union via overlap-dedup/combined.
 - **Critical evidence:** CheckoutPage / submitOrder / authorization text retained under 8k and 16k budgets; AuthGate retention depends on graph association (import edge present; not always packed under small budgets).
 - Character counts are **not** claimed as model token savings.
@@ -103,7 +111,7 @@ Assembly p50 on the small fixture is low single-digit ms per arm (see ablation J
 | H4 adaptive ranking | Prior PASS (F14-R3) — held fixed |
 | Model2Vec / embeddings | Prior PARTIAL (F14-R4) — closed; not restarted |
 | Within-packet structural packing | **PARTIAL** — overlap-dedup accepted experimentally; assembly savings not shown on non-redundant production candidates |
-| H3 session dedup | **NOT STARTED** — follow-up spec only |
+| H3 session dedup | Closed as follow-up → **F14-R6** (`PARTIAL` experimental library ack-dedup; see R6 report) |
 
 ## 14. Accepted and rejected techniques
 

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R6",
+  "f14r5ClosedAs": "PARTIAL",
+  "f14r5SerializedSavingsClarification": {
+    "acceptedVerdict": "F14_R5_STRUCTURAL_PACKING_PARTIAL",
+    "restarted": false,
+    "serializedSavingsSignConvention": "savingsFraction = (control - treatment) / control; positive means smaller than control",
+    "budget8000": {
+      "controlArmA_serializedCharacters": 3531,
+      "combinedArmF_serializedCharacters": 3672,
+      "deltaChars_F_minus_A": 141,
+      "savingsFraction": -0.03993203058623619,
+      "interpretation": "Arm F was 141 characters larger than control A (~3.99% size increase; savingsFraction ≈ -0.0399). The previously reported “approximately -4% serialized savings” used this same sign convention (negative = no savings / size increase)."
+    },
+    "findings": [
+      "Production candidate extraction and packing already prevent most within-packet line duplication",
+      "Synthetic overlap-heavy cases demonstrated duplicate reduction",
+      "Serialized context savings target was not achieved",
+      "Retention comparable to reserved control, not demonstrably improved",
+      "Structural packing remains experimental and disabled by default"
+    ]
+  },
+  "embeddingsDisabled": true,
+  "productionDefaultsUnchanged": true,
+  "mcpToolsUnchanged": 19,
+  "hardGates": {
+    "integrityViolations": 0,
+    "budgetViolations": 0,
+    "incorrectSuppression": 0,
+    "crossSessionLeakage": "blocked",
+    "staleEvidenceLeakage": 0,
+    "fullSourceRecovery": "PASS",
+    "legacyStatelessUnchanged": "PASS"
+  },
+  "baselineRedundancy": {
+    "duplicateFraction": 0.8234702093397746,
+    "duplicateSourceChars": 4091,
+    "uniqueSourceChars": 877,
+    "totalSerialized": 22370,
+    "materialDuplication": true
+  },
+  "researchTargets": {
+    "duplicateReduction50pctWhereMaterial": true,
+    "observedDuplicateReduction": 0.5340992422390614,
+    "pointerOverheadMayDominateLowDupWorkloads": false,
+    "unsafeHistoryNotAccepted": true
+  },
+  "classification": "PARTIAL",
+  "classificationRationale": "Material baseline duplication reduced under ack-pointer; kept PARTIAL because MCP acknowledgement is harness-simulated (no production client receipt support), realloc unique-evidence lift is limited on this fixture, and unsafe history remains rejected.",
+  "hypotheses": {
+    "H3": "PARTIAL_experimental_library_ack_dedup"
+  }
+}

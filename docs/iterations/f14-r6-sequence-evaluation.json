@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R6",
+  "repro": {
+    "commands": [
+      "pnpm exec vitest run packages/retrieval/src/session-dedup.test.ts packages/retrieval/src/session-dedup-eval.test.ts"
+    ]
+  },
+  "frozenCriteriaBeforeExecution": {
+    "embeddingsDisabled": true,
+    "embeddingWeight": 0,
+    "duplicateReductionTarget": 0.5,
+    "heldOut": [
+      "missing-ack",
+      "fabricated-receipt",
+      "full-source-recovery",
+      "disabled-policy"
+    ],
+    "note": "Primary objective is duplicate-fraction reduction and unique evidence access; total response-size reduction is secondary (CodeGraph CG-20 lesson)."
+  },
+  "codegraphLesson": "CG-20: duplicate-fraction reduction at flat/reallocated budget; do not require residual occupancy drop when reclaimed bytes are re-spent; never teach agents to abandon via silent thinner answers.",
+  "twinFilesPresent": true,
+  "acceptanceRef": "docs/iterations/f14-r6-acceptance-matrix.json"
+}

@@ -1,41 +1,52 @@
-# F14-R6 — Session-Scoped Context Deduplication (follow-up only)
+# F14-R6 — Session-Scoped Context Deduplication
 
-- **Status:** Specification only — **do not implement in F14-R5**
+- **Status:** Implemented experimentally (library / evaluation harness) — evaluation **PARTIAL** (`F14_R6_SESSION_DEDUPLICATION_PARTIAL`)
 - **Depends on:** F14-R5 structural packing (PARTIAL; within-packet consolidation opt-in)
 - **Hypothesis:** H3 (session / cross-call deduplication)
+- **Report:** `docs/iterations/f14-r6-session-deduplication-report.md`
 
 ## Objective
 
 Reduce repeated source emission **across successive hybrid context assemblies in one agent session**, without weakening integrity, freshness, or explicit seed authority.
 
-F14-R5 addresses **within-packet** overlapping/adjacent ranges. This follow-up addresses **across-call** repetition of already-delivered exact source coordinates.
+F14-R5 addresses **within-packet** overlapping/adjacent ranges. This iteration addresses **across-call** repetition of already-delivered exact source coordinates.
 
-## In scope (bounded)
+## In scope
 
-1. Session fingerprint keyed by canonical file identity + snapshot identity + content/source hashes + exact spans.
-2. Omit or pointer-replace ranges already delivered in prior envelopes when the active snapshot remains compatible.
-3. Preserve provenance and omitted-evidence pointers for every suppressed range.
-4. Fail closed on snapshot mismatch, stale hashes, redaction disagreements, or conflicting span claims.
-5. Ablation vs frozen packing controls with embeddings disabled unless a later ADR opts in.
+1. Session fingerprint keyed by project + snapshot + canonical file + source hash + chunk id + content hash + exact span + representation + redaction policy.
+2. Explicit caller acknowledgement receipts before safe suppression.
+3. Compact evidence pointers with full-source recovery (`requestFullSource`).
+4. Fail closed on session/project/snapshot mismatch, expiry, missing ack, or fabricated receipts.
+5. Ablation vs frozen packing controls with embeddings disabled.
+6. Diagnostic unsafe history-only suppression for comparison — **not an accepted feature**.
 
 ## Out of scope
 
 - Production default enablement
-- SQLite / durable session store (in-memory or caller-supplied map only unless a new ADR)
-- New MCP tools
+- New production MCP tools or schema changes for receipts
+- SQLite / durable cross-session store
 - Embedding experiments
 - Competitor implementation copying
-- Mutating ranking to hide packing defects
+- Incremental analysis / watchers (follow-up)
 - Target application execution
 
-## Acceptance sketch (freeze before coding)
+## Lifecycle / acknowledgement / fallback
 
-- Zero integrity / budget / stale leakage in tested cases
-- Measurable cross-call duplicate source reduction on overlap-heavy multi-turn scripts
-- No silent loss of provenance or required omission metadata
-- Deterministic output for identical session transcripts
-- Explicit opt-in; legacy single-call behavior unchanged when disabled
+| Event | Behavior |
+| --- | --- |
+| Policy `off` | Stateless; legacy envelopes unchanged |
+| First delivery | Record evidence identities (no source body by default) as `returned` |
+| Caller receipt ack | Upgrade matching identities to `acknowledged` when session/project/snapshot match and not expired |
+| Safe suppress (`ack-pointer` / `ack-realloc` / `ack-reserved`) | Replace full text with deterministic pointer only when acknowledged + hashes match + not partial + not `requestFullSource` |
+| Missing / invalid / expired / cross-session receipt | Fail closed → emit full source |
+| `contextReset` | Clear session ledger for that project |
+| Snapshot / content hash change | Identity miss → full source |
+| Stateless fallback | Always available when policy disabled or receipt rejected |
 
-## Non-goals for H3
+## Acceptance sketch (frozen before final evaluation)
 
-Do not merge unrelated files because textual contents match. Do not invent source outside the indexed corpus. Do not implement session state inside F14-R5.
+- Zero incorrect suppression / cross-session leakage / integrity / budget violations in suite
+- Measurable cross-call duplicate source reduction when baseline duplication is material
+- Deterministic output for equivalent transcripts
+- Explicit opt-in; MCP inventory remains 19 tools
+- Unsafe history-only suppression must not be promoted

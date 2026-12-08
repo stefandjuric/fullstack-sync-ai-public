@@ -1,44 +1,60 @@
-# ADR: Local Semantic Embedding Retrieval (F8.21 / F8.21b)
+# ADR: Local Semantic Embedding Retrieval (F8.21 / F8.21b / F14-R4)
 
 - **Status:** Accepted experimentally as **PARTIAL** — opt-in research only; **not** production default
-- **Date:** 2026-12-05
-- **Evaluation:** `docs/iterations/f8-21-semantic-retrieval-evaluation.json`
-- **Report:** `docs/iterations/f8-21-semantic-retrieval-experiment.md`
+- **Date:** 2026-12-05 (F8.21); updated 2026-12-08 (F14-R4 Model2Vec)
+- **Evaluation:** `docs/iterations/f8-21-semantic-retrieval-evaluation.json`, `docs/iterations/f14-r4-model2vec-evaluation-report.md`
 
 ## 1. Context
 
-F8.19 combined discovery + F8.20 `adaptive-combined` packing left FE-only source retention discovery-limited. F8.21 asked whether local semantic embeddings recover those misses without redesigning packing/seeds.
+F8.19 combined discovery + F8.20 `adaptive-combined` packing left FE-only source retention discovery-limited. F8.21 asked whether local semantic embeddings recover those misses without redesigning packing/seeds. F14-R4 asked whether a CPU-static Model2Vec code embedding (`potion-code-16M-v2`) improves quality and speed versus Nomic.
 
 ## 2. Decision
 
-Use **Ollama `nomic-embed-text`** (Apache-2.0, 768-d, ~274 MB) behind an optional `EmbeddingProvider` + exact cosine index + RRF `embedding` channel.
+Keep an optional `EmbeddingProvider` + exact cosine index + RRF `embedding` channel.
 
-**Outcome after F8.21b measurement: PARTIAL.**
+Providers evaluated:
 
-- Keep the implementation available for experimental ablations.
-- **Do not** change production MCP defaults to use embeddings.
-- Prefer F8.19+F8.20 as the primary experimental hybrid reference.
+1. **Ollama `nomic-embed-text`** (Apache-2.0, 768-d) — F8.21b PARTIAL (FE gains, XL/BE regressions, high embed latency).
+2. **Model2Vec `minishlab/potion-code-16M-v2@e9d2a44…`** (MIT, 256-d) via isolated research venv + persistent worker — F14-R4 **PARTIAL**:
+   - Large speed win vs fresh Nomic on the same synthetic corpus (~275× index construction; warm query p95 ≪ 100 ms).
+   - No measurable paraphrase lift vs strong BM25 baseline on the evaluated fixtures.
+   - Model2Vec-only can regress exact-symbol ranks; hybrid with low embedding weight preserves non-regression but does not justify a default flip.
+
+**Do not** change production MCP defaults to use embeddings (`embeddingWeight` remains 0).
 
 ## 3. Model / runtime notes
 
+### Nomic (F8.21)
+
 - Ollama **0.40.5**; `/api/embed` with `capabilities: ["embedding"]`.
-- Documented prefixes applied: `search_query:` / `search_document:`.
-- The earlier “Start it with `--embeddings`” message is returned when a **chat** model is sent to `/api/embed`. It is **not** a valid `ollama serve` flag on this version. No isolated daemon or global config change was required once `nomic-embed-text` was pulled.
+- Prefixes: `search_query:` / `search_document:`.
+
+### Model2Vec (F14-R4)
+
+- Isolated `.local/f14-r4-model2vec/venv` + `model2vec==0.12.1` (not an npm/runtime dependency).
+- Pin revision via `huggingface_hub.snapshot_download` (Model2Vec API has no `revision=` kwarg).
+- Offline after cache populate (`localFilesOnly` / `HF_HUB_OFFLINE`).
+- Adapter: `createModel2VecEmbeddingProvider`.
 
 ## 4. Architecture (unchanged shape)
 
-Optional provider → exact in-memory cosine index over redacted `SourceChunk`s → precomputed hits into RRF → existing F8.19 discovery + F8.20 packing. Fail-closed when embeddings are requested without a provider/candidates. Cache only under gitignored `.local/`.
+Optional provider → exact in-memory cosine index over redacted `SourceChunk`s → precomputed hits into RRF → existing discovery + packing. Fail-closed when embeddings are requested without a provider/candidates. Cache only under gitignored `.local/`.
 
-## 5. Evidence summary (raw)
+## 5. Evidence summary
 
-- FE context @8k: E **4/7** vs D **2/7**; @32k **6/7** vs **5/7**
-- XL context @8/16/32k: E **5/15 · 8/15 · 10/15** vs D **8/15 · 11/15 · 12/15** (regression)
-- XL API: tied **4/9 · 7/9 · 7/9**
-- Candidate R@20 all: A **8/16** ≥ B/C **7/16**; C wins R@5 **5/16** vs **2/16**
-- Index build ~11.6 min; query embed ~6.2 s median; search ~33 ms; violations **0**
+### F8.21b (historical)
+
+- FE context @8k: E **4/7** vs D **2/7**; XL regressions when fused into packing; index build ~11.6 min on 1547 chunks.
+
+### F14-R4 (newly measured)
+
+- Synthetic corpus index: Model2Vec ~6 ms vs Nomic ~1.6 s (same fixture).
+- Warm Model2Vec query embed p95 ~1–2 ms.
+- Exact-symbol hybrid non-regression OK; embedding-only regressions observed.
+- Paraphrase lift vs BM25: not shown on available fixtures.
 
 ## 6. Consequences
 
-- **Positive:** Optional path exists; some FE/paraphrase rank gains; deterministic fusion when embeddings fixed.
-- **Negative:** XL/BE regressions when fused into packing; high CPU embed latency; weak overall candidate recall vs BM25.
-- **Follow-up:** Deterministic API-neighborhood / FE seed work before any production embedding consideration.
+- **Positive:** Fast offline research path; provider contract reused; deterministic fusion when embeddings fixed.
+- **Negative:** No production-quality win sufficient for default enablement; embedding-only unsafe for exact identity.
+- **Follow-up:** Structural context packing (F14-R5 spec) before revisiting embedding defaults.

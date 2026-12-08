@@ -1,8 +1,9 @@
-# F14-R4 — Bounded Model2Vec Evaluation (specification only)
+# F14-R4 — Bounded Model2Vec Evaluation
 
-- **Status:** Specification only — **do not implement in F14-R3**
+- **Status:** Evaluated — verdict **PARTIAL** (opt-in research; not production default)
 - **Depends on:** F14-R3 adaptive ranking acceptance
-- **Roadmap note:** Adaptive ranking remains **F14-R3**. Lightweight static embedding evaluation is **F14-R4**.
+- **Roadmap note:** Adaptive ranking remains **F14-R3**. Lightweight static embedding evaluation is **F14-R4**. Structural packing follow-up is **F14-R5**.
+- **Report:** `docs/iterations/f14-r4-model2vec-evaluation-report.md`
 
 ## Objective
 

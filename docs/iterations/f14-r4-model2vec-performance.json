@@ -1,0 +1,99 @@
+{
+  "hardware": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.14.1",
+    "cpus": 12,
+    "totalMemBytes": 33420034048
+  },
+  "model": {
+    "id": "minishlab/potion-code-16M-v2",
+    "revision": "e9d2a44ca6a05ac6685f3b23709ea57eb7352d5b",
+    "dimensions": 256,
+    "runtime": "model2vec==0.12.1"
+  },
+  "corpus": {
+    "syntheticChunkCount": 14,
+    "syntheticChars": 1762
+  },
+  "model2vec": {
+    "warmQueryEmbedMs": {
+      "p50": 0.9118570000000545,
+      "p95": 1.2129839999997785,
+      "n": 25,
+      "samples": [
+        0.6118070000002263,
+        0.6122749999999542,
+        0.6149559999998928,
+        0.6282759999999143,
+        0.629345999999714,
+        0.6316860000001725,
+        0.636511000000155,
+        0.6465520000001561,
+        0.6492159999997966,
+        0.7854699999998047,
+        0.8969980000001669,
+        0.9041609999999309,
+        0.9118570000000545,
+        0.9429359999999178,
+        0.968902000000071,
+        0.9793349999999919,
+        0.9980319999999665,
+        1.0347489999999198,
+        1.0364300000001094,
+        1.0499650000001566,
+        1.057354999999916,
+        1.1011640000001535,
+        1.1863469999998415,
+        1.2129839999997785,
+        6.4002009999999245
+      ]
+    },
+    "fullCorpusIndexMs": 6.149873999999727,
+    "embedsPerSec": 2276.4694040887052,
+    "indexVectorBytes": 14336,
+    "documentCount": 14
+  },
+  "nomic": {
+    "status": "FRESH_LOCAL",
+    "indexMs": 1359.0947349999997,
+    "note": "Same synthetic corpus; not comparable to F8.21b historical XL corpus timings for speedup ratios."
+  },
+  "historicalNomicF821b": {
+    "label": "HISTORICAL",
+    "constructionMs": 773591.393634,
+    "documentCount": 1547,
+    "queryEmbedMedianMs": 43.58656399999745,
+    "note": "Non-equivalent corpus; do not compute direct speedup ratios."
+  },
+  "memory": {
+    "rssBeforeBytes": 442040320,
+    "rssAfterBytes": 441561088,
+    "deltaBytes": -479232
+  },
+  "publicFixtures": [
+    {
+      "projectRoot": "fixtures/valid-project",
+      "chunkCount": 8,
+      "indexMs": 2.65909499999907,
+      "vectorBytes": 8192,
+      "dimensions": 256
+    },
+    {
+      "projectRoot": "fixtures/react-aspnet-preview",
+      "chunkCount": 2,
+      "indexMs": 2.0725079999974696,
+      "vectorBytes": 2048,
+      "dimensions": 256
+    }
+  ],
+  "coldStartup": {
+    "modelId": "minishlab/potion-code-16M-v2",
+    "revision": "e9d2a44ca6a05ac6685f3b23709ea57eb7352d5b",
+    "snapshotPath": "/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization/.local/f14-r4-model2vec/hf-home/hub/models--minishlab--potion-code-16M-v2/snapshots/e9d2a44ca6a05ac6685f3b23709ea57eb7352d5b",
+    "downloadOrResolveMs": 4132.040687021799,
+    "coldLoadFromSnapshotMs": 292.7839560434222,
+    "dims": 256,
+    "warmEncodeMeanMs_n20": 0.06497039867099375
+  }
+}

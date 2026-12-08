@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R4",
+  "selectedEmbeddingWeight": 0.5,
+  "perTask": {
+    "exact-AuthGate": {
+      "A": {
+        "precision": 0.25,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.5,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "rankingMode": "combined",
+        "exactSymbolRank": 1
+      },
+      "G": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "serializedCharacters": 7677,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/BookmarksPage.tsx",
+          "apps/web/src/update.ts",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/savedLibrary.ts"
+        ]
+      }
+    },
+    "paraphrase-restore-bookmarks": {
+      "A": {
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 0.75,
+        "recall": 1,
+        "mrr": 0.5,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.6,
+        "recall": 1,
+        "mrr": 0.5,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.6,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.6,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.6,
+        "recall": 1,
+        "mrr": 1,
+        "rankingMode": "combined",
+        "exactSymbolRank": null
+      },
+      "G": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "serializedCharacters": 7992,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/cacheHydration.ts",
+          "apps/web/src/BookmarksPage.tsx",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/update.ts",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/businessRules.ts",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/NoisePanel.tsx"
+        ]
+      }
+    },
+    "paraphrase-checkout-auth": {
+      "A": {
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 1,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.8,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.6,
+        "recall": 0.6666666666666666,
+        "mrr": 1,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.8,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.8,
+        "recall": 1,
+        "mrr": 1,
+        "rankingMode": "combined",
+        "exactSymbolRank": null
+      },
+      "G": {
+        "precision": 0.6,
+        "recall": 1,
+        "mrr": 1,
+        "serializedCharacters": 7717,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/businessRules.ts",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/update.ts",
+          "apps/web/src/cacheHydration.ts",
+          "apps/web/src/savedLibrary.ts"
+        ]
+      }
+    },
+    "paraphrase-hard-cache-undo": {
+      "A": {
+        "precision": 0.5,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 0.3333333333333333,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.2,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "rankingMode": "combined",
+        "exactSymbolRank": null
+      },
+      "G": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "serializedCharacters": 7782,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/cacheHydration.ts",
+          "apps/web/src/BookmarksPage.tsx",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/update.ts",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/businessRules.ts",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/savedLibrary.ts"
+        ]
+      }
+    },
+    "api-checkout": {
+      "A": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "rankingMode": "combined",
+        "exactSymbolRank": null
+      },
+      "G": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "serializedCharacters": 7836,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/businessRules.ts",
+          "apps/web/src/BookmarksPage.tsx",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/update.ts",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/cacheHydration.ts"
+        ]
+      }
+    },
+    "cross-layer-login": {
+      "A": {
+        "precision": 0.25,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 0.25,
+        "recall": 1,
+        "mrr": 0.5,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.5,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.5,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.3333333333333333,
+        "rankingMode": "combined",
+        "exactSymbolRank": null
+      },
+      "G": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.3333333333333333,
+        "serializedCharacters": 7682,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/update.ts",
+          "apps/web/src/cacheHydration.ts",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/savedLibrary.ts"
+        ]
+      }
+    },
+    "ambiguous-update": {
+      "A": {
+        "precision": 1,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 1,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "rankingMode": "combined",
+        "exactSymbolRank": null
+      },
+      "G": {
+        "precision": 0.4,
+        "recall": 1,
+        "mrr": 1,
+        "serializedCharacters": 7441,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/update.ts",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/cacheHydration.ts",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/NoisePanel.tsx"
+        ]
+      }
+    },
+    "hard-negative-noise": {
+      "A": {
+        "precision": 0.25,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.5,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "rankingMode": "combined",
+        "exactSymbolRank": 1
+      },
+      "G": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "serializedCharacters": 7677,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/BookmarksPage.tsx",
+          "apps/web/src/update.ts",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/savedLibrary.ts"
+        ]
+      }
+    },
+    "business-rule": {
+      "A": {
+        "precision": 0.3333333333333333,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "bm25-only"
+      },
+      "B": {
+        "precision": 0.25,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0
+      },
+      "C": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5,
+        "provider": "nomic-embed-text"
+      },
+      "D": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "mode": "embedding-only-model2vec"
+      },
+      "E": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 1,
+        "embeddingWeight": 0.5
+      },
+      "F": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.5,
+        "rankingMode": "combined",
+        "exactSymbolRank": null
+      },
+      "G": {
+        "precision": 0.2,
+        "recall": 1,
+        "mrr": 0.5,
+        "serializedCharacters": 7704,
+        "validationOk": true,
+        "packing": "adaptive-combined-reserved",
+        "includedChunkFiles": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/businessRules.ts",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/savedLibrary.ts",
+          "apps/web/src/NoisePanel.tsx",
+          "apps/web/src/LoginPage.tsx",
+          "apps/web/src/AuthGateMentions.tsx",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/admin/update.ts",
+          "apps/web/src/update.ts",
+          "apps/web/src/cacheHydration.ts",
+          "apps/web/src/savedLibrary.ts"
+        ]
+      }
+    }
+  },
+  "paraphraseLift": [
+    {
+      "id": "paraphrase-restore-bookmarks",
+      "aMrr": 1,
+      "dMrr": 1,
+      "eMrr": 1,
+      "liftEvsA": 0,
+      "liftDvsA": 0
+    },
+    {
+      "id": "paraphrase-checkout-auth",
+      "aMrr": 1,
+      "dMrr": 1,
+      "eMrr": 1,
+      "liftEvsA": 0,
+      "liftDvsA": 0
+    },
+    {
+      "id": "paraphrase-hard-cache-undo",
+      "aMrr": 1,
+      "dMrr": 0.2,
+      "eMrr": 1,
+      "liftEvsA": 0,
+      "liftDvsA": -0.8
+    }
+  ],
+  "heldOut": [
+    "ambiguous-update",
+    "hard-negative-noise"
+  ],
+  "repro": {
+    "commands": [
+      "pnpm exec vitest run packages/retrieval/src/model2vec-provider.test.ts packages/retrieval/src/model2vec-eval.test.ts"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R4",
+  "embeddingWeightDefaultUnchanged": true,
+  "productionMcpTools": 19,
+  "graphSchema": "1.1.0",
+  "bm25IndexVersion": "1.1.0",
+  "offlineInferenceVerified": true,
+  "modelRevisionVerified": "e9d2a44ca6a05ac6685f3b23709ea57eb7352d5b",
+  "dimensionsVerified": 256,
+  "hardGates": {
+    "integrityViolations": 0,
+    "budgetViolations": 0,
+    "staleEvidenceLeakage": 0,
+    "unsupportedExactIdentityClaims": 0
+  },
+  "researchTargets": {
+    "warmQueryP95Below100ms": true,
+    "paraphraseMeasurableImprovement": false,
+    "exactSymbolNonRegression": true,
+    "fiveXFasterThanEquivalentNomic": {
+      "comparableCorpus": true,
+      "model2vecIndexMs": 6.149873999999727,
+      "nomicIndexMs": 1359.0947349999997,
+      "ratio": 220.99554153468185,
+      "pass": true
+    }
+  },
+  "classification": "PARTIAL",
+  "hypotheses": {
+    "H3": "NOT_STARTED",
+    "H4": "PASS_PRIOR_F14_R3",
+    "H5": "PARTIAL_PRIOR",
+    "H6": "PARTIAL_ablation_artifacts"
+  }
+}

@@ -112,7 +112,10 @@ Classification **PARTIAL**: library ack-dedup works under harness-simulated rece
 
 ## 15. Commit SHAs
 
-Implementation: 2820c5d68d70aab7990c3b9adf12b71f3257c695
+| Change | SHA |
+| --- | --- |
+| Implementation | `2820c5d68d70aab7990c3b9adf12b71f3257c695` |
+| Documentation / artifacts | `fc99ed1d80e38035bdcfa77196a72a467ec64915` |
 
 ## 16. Remaining limitations
 

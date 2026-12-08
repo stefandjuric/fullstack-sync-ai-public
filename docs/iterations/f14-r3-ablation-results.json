@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R3",
+  "generatedAt": "2026-12-08T09:11:09.567Z",
+  "frozenCriteriaBeforeExecution": {
+    "embeddingWeight": 0,
+    "symbolMrrRelativeLiftTarget": 0.1,
+    "nlMrrRegressionTolerance": 0.15,
+    "integrityViolations": 0,
+    "arms": [
+      "off",
+      "adaptive-weights",
+      "symbol-aware",
+      "file-coherence",
+      "combined"
+    ],
+    "heldOut": [
+      "ambiguous-update-not-unique",
+      "explicit-seed-authority"
+    ]
+  },
+  "arms": {
+    "A": "off (frozen fixed RRF)",
+    "B": "adaptive-weights",
+    "C": "symbol-aware",
+    "D": "file-coherence",
+    "E": "combined",
+    "F": "combined + adaptive-combined-reserved packing (smoke)"
+  },
+  "perTask": {
+    "exact-symbol-AuthGate": {
+      "off": {
+        "mrr": 0.5,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 13.928582000000006
+      },
+      "adaptive-weights": {
+        "mrr": 0.5,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 1.6709909999999581
+      },
+      "symbol-aware": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 2.44925400000011
+      },
+      "file-coherence": {
+        "mrr": 0.5,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 1.7367279999998573
+      },
+      "combined": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.9626180000000204
+      }
+    },
+    "symbol-definition-vs-mentions": {
+      "off": {
+        "mrr": 0.5,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": 2,
+        "warmMs": 0.8575970000001689
+      },
+      "adaptive-weights": {
+        "mrr": 0.5,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": 2,
+        "warmMs": 0.6986489999999321
+      },
+      "symbol-aware": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": 1,
+        "warmMs": 0.6658970000003137
+      },
+      "file-coherence": {
+        "mrr": 0.5,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": 2,
+        "warmMs": 0.6684959999997773
+      },
+      "combined": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": 1,
+        "warmMs": 0.7066789999998946
+      }
+    },
+    "nl-checkout-feature": {
+      "off": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 1.1583620000001247
+      },
+      "adaptive-weights": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 1.3457840000000942
+      },
+      "symbol-aware": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.6861579999999776
+      },
+      "file-coherence": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.775365999999849
+      },
+      "combined": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.730960999999752
+      }
+    },
+    "api-contract-checkout": {
+      "off": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.82520999999997
+      },
+      "adaptive-weights": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.6528749999997672
+      },
+      "symbol-aware": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.6766999999999825
+      },
+      "file-coherence": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.6418580000004113
+      },
+      "combined": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.7287870000000112
+      }
+    },
+    "ambiguous-update-not-unique": {
+      "off": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.5779120000001967
+      },
+      "adaptive-weights": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.4946959999997489
+      },
+      "symbol-aware": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.7061399999997775
+      },
+      "file-coherence": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.7557630000001154
+      },
+      "combined": {
+        "mrr": 1,
+        "recall5": 1,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.5283129999997982
+      }
+    },
+    "test-specific-checkout": {
+      "off": {
+        "mrr": 1,
+        "recall5": 0.5,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.7570449999998345
+      },
+      "adaptive-weights": {
+        "mrr": 1,
+        "recall5": 0.5,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 1.0169880000003104
+      },
+      "symbol-aware": {
+        "mrr": 1,
+        "recall5": 0.5,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.6218619999999646
+      },
+      "file-coherence": {
+        "mrr": 1,
+        "recall5": 0.5,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.6030259999997725
+      },
+      "combined": {
+        "mrr": 1,
+        "recall5": 0.5,
+        "embeddingWeight": 0,
+        "exactSymbolRank": null,
+        "warmMs": 0.7517550000002302
+      }
+    }
+  },
+  "symbolRelativeLift": {
+    "taskId": "symbol-definition-vs-mentions",
+    "baseMrr": 0.5,
+    "combinedMrr": 1,
+    "relativeLift": 1,
+    "baseExactSymbolRank": 2,
+    "symbolAwareExactSymbolRank": 1,
+    "combinedExactSymbolRank": 1,
+    "rankImproved": true
+  },
+  "rejectedStandalone": {
+    "file-coherence": "Can regress exact-symbol MRR when multi-chunk mention files receive coherence boosts; keep only inside combined with symbol boosts."
+  },
+  "nlRegression": {
+    "taskId": "nl-checkout-feature",
+    "baseMrr": 1,
+    "combinedMrr": 1,
+    "delta": 0
+  }
+}

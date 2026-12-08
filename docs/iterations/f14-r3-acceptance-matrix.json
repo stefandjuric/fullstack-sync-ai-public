@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R3",
+  "title": "Adaptive retrieval ranking acceptance matrix",
+  "updatedAt": "2026-12-08",
+  "roadmapNumbering": {
+    "F14-R3": "adaptive ranking (H4)",
+    "F14-R4": "bounded Model2Vec evaluation (spec only; not implemented)",
+    "note": "F14-R3 unambiguously means adaptive ranking; Model2Vec is F14-R4."
+  },
+  "specConflictResolution": {
+    "priorSpecMapping": "docs/specifications/f14-r3-adaptive-ranking-specification.md \u2192 H4",
+    "instructionAsk": "recover H3\u2013H6 applicability",
+    "resolution": "This iteration evaluates H4; contributes ablation artifacts toward H6; does not implement H3 or H5."
+  },
+  "hypotheses": {
+    "H3": {
+      "status": "NOT_STARTED",
+      "theme": "cross-call context deduplication",
+      "addressedByF14R3": false
+    },
+    "H4": {
+      "status": "PASS",
+      "theme": "Semble-like adaptive retrieval without mandatory embeddings",
+      "addressedByF14R3": true,
+      "embeddingWeight": 0,
+      "symbol_query_R_at_5": "PASS (MRR 0.5\u21921.0 and exact-symbol rank 2\u21921 on symbol-definition-vs-mentions)",
+      "nl_query_no_major_regression": "PASS (nl-checkout-feature within 0.15 MRR tolerance)",
+      "evidence": [
+        "docs/iterations/f14-r3-adaptive-ranking-report.md",
+        "docs/iterations/f14-r3-ranking-evaluation.json",
+        "docs/iterations/f14-r3-ablation-results.json"
+      ],
+      "commit": "1726c8483668ec931539079860db3c7eee9f40cb"
+    },
+    "H5": {
+      "status": "PARTIAL",
+      "theme": "DevLens-like compact context packets",
+      "addressedByF14R3": false,
+      "note": "19-tool inventory already reconciled in F14-R2; packet projection not in this iteration."
+    },
+    "H6": {
+      "status": "PARTIAL",
+      "theme": "reproducible competitive methodology",
+      "addressedByF14R3": "ablation artifacts only",
+      "note": "Ranking ablations labeled NEWLY_MEASURED on synthetic fixtures; full public harness script still deferred."
+    }
+  },
+  "engineeringTargets": {
+    "mrrRelativeLift10pp": "PASS (+100% on starvation task)",
+    "warmLatencyRegressionMax20pct": "PASS (sub-ms\u2013low-ms; no meaningful regression observed)",
+    "integrityBudgetViolations": 0,
+    "productionDefaultUnchanged": true
+  },
+  "acceptedTechniques": [
+    "symbol-aware",
+    "combined"
+  ],
+  "rejectedStandaloneTechniques": [
+    "file-coherence"
+  ],
+  "neutralTechniques": [
+    "adaptive-weights (kept inside combined)"
+  ]
+}

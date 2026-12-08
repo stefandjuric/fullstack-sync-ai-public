@@ -65,11 +65,11 @@ Obsolete 13-tool expectations updated to frozen **19** `PRODUCTION_TOOL_NAMES` (
 - No production MCP default change for hybrid or reserved packing.
 - Synthetic packing fixtures only; private F8 corpora not re-exported.
 - Reservation benefit is strongest as anti-starvation insurance; large budgets may already fit under adaptive-combined.
-- H3 dedup / H4 adaptive ranking / full H6 harness not implemented (H4 spec prepared).
+- H3 dedup / full H6 harness not implemented in Phase 1 (H4 later completed in F14-R3).
 
 ## 14. Recommended next experiment
 
-**F14-R3 adaptive ranking** per `docs/specifications/f14-r3-adaptive-ranking-specification.md` (H4), keeping embeddings off.
+**F14-R3 adaptive ranking** (completed; see `docs/iterations/f14-r3-adaptive-ranking-report.md`). Next: **F14-R4 Model2Vec evaluation** (spec only).
 
 ## Constraints honored
 

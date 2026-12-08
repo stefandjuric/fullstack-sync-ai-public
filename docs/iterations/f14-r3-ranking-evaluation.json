@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R3",
+  "hypothesis": "H4",
+  "packingFixedForRankingComparisons": true,
+  "embeddingWeight": 0,
+  "repro": {
+    "commands": [
+      "pnpm exec vitest run packages/retrieval/src/query-intent.test.ts packages/retrieval/src/adaptive-ranking.test.ts packages/retrieval/src/adaptive-ranking-eval.test.ts"
+    ]
+  },
+  "heldOut": {
+    "ambiguousUpdate": "PASS_no_unique_exact_claim",
+    "explicitSeedAuthority": "PASS"
+  },
+  "hardGates": {
+    "integrityViolations": 0,
+    "budgetViolations": 0,
+    "embeddingWeight": 0,
+    "deterministic": true,
+    "mcpToolCountUnchanged": 19
+  },
+  "h4Acceptance": {
+    "embeddingWeight": 0,
+    "symbol_query_lift": true,
+    "nl_regression_within_tolerance": true,
+    "result": "PASS"
+  },
+  "ablationRef": "docs/iterations/f14-r3-ablation-results.json"
+}

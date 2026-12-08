@@ -1,31 +1,44 @@
-# F14-R3 — Adaptive Ranking (next bounded experiment)
+# F14-R3 — Adaptive Ranking
 
-- **Status:** Specification only (not implemented in F14-R2 Phase 1)
+- **Status:** Implemented experimentally (opt-in `rankingMode`; production default unchanged)
 - **Depends on:** F14-R2 Phase 1 acceptance
-- **Maps to:** H4 (Semble-like adaptive retrieval without mandatory embeddings)
+- **Maps to:** **H4** (Semble-like adaptive retrieval without mandatory embeddings)
+- **Roadmap numbering:** F14-R3 = adaptive ranking. Model2Vec evaluation is **F14-R4** (spec only).
 
 ## Objective
 
 Improve candidate ranking for symbol-like vs natural-language queries by adapting BM25/graph RRF channel weights and lightweight code-aware rerank signals — **without** embeddings, new dependencies, or production default flips until measured.
 
-## In scope
+## Implemented surface
 
-1. Query-class detector (symbol-like vs NL) using existing tokenizer signals.
-2. Adaptive RRF weights (or post-RRF rerank multipliers) for definition/kind boosts and optional test/noise downrank.
-3. Ablation vs frozen F14-R2.2 packing (`adaptive-combined` and optional `adaptive-combined-reserved`).
-4. Synthetic + public/fixture labeled sets; preserve F8.21b negative embedding results.
+| Module | Role |
+| --- | --- |
+| `packages/retrieval/src/query-intent.ts` | Deterministic intent classification |
+| `packages/retrieval/src/adaptive-ranking.ts` | Weights, symbol boosts, file coherence/saturation |
+| `retrieveHybridCandidates({ rankingMode })` | Opt-in wiring; default `'off'` |
 
-## Out of scope
+### `rankingMode` values
 
-- Embedding / ANN / vector DB
+- `off` — frozen fixed RRF (control)
+- `adaptive-weights` — query-dependent channel weights only
+- `symbol-aware` — post-RRF AST symbol boosts only
+- `file-coherence` — coherence + saturation only
+- `combined` — all of the above
+
+## Out of scope (unchanged)
+
+- Embedding / ANN / vector DB (see F14-R4)
 - MCP production default change
-- Cross-call dedup (H3) — separate iteration
+- Cross-call dedup (H3)
 - Watcher / incremental analyzer
 - Competitor installs
 
-## Acceptance sketch
+## Acceptance (executed)
 
 - `embeddingWeight` remains 0
-- Pre-register symbol-query R@5 lift and NL regression tolerance before coding
+- Symbol-query lift on `symbol-definition-vs-mentions`: MRR 0.5→1.0; exact rank 2→1
+- NL regression within pre-registered tolerance
 - Integrity/budget violations remain 0 when combined with reserved packing
 - Deterministic; no private corpus export
+
+Evidence: `docs/iterations/f14-r3-adaptive-ranking-report.md`.

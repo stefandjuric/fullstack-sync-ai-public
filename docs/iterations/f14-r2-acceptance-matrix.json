@@ -226,9 +226,18 @@
     },
     "H3": { "status": "NOT_STARTED" },
     "H4": {
-      "status": "SPEC_ONLY",
-      "spec": "docs/specifications/f14-r3-adaptive-ranking-specification.md"
+      "status": "PASS",
+      "spec": "docs/specifications/f14-r3-adaptive-ranking-specification.md",
+      "evidence": [
+        "docs/iterations/f14-r3-adaptive-ranking-report.md",
+        "docs/iterations/f14-r3-ranking-evaluation.json",
+        "docs/iterations/f14-r3-acceptance-matrix.json"
+      ],
+      "note": "Experimental opt-in rankingMode; production defaults unchanged. Model2Vec deferred to F14-R4."
     },
-    "H6": { "status": "PARTIAL", "note": "Eval tests labeled; full public harness script deferred" }
+    "H6": {
+      "status": "PARTIAL",
+      "note": "F14-R3 ablation artifacts labeled; full public harness script deferred"
+    }
   }
 }

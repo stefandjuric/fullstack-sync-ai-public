@@ -2,7 +2,7 @@
 
 - **Status:** Active (F14.1–F14.2 complete; **F14-GIT.3 local checkpoint verified**; remote push pending approval; F14.3 ready on `feature/f14-sap-csn` after product go-ahead)
 - **Date:** 2026-12-08
-- **Private checkpoint:** `checkpoint/private-alpha-f14-2` / `develop` @ `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae`
+- **Private checkpoint:** product `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae` on `checkpoint/private-alpha-f14-2` / `develop` (live tip: `git rev-parse …` or operator `LIVE_STATE.json`)
 - **Baseline release:** public alpha `v0.1.0-alpha.1` remains **frozen** (unchanged by F14-GIT).
 
 ## Goals

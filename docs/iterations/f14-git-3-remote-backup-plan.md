@@ -7,15 +7,22 @@
 
 ## Refs to push (after separate owner approval)
 
-| Ref | SHA |
+Resolve exact SHAs immediately before push:
+
+```bash
+git rev-parse checkpoint/private-alpha-f14-2 develop feature/f14-sap-csn feature/f14-retrieval-optimization
+# or read operator LIVE_STATE.json beside the Git bundle
+```
+
+| Ref | Identity |
 | --- | --- |
-| `checkpoint/private-alpha-f14-2` | `b1fafc7a61cac6f40f13bdf698af822842307e50` |
-| `develop` | `b1fafc7a61cac6f40f13bdf698af822842307e50` |
-| `feature/f14-sap-csn` | `b1fafc7a61cac6f40f13bdf698af822842307e50` |
-| `feature/f14-retrieval-optimization` | `b1fafc7a61cac6f40f13bdf698af822842307e50` |
+| `checkpoint/private-alpha-f14-2` | live tip (docs + product) |
+| `develop` | same tip |
+| `feature/f14-sap-csn` | same tip |
+| `feature/f14-retrieval-optimization` | same tip |
 
 Product tree checkpoint (first commit): `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae`  
-Private `main` (`b3eace8…`) must **not** be updated by this plan.
+Private `main` (`b3eace83e92748ad48af969d8d34f731d618bbd2`) must **not** be updated by this plan.
 
 ## Exact non-force commands (do not run until authorized)
 
@@ -54,4 +61,4 @@ Newly reachable private development includes Living Docs, Test Intelligence, MCP
 ## Local bundle
 
 `/home/devuser/Backups/fullstack-sync-ai/f14-git-3-20261208T0751Z/checkpoint-private-alpha-f14-2.bundle`  
-SHA-256: `f3d71c1434d17defce8ff82c1a2506c72da96db7f32c42019a9346174eb05f86`
+Authoritative checksum: `bundle.sha256` / `LIVE_STATE.json` in that directory (regenerated with tip).

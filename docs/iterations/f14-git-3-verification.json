@@ -38,10 +38,10 @@
   },
   "branches": {
     "main": "b3eace83e92748ad48af969d8d34f731d618bbd2",
-    "checkpoint/private-alpha-f14-2": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
-    "develop": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
-    "feature/f14-sap-csn": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
-    "feature/f14-retrieval-optimization": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae"
+    "checkpoint/private-alpha-f14-2": "be700d4c94cc7d9bdfacb6db99e5f3f318c8579e",
+    "develop": "be700d4c94cc7d9bdfacb6db99e5f3f318c8579e",
+    "feature/f14-sap-csn": "be700d4c94cc7d9bdfacb6db99e5f3f318c8579e",
+    "feature/f14-retrieval-optimization": "be700d4c94cc7d9bdfacb6db99e5f3f318c8579e"
   },
   "worktrees": {
     "f14-sap-csn": "/home/devuser/Desktop/fssync-worktrees/f14-sap-csn",
@@ -59,5 +59,7 @@
     "fixtures/valid-project/.fssync/"
   ],
   "remotePush": "NOT_EXECUTED",
-  "publicReleaseUnchanged": true
+  "publicReleaseUnchanged": true,
+  "docsFollowUpCommit": "be700d4c94cc7d9bdfacb6db99e5f3f318c8579e",
+  "productCheckpointCommit": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae"
 }

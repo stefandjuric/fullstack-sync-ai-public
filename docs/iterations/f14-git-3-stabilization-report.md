@@ -33,7 +33,7 @@ Included: `@fssync/intelligence`, docs/TI/TE/retrieval, F7–F14.2 apps/packages
 | Field | Value |
 | --- | --- |
 | Branch | `checkpoint/private-alpha-f14-2` |
-| SHA | `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae` |
+| SHA | `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae (product tree); tip with F14-GIT.3 docs: be700d4c94cc7d9bdfacb6db99e5f3f318c8579e` |
 | Parent | `7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d` |
 | Tree | `b1cf0d0350685c97d23c9b54d28b961568321272` |
 | Message | `chore: preserve verified private development checkpoint through F14.2` |
@@ -102,3 +102,7 @@ No public repo/tag/npm operations. Private `main` not modified.
 ## 13. Recommended next development branch
 
 Use worktree `/home/devuser/Desktop/fssync-worktrees/f14-sap-csn` on `feature/f14-sap-csn` for F14.3 **after** product go-ahead; use the retrieval worktree for competitive/retrieval optimization in parallel — not the same mutable tree.
+
+## Docs follow-up
+
+F14-GIT.3 report/guidance commit: `be700d4c94cc7d9bdfacb6db99e5f3f318c8579e` (on `checkpoint/private-alpha-f14-2` / `develop` / feature branches). Product checkpoint tree remains parent `a3e5fd6…`.

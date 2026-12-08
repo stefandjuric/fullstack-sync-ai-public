@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-GIT.3",
+  "generatedAt": "2026-12-08T07:51:00Z",
+  "verdict": "LOCAL_CHECKPOINT_VERIFIED_REMOTE_APPROVAL_REQUIRED",
+  "backup": {
+    "primaryArchive": "/home/devuser/Backups/fullstack-sync-ai/f14-git-2-20261208T005558Z/working-tree-with-git.tar.zst",
+    "primarySha256": "ebab1f72f118ef254fe02521a4a4bdbebaf37f2bb942aa437d94288b53b97d7f",
+    "primaryVerify": "PASS",
+    "supplementArchive": "/home/devuser/Backups/fullstack-sync-ai/f14-git-3-supplement-20261208T0744Z/post-f14-git-2-docs.tar.zst",
+    "supplementSha256": "d7b10dd0e3dbe6381667045d875f7defb89ce9a9be8ec19a05bc722e1bcd04c3"
+  },
+  "checkpoint": {
+    "branch": "checkpoint/private-alpha-f14-2",
+    "commit": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
+    "parent": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+    "tree": "b1cf0d0350685c97d23c9b54d28b961568321272",
+    "message": "chore: preserve verified private development checkpoint through F14.2",
+    "note": "Current private development checkpoint through F14.2; NOT reconstruction of public e24308c / v0.1.0-alpha.1"
+  },
+  "validation": {
+    "preCommitWorkingTree": {
+      "build": "PASS",
+      "typecheck": "PASS",
+      "lint": "PASS_AFTER_MINIMAL_FIX",
+      "lintFix": "apps/cli/src/lifecycle/paths.ts preserve-caught-error cause attachment",
+      "focusedTests": "PASS (84) after V26 output-path test alignment"
+    },
+    "isolatedWorktreeAtCheckpoint": {
+      "path": "/tmp/f14-git-3-wt-verify",
+      "statusPorcelainCount": 0,
+      "build": "PASS",
+      "typecheck": "PASS",
+      "tests": "PASS (62 intelligence+no-execute+graph)",
+      "mcpTools": 19,
+      "graphSchema": "1.1.0"
+    }
+  },
+  "branches": {
+    "main": "b3eace83e92748ad48af969d8d34f731d618bbd2",
+    "checkpoint/private-alpha-f14-2": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
+    "develop": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
+    "feature/f14-sap-csn": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
+    "feature/f14-retrieval-optimization": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae"
+  },
+  "worktrees": {
+    "f14-sap-csn": "/home/devuser/Desktop/fssync-worktrees/f14-sap-csn",
+    "f14-retrieval-optimization": "/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization",
+    "dirtyCount": 0
+  },
+  "bundle": {
+    "path": "/home/devuser/Backups/fullstack-sync-ai/f14-git-3-20261208T0751Z/checkpoint-private-alpha-f14-2.bundle",
+    "sha256": "3fcfe045139cfbae680e0c28b287fda5d2153a2d3565e9fc6d61e0dd07959521",
+    "verify": "PASS",
+    "requiresRef": "b3eace83e92748ad48af969d8d34f731d618bbd2"
+  },
+  "remainingLocalOnly": [
+    "docs/iterations/example-fixture-ground-truth.json",
+    "fixtures/valid-project/.fssync/"
+  ],
+  "remotePush": "NOT_EXECUTED",
+  "publicReleaseUnchanged": true
+}

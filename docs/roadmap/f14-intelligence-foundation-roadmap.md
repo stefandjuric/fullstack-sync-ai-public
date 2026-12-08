@@ -1,8 +1,9 @@
 # F14 — Intelligence Foundation Roadmap
 
-- **Status:** Active (F14.1 docs complete; **F14.2 SARIF slice complete**; **F14-GIT stabilization next**; F14.3 deferred)
+- **Status:** Active (F14.1–F14.2 complete; **F14-GIT.3 local checkpoint verified**; remote push pending approval; F14.3 ready on `feature/f14-sap-csn` after product go-ahead)
 - **Date:** 2026-12-08
-- **Baseline release:** public alpha `v0.1.0-alpha.1` (GitHub published; npm `0.1.0-alpha.1` verified via `npm view` in F14.2 — see evaluation JSON). Public channels are **frozen** during F14-GIT.
+- **Private checkpoint:** `checkpoint/private-alpha-f14-2` / `develop` @ `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae`
+- **Baseline release:** public alpha `v0.1.0-alpha.1` remains **frozen** (unchanged by F14-GIT).
 
 ## Goals
 
@@ -27,8 +28,8 @@ Architect the next generation of FullStack Sync AI as a local-first evidence-bac
 | --- | --- | --- | --- |
 | **F14.1** | Architecture reconciliation + foundation spec | F13 baseline | ADRs, catalog, SARIF/CSN specs, F14.2 plan, baselines |
 | **F14.2** | Provider contracts + SARIF passive importer | F14.1 | **COMPLETE** — `@fssync/intelligence` + SARIF slice (synthetic eval) |
-| **F14-GIT** | Private repository stabilization | F14.2 | Inventory, private checkpoint/backup, branch boundaries; **public alpha unchanged** — see `docs/specifications/f14-git-repository-stabilization.md` |
-| **F14.3** | SAP CAP CSN passive importer | F14.2 contracts **and** F14-GIT private checkpoint | CSN normalize/correlate/persist; no cds compiler — see `docs/specifications/f14-3-sap-csn-implementation-specification.md` |
+| **F14-GIT** | Private repository stabilization | F14.2 | **LOCAL COMPLETE (F14-GIT.3)** — checkpoint/develop/feature branches + offline bundle; **remote push not yet authorized** |
+| **F14.3** | SAP CAP CSN passive importer | F14.2 contracts + local checkpoint (`feature/f14-sap-csn`) | CSN normalize/correlate/persist; no cds compiler — see `docs/specifications/f14-3-sap-csn-implementation-specification.md` |
 | **F14.4** | Refresh/MCP wiring for intelligence artifacts | F14.2 | status/refresh/MCP read paths; budgets |
 | **F14.5** | Evaluation harness extensions | F14.2–F14.4 | Precision/recall, false merges, stale rejection protocols |
 | **F14.6+** | Next providers (Semgrep-via-SARIF, coverage, OTel, …) | Catalog priorities + license review | One provider per iteration preferred |

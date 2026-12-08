@@ -1,10 +1,10 @@
 # F14-GIT — Stabilization Plan (post–F14.2)
 
 - **Date:** 2026-12-08
-- **Status:** F14-GIT.2 Phase A **backup verified**; Phase B inventory ready; **stopped at checkpoint approval gate**
+- **Status:** F14-GIT.3 **local checkpoint verified**; remote push **awaiting separate approval**
 - **Spec:** `docs/specifications/f14-git-repository-stabilization.md`
-- **Audit:** `docs/iterations/f14-git-repository-audit.json`
-- **F14-GIT.2:** `docs/iterations/f14-git-2-approval-report.md`
+- **Checkpoint SHA:** `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae`
+- **Reports:** `docs/iterations/f14-git-3-stabilization-report.md`, `f14-git-3-remote-backup-plan.md`
 
 ## Checkpoint update
 

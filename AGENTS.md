@@ -50,7 +50,9 @@ Authoritative specs live under `docs/architecture/application-intelligence-v3.md
 - Preserve `@fssync/graph` schema `1.1.0` dependency direction and edge semantics. Do not insert quality findings, telemetry, or Git co-change into ordinary dependency traversal.
 - Reuse `@fssync/docs` `EvidenceReference`. Imported scanner/model artifacts are `imported-tool-claim` evidence, not independently verified conclusions. Detection must never imply completed analysis.
 - Providers follow Discover → Plan → Collect → Validate → Normalize → Correlate → Persist → Project. No public plugin SDK; no automatic third-party tool install/execution; no live connectors; no SQLite in F14.x without a new ADR.
-- Passive MCP and disabled controlled execution remain the public-alpha defaults. F14.3 (SAP CSN passive importer; no `cds` execution) is **deferred** until F14-GIT private repository stabilization completes — see `docs/specifications/f14-git-repository-stabilization.md`. Do not discard the dirty F7–F14.2 working tree; `@fssync/intelligence` must be preserved. Do not mutate the public alpha (`v0.1.0-alpha.1` / npm `0.1.0-alpha.1`) during stabilization.
+- Passive MCP and disabled controlled execution remain the public-alpha defaults.
+- **Private checkpoint (F14-GIT.3):** `checkpoint/private-alpha-f14-2` @ `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae` captures F7–F14.2 including `@fssync/intelligence`. Integration baseline branch: `develop` (same SHA unless advanced). Feature work: `feature/f14-sap-csn` and `feature/f14-retrieval-optimization` (prefer separate worktrees under `~/Desktop/fssync-worktrees/`). See `docs/iterations/f14-git-3-stabilization-report.md`.
+- Do not mutate the public alpha (`v0.1.0-alpha.1` / npm `0.1.0-alpha.1`) or private `main` during stabilization. Private remote push requires separate owner approval (`docs/iterations/f14-git-3-remote-backup-plan.md`).
 
 `.cursor/mcp.json` is local and gitignored. Commit `.cursor/mcp.example.json` instead. Do not commit `.env`, `.local/`, `dist/`, or `node_modules/`.
 

@@ -6,7 +6,7 @@ import type {
   SourceChunkSpan,
 } from '@fssync/core';
 
-export const BM25_INDEX_VERSION = '1.0.0' as const;
+export const BM25_INDEX_VERSION = '1.1.0' as const;
 export const BM25_CONTEXT_VERSION = '0.1.0-experimental' as const;
 
 export const DEFAULT_BM25_K1 = 1.2;
@@ -100,7 +100,13 @@ export interface Bm25Index {
   readonly fieldWeights: Readonly<Bm25FieldWeights>;
   /** Deterministic SHA-256 fingerprint over all indexed `(chunkId, contentHash, sourceFileHash)`. */
   readonly corpusFingerprint: string;
-  /** Snapshot of indexed file SHA-256 hashes (for staleness/invalidation detection). */
+  /**
+   * File SHA-256 hashes bound to this index for lexical-index freshness checks.
+   * Includes hashes of files that contributed accepted documents, and — when
+   * `expectedFileHashes` was supplied at build — inventory files that produced
+   * zero accepted chunks. Zero-chunk inventory entries prevent false "added"
+   * positives; they do **not** claim project/graph freshness by themselves.
+   */
   readonly fileHashes: ReadonlyMap<string, string>;
   readonly documents: readonly Bm25IndexedDocument[];
   readonly documentByChunkId: ReadonlyMap<string, Bm25IndexedDocument>;
@@ -185,6 +191,17 @@ export interface Bm25StalenessReport {
   readonly changedFiles: readonly string[];
   readonly removedFiles: readonly string[];
   readonly addedFiles: readonly string[];
+  /**
+   * True when the caller supplied an expected corpus fingerprint that differs
+   * from `index.corpusFingerprint`. Corpus identity is independent of per-file
+   * hash drift (e.g. extraction/config changes with identical file bytes).
+   */
+  readonly corpusFingerprintMismatch: boolean;
+}
+
+export interface Bm25StalenessOptions {
+  /** Optional expected corpus fingerprint; mismatch forces `stale: true`. */
+  readonly expectedCorpusFingerprint?: string;
 }
 
 export interface Bm25ContextChunkEntry {

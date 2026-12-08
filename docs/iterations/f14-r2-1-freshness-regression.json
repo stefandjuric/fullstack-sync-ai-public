@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R2.1",
+  "title": "BM25 freshness regression matrix",
+  "generatedAt": "2026-12-08T08:39:00Z",
+  "headBefore": "5afbc93b684c93ad8288ccbc5c8f9bfd2c90167d",
+  "baselineHead": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+  "hypothesis": "H1",
+  "rootCause": {
+    "summary": "index.fileHashes only recorded files that contributed accepted SourceChunks. Snapshot fileHashes include analyzed zero-chunk files, so isBm25IndexStale reported them as addedFiles on every fresh check.",
+    "fix": "When expectedFileHashes is supplied at build, bind non-rejected, non-integrity-blocked inventory hashes into index.fileHashes (including zero-chunk files). Fail closed on integrity skips and corpus fingerprint mismatch."
+  },
+  "layerNotes": {
+    "zeroChunkAddition": "Lexical index cannot prove a new inventory file stays zero-chunk without re-extraction; BM25 and graph/provider freshness both invalidate.",
+    "zeroChunkModification": "File bytes changed => project fingerprint/graph may need rebuild; BM25 fails closed because chunk yield is unverifiable without re-extract.",
+    "zeroChunkRemoval": "Inventory shrink removes bound freshness entry; lexical rebuild/rebind required.",
+    "extractionConfigChange": "Identical file hashes with different chunk sets change corpusFingerprint; callers must compare fingerprints or rebuild — file-hash staleness alone is insufficient."
+  },
+  "cases": [
+    { "id": 1, "name": "fresh-chunk-bearing-unchanged", "result": "PASS", "stale": false },
+    { "id": 2, "name": "fresh-zero-chunk-unchanged", "result": "PASS", "stale": false },
+    { "id": 3, "name": "modify-chunk-bearing", "result": "PASS", "stale": true, "changedFiles": ["src/impl.ts"] },
+    { "id": 4, "name": "add-chunk-bearing", "result": "PASS", "stale": true, "addedFiles": ["src/new-fn.ts"] },
+    { "id": 5, "name": "remove-chunk-bearing", "result": "PASS", "stale": true, "removedFiles": ["src/impl.ts"] },
+    { "id": 6, "name": "add-zero-chunk", "result": "PASS", "stale": true, "addedFiles": ["src/new-types.ts"], "invalidates": ["bm25", "graph-or-provider"] },
+    { "id": 7, "name": "modify-zero-chunk", "result": "PASS", "stale": true, "changedFiles": ["src/types-only.ts"], "invalidates": ["bm25-fail-closed", "project-fingerprint"] },
+    { "id": 8, "name": "remove-zero-chunk", "result": "PASS", "stale": true, "removedFiles": ["src/types-only.ts"] },
+    { "id": 9, "name": "zero-chunk-becomes-chunk-bearing", "result": "PASS", "stale": true, "thenRebuildFresh": true },
+    { "id": 10, "name": "chunk-bearing-becomes-zero-chunk", "result": "PASS", "corpusFingerprintChanges": true },
+    { "id": 11, "name": "extraction-config-identity", "result": "PASS", "corpusFingerprintMismatchOption": true },
+    { "id": 12, "name": "changed-corpus-fingerprint", "result": "PASS", "corpusFingerprintMismatch": true },
+    { "id": 13, "name": "missing-index-metadata", "result": "PASS", "stale": true },
+    { "id": 14, "name": "corrupt-inventory-map", "result": "PASS", "stale": true },
+    { "id": 15, "name": "deterministic-rebuild", "result": "PASS" },
+    { "id": "H1", "name": "valid-project-zero-chunk-types-ts", "result": "PASS", "staleBefore": true, "staleAfter": false }
+  ],
+  "tests": {
+    "packages/retrieval/src/bm25.test.ts": "19 passed",
+    "packages/retrieval": "62 passed"
+  },
+  "h1Acceptance": {
+    "isBm25IndexStale_on_fresh_valid_project": false,
+    "detects_real_file_edit": "PASS",
+    "no_silent_wrongness": "PASS",
+    "productionMcpDefaultUnchanged": true,
+    "result": "PASS"
+  },
+  "indexVersion": "1.1.0"
+}

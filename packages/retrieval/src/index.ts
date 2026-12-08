@@ -142,6 +142,7 @@ export {
   type Bm25SearchResult,
   type Bm25SkippedChunkDiagnostic,
   type Bm25SkippedChunkReason,
+  type Bm25StalenessOptions,
   type Bm25StalenessReport,
   type Bm25TermMatchProvenance,
 } from './types.js';

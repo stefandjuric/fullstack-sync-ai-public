@@ -298,6 +298,7 @@ describe('Deterministic BM25 lexical index & scoring (@fssync/retrieval)', () =>
       changedFiles: [],
       removedFiles: [],
       addedFiles: [],
+      corpusFingerprintMismatch: false,
     });
     expect(
       isBm25IndexStale(idx, { 'src/ok.ts': 'hash-ok-v2', 'src/new.ts': 'hash-new' }),
@@ -306,12 +307,14 @@ describe('Deterministic BM25 lexical index & scoring (@fssync/retrieval)', () =>
       changedFiles: ['src/ok.ts'],
       removedFiles: [],
       addedFiles: ['src/new.ts'],
+      corpusFingerprintMismatch: false,
     });
     expect(isBm25IndexStale(idx, {})).toEqual({
       stale: true,
       changedFiles: [],
       removedFiles: ['src/ok.ts'],
       addedFiles: [],
+      corpusFingerprintMismatch: false,
     });
   });
 
@@ -384,5 +387,279 @@ describe('Deterministic BM25 lexical index & scoring (@fssync/retrieval)', () =>
     });
     expect(idx2.corpusFingerprint).not.toBe(idx1.corpusFingerprint);
     expect(searchBm25Index(idx2, 'updated-safe-marker').hits).toHaveLength(1);
+  });
+});
+
+describe('F14-R2.1 BM25 freshness vs zero-chunk inventory', () => {
+  const chunkFile = 'src/impl.ts';
+  const zeroFile = 'src/types-only.ts';
+  const chunkHashV1 = 'hash-chunk-v1';
+  const chunkHashV2 = 'hash-chunk-v2';
+  const zeroHashV1 = 'hash-zero-v1';
+  const zeroHashV2 = 'hash-zero-v2';
+
+  function buildFreshIndex(params?: {
+    chunks?: SourceChunk[];
+    expectedFileHashes?: Record<string, string>;
+  }) {
+    const chunk = makeChunk({
+      id: 'fn-1',
+      file: chunkFile,
+      text: 'export function run() { return 1; }',
+      sourceFileHash: chunkHashV1,
+    });
+    const expectedFileHashes = params?.expectedFileHashes ?? {
+      [chunkFile]: chunkHashV1,
+      [zeroFile]: zeroHashV1,
+    };
+    return buildBm25Index(params?.chunks ?? [chunk], {
+      expectedFileHashes,
+    });
+  }
+
+  it('1+2: fresh index with unchanged chunk-bearing and zero-chunk files is not stale', () => {
+    const idx = buildFreshIndex();
+    expect(idx.version).toBe('1.1.0');
+    expect(idx.fileHashes.get(chunkFile)).toBe(chunkHashV1);
+    expect(idx.fileHashes.get(zeroFile)).toBe(zeroHashV1);
+    expect(
+      isBm25IndexStale(idx, { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV1 }),
+    ).toEqual({
+      stale: false,
+      changedFiles: [],
+      removedFiles: [],
+      addedFiles: [],
+      corpusFingerprintMismatch: false,
+    });
+  });
+
+  it('3: modification of a chunk-bearing file marks changed', () => {
+    const idx = buildFreshIndex();
+    const report = isBm25IndexStale(idx, {
+      [chunkFile]: chunkHashV2,
+      [zeroFile]: zeroHashV1,
+    });
+    expect(report.stale).toBe(true);
+    expect(report.changedFiles).toEqual([chunkFile]);
+  });
+
+  it('4: addition of a file producing chunks marks added (lexical rebuild required)', () => {
+    const idx = buildFreshIndex();
+    const report = isBm25IndexStale(idx, {
+      [chunkFile]: chunkHashV1,
+      [zeroFile]: zeroHashV1,
+      'src/new-fn.ts': 'hash-new',
+    });
+    expect(report.stale).toBe(true);
+    expect(report.addedFiles).toEqual(['src/new-fn.ts']);
+  });
+
+  it('5: removal of a chunk-bearing file marks removed', () => {
+    const idx = buildFreshIndex();
+    const report = isBm25IndexStale(idx, { [zeroFile]: zeroHashV1 });
+    expect(report.stale).toBe(true);
+    expect(report.removedFiles).toEqual([chunkFile]);
+  });
+
+  it('6: addition of a zero-chunk file marks added (fail-closed; re-extract before reuse)', () => {
+    // Layer note: lexical index cannot prove the new file stays zero-chunk without
+    // re-extraction. Graph/provider freshness is independently invalidated by the
+    // new inventory entry; BM25 must rebuild (or re-bind inventory) as well.
+    const idx = buildFreshIndex();
+    const report = isBm25IndexStale(idx, {
+      [chunkFile]: chunkHashV1,
+      [zeroFile]: zeroHashV1,
+      'src/new-types.ts': 'hash-new-zero',
+    });
+    expect(report.stale).toBe(true);
+    expect(report.addedFiles).toEqual(['src/new-types.ts']);
+  });
+
+  it('7: modification of a zero-chunk file marks changed (fail-closed)', () => {
+    // Layer note: file bytes changed so project fingerprint/graph may need rebuild.
+    // BM25 corpus text is unchanged only if extraction still yields zero chunks —
+    // unverifiable without re-extract, so lexical freshness fails closed.
+    const idx = buildFreshIndex();
+    const report = isBm25IndexStale(idx, {
+      [chunkFile]: chunkHashV1,
+      [zeroFile]: zeroHashV2,
+    });
+    expect(report.stale).toBe(true);
+    expect(report.changedFiles).toEqual([zeroFile]);
+  });
+
+  it('8: removal of a zero-chunk file marks removed', () => {
+    const idx = buildFreshIndex();
+    const report = isBm25IndexStale(idx, { [chunkFile]: chunkHashV1 });
+    expect(report.stale).toBe(true);
+    expect(report.removedFiles).toEqual([zeroFile]);
+  });
+
+  it('9: zero-chunk file becoming chunk-bearing is detected via hash change then rebuild', () => {
+    const idx = buildFreshIndex();
+    const afterEdit = isBm25IndexStale(idx, {
+      [chunkFile]: chunkHashV1,
+      [zeroFile]: zeroHashV2,
+    });
+    expect(afterEdit.stale).toBe(true);
+
+    const nowChunked = makeChunk({
+      id: 'type-fn-1',
+      file: zeroFile,
+      text: 'export function newlyChunked() { return 2; }',
+      sourceFileHash: zeroHashV2,
+    });
+    const rebuilt = buildBm25Index(
+      [
+        makeChunk({
+          id: 'fn-1',
+          file: chunkFile,
+          text: 'export function run() { return 1; }',
+          sourceFileHash: chunkHashV1,
+        }),
+        nowChunked,
+      ],
+      {
+        expectedFileHashes: { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV2 },
+      },
+    );
+    expect(rebuilt.stats.documentCount).toBe(2);
+    expect(rebuilt.corpusFingerprint).not.toBe(idx.corpusFingerprint);
+    expect(
+      isBm25IndexStale(rebuilt, { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV2 }),
+    ).toMatchObject({ stale: false });
+  });
+
+  it('10: chunk-bearing file becoming zero-chunk changes corpus fingerprint on rebuild', () => {
+    const idx = buildFreshIndex();
+    const rebuiltEmpty = buildBm25Index([], {
+      expectedFileHashes: { [chunkFile]: chunkHashV2, [zeroFile]: zeroHashV1 },
+    });
+    expect(rebuiltEmpty.stats.documentCount).toBe(0);
+    expect(rebuiltEmpty.corpusFingerprint).not.toBe(idx.corpusFingerprint);
+    expect(rebuiltEmpty.fileHashes.get(chunkFile)).toBe(chunkHashV2);
+    expect(
+      isBm25IndexStale(rebuiltEmpty, { [chunkFile]: chunkHashV2, [zeroFile]: zeroHashV1 }),
+    ).toMatchObject({ stale: false });
+  });
+
+  it('11: extraction/config identity is not implied by file hashes alone', () => {
+    // Layer note: identical file hashes with a different chunk set change
+    // corpusFingerprint. Callers must compare fingerprints (or rebuild) when
+    // extraction options change; isBm25IndexStale file-hash mode alone is insufficient.
+    const a = buildFreshIndex();
+    const altChunk = makeChunk({
+      id: 'fn-1-alt',
+      file: chunkFile,
+      text: 'export function run() { return 99; }',
+      sourceFileHash: chunkHashV1,
+    });
+    const b = buildBm25Index([altChunk], {
+      expectedFileHashes: { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV1 },
+    });
+    expect(a.corpusFingerprint).not.toBe(b.corpusFingerprint);
+    expect(
+      isBm25IndexStale(a, { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV1 }),
+    ).toMatchObject({ stale: false, corpusFingerprintMismatch: false });
+    expect(
+      isBm25IndexStale(a, { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV1 }, {
+        expectedCorpusFingerprint: b.corpusFingerprint,
+      }),
+    ).toEqual({
+      stale: true,
+      changedFiles: [],
+      removedFiles: [],
+      addedFiles: [],
+      corpusFingerprintMismatch: true,
+    });
+  });
+
+  it('12: changed corpus fingerprint option fails closed', () => {
+    const idx = buildFreshIndex();
+    expect(
+      isBm25IndexStale(idx, { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV1 }, {
+        expectedCorpusFingerprint: '0'.repeat(64),
+      }).corpusFingerprintMismatch,
+    ).toBe(true);
+  });
+
+  it('13+14: missing/incompatible index metadata fails closed', () => {
+    const idx = buildFreshIndex();
+    const broken = {
+      ...idx,
+      fileHashes: null as unknown as typeof idx.fileHashes,
+    };
+    const report = isBm25IndexStale(broken, { [chunkFile]: chunkHashV1 });
+    expect(report.stale).toBe(true);
+    expect(report.corpusFingerprintMismatch).toBe(true);
+  });
+
+  it('15: repeated index construction is deterministic including zero-chunk inventory', () => {
+    const chunk = makeChunk({
+      id: 'fn-1',
+      file: chunkFile,
+      text: 'export function run() { return 1; }',
+      sourceFileHash: chunkHashV1,
+    });
+    const expected = { [chunkFile]: chunkHashV1, [zeroFile]: zeroHashV1 };
+    const a = buildBm25Index([chunk], { expectedFileHashes: expected });
+    const b = buildBm25Index([chunk], { expectedFileHashes: expected });
+    expect(a.corpusFingerprint).toBe(b.corpusFingerprint);
+    expect([...a.fileHashes.entries()]).toEqual([...b.fileHashes.entries()]);
+    expect(isBm25IndexStale(a, expected)).toEqual(isBm25IndexStale(b, expected));
+  });
+
+  it('H1 valid-project reproduction: fresh index is not stale against snapshot.fileHashes', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-bm25-h1-'));
+    // Cleanup via parent afterEach tempDirs pattern is not used here; remove sync at end.
+    try {
+      fs.mkdirSync(path.join(dir, 'apps/web/src'), { recursive: true });
+      fs.writeFileSync(
+        path.join(dir, 'apps/web/tsconfig.json'),
+        JSON.stringify({ compilerOptions: { target: 'ES2022', jsx: 'react-jsx' } }),
+      );
+      fs.writeFileSync(
+        path.join(dir, 'openapi.json'),
+        JSON.stringify({
+          openapi: '3.0.3',
+          info: { title: 't', version: '1' },
+          paths: {
+            '/api/users': {
+              get: { responses: { '200': { description: 'ok' } } },
+            },
+          },
+        }),
+      );
+      fs.writeFileSync(
+        path.join(dir, 'apps/web/src/api.ts'),
+        `export async function getUsers() {\n  return fetch('/api/users');\n}\n`,
+      );
+      fs.writeFileSync(
+        path.join(dir, 'apps/web/src/types.ts'),
+        `export type UserId = string;\n`,
+      );
+      const config: FssyncConfig = {
+        projectName: 'h1',
+        frontend: { root: 'apps/web', tsconfig: 'apps/web/tsconfig.json', framework: 'react' },
+        backend: { openapi: 'openapi.json' },
+        matching: { ignorePaths: [], apiWrappers: [] },
+      };
+      const snap = buildProjectDependencyGraph({ projectRoot: dir, config });
+      const extracted = extractProjectSourceChunks({
+        projectRoot: dir,
+        config,
+        graphSnapshot: snap,
+      });
+      const idx = buildBm25Index(extracted.chunks, {
+        expectedFileHashes: snap.fileHashes,
+        sourceIssues: extracted.issues,
+      });
+      const freshness = isBm25IndexStale(idx, snap.fileHashes ?? {});
+      expect(freshness.stale).toBe(false);
+      expect(freshness.addedFiles).toEqual([]);
+      expect(Object.keys(snap.fileHashes ?? {}).some((f) => f.endsWith('types.ts'))).toBe(true);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

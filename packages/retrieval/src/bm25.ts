@@ -21,6 +21,7 @@ import {
   type Bm25SearchOptions,
   type Bm25SearchResult,
   type Bm25SkippedChunkDiagnostic,
+  type Bm25StalenessOptions,
   type Bm25StalenessReport,
   type Bm25TermMatchProvenance,
 } from './types.js';
@@ -200,6 +201,7 @@ export function buildBm25Index(
     }
     fingerprintHash.update(`${chunk.id}\0${chunk.contentHash}\0${chunk.sourceFileHash ?? ''}\n`, 'utf8');
 
+
     const combinedTf = new Map<string, number>();
     const termFields = new Map<string, Set<Bm25IndexedField>>();
     let weightedDocLength = 0;
@@ -265,6 +267,35 @@ export function buildBm25Index(
     postings.set(term, list);
     documentFrequencies.set(term, list.length);
     totalPostings += list.length;
+  }
+
+  // Bind expected inventory hashes (including zero-chunk files) into the freshness
+  // set. Without this, snapshot files that produce no accepted SourceChunks appear
+  // as false-positive "addedFiles" on every isBm25IndexStale check.
+  // Fail closed: files with integrity/schema skips are NOT recorded here, so they
+  // still surface as added/changed until a clean rebuild accepts them.
+  if (expectedFileHashes) {
+    const integrityBlockedFiles = new Set<string>();
+    for (const skipped of skippedChunks) {
+      if (
+        skipped.reason === 'content-hash-mismatch' ||
+        skipped.reason === 'invalid-schema-version' ||
+        skipped.reason === 'missing-untrusted-marker' ||
+        skipped.reason === 'stale-file-hash'
+      ) {
+        integrityBlockedFiles.add(skipped.file);
+      }
+    }
+    const inventoryFiles = Object.keys(expectedFileHashes).sort((a, b) => a.localeCompare(b));
+    for (const file of inventoryFiles) {
+      if (fileHashes.has(file)) continue;
+      if (rejectedFiles.has(file)) continue;
+      if (integrityBlockedFiles.has(file)) continue;
+      const hash = expectedFileHashes[file];
+      if (typeof hash === 'string' && hash.length > 0) {
+        fileHashes.set(file, hash);
+      }
+    }
   }
 
   const documentCount = documents.length;
@@ -341,17 +372,46 @@ export function estimateBm25IndexMemoryBytes(parts: {
 
 /**
  * Checks whether a `Bm25Index` has become stale relative to a new snapshot's `fileHashes`.
+ *
+ * This answers **lexical-index freshness** only: whether the BM25 corpus bound at
+ * build time still matches the provided file-hash map (and optional corpus
+ * fingerprint). It does **not** prove graph/provider/project snapshot currency.
  * Callers should rebuild the index whenever `report.stale === true`.
+ *
+ * Unknown or unverifiable freshness fails closed (`stale: true`).
  */
 export function isBm25IndexStale(
   index: Bm25Index,
   currentFileHashes: Readonly<Record<string, string>>,
+  options?: Bm25StalenessOptions,
 ): Bm25StalenessReport {
   const changedFiles: string[] = [];
   const removedFiles: string[] = [];
   const addedFiles: string[] = [];
 
+  if (!index.fileHashes || typeof index.fileHashes.entries !== 'function') {
+    return {
+      stale: true,
+      changedFiles: [],
+      removedFiles: [],
+      addedFiles: Object.keys(currentFileHashes).sort((a, b) => a.localeCompare(b)),
+      corpusFingerprintMismatch: true,
+    };
+  }
+
   for (const [file, indexedHash] of index.fileHashes) {
+    if (typeof file !== 'string' || typeof indexedHash !== 'string' || indexedHash.length === 0) {
+      return {
+        stale: true,
+        changedFiles: [],
+        removedFiles: [],
+        addedFiles: Object.keys(currentFileHashes).sort((a, b) => a.localeCompare(b)),
+        corpusFingerprintMismatch: Boolean(
+          options?.expectedCorpusFingerprint &&
+            options.expectedCorpusFingerprint !== index.corpusFingerprint,
+        ),
+      };
+    }
     const currentHash = currentFileHashes[file];
     if (currentHash === undefined) {
       removedFiles.push(file);
@@ -370,11 +430,21 @@ export function isBm25IndexStale(
   removedFiles.sort((a, b) => a.localeCompare(b));
   addedFiles.sort((a, b) => a.localeCompare(b));
 
+  const corpusFingerprintMismatch = Boolean(
+    options?.expectedCorpusFingerprint &&
+      options.expectedCorpusFingerprint !== index.corpusFingerprint,
+  );
+
   return {
-    stale: changedFiles.length > 0 || removedFiles.length > 0 || addedFiles.length > 0,
+    stale:
+      changedFiles.length > 0 ||
+      removedFiles.length > 0 ||
+      addedFiles.length > 0 ||
+      corpusFingerprintMismatch,
     changedFiles,
     removedFiles,
     addedFiles,
+    corpusFingerprintMismatch,
   };
 }
 

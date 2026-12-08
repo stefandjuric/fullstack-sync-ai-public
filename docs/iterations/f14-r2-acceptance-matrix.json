@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R2",
+  "title": "First optimization experiment acceptance matrix",
+  "generatedAt": "2026-12-08",
+  "dependsOn": ["F14-R1"],
+  "baselineHead": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+  "constraints": {
+    "noCompetitorInstall": true,
+    "noMandatoryNewDependencies": true,
+    "noExternalAiCalls": true,
+    "noProductionMcpDefaultFlipWithoutEvidence": true,
+    "preserveNegativeResults": ["F8.17b", "F8.21b", "F8.23b"],
+    "publicArtifactsExcludeSynprivx": true
+  },
+  "recommendedFirstExperiment": "H2_context_reservation_within_adaptive_combined",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "theme": "incremental-indexing / index-drift prevention",
+      "statement": "Correcting BM25 staleness to treat snapshot-hashed zero-chunk files as non-added eliminates false-positive rebuild triggers on fixtures/valid-project without missing real edits.",
+      "measurable": [
+        {
+          "metric": "isBm25IndexStale_on_fresh_valid_project",
+          "baseline": true,
+          "target": false,
+          "method": "unit test + F14-R1 reproduction script"
+        },
+        {
+          "metric": "detects_real_file_edit",
+          "baseline": "existing bm25.test.ts PASS",
+          "target": "PASS",
+          "method": "extend packages/retrieval/src/bm25.test.ts"
+        },
+        {
+          "metric": "no_silent_wrongness",
+          "baseline": "fail-closed freshness exists",
+          "target": "preserved",
+          "method": "hybrid-context freshness tests unchanged PASS"
+        }
+      ],
+      "acceptance": "All H1 metrics PASS; no production default MCP mode change.",
+      "independent": true
+    },
+    {
+      "id": "H2",
+      "theme": "context reservation and sufficiency",
+      "statement": "Pre-render score/category reservations inside adaptive-combined improve retained high-value source fragments at 8k character budgets versus current adaptive-combined without increasing integrity/budget violations.",
+      "measurable": [
+        {
+          "metric": "integrity_violations",
+          "baseline": 0,
+          "target": 0,
+          "method": "packing ablation harness (F8.20-style) on synthetic + frozen public tasks only"
+        },
+        {
+          "metric": "budget_violations",
+          "baseline": 0,
+          "target": 0,
+          "method": "same harness"
+        },
+        {
+          "metric": "source_retention_at_8k_for_crowding_tasks",
+          "baseline": "record per-task baseline on chosen public/synthetic set before change",
+          "target": ">= baseline + experimentally justified delta (pre-register delta before coding)",
+          "method": "identical candidate pools; packing-only ablation"
+        },
+        {
+          "metric": "sufficiency_notice_emitted_when_omitting",
+          "baseline": "absent/partial",
+          "target": "deterministic metadata present when omissions occur",
+          "method": "unit assertions on envelope"
+        }
+      ],
+      "acceptance": "Integrity/budget stay 0; pre-registered source-retention delta met on frozen task ids; sufficiency notices deterministic.",
+      "independent": true
+    },
+    {
+      "id": "H3",
+      "theme": "cross-call context deduplication",
+      "statement": "Opt-in MCP session span dedup reduces repeated source UTF-16 characters across overlapping get_task_context calls while re-emitting full source after content-hash change.",
+      "measurable": [
+        {
+          "metric": "multi_call_char_savings_ratio",
+          "baseline": "0 (no dedup)",
+          "target": ">0 on scripted overlapping calls; exact threshold pre-registered",
+          "method": "stdio MCP script on fixtures/valid-project / synthetic fixture"
+        },
+        {
+          "metric": "reemit_after_edit",
+          "baseline": "N/A",
+          "target": "PASS",
+          "method": "edit file between calls; expect full source not pointer"
+        },
+        {
+          "metric": "no_silent_omission",
+          "baseline": "N/A",
+          "target": "back-reference or explicit notice required when withholding",
+          "method": "unit/integration assertions"
+        }
+      ],
+      "acceptance": "Savings threshold met; edit re-emit PASS; no silent omission.",
+      "independent": true
+    },
+    {
+      "id": "H4",
+      "theme": "Semble-like adaptive retrieval without mandatory embeddings",
+      "statement": "Query-adaptive BM25/graph channel weights (symbol vs NL) improve symbol-query candidate R@5/R@10 on synthetic labeled sets versus fixed equal weights, without enabling embeddings.",
+      "measurable": [
+        {
+          "metric": "embeddingWeight",
+          "baseline": 0,
+          "target": 0,
+          "method": "assert profile"
+        },
+        {
+          "metric": "symbol_query_R_at_5",
+          "baseline": "measure before change on synthetic set",
+          "target": "pre-registered improvement",
+          "method": "@fssync/eval / retrieval unit harness"
+        },
+        {
+          "metric": "nl_query_no_major_regression",
+          "baseline": "measure before change",
+          "target": "within pre-registered tolerance",
+          "method": "same harness"
+        }
+      ],
+      "acceptance": "Embeddings remain off; symbol-query lift met; NL regression within tolerance.",
+      "independent": true
+    },
+    {
+      "id": "H5",
+      "theme": "DevLens-like compact context packets",
+      "statement": "A read-only plain-text context packet projection of existing compact envelopes reduces UTF-8 payload size versus JSON structuredContent duplication for the same seeds, without removing any of the 19 production tools.",
+      "measurable": [
+        {
+          "metric": "production_tool_count",
+          "baseline": 19,
+          "target": 19,
+          "method": "listTools inventory test updated from stale 13"
+        },
+        {
+          "metric": "packet_utf8_bytes_vs_json",
+          "baseline": "measure",
+          "target": "pre-registered reduction",
+          "method": "projection unit test"
+        },
+        {
+          "metric": "stale_13_tool_assertions",
+          "baseline": "FAIL",
+          "target": "updated PASS at 19",
+          "method": "hybrid-context.test.ts / mcp-benchmark discovery"
+        }
+      ],
+      "acceptance": "Tool count unchanged at 19; packet smaller; stale tests fixed.",
+      "independent": true
+    },
+    {
+      "id": "H6",
+      "theme": "reproducible competitive methodology",
+      "statement": "A public/synthetic competitive proxy harness can re-run packing reservation, dedup, and adaptive-weight ablations with HISTORICAL/NEWLY_MEASURED labels and zero private corpus export.",
+      "measurable": [
+        {
+          "metric": "harness_exit_0_on_valid_project",
+          "baseline": "absent",
+          "target": "PASS",
+          "method": "script under scripts/ or packages/eval"
+        },
+        {
+          "metric": "artifact_labels_present",
+          "baseline": "N/A",
+          "target": "each metric labeled",
+          "method": "JSON schema check"
+        },
+        {
+          "metric": "synprivx_paths_absent_from_public_artifact",
+          "baseline": "N/A",
+          "target": "PASS",
+          "method": "path allowlist scan of emitted report"
+        }
+      ],
+      "acceptance": "Harness PASS; labels present; no synprivx paths in public artifact.",
+      "independent": true
+    }
+  ],
+  "nonGoalsForFirstExperiment": [
+    "Production default flip to experimental-hybrid-combined",
+    "Embedding / ANN / vector DB rollout",
+    "Competitor binary execution",
+    "Paid live-agent A/B until quota policy cleared",
+    "Deleting Living Documentation or Test Intelligence MCP tools"
+  ],
+  "suggestedSliceOrder": ["H1", "H2", "H5-test-fix", "H3", "H4", "H6"]
+}

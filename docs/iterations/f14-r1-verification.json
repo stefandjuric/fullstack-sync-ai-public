@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R1",
+  "generatedAt": "2026-12-08T08:30:00Z",
+  "verdict": "ARCHITECTURE_READY_FOR_FIRST_OPTIMIZATION_EXPERIMENT",
+  "environment": {
+    "worktree": "/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization",
+    "branch": "feature/f14-retrieval-optimization",
+    "head": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+    "matchesDevelop": true,
+    "sapWorktreeUntouched": true
+  },
+  "constraintsHonored": {
+    "noProductionImplementation": true,
+    "noCompetitorInstallOrExecution": true,
+    "noMandatoryNewDependencies": true,
+    "noExternalAiCalls": true,
+    "noPrivateDataExport": true,
+    "noPublicOrNpmChanges": true,
+    "noDevelopOrMainChanges": true,
+    "noCommitsOrPushes": true,
+    "negativeResultsPreserved": true
+  },
+  "deliverables": [
+    "docs/specifications/f14-r1-competitive-architecture-research.md",
+    "docs/iterations/f14-r1-competitive-research-report.md",
+    "docs/iterations/f14-r1-baseline-evaluation.json",
+    "docs/iterations/f14-r1-architecture-reconciliation-report.md",
+    "docs/iterations/f14-r2-acceptance-matrix.json",
+    "docs/iterations/f14-r1-verification.json"
+  ],
+  "recommendedFirstExperiment": "H2_context_reservation_within_adaptive_combined_with_optional_H1_staleness_fix"
+}

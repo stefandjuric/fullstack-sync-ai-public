@@ -1,9 +1,9 @@
 # F14 — Intelligence Foundation Roadmap
 
-- **Status:** Active (F14.1–F14.2 complete; **F14-GIT.3 local checkpoint verified**; remote push pending approval; F14.3 ready on `feature/f14-sap-csn` after product go-ahead)
+- **Status:** Active (F14.1–F14.2 complete; F14-GIT stabilized; **F14-R1 research at review gate** on `feature/f14-retrieval-optimization`; F14.3 on separate SAP worktree)
 - **Date:** 2026-12-08
-- **Private checkpoint:** product `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae` on `checkpoint/private-alpha-f14-2` / `develop` (live tip: `git rev-parse …` or operator `LIVE_STATE.json`)
-- **Baseline release:** public alpha `v0.1.0-alpha.1` remains **frozen** (unchanged by F14-GIT).
+- **Private checkpoint tip:** `ee5ca43a7da417d01d734ae21bdca24d3a01eed4` on `checkpoint/private-alpha-f14-2` / `develop`
+- **Baseline release:** public alpha `v0.1.0-alpha.1` remains **frozen** (unchanged by F14 feature work).
 
 ## Goals
 
@@ -28,7 +28,9 @@ Architect the next generation of FullStack Sync AI as a local-first evidence-bac
 | --- | --- | --- | --- |
 | **F14.1** | Architecture reconciliation + foundation spec | F13 baseline | ADRs, catalog, SARIF/CSN specs, F14.2 plan, baselines |
 | **F14.2** | Provider contracts + SARIF passive importer | F14.1 | **COMPLETE** — `@fssync/intelligence` + SARIF slice (synthetic eval) |
-| **F14-GIT** | Private repository stabilization | F14.2 | **LOCAL COMPLETE (F14-GIT.3)** — checkpoint/develop/feature branches + offline bundle; **remote push not yet authorized** |
+| **F14-GIT** | Private repository stabilization | F14.2 | **COMPLETE** — private remote `develop` + `checkpoint/private-alpha-f14-2` at tip `ee5ca43…` |
+| **F14-R1** | Competitive retrieval research + baseline | F14-GIT | **REVIEW GATE** — see `docs/iterations/f14-r1-architecture-reconciliation-report.md` |
+| **F14-R2** | First optimization experiment | F14-R1 | H1/H2+ per `docs/iterations/f14-r2-acceptance-matrix.json` (not started) |
 | **F14.3** | SAP CAP CSN passive importer | F14.2 contracts + local checkpoint (`feature/f14-sap-csn`) | CSN normalize/correlate/persist; no cds compiler — see `docs/specifications/f14-3-sap-csn-implementation-specification.md` |
 | **F14.4** | Refresh/MCP wiring for intelligence artifacts | F14.2 | status/refresh/MCP read paths; budgets |
 | **F14.5** | Evaluation harness extensions | F14.2–F14.4 | Precision/recall, false merges, stale rejection protocols |
@@ -42,7 +44,7 @@ See `docs/iterations/f14-1-architecture-reconciliation-report.md`.
 
 Completed — see `docs/iterations/f14-2-intelligence-foundation-sarif-report.md` and `docs/iterations/f14-2-acceptance-matrix.json` (A1–A14 all PASS).
 
-CSN implementation is **F14.3** and is **blocked** until F14-GIT private checkpoint acceptance (`docs/specifications/f14-git-repository-stabilization.md`, plan `docs/iterations/f14-git-stabilization-plan.md`).
+CSN implementation is **F14.3** on `feature/f14-sap-csn` (separate worktree). Retrieval optimization continues on `feature/f14-retrieval-optimization` after F14-R1 review.
 
 ## Dependency notes
 

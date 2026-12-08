@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R1",
+  "title": "Retrieval optimization baseline evaluation",
+  "generatedAt": "2026-12-08T08:26:10.526Z",
+  "head": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+  "branch": "feature/f14-retrieval-optimization",
+  "worktree": "/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization",
+  "matchesDevelop": true,
+  "note": "Every metric is labeled HISTORICAL or NEWLY_MEASURED. Private synprivx corpora were not re-exported. Competitor products were not installed or executed.",
+  "environment": {
+    "node": "v24.14.1",
+    "pnpm": "12.18.0",
+    "build": "pnpm build PASS",
+    "localRawCache": ".local/f14-r1-baseline/ (gitignored)"
+  },
+  "historical": {
+    "classification": "HISTORICAL",
+    "sources": [
+      "docs/iterations/f14-1-baseline-evaluation.json",
+      "docs/iterations/f8-17b-retrieval-decision-report.md",
+      "docs/iterations/f8-17-retrieval-remediation-backlog.md",
+      "docs/iterations/f8-18-retrieval-evaluation.json",
+      "docs/iterations/f8-19-retrieval-evaluation.json",
+      "docs/iterations/f8-20-context-packing-evaluation.json",
+      "docs/iterations/f8-21-semantic-retrieval-experiment.md",
+      "docs/iterations/f8-21-semantic-retrieval-evaluation.json",
+      "docs/architecture/semantic-embedding-retrieval-adr.md",
+      "docs/iterations/f8-22-production-mcp-integration.md",
+      "docs/iterations/f8-23a-live-benchmark-readiness.md",
+      "docs/iterations/f8-23b-live-agent-pilot-report.md"
+    ],
+    "contextRetrieval": {
+      "f8_20_packRuns": 195,
+      "f8_20_integrityViolations": 0,
+      "f8_20_budgetViolations": 0,
+      "f8_20_adaptiveCombinedXlSourceAt8k": "8/15 vs rank-first 5/15 (historical offline)",
+      "f8_19_combinedDiscovery": "production-candidate experimental profile basis"
+    },
+    "embeddingsF821b": {
+      "verdict": "PARTIAL",
+      "feSourceAt8k": "E 4/7 vs D 2/7",
+      "xlSourceAt8k": "E 5/15 vs D 8/15 REGRESSION",
+      "beSourceAt8k": "E 2/7 vs D 4/7 REGRESSION",
+      "queryEmbedMedianMs": 6218,
+      "indexBuildMsApprox": 698529,
+      "productionDefault": false
+    },
+    "decisionsAndNegativesPreserved": [
+      {
+        "id": "F8.17b",
+        "result": "NEGATIVE_FOR_PRODUCTION_DEFAULT",
+        "detail": "Hybrid retrieval not production-default; prioritize seed discovery and packing."
+      },
+      {
+        "id": "F8.21b",
+        "result": "PARTIAL_WITH_REGRESSIONS",
+        "detail": "Embeddings not production-default; XL/BE regressions and high CPU embed latency preserved."
+      },
+      {
+        "id": "F8.23b",
+        "result": "INCONCLUSIVE_BLOCKED_EXTERNAL_QUOTA",
+        "detail": "Live agent pilot unpaid/incomplete; no arm comparisons."
+      },
+      {
+        "id": "F8.20-api-anchor-crowding",
+        "result": "CONFIRMED_PACKING_PRESSURE",
+        "detail": "API metadata can crowd FE source at tight budgets; adaptive-combined partially remediates."
+      }
+    ],
+    "graphSampleHistorical": {
+      "source": "docs/iterations/f6-3d-5d-compact-context-eval.json via F14.1",
+      "schemaVersion": "1.1.0",
+      "coldBuildDurationMs": 6007,
+      "nodeCount": 386,
+      "edgeCount": 996,
+      "note": "Larger private-era sample; not remeasured here."
+    }
+  },
+  "newlyMeasured": {
+    "classification": "NEWLY_MEASURED",
+    "fixture": "fixtures/valid-project",
+    "unitTests": {
+      "packages_retrieval_and_context": {
+        "testFiles": 16,
+        "tests": 122,
+        "failed": 0,
+        "durationSecApprox": 24.87,
+        "result": "PASS"
+      },
+      "broader_retrieval_context_eval_mcp_slice": {
+        "tests": 174,
+        "passed": 171,
+        "failed": 3,
+        "result": "FAIL_STALE_EXPECTATIONS",
+        "failures": [
+          {
+            "file": "apps/mcp-server/src/hybrid-context.test.ts",
+            "issue": "Expects 13 MCP tools; production inventory is 19 (docs+TI added).",
+            "count": 2
+          },
+          {
+            "file": "packages/eval/src/mcp-benchmark.test.ts",
+            "issue": "toolDiscoveryPreserved false — tied to stale 13-tool discovery expectation.",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "mcpInventory": {
+      "productionToolCount": 19,
+      "taskContextModes": [
+        "production",
+        "experimental-hybrid",
+        "experimental-hybrid-combined",
+        "experimental-adaptive-graph-first"
+      ]
+    },
+    "cli": {
+      "scan": {
+        "command": "pnpm fssync scan --project fixtures/valid-project --format json",
+        "elapsedSec": 1.59,
+        "findingCount": 0,
+        "summary": {
+          "totalCalls": 6,
+          "matchedCalls": 6,
+          "errors": 0,
+          "filesScanned": 4
+        },
+        "result": "PASS"
+      },
+      "status": {
+        "elapsedSec": 0.99,
+        "documentationArtifact": "MISSING",
+        "testIntelligenceArtifact": "MISSING",
+        "note": "Expected on clean fixture without refresh; recovery points to fssync refresh."
+      }
+    },
+    "graph": {
+      "schemaVersion": "1.1.0",
+      "coldBuildDurationMsRuns": [881.141, 498.81, 537.679],
+      "coldBuildDurationMsMedian": 537.679,
+      "analysisDurationMs": 537,
+      "nodeCount": 19,
+      "edgeCount": 13,
+      "diagnosticCount": 0,
+      "symbolSpansCount": 6,
+      "fileHashCount": 4,
+      "fingerprintPrefix": "0f7bb5a297b66964"
+    },
+    "hybridIndex": {
+      "buildMs": 291.997,
+      "chunkCount": 8,
+      "issueCount": 0,
+      "bm25DocumentCount": 8,
+      "bm25CorpusFingerprintPrefix": "6089e5c29b5838ae",
+      "graphChunkInvalidRefs": 0,
+      "isBm25IndexStaleOnFreshIndex": true,
+      "stalenessDetail": {
+        "changedFiles": [],
+        "removedFiles": [],
+        "addedFiles": ["apps/web/src/types.ts"],
+        "interpretation": "FALSE_POSITIVE_CANDIDATE: snapshot hashes include a file that produced zero BM25 documents."
+      }
+    },
+    "productionTaskContextWarm": {
+      "characterBudget": 16000,
+      "seed": "GET /api/users",
+      "warmAssemblyMs": [4.982, 0.421, 0.268, 0.32, 0.309],
+      "warmAssemblyMsMedian": 0.32,
+      "serializedCharacters": 1299,
+      "budgetTruncated": false,
+      "operationCount": 1
+    }
+  },
+  "benchmarkLimitations": [
+    "Historical F8.17–F8.21 quality tables depend on private evaluation corpora; not re-run in F14-R1.",
+    "F8.17 composition mismatch (11 executed vs 12 claimed tasks) remains documented.",
+    "F8.23b live agent methodology blocked by external quota; cannot validate agent-level wins yet.",
+    "fixtures/valid-project is tiny vs real apps; latency/size numbers are lower bounds only.",
+    "MCP integration tests lag the 19-tool production surface (stale 13-tool assertions).",
+    "Competitor published NDCG/token figures are not directly comparable without shared datasets; used for technique mapping only.",
+    "Embeddings path not remeasured (would require Ollama + prior cache; excluded by no-external-AI / optional infra)."
+  ],
+  "rawArtifacts": {
+    "gitignored": [
+      ".local/f14-r1-baseline/graph-hybrid-context-baseline.json",
+      ".local/f14-r1-baseline/vitest-retrieval-context.json",
+      ".local/f14-r1-baseline/mcp-tool-inventory.json",
+      ".local/f14-r1-baseline/valid-scan.json"
+    ]
+  }
+}

@@ -58,7 +58,7 @@ Obsolete 13-tool expectations updated to frozen **19** `PRODUCTION_TOOL_NAMES` (
 | F14-R1 research | `5afbc93…` | docs: establish competitive architecture research and optimization baseline |
 | F14-R2.1 BM25 | `77cc417…` | fix(retrieval): reconcile BM25 freshness with zero-chunk source files |
 | MCP tests | `b2e971f…` | test(mcp): align discovery expectations with the 19-tool production inventory |
-| F14-R2.2 reservation | *(this commit)* | feat(retrieval): add opt-in adaptive-combined context reservation packing |
+| F14-R2.2 reservation |  | feat(retrieval): add opt-in adaptive-combined context reservation packing |
 
 ## 13. Remaining limitations
 

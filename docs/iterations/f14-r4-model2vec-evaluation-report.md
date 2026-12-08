@@ -100,7 +100,7 @@ Hard gates: integrity 0, budget 0, offline leakage 0 in suite. Embedding cache b
 ## 14. Commits
 
 - Implementation: 
-- Documentation: (subsequent docs commit)
+- Documentation: 
 
 ## 15. Limitations
 

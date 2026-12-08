@@ -99,8 +99,9 @@ Hard gates: integrity 0, budget 0, offline leakage 0 in suite. Embedding cache b
 
 ## 14. Commits
 
-- Implementation: 
-- Documentation: 
+- Implementation: a5ced490b1d895fe021b054af029618e36a25daa
+- Documentation: de53a569e3ea93f0137e268d24454a00cde419c2
+- SHA table fixes: baade73, a74b594
 
 ## 15. Limitations
 

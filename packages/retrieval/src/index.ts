@@ -86,6 +86,15 @@ export {
   type OllamaEmbeddingProviderOptions,
 } from './embedding-provider.js';
 export {
+  MODEL2VEC_DEFAULT_MAX_INPUT_CHARS,
+  MODEL2VEC_DEFAULT_MODEL_ID,
+  MODEL2VEC_DEFAULT_REVISION,
+  MODEL2VEC_EXPECTED_DIMENSIONS,
+  MODEL2VEC_PROVIDER_VERSION,
+  createModel2VecEmbeddingProvider,
+  type Model2VecEmbeddingProviderOptions,
+} from './model2vec-provider.js';
+export {
   EMBEDDING_INDEX_VERSION,
   buildEmbeddingIndex,
   deserializeEmbeddingIndexCache,

@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R5",
+  "repro": {
+    "commands": [
+      "pnpm exec vitest run packages/retrieval/src/structural-packing.test.ts packages/retrieval/src/structural-packing-eval.test.ts"
+    ]
+  },
+  "productionDuplicateBaseline": {
+    "uniqueChars": 1018,
+    "duplicateChars": 0,
+    "duplicateFraction": 0
+  },
+  "syntheticNaiveDuplicateBaseline": {
+    "uniqueChars": 560,
+    "duplicateChars": 360,
+    "duplicateFraction": 0.391304347826087
+  },
+  "perBudget": {
+    "3200": {
+      "A": {
+        "serializedCharacters": 3058,
+        "chunkCount": 2,
+        "assemblyMs": 9.018477000000075,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": false,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "B": {
+        "serializedCharacters": 3192,
+        "chunkCount": 2,
+        "assemblyMs": 5.66982199999984,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx"
+        ]
+      },
+      "C": {
+        "serializedCharacters": 3192,
+        "chunkCount": 2,
+        "assemblyMs": 3.611391000000367,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx"
+        ]
+      },
+      "D": {
+        "serializedCharacters": 3192,
+        "chunkCount": 2,
+        "assemblyMs": 2.9596040000001267,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx"
+        ]
+      },
+      "E": {
+        "serializedCharacters": 3192,
+        "chunkCount": 2,
+        "assemblyMs": 2.512630000000172,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx"
+        ]
+      },
+      "F": {
+        "serializedCharacters": 3192,
+        "chunkCount": 2,
+        "assemblyMs": 3.9116519999997763,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx"
+        ]
+      },
+      "G": {
+        "serializedCharacters": 2631,
+        "chunkCount": 2,
+        "assemblyMs": 2.2576450000001387,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      }
+    },
+    "8000": {
+      "A": {
+        "serializedCharacters": 3531,
+        "chunkCount": 3,
+        "assemblyMs": 1.7073640000003252,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx"
+        ]
+      },
+      "B": {
+        "serializedCharacters": 3672,
+        "chunkCount": 3,
+        "assemblyMs": 2.0459940000000643,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "C": {
+        "serializedCharacters": 3672,
+        "chunkCount": 3,
+        "assemblyMs": 1.2472640000000865,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "D": {
+        "serializedCharacters": 3672,
+        "chunkCount": 3,
+        "assemblyMs": 1.0354130000000623,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "E": {
+        "serializedCharacters": 3672,
+        "chunkCount": 3,
+        "assemblyMs": 1.2746240000001308,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "F": {
+        "serializedCharacters": 3672,
+        "chunkCount": 3,
+        "assemblyMs": 0.9310879999998178,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "G": {
+        "serializedCharacters": 3758,
+        "chunkCount": 3,
+        "assemblyMs": 1.8625029999998333,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      }
+    },
+    "16000": {
+      "A": {
+        "serializedCharacters": 3532,
+        "chunkCount": 3,
+        "assemblyMs": 2.00841999999966,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx"
+        ]
+      },
+      "B": {
+        "serializedCharacters": 3673,
+        "chunkCount": 3,
+        "assemblyMs": 1.1555389999998624,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "C": {
+        "serializedCharacters": 3673,
+        "chunkCount": 3,
+        "assemblyMs": 1.2770070000001397,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "D": {
+        "serializedCharacters": 3673,
+        "chunkCount": 3,
+        "assemblyMs": 1.2569830000002185,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "E": {
+        "serializedCharacters": 3673,
+        "chunkCount": 3,
+        "assemblyMs": 1.121592999999848,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "F": {
+        "serializedCharacters": 3673,
+        "chunkCount": 3,
+        "assemblyMs": 0.9578060000003461,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      },
+      "G": {
+        "serializedCharacters": 3759,
+        "chunkCount": 3,
+        "assemblyMs": 1.128783999999996,
+        "validationOk": true,
+        "retainedCheckout": true,
+        "retainedAuth": true,
+        "chunksByOverlap": 0,
+        "structuralOverlapsMerged": 0,
+        "structuralDuplicateCharsAvoided": 0,
+        "seedResolved": true,
+        "files": [
+          "apps/web/src/CheckoutPage.tsx",
+          "apps/web/src/AuthGate.tsx",
+          "apps/web/src/CheckoutPage.tsx"
+        ]
+      }
+    }
+  },
+  "acceptanceRef": "docs/iterations/f14-r5-acceptance-matrix.json"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R5",
+  "f14r4ClosedAs": "PARTIAL",
+  "embeddingsDisabled": true,
+  "productionEmbeddingWeight": 0,
+  "hardGates": {
+    "integrityViolations": 0,
+    "budgetViolations": 0,
+    "seedAuthority": "PASS",
+    "insufficientBudgetFailClosed": "PASS"
+  },
+  "baselineRedundancy": {
+    "productionRetrievalCandidates": {
+      "uniqueChars": 1018,
+      "duplicateChars": 0,
+      "duplicateFraction": 0
+    },
+    "productionPackingAlreadyOmitsOverlaps": true,
+    "productionExtractionAvoidsDuplicateLineCoverage": true,
+    "syntheticOverlapHeavyNaiveUnion": {
+      "uniqueChars": 560,
+      "duplicateChars": 360,
+      "duplicateFraction": 0.391304347826087
+    },
+    "measurableDuplicationInSyntheticUnion": true
+  },
+  "researchTargets": {
+    "duplicateReduction50pctWhereBaselineHasDup": true,
+    "serializedSavings15pctAtParity": false,
+    "observedSerializedSavings": -0.03993203058623619,
+    "overlapDedupCharsAvoided": 307,
+    "combinedCharsAvoided": 307,
+    "combinedOutputCount": 1,
+    "note": "Assembly arms may show little size delta when production candidates are already non-overlapping; synthetic consolidation owns the duplication target."
+  },
+  "classification": "PARTIAL",
+  "classificationRationale": "Synthetic overlap-heavy consolidation meets ≥50% duplicate-avoidance and hard gates pass; production candidates already ~0 duplication and assembly serialized savings vs control were not demonstrated.",
+  "hypotheses": {
+    "H3": "NOT_STARTED_session_dedup_followup",
+    "H2": "PRIOR_PASS_reservation",
+    "H4": "PRIOR_PASS_ranking"
+  }
+}

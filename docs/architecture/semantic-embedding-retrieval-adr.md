@@ -57,4 +57,4 @@ Optional provider → exact in-memory cosine index over redacted `SourceChunk`s 
 
 - **Positive:** Fast offline research path; provider contract reused; deterministic fusion when embeddings fixed.
 - **Negative:** No production-quality win sufficient for default enablement; embedding-only unsafe for exact identity.
-- **Follow-up:** Structural context packing (F14-R5 spec) before revisiting embedding defaults.
+- **Follow-up:** Structural context packing evaluated in F14-R5 (`PARTIAL`; opt-in `structuralPackingMode`). Embedding defaults remain unchanged. Session dedup is F14-R6 (spec only).

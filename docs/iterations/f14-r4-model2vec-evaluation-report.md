@@ -107,6 +107,18 @@ Hard gates: integrity 0, budget 0, offline leakage 0 in suite. Embedding cache b
 
 Small synthetic/public fixtures; private F8 corpora excluded. Paraphrase ceiling effects. Arm G file metrics require full representation. Peak RSS is Node process (+worker) approximate, not cgroup isolation.
 
-## 16. Next
+## 16. Close-out (accepted by F14-R5 kickoff)
 
-Bounded **structural context packing** experiment — `docs/specifications/f14-r5-structural-context-packing-specification.md`. Keep embeddings opt-in / non-default.
+Accepted outcome: **`F14_R4_MODEL2VEC_PARTIAL`**.
+
+- Model2Vec performance targets demonstrated on the synthetic corpus.
+- Semantic quality improvement not demonstrated.
+- Standalone semantic retrieval rejected as primary retrieval.
+- Model2Vec remains experimental and opt-in.
+- Production `embeddingWeight` remains **zero**.
+- Fresh Nomic (same corpus) and historical F8.21b measurements remain distinct.
+- Model2Vec evaluation is **not** restarted; unresolved quality hypotheses stay incomplete.
+
+## 17. Next
+
+Bounded **structural context packing** — F14-R5 (`docs/iterations/f14-r5-structural-context-packing-report.md`). Keep embeddings opt-in / non-default.

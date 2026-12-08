@@ -122,7 +122,7 @@ Assembly p50 on the small fixture is low single-digit ms per arm (see ablation J
 | Change | SHA |
 | --- | --- |
 | Implementation | 4bc43274caac9931f069a5abff249daa8218bd28 |
-| Documentation / artifacts | (this docs commit) |
+| Documentation / artifacts | 5bdfa05e3b2fe53b56d6f2e5c6e9a737d0fde891 |
 
 ## 16. Remaining limitations
 

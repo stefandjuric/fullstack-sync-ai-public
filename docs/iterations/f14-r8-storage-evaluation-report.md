@@ -147,7 +147,10 @@ See `docs/specifications/f14-r9-compact-mcp-interface-specification.md` (specifi
 
 ## 17. Commits
 
-Recorded after local commits in follow-up.
+| Change | SHA |
+| --- | --- |
+| Storage evaluation harness | `a09f71a` |
+| Documentation / artifacts / ADR / R9 spec | `8d4581b` |
 
 ## Fixture baseline snapshot
 

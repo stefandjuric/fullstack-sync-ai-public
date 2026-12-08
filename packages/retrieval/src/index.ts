@@ -109,6 +109,24 @@ export {
   type StructuralProvenanceRef,
 } from './structural-packing.js';
 export {
+  SESSION_DEDUP_VERSION,
+  SessionEvidenceStore,
+  applySessionDeduplication,
+  buildSessionEvidenceId,
+  estimateCrossCallDuplicateSource,
+  issueCallerReceipt,
+  spanFromTuple,
+  validateCallerReceipt,
+  type SessionCallerReceipt,
+  type SessionDedupApplyOptions,
+  type SessionDedupApplyResult,
+  type SessionDedupPointer,
+  type SessionDedupPolicy,
+  type SessionDedupReport,
+  type SessionDeliveredEvidence,
+  type SessionEvidenceIdentityParts,
+} from './session-dedup.js';
+export {
   EMBEDDING_INDEX_VERSION,
   buildEmbeddingIndex,
   deserializeEmbeddingIndexCache,

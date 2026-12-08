@@ -106,7 +106,8 @@ Artifacts: `f14-r3-ranking-evaluation.json`, `f14-r3-ablation-results.json`, `f1
 
 ## Commit
 
-- Implementation: 
+- Implementation: `1726c8483668ec931539079860db3c7eee9f40cb`
+- Evaluation docs: `624940c7ebace8ebb25095047dd8701afa8d9759` 
 
 ## Next
 

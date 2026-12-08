@@ -1,6 +1,6 @@
 # F14-R8 — Incremental Storage & Snapshot Cache Evaluation
 
-- **Status:** Specification only — do not implement in F14-R7
+- **Status:** Evaluated in F14-R8 — see `docs/iterations/f14-r8-storage-evaluation-report.md` (verdict COMPLETE; no production DB migration)
 - **Depends on:** F14-R7 incremental analysis (PARTIAL)
 
 ## Objective

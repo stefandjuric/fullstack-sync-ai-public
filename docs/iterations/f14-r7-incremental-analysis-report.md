@@ -173,6 +173,10 @@ See `docs/specifications/f14-r8-storage-evaluation-specification.md`.
 
 Bounded focus: storage/index lifecycle evaluation for incremental refresh state (still no SQLite migration in R7), including cache integrity, corruption recovery, and publication/staleness semantics under larger artifacts.
 
+## 19. Formal closure (recorded in F14-R8)
+
+F14-R8 accepted this iteration as `F14_R7_INCREMENTAL_ANALYSIS_PARTIAL` without restart. Timing reconciliation against `f14-r7-performance-evaluation.json`: full refresh p50/p95 ≈ 2024/2357 ms; experimental refresh p50/p95 ≈ 531/731 ms; NO_CHANGE p50/p95 ≈ 4/7 ms; displayed p50 ratio ≈ 3.81×; reported representative speedup field ≈ 1.96×. The raw ratio is not a pure storage speedup; comparable pure storage speedup is **unavailable**. Details: `docs/iterations/f14-r8-acceptance-matrix.json` → `f14r7Closure`.
+
 ## Repro
 
 ```bash

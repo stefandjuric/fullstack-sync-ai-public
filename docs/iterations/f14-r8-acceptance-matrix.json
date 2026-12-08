@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R8",
+  "f14r7ClosedAs": "PARTIAL",
+  "f14r7Closure": {
+    "verdict": "F14_R7_INCREMENTAL_ANALYSIS_PARTIAL",
+    "conservativeInvalidationPlanner": true,
+    "fullRebuildEquivalenceHarness": true,
+    "mutationScenariosExecuted": "12/30",
+    "executedEquivalent": "12/12",
+    "unexplainedDivergences": 0,
+    "regressionTestsPassed": 149,
+    "analyzersRemainProjectScoped": true,
+    "trueFileModuleScopedSemanticAnalysis": false,
+    "artifactOnlyRebuildFallsBackToFullRefresh": true,
+    "productionDefaultsUnchanged": true,
+    "timingReconciliation": {
+      "artifactSource": "docs/iterations/f14-r7-performance-evaluation.json",
+      "fullRefreshP50Ms": 2024.1244759999972,
+      "fullRefreshP95Ms": 2356.5650729999998,
+      "experimentalRefreshP50Ms": 530.9119900000005,
+      "experimentalRefreshP95Ms": 731.2273179999975,
+      "noChangeP50Ms": 4,
+      "noChangeP95Ms": 7,
+      "displayedP50RatioFullOverExperimental": 3.813,
+      "reportedRepresentativeSpeedup": 1.958310954702678,
+      "speedupClaimStatus": "representative speedup field (~1.96x) is NOT the raw p50 ratio (~3.81x); raw ratio mixes NO_CHANGE-fast paths with project-scoped analyzer refreshes and is not a pure storage speedup",
+      "comparablePureStorageSpeedup": "unavailable",
+      "note": "User-facing approximate figures (~1800/1850, ~469/518, ~2.25x) are superseded by the committed JSON artifact values above."
+    }
+  },
+  "hardGates": {
+    "unexplainedSemanticStorageDivergences": 0,
+    "mixedGenerationSnapshots": 0,
+    "staleEvidencePresentedAsCurrent": 0,
+    "crossProjectContamination": 0,
+    "invalidGraphReferences": 0,
+    "previousValidRecovery": true,
+    "deterministicEquivalentQueries": true,
+    "productionBehaviorPreserved": true,
+    "productionMcpToolCount": 19,
+    "graphSchema": "1.1.0"
+  },
+  "researchTargets": {
+    "coldOrMemoryImprovement30pct": true,
+    "materialBottleneck2x": true
+  },
+  "recommendation": {
+    "decision": "Optimize existing JSON and in-memory loading",
+    "rationale": "Measured write amplification from pretty stableStringify dominates persistence cost; compact JSON and selective loading give material benefits without a database. SQLite research remains optional/deferred for production.",
+    "acceptedTechniques": [
+      "compact JSON (skip pretty stableStringify on hot write paths where readability is not required)",
+      "selective/lazy edge loading for cold start paths that do not need traversal",
+      "retain atomic temp+rename publication",
+      "retain generationId / corpusFingerprint cache identity",
+      "optional derived symbol/file sidecars as non-authoritative indexes"
+    ],
+    "rejectedTechniques": [
+      "production SQLite migration",
+      "second authoritative graph store",
+      "inserting SARIF/findings into dependency edges",
+      "mandatory SQLite runtime"
+    ]
+  },
+  "classification": "COMPLETE",
+  "verdict": "F14_R8_STORAGE_EVALUATION_COMPLETE"
+}

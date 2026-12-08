@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R8",
+  "recordedAt": "2026-12-08T22:57:53.387Z",
+  "gitHead": "e3db3642daf2f33cfe0a2befcec00ccb14a3919f",
+  "hardware": {
+    "platform": "linux",
+    "arch": "x64",
+    "nodeVersion": "v24.14.1",
+    "cpus": 12,
+    "totalMemBytes": 33420034048,
+    "freeMemBytes": 13827706880,
+    "model": "Intel(R) Core(TM) i7-9850H CPU @ 2.60GHz"
+  },
+  "fixtureArtifacts": [
+    {
+      "fixture": "fixtures/valid-project",
+      "present": false
+    },
+    {
+      "fixture": "fixtures/broken-project",
+      "present": false
+    }
+  ],
+  "existingArchitectureSummary": {
+    "authoritativePersisted": [
+      "docs current.json / associations",
+      "test-intelligence current.json",
+      "lifecycle manifest.json",
+      "intelligence providers/*/current.json (SARIF)"
+    ],
+    "processMemoryDerived": [
+      "DependencyGraph adjacency indexes",
+      "SourceChunk inventory",
+      "BM25 index 1.1.0",
+      "optional embedding indexes",
+      "context integrity receipts",
+      "experimental session dedup store"
+    ],
+    "formats": "versioned JSON via atomic temp+rename; pretty stableStringify common",
+    "graphSchema": "1.1.0",
+    "bm25Schema": "1.1.0",
+    "noDurableGraphOrBm25OnDisk": true,
+    "sqliteInProduction": false,
+    "nodeSqliteExperimentalAvailable": true
+  },
+  "hypotheses": {
+    "H1_json_sufficient_for_current_cardinalities": true,
+    "H2_pretty_stringify_dominates_write_cost": true,
+    "H3_selective_lazy_improves_cold_load": true,
+    "H4_derived_indexes_help_warm_lookup_without_db": true,
+    "H5_sqlite_required_for_correctness": false,
+    "H6_sqlite_measurable_benefit_justifies_complexity": false
+  },
+  "representativeBottleneck": "pretty_stableStringify_serialization",
+  "coldLoadImprovementSelectiveVsCompactAt10k": 0.3919268725170674,
+  "diskImprovementCompactVsPrettyAt10k": 0.298723431794576,
+  "recommendation": {
+    "decision": "Optimize existing JSON and in-memory loading",
+    "rationale": "Measured write amplification from pretty stableStringify dominates persistence cost; compact JSON and selective loading give material benefits without a database. SQLite research remains optional/deferred for production.",
+    "acceptedTechniques": [
+      "compact JSON (skip pretty stableStringify on hot write paths where readability is not required)",
+      "selective/lazy edge loading for cold start paths that do not need traversal",
+      "retain atomic temp+rename publication",
+      "retain generationId / corpusFingerprint cache identity",
+      "optional derived symbol/file sidecars as non-authoritative indexes"
+    ],
+    "rejectedTechniques": [
+      "production SQLite migration",
+      "second authoritative graph store",
+      "inserting SARIF/findings into dependency edges",
+      "mandatory SQLite runtime"
+    ]
+  }
+}

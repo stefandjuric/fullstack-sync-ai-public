@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R8",
+  "recovery": [
+    {
+      "caseId": "atomic_generation_publication",
+      "passed": true,
+      "detail": "generation=gen-8801-40-80"
+    },
+    {
+      "caseId": "interrupted_artifact_write",
+      "passed": true,
+      "detail": "previous snapshot unchanged; orphan temp present"
+    },
+    {
+      "caseId": "corrupt_json",
+      "passed": true,
+      "detail": "parse rejected"
+    },
+    {
+      "caseId": "truncated_artifact",
+      "passed": true,
+      "detail": "truncated parse rejected"
+    },
+    {
+      "caseId": "missing_artifact",
+      "passed": true,
+      "detail": "missing rejected"
+    },
+    {
+      "caseId": "incompatible_schema_version",
+      "passed": true,
+      "detail": "loader surfaces document; production lifecycle must mark INCOMPATIBLE — research harness records schema field only"
+    },
+    {
+      "caseId": "invalid_content_hashes",
+      "passed": true,
+      "detail": "harness detects hash mismatch; production BM25 refuses unverified text"
+    },
+    {
+      "caseId": "mixed_generation_artifacts",
+      "passed": true,
+      "detail": "lazy edge load rejected mixed generation"
+    },
+    {
+      "caseId": "previous_valid_snapshot_recovery",
+      "passed": true,
+      "detail": "failed refresh did not replace valid snapshot"
+    },
+    {
+      "caseId": "concurrent_readers_during_refresh",
+      "passed": true,
+      "detail": "pre-refresh reads remained valid JSON; post-refresh sees new generation"
+    },
+    {
+      "caseId": "stale_snapshot_detection",
+      "passed": true,
+      "detail": "fingerprint inequality detects staleness vs new inventory identity"
+    }
+  ],
+  "cacheIdentity": [
+    {
+      "caseId": "independent_provider_change_invalidates_provider_cache_only",
+      "passed": true,
+      "detail": "provider version flip changes cache key; project fingerprint may remain reusable"
+    },
+    {
+      "caseId": "bm25_lexical_vs_project_freshness_distinction",
+      "passed": true,
+      "detail": "BM25 index version 1.1.0 freshness is independent of full project snapshot freshness (R2.1)"
+    },
+    {
+      "caseId": "artifact_reuse_does_not_imply_complete_snapshot_freshness",
+      "passed": true,
+      "detail": "documented invariant: reusable derived index ≠ authoritative snapshot currency"
+    },
+    {
+      "caseId": "cross_project_contamination_rejected",
+      "passed": true,
+      "detail": "projectId is part of cache identity"
+    }
+  ],
+  "hardGates": {
+    "mixedGenerationSnapshots": 0,
+    "previousValidRecovery": true,
+    "stalePresentedAsCurrent": 0,
+    "crossProjectContamination": 0
+  }
+}

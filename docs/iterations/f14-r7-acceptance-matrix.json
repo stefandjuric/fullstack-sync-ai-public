@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R7",
+  "f14r6ClosedAs": "PARTIAL",
+  "f14r6Summary": {
+    "baselineDuplicateFraction": 0.823,
+    "duplicateSourceCharsFromTo": [
+      4091,
+      1906
+    ],
+    "duplicateReductionApproxPct": 53.4,
+    "totalSerializedCharsFromTo": [
+      22370,
+      26006
+    ],
+    "totalSerializedIncreaseApproxPct": 16.3,
+    "noProvenClientAckChannel": true,
+    "unsafeHistoryRejected": true,
+    "experimentalLibraryRetained": true,
+    "productionMcpUnchanged": true
+  },
+  "capabilityAudit": {
+    "version": "1.0.0-experimental",
+    "analyzers": [
+      {
+        "analyzer": "react-analyzer",
+        "supportsFileScopedIncremental": false,
+        "supportsModuleScopedIncremental": false,
+        "authoritativeScope": "project",
+        "notes": "Current ts-morph analysis runs across the frontend project graph; no proven file-scoped rebinding."
+      },
+      {
+        "analyzer": "aspnet-roslyn",
+        "supportsFileScopedIncremental": false,
+        "supportsModuleScopedIncremental": false,
+        "authoritativeScope": "project",
+        "notes": "Roslyn adapter is invoked at backend project scope; targeted rebinding not exposed as safe API."
+      },
+      {
+        "analyzer": "openapi-parser",
+        "supportsFileScopedIncremental": true,
+        "supportsModuleScopedIncremental": true,
+        "authoritativeScope": "file",
+        "notes": "Single OpenAPI artifact parsing is file-scoped, but cross-layer graph reconciliation still requires project refresh."
+      },
+      {
+        "analyzer": "docs-refresh",
+        "supportsFileScopedIncremental": false,
+        "supportsModuleScopedIncremental": false,
+        "authoritativeScope": "project",
+        "notes": "Incremental merge exists, but source extraction/analyzer execution remains full-project fallback."
+      },
+      {
+        "analyzer": "ti-refresh",
+        "supportsFileScopedIncremental": false,
+        "supportsModuleScopedIncremental": false,
+        "authoritativeScope": "project",
+        "notes": "Discovery/traceability consume project-wide graph/docs evidence; no safe file-scoped execution contract."
+      }
+    ],
+    "supportsTrueAnalyzerIncrementalExecution": false,
+    "safeScopeSummary": "Safe selective behavior is limited to no-change reuse plus conservative project-level analyzer fallback when source/config inputs change."
+  },
+  "hardGates": {
+    "unexplainedNodeEdgeDivergences": 0,
+    "staleEvidencePresentedAsCurrent": 0,
+    "invalidGraphReferences": 0,
+    "mixedGenerationSnapshots": 0,
+    "crossProjectCacheContamination": 0,
+    "noChangePreserved": true,
+    "fullRefreshFallbackForUnsupported": true,
+    "publicInterfacesUnchanged": true
+  },
+  "classification": "PARTIAL",
+  "classificationRationale": "Invalidation planner and deterministic equivalence harness are implemented with conservative project-level fallback. True file/module-scoped analyzer incremental execution and targeted reference rebinding are not safely supported by current analyzer boundaries."
+}

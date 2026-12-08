@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R7",
+  "executedMutations": [
+    {
+      "mutationId": "M01_no_source_changes",
+      "equivalent": true,
+      "incrementalScope": "NO_CHANGE",
+      "fallbackApplied": false,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M02_single_function_body_modification",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M03_function_addition",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M04_function_deletion",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M05_symbol_rename",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M06_file_rename",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M07_file_deletion",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M08_duplicate_symbol_introduction",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M09_duplicate_symbol_removal",
+      "equivalent": true,
+      "incrementalScope": "NO_CHANGE",
+      "fallbackApplied": false,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M10_overload_changes",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M11_import_target_changes",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    },
+    {
+      "mutationId": "M12_re_export_changes",
+      "equivalent": true,
+      "incrementalScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "sourceChangedDuringAnalysis": false
+    }
+  ],
+  "unexplainedDivergences": [],
+  "comparedFields": [
+    "graph nodes/edges identities",
+    "source chunks ids/spans/content hashes",
+    "BM25 corpus fingerprint/doc count",
+    "documentation snapshot normalized records",
+    "test intelligence normalized records"
+  ]
+}

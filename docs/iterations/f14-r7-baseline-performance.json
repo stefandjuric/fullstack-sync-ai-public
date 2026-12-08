@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R7",
+  "fixtures": [
+    {
+      "fixture": "valid-project",
+      "fullRefreshMode": "FULL_REFRESH",
+      "fullRefreshAnalyzers": 3,
+      "noChangeMode": "NO_CHANGE",
+      "noChangeAnalyzers": 0,
+      "noChangeDurationMs": 3,
+      "inventoryMs": 0.7437039999999797,
+      "graphMs": 683.1109160000001,
+      "chunksMs": 337.2800619999998,
+      "docsMs": 8.919444999999996,
+      "tiMs": 3.139115999999831,
+      "bm25Ms": 6.320568000000094,
+      "serializationMs": 0.17695499999990716,
+      "refreshDurationMs": 1039.6907659999997,
+      "peakRssBytesApprox": 468385792,
+      "graphNodeCount": 19,
+      "graphEdgeCount": 13,
+      "sourceChunkCount": 8,
+      "bm25DocCount": 8
+    },
+    {
+      "fixture": "react-aspnet-preview",
+      "fullRefreshMode": "FULL_REFRESH",
+      "fullRefreshAnalyzers": 3,
+      "noChangeMode": "NO_CHANGE",
+      "noChangeAnalyzers": 0,
+      "noChangeDurationMs": 4,
+      "inventoryMs": 0.7476720000004207,
+      "graphMs": 1102.2082339999997,
+      "chunksMs": 624.8271110000005,
+      "docsMs": 339.5527409999995,
+      "tiMs": 288.2279749999998,
+      "bm25Ms": 0.7098399999995308,
+      "serializationMs": 0.2915000000002692,
+      "refreshDurationMs": 2356.5650729999998,
+      "peakRssBytesApprox": 619130880,
+      "graphNodeCount": 23,
+      "graphEdgeCount": 21,
+      "sourceChunkCount": 2,
+      "bm25DocCount": 2
+    },
+    {
+      "fixture": "docs-feature-discovery-fixture",
+      "fullRefreshMode": "FULL_REFRESH",
+      "fullRefreshAnalyzers": 3,
+      "noChangeMode": "NO_CHANGE",
+      "noChangeAnalyzers": 0,
+      "noChangeDurationMs": 7,
+      "inventoryMs": 1.7086739999995189,
+      "graphMs": 877.9917389999991,
+      "chunksMs": 566.3830739999994,
+      "docsMs": 325.4274069999992,
+      "tiMs": 247.1928820000012,
+      "bm25Ms": 4.640590999999404,
+      "serializationMs": 0.7801089999993565,
+      "refreshDurationMs": 2024.1244759999972,
+      "peakRssBytesApprox": 754532352,
+      "graphNodeCount": 35,
+      "graphEdgeCount": 45,
+      "sourceChunkCount": 7,
+      "bm25DocCount": 7
+    }
+  ],
+  "coldWarmNote": "Measurements were collected in a warm single-process harness; NO_CHANGE path measured separately via second refresh call.",
+  "repro": {
+    "commands": [
+      "pnpm exec vitest run apps/cli/src/lifecycle/incremental-analysis.test.ts apps/cli/src/lifecycle/incremental-analysis-eval.test.ts"
+    ]
+  }
+}

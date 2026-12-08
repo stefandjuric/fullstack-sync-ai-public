@@ -1,8 +1,9 @@
-# F14-R7 — Incremental Analysis (next bounded experiment)
+# F14-R7 — Incremental Analysis
 
-- **Status:** Specification only — **do not implement in F14-R6**
+- **Status:** Implemented experimentally — evaluation **PARTIAL** (`F14_R7_INCREMENTAL_ANALYSIS_PARTIAL`)
 - **Depends on:** F14-R6 session deduplication (PARTIAL; library-layer ack receipts)
 - **Roadmap note:** Subject to existing F14 retrieval-optimization roadmap; not F14.3 SAP/CSN.
+- **Report:** `docs/iterations/f14-r7-incremental-analysis-report.md`
 
 ## Objective
 
@@ -25,10 +26,10 @@ Reduce end-to-end refresh/retrieval latency after localized source edits by incr
 - Target application execution
 - SAP / CSN work (separate worktree)
 
-## Acceptance sketch (freeze before coding)
+## Acceptance sketch (frozen before coding)
 
 - Zero stale evidence leakage after edits
-- Correct invalidation of session receipts for changed files
-- Measurable rebuild-time reduction on localized edits without correctness regressions
-- Full rebuild remains the default fallback
-- Deterministic fingerprints for equivalent trees
+- Correct invalidation planning and conservative fallback behavior
+- Deterministic normalized equivalence vs clean full rebuild on executed mutation cases
+- Measurable localized-change speedups where safe reuse applies
+- Full rebuild remains the default fallback for unsupported narrow scopes

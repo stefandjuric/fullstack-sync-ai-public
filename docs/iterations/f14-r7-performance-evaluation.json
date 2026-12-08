@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R7",
+  "incrementalRefreshP50Ms": 530.9119900000005,
+  "incrementalRefreshP95Ms": 731.2273179999975,
+  "fullRefreshP50Ms": 2024.1244759999972,
+  "fullRefreshP95Ms": 2356.5650729999998,
+  "noChangeP50Ms": 4,
+  "noChangeP95Ms": 7,
+  "analyzerInvocationCounts": [
+    {
+      "fixture": "valid-project",
+      "full": 3,
+      "noChange": 0
+    },
+    {
+      "fixture": "react-aspnet-preview",
+      "full": 3,
+      "noChange": 0
+    },
+    {
+      "fixture": "docs-feature-discovery-fixture",
+      "full": 3,
+      "noChange": 0
+    }
+  ],
+  "speedupTarget2xRepresentativeSmallChange": 1.958310954702678,
+  "note": "Observed speedups are conservative because current safe implementation still falls back to project-scoped full analyzer refresh for source changes."
+}

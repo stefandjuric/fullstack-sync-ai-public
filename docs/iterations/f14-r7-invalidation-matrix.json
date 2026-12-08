@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R7",
+  "cases": [
+    {
+      "mutationId": "M01_no_source_changes",
+      "executed": true,
+      "expectedScope": "NO_CHANGE",
+      "actualScope": "NO_CHANGE",
+      "fallbackApplied": false,
+      "reasons": [
+        "inventory-hash-match",
+        "artifacts-compatible"
+      ],
+      "equivalent": true,
+      "incrementalMode": "NO_CHANGE",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M02_single_function_body_modification",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M03_function_addition",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M04_function_deletion",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M05_symbol_rename",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M06_file_rename",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M07_file_deletion",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M08_duplicate_symbol_introduction",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M09_duplicate_symbol_removal",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "NO_CHANGE",
+      "fallbackApplied": false,
+      "reasons": [
+        "inventory-hash-match",
+        "artifacts-compatible"
+      ],
+      "equivalent": true,
+      "incrementalMode": "NO_CHANGE",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M10_overload_changes",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M11_import_target_changes",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M12_re_export_changes",
+      "executed": true,
+      "expectedScope": null,
+      "actualScope": "PROJECT_ANALYZER_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "source-file-added",
+        "openapi-changed",
+        "project-config-changed",
+        "analysis-config-changed",
+        "analyzer-scope-project-level"
+      ],
+      "equivalent": true,
+      "incrementalMode": "FULL_REFRESH",
+      "fullMode": "FULL_REFRESH"
+    },
+    {
+      "mutationId": "M13_newly_resolvable_references",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M14_resolved_becomes_unresolved",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M15_backend_endpoint_route_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M16_api_contract_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M17_dto_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M18_react_hook_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M19_authorization_logic_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M20_business_rule_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M21_test_additions_removals",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M22_tsconfig_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M23_csproj_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M24_dependency_manifest_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M25_zero_chunk_source_changes",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M26_corrupt_cached_artifact",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M27_interrupted_refresh",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M28_concurrent_source_modification",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M29_analyzer_version_change",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    },
+    {
+      "mutationId": "M30_multi_step_mutation_sequences",
+      "executed": false,
+      "actualScope": "FULL_REFRESH",
+      "fallbackApplied": true,
+      "reasons": [
+        "unsupported-or-not-representable-in-current-fixture"
+      ],
+      "equivalent": null
+    }
+  ],
+  "note": "Unsupported or not-representable cases are recorded explicitly and mapped to conservative full-refresh fallback."
+}

@@ -155,7 +155,10 @@ Rejected / deferred:
 
 ## 16. Commit SHAs
 
-Filled after local commits for this iteration.
+| Change | SHA |
+| --- | --- |
+| Implementation | `c235a6e4d814246c09a4c6097468bd41bce6544f` |
+| Documentation / artifacts | `c31d0f93950de8bf1677e85211b44e3b84efb1be` |
 
 ## 17. Remaining limitations
 

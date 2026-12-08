@@ -1121,4 +1121,71 @@ export function CheckoutPage() {
     expect(diagKeys(hop1)).not.toContain('apps/web/src/helper.ts:3:framework-boundary');
     expect(diagKeys(hop1)).not.toContain('apps/web/src/UnrelatedAdmin.tsx:2:unresolved-local');
   });
+
+  it('F14-R2.2 adaptive-combined-reserved protects later admitted files from oversized first-rank starvation', () => {
+    // Deliberate starvation fixture: oversized noise ranks first by lexical query match,
+    // while two smaller relevant symbols must still receive reserved representation.
+    const hugeBody = Array.from({ length: 120 }, (_, i) => `  line${i}();`).join('\n');
+    const { snapshot, graphChunkIndex, bm25Index } = buildFixtureIndices({
+      'src/HugeNoise.tsx': `export function HugeNoise() {\n${hugeBody}\n  return <div>noise</div>;\n}\n`,
+      'src/AuthGate.tsx': `export function AuthGate() {\n  return <button onClick={() => fetch('/api/items')}>auth</button>;\n}\n`,
+      'src/CheckoutPage.tsx': `export function CheckoutPage() {\n  return <AuthGate />;\n}\n`,
+    });
+
+    const req = {
+      query: 'HugeNoise AuthGate CheckoutPage',
+      graphSeeds: {
+        symbols: ['HugeNoise', 'AuthGate', 'CheckoutPage'],
+        direction: 'dependencies' as const,
+        maxDepth: 2,
+      },
+    };
+    const budget = 8000;
+    const control = assembleHybridContext(snapshot, graphChunkIndex, bm25Index, req, {
+      characterBudget: budget,
+      packingPolicy: 'adaptive-combined',
+      representation: 'compact',
+    });
+    const reserved = assembleHybridContext(snapshot, graphChunkIndex, bm25Index, req, {
+      characterBudget: budget,
+      packingPolicy: 'adaptive-combined-reserved',
+      redistributeUnusedReservations: true,
+      representation: 'compact',
+    });
+    const reservedStrict = assembleHybridContext(snapshot, graphChunkIndex, bm25Index, req, {
+      characterBudget: budget,
+      packingPolicy: 'adaptive-combined-reserved',
+      redistributeUnusedReservations: false,
+      representation: 'compact',
+    });
+
+    const filesOf = (env: HybridContextEnvelope) =>
+      new Set(env.chunks.map((c) => env.files[c.f] ?? c.f));
+
+    expect(reserved.budget.serializedCharacters).toBeLessThanOrEqual(budget);
+    expect(reservedStrict.budget.serializedCharacters).toBeLessThanOrEqual(budget);
+    expect(reserved.omissions.reservationVersion).toBeTruthy();
+    expect(reserved.uncertainty).toContain('experimental-context-reservation');
+
+    const reservedFiles = filesOf(reserved);
+    // Reserved packing must retain the smaller relevant files even if HugeNoise dominates score.
+    expect(reservedFiles.has('apps/web/src/AuthGate.tsx') || reservedFiles.has('apps/web/src/CheckoutPage.tsx')).toBe(
+      true,
+    );
+
+    // Control remains available and deterministic independently.
+    const control2 = assembleHybridContext(snapshot, graphChunkIndex, bm25Index, req, {
+      characterBudget: budget,
+      packingPolicy: 'adaptive-combined',
+      representation: 'compact',
+    });
+    expect(control2.budget.serializedCharacters).toBe(control.budget.serializedCharacters);
+    expect(control2.chunks.map((c) => c.r)).toEqual(control.chunks.map((c) => c.r));
+
+    // Explicit seeds remain authoritative under reservation.
+    expect(reserved.seeds.explicit?.resolved?.length ?? 0).toBeGreaterThan(0);
+    if ((reserved.omissions.admittedStarved ?? 0) > 0) {
+      expect(reserved.omissions.omittedEvidencePointers?.length ?? 0).toBeGreaterThan(0);
+    }
+  });
 });

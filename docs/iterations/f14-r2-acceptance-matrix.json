@@ -191,5 +191,43 @@
     "Paid live-agent A/B until quota policy cleared",
     "Deleting Living Documentation or Test Intelligence MCP tools"
   ],
-  "suggestedSliceOrder": ["H1", "H2", "H5-test-fix", "H3", "H4", "H6"]
+  "suggestedSliceOrder": ["H1", "H2", "H5-test-fix", "H3", "H4", "H6"],
+  "phase1MeasuredResults": {
+    "updatedAt": "2026-12-08",
+    "H1": {
+      "status": "PASS",
+      "commit": "77cc4173f51708b92ed6d9c2b6bafc73903fcfb5",
+      "isBm25IndexStale_on_fresh_valid_project": false,
+      "detects_real_file_edit": "PASS",
+      "no_silent_wrongness": "PASS",
+      "evidence": [
+        "docs/iterations/f14-r2-1-bm25-freshness-report.md",
+        "docs/iterations/f14-r2-1-freshness-regression.json"
+      ]
+    },
+    "H5_partial_mcp_inventory_tests": {
+      "status": "PASS",
+      "commit": "b2e971f50300ce8b5a3f827a697c572b4067f3aa",
+      "production_tool_count": 19,
+      "stale_13_tool_assertions": "updated to PRODUCTION_TOOL_NAMES",
+      "note": "Test-only; no tool surface additions/removals."
+    },
+    "H2": {
+      "status": "PASS",
+      "packingPolicy": "adaptive-combined-reserved",
+      "integrity_violations": 0,
+      "budget_violations": 0,
+      "sufficiency_notices": "omittedEvidencePointers + admittedStarved + uncertainty flags",
+      "evidence": [
+        "docs/iterations/f14-r2-2-context-reservation-report.md",
+        "docs/iterations/f14-r2-2-context-reservation-evaluation.json"
+      ]
+    },
+    "H3": { "status": "NOT_STARTED" },
+    "H4": {
+      "status": "SPEC_ONLY",
+      "spec": "docs/specifications/f14-r3-adaptive-ranking-specification.md"
+    },
+    "H6": { "status": "PARTIAL", "note": "Eval tests labeled; full public harness script deferred" }
+  }
 }

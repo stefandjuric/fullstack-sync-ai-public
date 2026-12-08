@@ -6,6 +6,20 @@ export {
   isBm25IndexStale,
   searchBm25Index,
 } from './bm25.js';
+export {
+  CONTEXT_RESERVATION_VERSION,
+  RESERVATION_FLOOR_CHARS,
+  RESERVATION_MAX_ADMITTED,
+  RESERVATION_MAX_SHARE,
+  computeSharedSurplus,
+  formatOmittedEvidencePointer,
+  planEvidenceReservations,
+  reservationAllowsSpend,
+  type EvidenceReservation,
+  type ReservationCandidate,
+  type ReservationPlan,
+  type ReservationSpendState,
+} from './context-reservation.js';
 export { assembleBm25Context, validateBm25Envelope } from './assemble.js';
 export {
   DEFAULT_RRF_BM25_WEIGHT,

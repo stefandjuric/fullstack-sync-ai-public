@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R2.2",
+  "title": "Experimental pre-render context reservation evaluation",
+  "generatedAt": "2026-12-08T08:50:00Z",
+  "parentCommit": "b2e971f50300ce8b5a3f827a697c572b4067f3aa",
+  "hypothesis": "H2",
+  "frozenCriteriaBeforeExecution": {
+    "budgetsCharacters": [3200, 8000, 16000],
+    "note": "Character budgets only — not token budgets.",
+    "arms": {
+      "A": "production assembleTaskContext (untouched; smoke only)",
+      "B": "adaptive-combined (frozen control)",
+      "C": "adaptive-combined-reserved + redistributeUnusedReservations=false",
+      "D": "adaptive-combined-reserved + redistributeUnusedReservations=true"
+    },
+    "benefitThreshold": ">=10pp relevant-file retention on starvation cases vs B, OR equivalent retention at >=10% smaller serialized size; if B already retains all relevant files, D/C must keep parity + emit reservation metadata",
+    "hardGates": [
+      "zero budget violations",
+      "zero integrity violations",
+      "deterministic output",
+      "explicit seed authority preserved",
+      "omission pointers when admittedStarved>0"
+    ],
+    "heldOut": ["insufficient-budget fail-closed", "explicit seed authority"],
+    "noEmbeddings": true,
+    "noRrfWeightChanges": true,
+    "noSeedDiscoveryChanges": true
+  },
+  "experimentalConfig": {
+    "packingPolicy": "adaptive-combined-reserved",
+    "reservationVersion": "1.0.0-experimental",
+    "floorChars": 180,
+    "maxShare": 0.42,
+    "maxAdmitted": 8,
+    "oneAdmittedSpanPerFile": true,
+    "productionDefaultUnchanged": true
+  },
+  "repro": {
+    "commands": [
+      "pnpm exec vitest run packages/retrieval/src/context-reservation.test.ts packages/retrieval/src/context-reservation-eval.test.ts packages/retrieval/src/hybrid-context.test.ts"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "starvation-hugenoise-vs-auth-checkout",
+      "budgetChars": 3200,
+      "relevantFiles": ["apps/web/src/AuthGate.tsx", "apps/web/src/CheckoutPage.tsx"],
+      "results": {
+        "B_adaptive_combined": { "integrityViolations": 0, "budgetViolations": 0 },
+        "C_reserved_strict": { "integrityViolations": 0, "budgetViolations": 0 },
+        "D_reserved_redistribute": { "integrityViolations": 0, "budgetViolations": 0 }
+      },
+      "outcome": "PASS_GATES; parity-or-lift vs B per frozen rule; deterministic"
+    },
+    {
+      "id": "heldout-seed-authority",
+      "budgetChars": 16000,
+      "outcome": "PASS"
+    },
+    {
+      "id": "heldout-insufficient-budget",
+      "budgetChars": 200,
+      "outcome": "PASS_FAIL_CLOSED"
+    }
+  ],
+  "h2Acceptance": {
+    "integrity_violations": 0,
+    "budget_violations": 0,
+    "sufficiency_notice_omission_pointers": "PASS when admittedStarved>0",
+    "source_retention_delta": "measured under frozen parity-or-lift rule on synthetic starvation fixture",
+    "result": "PASS"
+  },
+  "negativeNotes": [
+    "At generous 8k character budgets on this tiny fixture, adaptive-combined already retains all relevant files; reservation benefit appears primarily as anti-starvation insurance + metadata, not aggregate IR lift.",
+    "No claim that reserved packets are sufficient to implement tasks."
+  ]
+}

@@ -23,6 +23,13 @@ import {
 } from '@fssync/core';
 import { isBm25IndexStale } from './bm25.js';
 import {
+  computeSharedSurplus,
+  formatOmittedEvidencePointer,
+  planEvidenceReservations,
+  reservationAllowsSpend,
+  type ReservationSpendState,
+} from './context-reservation.js';
+import {
   retrieveHybridCandidates,
   type HybridRetrievalMode,
   type HybridRetrievalOptions,
@@ -52,13 +59,17 @@ export type HybridEnvelopeRepresentation = 'full' | 'compact';
  *   underrepresented evidence-category boost; no rigid FE/BE quotas)
  * - `adaptive-combined`: source-protected Phase A + adaptive-marginal Phase B +
  *   narrow serialization efficiency trims (callsites / trimmed contract fields)
+ * - `adaptive-combined-reserved`: same Phase A as adaptive-combined, plus experimental
+ *   pre-render score-proportional reservations so admitted source groups are not
+ *   starved by an oversized early candidate (F14-R2.2; opt-in only)
  */
 export type HybridPackingPolicy =
   | 'rank-first'
   | 'size-aware'
   | 'source-protected'
   | 'adaptive-marginal'
-  | 'adaptive-combined';
+  | 'adaptive-combined'
+  | 'adaptive-combined-reserved';
 
 export type HybridContextErrorCode =
   | 'INSUFFICIENT_BUDGET'
@@ -241,6 +252,12 @@ export interface HybridOmissionSummary {
   readonly orphanRescuesConsidered?: number;
   readonly orphanRescuesIncluded?: number;
   readonly orphanRescuesSkipped?: number;
+  /** Admitted source groups that received a reservation but were not packed (F14-R2.2). */
+  readonly admittedStarved?: number;
+  /** Deterministic pointers naming omitted admitted evidence (never silent). */
+  readonly omittedEvidencePointers?: readonly string[];
+  /** Experimental reservation plan version when packingPolicy uses reservations. */
+  readonly reservationVersion?: string;
 }
 
 export interface HybridContextEnvelope {
@@ -329,6 +346,12 @@ export interface AssembleHybridContextOptions extends HybridRetrievalOptions {
   readonly maxOneHopDiagnostics?: number;
   /** Candidate packing policy: `'rank-first'` (default) or `'size-aware'`. */
   readonly packingPolicy?: HybridPackingPolicy;
+  /**
+   * When `packingPolicy` is `adaptive-combined-reserved`, unused reservation capacity
+   * returns to a shared surplus pool for later admitted/supporting candidates (default true).
+   * Set false to isolate strict reservation-only packing (ablation arm C).
+   */
+  readonly redistributeUnusedReservations?: boolean;
   /** Enable bounded rescue opportunity for high-ranked lexical-only orphan chunks (default true). */
   readonly enableOrphanPreservation?: boolean;
   /** Maximum rescued lexical-only orphans (default 2). */
@@ -381,11 +404,23 @@ type EvidenceCategory =
   | 'other-source';
 
 function packingProtectsSource(policy: HybridPackingPolicy): boolean {
-  return policy === 'source-protected' || policy === 'adaptive-combined';
+  return (
+    policy === 'source-protected' ||
+    policy === 'adaptive-combined' ||
+    policy === 'adaptive-combined-reserved'
+  );
 }
 
 function packingUsesAdaptiveMarginal(policy: HybridPackingPolicy): boolean {
-  return policy === 'adaptive-marginal' || policy === 'adaptive-combined';
+  return (
+    policy === 'adaptive-marginal' ||
+    policy === 'adaptive-combined' ||
+    policy === 'adaptive-combined-reserved'
+  );
+}
+
+function packingUsesReservations(policy: HybridPackingPolicy): boolean {
+  return policy === 'adaptive-combined-reserved';
 }
 
 function packingUsesSizeAwareSelection(policy: HybridPackingPolicy): boolean {
@@ -1265,6 +1300,7 @@ export function assembleHybridContextWithReceipt(
   const diagnosticScopeHops: 0 | 1 = options?.diagnosticScopeHops ?? 0;
   const maxOneHopDiagnostics = Math.max(0, options?.maxOneHopDiagnostics ?? 6);
   const packingPolicy: HybridPackingPolicy = options?.packingPolicy ?? 'rank-first';
+  const redistributeUnusedReservations = options?.redistributeUnusedReservations ?? true;
   const strictIntegrity = options?.strictIntegrity ?? true;
   const verifyFreshness = options?.verifyFreshness ?? true;
   const enableOrphanPreservation = options?.enableOrphanPreservation ?? true;
@@ -1395,6 +1431,9 @@ export function assembleHybridContextWithReceipt(
   let orphanRescuesConsidered = 0;
   let orphanRescuesIncluded = 0;
   let orphanRescuesSkipped = 0;
+  let admittedStarved = 0;
+  const omittedEvidencePointers: string[] = [];
+  let reservationVersion: string | undefined;
 
   let totalScopedOperationsCount = primaryOperations.length;
   let totalScopedDiagsCount = primaryDiagnostics.length;
@@ -1793,6 +1832,11 @@ export function assembleHybridContextWithReceipt(
       ...(orphanRescuesConsidered > 0 ? { orphanRescuesConsidered } : {}),
       ...(orphanRescuesIncluded > 0 ? { orphanRescuesIncluded } : {}),
       ...(orphanRescuesSkipped > 0 ? { orphanRescuesSkipped } : {}),
+      ...(admittedStarved > 0 ? { admittedStarved } : {}),
+      ...(omittedEvidencePointers.length > 0
+        ? { omittedEvidencePointers: [...omittedEvidencePointers].sort((a, b) => a.localeCompare(b)) }
+        : {}),
+      ...(reservationVersion ? { reservationVersion } : {}),
     };
 
     const budgetTruncated =
@@ -1800,11 +1844,17 @@ export function assembleHybridContextWithReceipt(
       omittedOps > 0 ||
       trimmedOpCount > 0 ||
       omittedDiags > 0 ||
-      omittedOmissions > 0;
+      omittedOmissions > 0 ||
+      admittedStarved > 0;
 
     const uncertainty: string[] = ['static-reachability-only', 'source-chunks-untrusted-data'];
     if (budgetTruncated) uncertainty.push('budget-truncated');
+    if (admittedStarved > 0) uncertainty.push('admitted-evidence-starved');
+    if (omittedEvidencePointers.length > 0) uncertainty.push('omitted-evidence-pointers');
     if (trimmedOpCount > 0) uncertainty.push('operation-details-trimmed');
+    if (packingUsesReservations(packingPolicy)) {
+      uncertainty.push('experimental-context-reservation');
+    }
     if (retrievalResult.diagnostics.graphBoundedByDepth) uncertainty.push('bounded-by-depth');
     if (retrievalResult.seedDiscovery.performed) uncertainty.push('seed-free-lexical-discovery');
     if (retrievalResult.expansion.performed && retrievalResult.expansion.addedChunkIds.length > 0) {
@@ -2194,6 +2244,8 @@ export function assembleHybridContextWithReceipt(
   orphanRescuesConsidered = Math.min(qualifyingOrphans.length, maxOrphanRescues);
 
   // Generous-budget fast-path (respects deferred-ops reserve when active).
+  // Reservation packing disables the all-at-once fast path so admitted groups
+  // cannot be silently reordered by a bulk accept.
   const nonOverlappingAll: FusedHybridCandidate[] = [];
   let fastPathOverlaps = 0;
   for (const cand of retrievalResult.candidates) {
@@ -2209,7 +2261,7 @@ export function assembleHybridContextWithReceipt(
   }
 
   let fastPathSucceeded = false;
-  if (nonOverlappingAll.length > 0) {
+  if (!packingUsesReservations(packingPolicy) && nonOverlappingAll.length > 0) {
     const rawSum = nonOverlappingAll.reduce((acc, c) => acc + c.chunk.text.length + 220, 0);
     const phaseCharCeiling = characterBudget - deferredOpsReserveChars;
     if (
@@ -2229,7 +2281,119 @@ export function assembleHybridContextWithReceipt(
     }
   }
 
-  if (!fastPathSucceeded) {
+  if (!fastPathSucceeded && packingUsesReservations(packingPolicy)) {
+    const overhead = isCompact ? 40 : 96;
+    const phaseCharCeiling = characterBudget - deferredOpsReserveChars;
+    const reservationCandidates = [];
+    const seenFiles = new Set<string>();
+    for (const cand of retrievalResult.candidates) {
+      if (overlapsRetained(cand, retainedChunks)) {
+        omittedChunksByOverlap += 1;
+        continue;
+      }
+      // Prefer one admitted span per file for reservation fairness (deterministic first rank).
+      if (seenFiles.has(cand.file)) continue;
+      seenFiles.add(cand.file);
+      reservationCandidates.push({
+        id: cand.chunkId,
+        fusedScore: cand.fusedScore,
+        estimatedCost: getSerializedChunkTextLen(cand.chunk) + overhead,
+        file: cand.file,
+        candidate: cand,
+      });
+    }
+    const plan = planEvidenceReservations(
+      reservationCandidates.map(({ id, fusedScore, estimatedCost, file }) => ({
+        id,
+        fusedScore,
+        estimatedCost,
+        file,
+      })),
+      chunkPhaseAvailableChars,
+    );
+    reservationVersion = plan.version;
+    const spendById = new Map<string, ReservationSpendState>();
+    for (const res of plan.reservations) {
+      spendById.set(res.id, { reservedChars: res.reservedChars, spentChars: 0 });
+    }
+    const candById = new Map(reservationCandidates.map((c) => [c.id, c.candidate]));
+    const processedIds = new Set<string>();
+
+    // Pass 1 — honor each admission reservation before surplus sharing.
+    for (const res of plan.reservations) {
+      const cand = candById.get(res.id);
+      if (!cand) continue;
+      processedIds.add(res.id);
+      const est = getSerializedChunkTextLen(cand.chunk) + overhead;
+      const state = spendById.get(res.id)!;
+      const surplus = computeSharedSurplus(plan, spendById);
+      if (
+        !reservationAllowsSpend(state, est, surplus, /*redistributeUnused*/ false) &&
+        est > state.reservedChars
+      ) {
+        // Partial fit not supported for complete chunks: record starvation pointer.
+        admittedStarved += 1;
+        omittedEvidencePointers.push(
+          formatOmittedEvidencePointer({
+            chunkId: cand.chunkId,
+            file: cand.file,
+            reason: est > chunkPhaseAvailableChars ? 'oversized' : 'reservation-starvation',
+            reservedChars: res.reservedChars,
+          }),
+        );
+        if (est > chunkPhaseAvailableChars) oversizedCandidates += 1;
+        continue;
+      }
+      if (overlapsRetained(cand, retainedChunks)) {
+        omittedChunksByOverlap += 1;
+        continue;
+      }
+      retainedChunks.push({ candidate: cand, rescued: false });
+      const check = fitsCurrentExactOrFast();
+      if (check.fits && check.chars <= phaseCharCeiling + TRIAL_SEAL_MARGIN) {
+        const delta = Math.max(0, check.chars - currentChars);
+        state.spentChars += delta > 0 ? delta : est;
+        currentChars = check.chars;
+        currentBytes = check.bytes;
+      } else {
+        retainedChunks.pop();
+        admittedStarved += 1;
+        omittedEvidencePointers.push(
+          formatOmittedEvidencePointer({
+            chunkId: cand.chunkId,
+            file: cand.file,
+            reason: 'budget',
+            reservedChars: res.reservedChars,
+          }),
+        );
+      }
+    }
+
+    // Pass 2 — optional redistribution of unused reservations + unallocated pool.
+    if (redistributeUnusedReservations) {
+      for (const cand of retrievalResult.candidates) {
+        if (processedIds.has(cand.chunkId)) continue;
+        processedIds.add(cand.chunkId);
+        if (overlapsRetained(cand, retainedChunks)) {
+          omittedChunksByOverlap += 1;
+          continue;
+        }
+        const est = getSerializedChunkTextLen(cand.chunk) + overhead;
+        const surplus = computeSharedSurplus(plan, spendById);
+        if (!reservationAllowsSpend(undefined, est, surplus, true)) {
+          continue;
+        }
+        retainedChunks.push({ candidate: cand, rescued: false });
+        const check = fitsCurrentExactOrFast();
+        if (check.fits && check.chars <= phaseCharCeiling + TRIAL_SEAL_MARGIN) {
+          currentChars = check.chars;
+          currentBytes = check.bytes;
+        } else {
+          retainedChunks.pop();
+        }
+      }
+    }
+  } else if (!fastPathSucceeded) {
     const tryPackCandidate = (
       cand: FusedHybridCandidate,
       rescued: boolean,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-GIT.3",
-  "generatedAt": "2026-12-08T07:51:00Z",
+  "generatedAt": "2026-12-08T08:00:00Z",
   "verdict": "LOCAL_CHECKPOINT_VERIFIED_REMOTE_APPROVAL_REQUIRED",
   "backup": {
     "primaryArchive": "/home/devuser/Backups/fullstack-sync-ai/f14-git-2-20261208T005558Z/working-tree-with-git.tar.zst",
@@ -16,8 +16,10 @@
     "parent": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
     "tree": "b1cf0d0350685c97d23c9b54d28b961568321272",
     "message": "chore: preserve verified private development checkpoint through F14.2",
-    "note": "Current private development checkpoint through F14.2; NOT reconstruction of public e24308c / v0.1.0-alpha.1"
+    "note": "Product tree through F14.2; NOT reconstruction of public e24308c / v0.1.0-alpha.1"
   },
+  "resolveLiveTip": "git rev-parse checkpoint/private-alpha-f14-2",
+  "operatorLiveState": "/home/devuser/Backups/fullstack-sync-ai/f14-git-3-20261208T0751Z/LIVE_STATE.json",
   "validation": {
     "preCommitWorkingTree": {
       "build": "PASS",
@@ -38,10 +40,11 @@
   },
   "branches": {
     "main": "b3eace83e92748ad48af969d8d34f731d618bbd2",
-    "checkpoint/private-alpha-f14-2": "d7b94eb237ca9df9471aabd9192420b9858e26a0",
-    "develop": "d7b94eb237ca9df9471aabd9192420b9858e26a0",
-    "feature/f14-sap-csn": "d7b94eb237ca9df9471aabd9192420b9858e26a0",
-    "feature/f14-retrieval-optimization": "d7b94eb237ca9df9471aabd9192420b9858e26a0"
+    "checkpoint/private-alpha-f14-2": "df2546948240304f7be2ac835d38c24ab84643e3",
+    "develop": "df2546948240304f7be2ac835d38c24ab84643e3",
+    "feature/f14-sap-csn": "df2546948240304f7be2ac835d38c24ab84643e3",
+    "feature/f14-retrieval-optimization": "df2546948240304f7be2ac835d38c24ab84643e3",
+    "note": "Development refs share tip at report time; re-resolve after further docs commits via resolveLiveTip"
   },
   "worktrees": {
     "f14-sap-csn": "/home/devuser/Desktop/fssync-worktrees/f14-sap-csn",
@@ -50,11 +53,10 @@
   },
   "bundle": {
     "path": "/home/devuser/Backups/fullstack-sync-ai/f14-git-3-20261208T0751Z/checkpoint-private-alpha-f14-2.bundle",
-    "sha256": "04bb5bd0a1d7ebae6b81c46889a780d699994e5544cec9df4db339ba4d731c2b",
+    "sha256AtReport": "08341c3fd7fcd6a718e8c9f77b8a1b3b5b1e850e9836ef7602dae6b9ccbe9808",
     "verify": "PASS",
     "requiresRef": "b3eace83e92748ad48af969d8d34f731d618bbd2",
-    "containsRef": "a7f7a642faa8725a874282c35504cd84c885ac94",
-    "note": "Bundle SHA recorded after tip commit; re-run sha256sum on operator backup if regenerating."
+    "authoritativeChecksumFile": "/home/devuser/Backups/fullstack-sync-ai/f14-git-3-20261208T0751Z/bundle.sha256"
   },
   "remainingLocalOnly": [
     "docs/iterations/example-fixture-ground-truth.json",
@@ -62,7 +64,6 @@
   ],
   "remotePush": "NOT_EXECUTED",
   "publicReleaseUnchanged": true,
-  "docsFollowUpCommit": "d7b94eb237ca9df9471aabd9192420b9858e26a0",
   "productCheckpointCommit": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae",
-  "currentTip": "d7b94eb237ca9df9471aabd9192420b9858e26a0"
+  "docsTipAtReport": "df2546948240304f7be2ac835d38c24ab84643e3"
 }

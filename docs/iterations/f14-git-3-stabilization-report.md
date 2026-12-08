@@ -14,7 +14,7 @@
 
 ## 2. Final checkpoint inventory
 
-Staged via explicit allowlist (never `git add -A`). After removing accidental `bin/`/`obj/`/`__pycache__` staging and adding ignore rules, **860** paths committed in the checkpoint tree.
+Staged via explicit allowlist (never `git add -A`). After removing accidental `bin/`/`obj/`/`__pycache__` staging and adding ignore rules, **860** paths committed in the product checkpoint tree.
 
 Hard exclusions held: `.local/`, fixture `.fssync/`, `.cursor/mcp.json`, `example-fixture-ground-truth.json`, `node_modules/`.
 
@@ -33,14 +33,15 @@ Included: `@fssync/intelligence`, docs/TI/TE/retrieval, F7–F14.2 apps/packages
 | Field | Value |
 | --- | --- |
 | Branch | `checkpoint/private-alpha-f14-2` |
-| SHA | `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae (product tree); tip with F14-GIT.3 docs: be700d4c94cc7d9bdfacb6db99e5f3f318c8579e` |
+| Product SHA | `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae` |
 | Parent | `7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d` |
 | Tree | `b1cf0d0350685c97d23c9b54d28b961568321272` |
 | Message | `chore: preserve verified private development checkpoint through F14.2` |
+| Docs tip (resolve live) | `df2546948240304f7be2ac835d38c24ab84643e3` — also `git rev-parse checkpoint/private-alpha-f14-2` |
 
 Not a reconstruction of public `e24308c` / `v0.1.0-alpha.1`.
 
-Minimal fixes included in the checkpoint for validation:
+Minimal fixes included in the product checkpoint for validation:
 
 - Lint: attach `cause` on ELOOP error in `apps/cli/src/lifecycle/paths.ts`
 - Tests: align `tests/no-execute.test.ts` `--output` with V26 project containment
@@ -51,23 +52,24 @@ Minimal fixes included in the checkpoint for validation:
 | Environment | Build | Typecheck | Lint | Focused tests | MCP tools | Graph |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pre-commit working tree | PASS | PASS | PASS | 84 PASS | 19 | — |
-| Isolated worktree @ checkpoint | PASS | PASS | — | 62 PASS | 19 | `1.1.0` |
+| Isolated worktree @ product checkpoint | PASS | PASS | — | 62 PASS | 19 | `1.1.0` |
 
 ## 6. Git bundle
 
 Path: `/home/devuser/Backups/fullstack-sync-ai/f14-git-3-20261208T0751Z/checkpoint-private-alpha-f14-2.bundle`  
-SHA-256: `3fcfe045139cfbae680e0c28b287fda5d2153a2d3565e9fc6d61e0dd07959521`  
+Authoritative checksum: same directory `bundle.sha256` / `LIVE_STATE.json`  
 `git bundle verify`: **PASS** (requires `main` tip `b3eace8…` as basis).
 
 ## 7. Branch identities
 
-All development refs initially at checkpoint SHA `a3e5fd6…`:
+Development refs share the docs tip (see `LIVE_STATE.json` / `git rev-parse`):
 
+- `checkpoint/private-alpha-f14-2`
 - `develop`
 - `feature/f14-sap-csn`
 - `feature/f14-retrieval-optimization`
 
-Private `main` unchanged at `b3eace8…`.
+Private `main` unchanged at `b3eace83e92748ad48af969d8d34f731d618bbd2`.
 
 ## 8. Clean worktree verification
 
@@ -78,7 +80,7 @@ Private `main` unchanged at `b3eace8…`.
 
 ## 9. Remaining local-only files
 
-On `checkpoint/private-alpha-f14-2` working tree after commit:
+On `checkpoint/private-alpha-f14-2` working tree:
 
 - `docs/iterations/example-fixture-ground-truth.json`
 - `fixtures/valid-project/.fssync/`
@@ -105,4 +107,4 @@ Use worktree `/home/devuser/Desktop/fssync-worktrees/f14-sap-csn` on `feature/f1
 
 ## Docs follow-up
 
-F14-GIT.3 report/guidance commit: `be700d4c94cc7d9bdfacb6db99e5f3f318c8579e` (on `checkpoint/private-alpha-f14-2` / `develop` / feature branches). Product checkpoint tree remains parent `a3e5fd6…`.
+F14-GIT.3 documentation commits sit on top of product checkpoint `a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae`. Authoritative live tip and bundle checksum live in operator `LIVE_STATE.json` beside the Git bundle (outside the repository) to avoid tip-chasing commits.

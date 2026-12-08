@@ -38,10 +38,10 @@
   },
   "branches": {
     "main": "b3eace83e92748ad48af969d8d34f731d618bbd2",
-    "checkpoint/private-alpha-f14-2": "b1fafc7a61cac6f40f13bdf698af822842307e50",
-    "develop": "b1fafc7a61cac6f40f13bdf698af822842307e50",
-    "feature/f14-sap-csn": "b1fafc7a61cac6f40f13bdf698af822842307e50",
-    "feature/f14-retrieval-optimization": "b1fafc7a61cac6f40f13bdf698af822842307e50"
+    "checkpoint/private-alpha-f14-2": "a7f7a642faa8725a874282c35504cd84c885ac94",
+    "develop": "a7f7a642faa8725a874282c35504cd84c885ac94",
+    "feature/f14-sap-csn": "a7f7a642faa8725a874282c35504cd84c885ac94",
+    "feature/f14-retrieval-optimization": "a7f7a642faa8725a874282c35504cd84c885ac94"
   },
   "worktrees": {
     "f14-sap-csn": "/home/devuser/Desktop/fssync-worktrees/f14-sap-csn",
@@ -50,10 +50,10 @@
   },
   "bundle": {
     "path": "/home/devuser/Backups/fullstack-sync-ai/f14-git-3-20261208T0751Z/checkpoint-private-alpha-f14-2.bundle",
-    "sha256": "f3d71c1434d17defce8ff82c1a2506c72da96db7f32c42019a9346174eb05f86",
+    "sha256": "27150e5410b9ba25c996644bc74c7cc1ce31c44eb5a336d66128285eac35360d",
     "verify": "PASS",
     "requiresRef": "b3eace83e92748ad48af969d8d34f731d618bbd2",
-    "containsRef": "b1fafc7a61cac6f40f13bdf698af822842307e50"
+    "containsRef": "a7f7a642faa8725a874282c35504cd84c885ac94"
   },
   "remainingLocalOnly": [
     "docs/iterations/example-fixture-ground-truth.json",
@@ -61,6 +61,6 @@
   ],
   "remotePush": "NOT_EXECUTED",
   "publicReleaseUnchanged": true,
-  "docsFollowUpCommit": "b1fafc7a61cac6f40f13bdf698af822842307e50",
+  "docsFollowUpCommit": "a7f7a642faa8725a874282c35504cd84c885ac94",
   "productCheckpointCommit": "a3e5fd6d3cc60e47af4ed2155f1e7959a52189ae"
 }

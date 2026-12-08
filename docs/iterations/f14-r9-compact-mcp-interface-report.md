@@ -68,7 +68,10 @@ ADR: `docs/architecture/f14-r9-compact-context-representation-adr.md`
 
 ## 17. Commits
 
-Recorded after local commits.
+| Change | SHA |
+| --- | --- |
+| Compact MCP harness | `0354e7c` |
+| Documentation / artifacts / ADR / R10 spec | `291a797` |
 
 ## 18. Remaining limitations
 

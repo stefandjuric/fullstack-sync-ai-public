@@ -1920,23 +1920,38 @@ export async function runMcpBenchmark(
       await client.close();
     }
 
+    // Production MCP inventory is the frozen 19-tool surface (scanner + docs + TI).
+    // Discovery is compared as a sorted set so order differences do not false-fail.
     const expectedTools = [
+      'detect_documentation_drift',
+      'detect_test_gaps',
+      'generate_tests',
+      'get_affected_tests',
+      'get_business_rules',
       'get_change_impact',
       'get_contract_operation',
       'get_dependency_graph',
+      'get_documentation_status',
+      'get_feature_context',
       'get_findings',
+      'get_requirements',
       'get_scan_summary',
       'get_task_context',
+      'get_test_context',
+      'get_test_quality',
+      'list_features',
+      'plan_tests',
       'scan_project',
     ];
+    const listedSorted = [...listedTools].sort((a, b) => a.localeCompare(b));
     sessions.push({
       modeId: modeConfig.id,
       serverEntry: path.relative(scannerRepoDir, serverEntry).split(path.sep).join('/'),
       serverStartupAndHandshakeMs: handshakeMs,
       listedTools,
       toolDiscoveryPreserved:
-        listedTools.length === expectedTools.length &&
-        expectedTools.every((name, idx) => listedTools[idx] === name),
+        listedSorted.length === expectedTools.length &&
+        expectedTools.every((name, idx) => listedSorted[idx] === name),
       serverStderr: client.stderr,
       warmupColdStart: warmupSummary,
     });
@@ -3517,7 +3532,7 @@ export function formatMcpBenchmarkMarkdown(
   for (const s of report.sessions) {
     const w = s.warmupColdStart;
     lines.push(
-      `| \`${s.modeId}\` | ${s.toolDiscoveryPreserved ? 'YES (7/7)' : 'NO'} | ${s.serverStartupAndHandshakeMs} | \`${w.taskId ?? 'n/a'}\` | ${w.durationMs ?? 'n/a'} | \`${String(w.serverReportedCached)}\` / \`${String(w.serverReportedAnalysisDurationMs)}\` / \`${String(w.serverReportedAssemblyDurationMs)}\` | ${w.integrityValid ? 'PASS' : 'FAIL'} | ${Buffer.byteLength(s.serverStderr, 'utf8')} |`,
+      `| \`${s.modeId}\` | ${s.toolDiscoveryPreserved ? 'YES (19/19)' : 'NO'} | ${s.serverStartupAndHandshakeMs} | \`${w.taskId ?? 'n/a'}\` | ${w.durationMs ?? 'n/a'} | \`${String(w.serverReportedCached)}\` / \`${String(w.serverReportedAnalysisDurationMs)}\` / \`${String(w.serverReportedAssemblyDurationMs)}\` | ${w.integrityValid ? 'PASS' : 'FAIL'} | ${Buffer.byteLength(s.serverStderr, 'utf8')} |`,
     );
   }
   lines.push('');

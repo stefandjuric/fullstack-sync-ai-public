@@ -21,6 +21,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { EXPERIMENTAL_HYBRID_DEFAULT_CHARACTER_BUDGET } from './hybrid-context.js';
 import { DEFAULT_MAX_OUTPUT_CHARS } from './limits.js';
 import { createFssyncServer, type FssyncServerOptions } from './server.js';
+import { PRODUCTION_TOOL_NAMES } from './tool-names.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const validRoot = path.join(repoRoot, 'fixtures/valid-project');
@@ -120,23 +121,9 @@ describe('F6.6a experimental MCP hybrid integration', () => {
   it('serves built stdio MCP opt-in experimental hybrid with fixed F6.5c defaults, deterministic repeat calls, and unchanged production behavior', async () => {
     const client = await connectStdio();
 
-    // Tool discovery includes documentation tools (13); get_task_context still exposes optional mode/query.
+    // Tool discovery matches the frozen 19-tool production inventory (docs + TI + scanner).
     const listed = await client.listTools();
-    expect(listed.tools.map((t) => t.name).sort()).toEqual([
-      'detect_documentation_drift',
-      'get_business_rules',
-      'get_change_impact',
-      'get_contract_operation',
-      'get_dependency_graph',
-      'get_documentation_status',
-      'get_feature_context',
-      'get_findings',
-      'get_requirements',
-      'get_scan_summary',
-      'get_task_context',
-      'list_features',
-      'scan_project',
-    ]);
+    expect(listed.tools.map((t) => t.name).sort()).toEqual([...PRODUCTION_TOOL_NAMES].sort());
     const taskTool = listed.tools.find((t) => t.name === 'get_task_context');
     const schemaText = JSON.stringify(taskTool?.inputSchema ?? {});
     expect(schemaText).toContain('experimental-hybrid');
@@ -1046,21 +1033,7 @@ describe('F8.22 experimental-hybrid-combined MCP profile', () => {
   it('exposes combined profile over built stdio with adaptive-combined packing, cache reuse, and no embedding dependency', async () => {
     const client = await connectStdio();
     const listed = await client.listTools();
-    expect(listed.tools.map((t) => t.name).sort()).toEqual([
-      'detect_documentation_drift',
-      'get_business_rules',
-      'get_change_impact',
-      'get_contract_operation',
-      'get_dependency_graph',
-      'get_documentation_status',
-      'get_feature_context',
-      'get_findings',
-      'get_requirements',
-      'get_scan_summary',
-      'get_task_context',
-      'list_features',
-      'scan_project',
-    ]);
+    expect(listed.tools.map((t) => t.name).sort()).toEqual([...PRODUCTION_TOOL_NAMES].sort());
     const contextTool = listed.tools.find((t) => t.name === 'get_task_context');
     expect(JSON.stringify(contextTool?.inputSchema ?? {})).toContain(
       'experimental-hybrid-combined',

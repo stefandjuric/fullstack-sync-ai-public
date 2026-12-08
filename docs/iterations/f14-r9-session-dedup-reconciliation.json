@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R9",
+  "r5": {
+    "baselineSerialized": 3531,
+    "combinedSerialized": 3672,
+    "deltaChars": 141,
+    "savingsFraction": -0.03993203058623619,
+    "r9CompactVsFullOnFrozenStep0": 0.1415511648481274,
+    "r9OptimizedRefsVsFull": 0.23945738720141552,
+    "r9OptimizedRefsVsCompact": 0.1140501545860529,
+    "recoveredOverhead": "optimized refs reduced serialized size vs full on frozen step0",
+    "note": "R5 experiment not restarted; numbers reused. R9 measures whether shared refs/omission compaction can offset structural packing metadata growth."
+  },
+  "r6": {
+    "priorDuplicateFromTo": [
+      4091,
+      1906
+    ],
+    "priorDuplicateReductionApproxPct": 53.4,
+    "priorSerializedFromTo": [
+      22370,
+      26006
+    ],
+    "priorSerializedIncreaseApproxPct": 16.3,
+    "r9BaselineTotalSerialized": 24641,
+    "r9CompactTotalSerialized": 20931,
+    "r9SessionOptimizedTotalSerialized": 23553,
+    "r9CombinedTotalSerialized": 24544,
+    "savingsVsBaseline_compact": 0.1505620713445071,
+    "savingsVsBaseline_sessionOpt": 0.044154052189440365,
+    "savingsVsBaseline_combined": 0.00393652854997768,
+    "duplicateFraction_baseline": 0.8285825849277626,
+    "duplicateFraction_sessionOpt": 0.6936496859734822,
+    "pointerCostRule": "retain source when pointerChars >= sourceChars",
+    "harnessAckNotClientProof": true,
+    "productionMcpSessionSuppression": false
+  },
+  "sequenceLength": 7,
+  "seqA_total": 24641,
+  "seqG_total": 23553,
+  "seqH_total": 24544
+}

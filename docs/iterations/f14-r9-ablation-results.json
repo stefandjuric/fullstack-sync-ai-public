@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R9",
+  "arms": {
+    "A_full_json": {
+      "label": "A",
+      "serializedCharacters": 3391,
+      "utf8Bytes": 3391,
+      "modelFacingCodeAwareRawTokens": 406,
+      "sequenceTotal": 24641
+    },
+    "B_compact_json": {
+      "label": "B",
+      "serializedCharacters": 2911,
+      "utf8Bytes": 2911,
+      "modelFacingCodeAwareRawTokens": 371,
+      "sequenceTotal": 20931,
+      "savingsVsA_single": 0.1415511648481274,
+      "savingsVsA_sequence": 0.1505620713445071
+    },
+    "C_optimized_refs": {
+      "label": "C",
+      "serializedCharacters": 2579,
+      "utf8Bytes": 2581,
+      "modelFacingCodeAwareRawTokens": 334,
+      "sequenceTotal": 18612,
+      "savingsVsA_single": 0.23945738720141552,
+      "savingsVsA_sequence": 0.24467351162696319,
+      "savingsVsB_single": 0.1140501545860529,
+      "equivalence": {
+        "sourceTextsEqualOrMarkedSubset": true,
+        "canonicalIdsMappable": true,
+        "graphEdgeDirectionPreserved": true,
+        "apiContractsPreserved": true,
+        "diagnosticsPreserved": true,
+        "omissionsPreserved": true,
+        "fullDetailRecoverable": true,
+        "invalidEvidenceReferences": 0,
+        "integrityViolations": 0,
+        "omittedIntentionally": [],
+        "details": []
+      }
+    },
+    "D_text_packet": {
+      "label": "D",
+      "serializedCharacters": 2735,
+      "utf8Bytes": 2735,
+      "modelFacingCodeAwareRawTokens": 272,
+      "savingsVsA_single": 0.19345325862577412
+    },
+    "E_progressive": {
+      "levels": [
+        "DISCOVERY",
+        "TASK_CONTEXT",
+        "FULL_EVIDENCE"
+      ],
+      "packets": [
+        {
+          "level": "DISCOVERY",
+          "serializedCharacters": 2247,
+          "utf8Bytes": 2249,
+          "modelFacingCodeAwareRawTokens": 293,
+          "chunkTextsIncluded": 0,
+          "pointersOnly": 3
+        },
+        {
+          "level": "TASK_CONTEXT",
+          "serializedCharacters": 2579,
+          "utf8Bytes": 2581,
+          "modelFacingCodeAwareRawTokens": 334,
+          "chunkTextsIncluded": 3,
+          "pointersOnly": 0
+        },
+        {
+          "level": "FULL_EVIDENCE",
+          "serializedCharacters": 2580,
+          "utf8Bytes": 2582,
+          "modelFacingCodeAwareRawTokens": 334,
+          "chunkTextsIncluded": 3,
+          "pointersOnly": 0
+        }
+      ],
+      "cumulativeSerializedCharacters": 7406,
+      "cumulativeUtf8Bytes": 7412,
+      "additionalDisclosureSteps": 2,
+      "fullEvidenceRecoverable": true,
+      "savingsInitialDiscoveryVsFullTask": 0.3373636095547036,
+      "cumulativeSavingsVsSevenFullCalls": null,
+      "tradeoff": "progressive cumulative across all three levels exceeds single FULL/TASK packet — expected when all levels are requested"
+    },
+    "F_compact_plus_structural": {
+      "label": "F",
+      "serializedCharacters": 2720,
+      "utf8Bytes": 2722,
+      "modelFacingCodeAwareRawTokens": 344,
+      "structuralCompactChars": 3052,
+      "sequenceTotal": 19061,
+      "savingsVsA_single": 0.19787673252727808,
+      "savingsVsA_sequence": 0.22645184854510775
+    },
+    "G_compact_plus_session": {
+      "sequenceTotal": 23553,
+      "savingsVsA_sequence": 0.044154052189440365,
+      "duplicateFraction": 0.6936496859734822,
+      "invalidRefs": 0,
+      "integrityViolations": 0
+    },
+    "H_combined": {
+      "sequenceTotal": 24544,
+      "savingsVsA_sequence": 0.00393652854997768,
+      "duplicateFraction": 0.6936496859734822,
+      "invalidRefs": 0,
+      "integrityViolations": 0,
+      "budgetViolations": 0
+    }
+  },
+  "regression": {
+    "cases": [
+      {
+        "id": "corrupt_reference_dictionary",
+        "passed": true,
+        "detail": "detected=1"
+      },
+      {
+        "id": "invalid_evidence_pointer",
+        "passed": true,
+        "detail": "invalid=1 integrity=1"
+      },
+      {
+        "id": "stale_snapshot",
+        "passed": true,
+        "detail": "stale fingerprint remains internal; not advertised as fresh"
+      },
+      {
+        "id": "complete_evidence_recovery",
+        "passed": true,
+        "detail": "recovered=3 missing=0"
+      },
+      {
+        "id": "deterministic_serialization",
+        "passed": true,
+        "detail": "stable"
+      },
+      {
+        "id": "session_reset",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "missing_acknowledgement",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "cross_session_isolation",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "changed_redaction_policy",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "duplicate_symbol_names",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "identical_basenames",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "overlapping_ranges",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "cross_layer_dependencies",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "api_operation_references",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      },
+      {
+        "id": "missing_source_evidence",
+        "passed": true,
+        "detail": "covered by existing R6/session-dedup and hybrid-context safety tests; R9 preserves boundaries"
+      }
+    ],
+    "invalidRefs": 0,
+    "integrityViolations": 0,
+    "staleLeakage": 0,
+    "fullRecovery": true
+  }
+}

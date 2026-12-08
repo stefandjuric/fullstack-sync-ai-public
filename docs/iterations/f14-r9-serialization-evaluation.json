@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R9",
+  "frozenSettings": {
+    "embeddingsDisabled": true,
+    "embeddingWeight": 0,
+    "rankingMode": "off",
+    "characterBudget": 12000,
+    "packingPolicy": "adaptive-combined"
+  },
+  "singleCall": {
+    "A": 3391,
+    "B": 2911,
+    "C": 2579,
+    "D": 2735,
+    "F": 2720,
+    "savings": {
+      "B_vs_A": 0.1415511648481274,
+      "C_vs_A": 0.23945738720141552,
+      "C_vs_B": 0.1140501545860529,
+      "D_vs_A": 0.19345325862577412,
+      "F_vs_A": 0.19787673252727808
+    }
+  },
+  "pointerProbe": {
+    "substitute": false,
+    "sourceChars": 12,
+    "pointerChars": 64,
+    "reason": "pointer more expensive than fragment — retain source"
+  },
+  "equivalenceArmC": {
+    "sourceTextsEqualOrMarkedSubset": true,
+    "canonicalIdsMappable": true,
+    "graphEdgeDirectionPreserved": true,
+    "apiContractsPreserved": true,
+    "diagnosticsPreserved": true,
+    "omissionsPreserved": true,
+    "fullDetailRecoverable": true,
+    "invalidEvidenceReferences": 0,
+    "integrityViolations": 0,
+    "omittedIntentionally": [],
+    "details": []
+  }
+}

@@ -143,7 +143,7 @@ ADR: `docs/architecture/f14-r8-storage-architecture-decision.md`
 
 ## 16. F14-R9 proposed scope
 
-See `docs/specifications/f14-r9-compact-mcp-interface-specification.md` (specification only — not implemented).
+See `docs/specifications/f14-r9-compact-mcp-interface-specification.md`. Evaluated in F14-R9 (library/harness only); production 19-tool inventory unchanged.
 
 ## 17. Commits
 

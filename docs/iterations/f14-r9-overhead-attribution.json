@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R9",
+  "recordedAt": "2026-12-08T23:33:55.926Z",
+  "gitHead": "ed76ff79f8d909ce1e912b5ea0617e58368dfcd9",
+  "hardware": {
+    "nodeVersion": "v24.14.1",
+    "cpus": 12,
+    "totalMemBytes": 33420034048,
+    "model": "Intel(R) Core(TM) i7-9850H CPU @ 2.60GHz"
+  },
+  "tokenizerNote": "modelFacingCodeAwareRawTokens uses @fssync/retrieval tokenizeText rawTokenCount — NOT an LLM tokenizer (no cl100k). Character metrics remain primary; token figures are labeled estimates only.",
+  "toolDefinitionOverhead": {
+    "toolCount": 19,
+    "nameChars": 321,
+    "descriptionChars": 5890,
+    "schemaChars": 16642,
+    "totalChars": 22853,
+    "codeAwareRawTokens": 964,
+    "perTool": [
+      {
+        "name": "scan_project",
+        "descriptionChars": 128,
+        "schemaChars": 404,
+        "totalChars": 544
+      },
+      {
+        "name": "get_findings",
+        "descriptionChars": 120,
+        "schemaChars": 381,
+        "totalChars": 513
+      },
+      {
+        "name": "get_contract_operation",
+        "descriptionChars": 175,
+        "schemaChars": 280,
+        "totalChars": 477
+      },
+      {
+        "name": "get_dependency_graph",
+        "descriptionChars": 606,
+        "schemaChars": 2284,
+        "totalChars": 2910
+      },
+      {
+        "name": "get_change_impact",
+        "descriptionChars": 743,
+        "schemaChars": 1725,
+        "totalChars": 2485
+      },
+      {
+        "name": "get_task_context",
+        "descriptionChars": 1633,
+        "schemaChars": 5226,
+        "totalChars": 6875
+      },
+      {
+        "name": "list_features",
+        "descriptionChars": 232,
+        "schemaChars": 629,
+        "totalChars": 874
+      },
+      {
+        "name": "get_feature_context",
+        "descriptionChars": 223,
+        "schemaChars": 231,
+        "totalChars": 473
+      },
+      {
+        "name": "get_business_rules",
+        "descriptionChars": 247,
+        "schemaChars": 813,
+        "totalChars": 1078
+      },
+      {
+        "name": "get_requirements",
+        "descriptionChars": 197,
+        "schemaChars": 557,
+        "totalChars": 770
+      },
+      {
+        "name": "detect_documentation_drift",
+        "descriptionChars": 247,
+        "schemaChars": 760,
+        "totalChars": 1033
+      },
+      {
+        "name": "get_documentation_status",
+        "descriptionChars": 221,
+        "schemaChars": 120,
+        "totalChars": 365
+      },
+      {
+        "name": "get_test_context",
+        "descriptionChars": 248,
+        "schemaChars": 683,
+        "totalChars": 947
+      },
+      {
+        "name": "get_affected_tests",
+        "descriptionChars": 197,
+        "schemaChars": 661,
+        "totalChars": 876
+      },
+      {
+        "name": "detect_test_gaps",
+        "descriptionChars": 166,
+        "schemaChars": 559,
+        "totalChars": 741
+      },
+      {
+        "name": "plan_tests",
+        "descriptionChars": 158,
+        "schemaChars": 472,
+        "totalChars": 640
+      },
+      {
+        "name": "generate_tests",
+        "descriptionChars": 218,
+        "schemaChars": 386,
+        "totalChars": 618
+      },
+      {
+        "name": "get_test_quality",
+        "descriptionChars": 0,
+        "schemaChars": 424,
+        "totalChars": 440
+      },
+      {
+        "name": "get_scan_summary",
+        "descriptionChars": 131,
+        "schemaChars": 47,
+        "totalChars": 194
+      }
+    ]
+  },
+  "toolProfileResearchOnly": {
+    "version": "1.0.0-experimental",
+    "productionToolCount": 19,
+    "conceptualProfileToolCount": 5,
+    "note": "Conceptual DevLens-inspired consolidation for research only. Fewer tools do not automatically reduce end-to-end agent tokens; live comparison deferred to F14-R10.",
+    "conceptualTools": [
+      {
+        "name": "inspect_project",
+        "covers": [
+          "scan_project",
+          "get_findings",
+          "get_documentation_status",
+          "get_scan_summary"
+        ],
+        "risk": "routing ambiguity across scan vs status vs findings"
+      },
+      {
+        "name": "explore_graph",
+        "covers": [
+          "get_contract_operation",
+          "get_dependency_graph",
+          "get_change_impact"
+        ],
+        "risk": "graph pagination vs impact semantics may collide"
+      },
+      {
+        "name": "get_task_evidence",
+        "covers": [
+          "get_task_context"
+        ],
+        "risk": "must preserve progressive disclosure without new schemas in production"
+      },
+      {
+        "name": "docs_intelligence",
+        "covers": [
+          "list_features",
+          "get_feature_context",
+          "get_business_rules",
+          "get_requirements",
+          "detect_documentation_drift"
+        ],
+        "risk": "approval/lifecycle semantics must stay explicit"
+      },
+      {
+        "name": "test_intelligence",
+        "covers": [
+          "get_test_context",
+          "get_affected_tests",
+          "detect_test_gaps",
+          "plan_tests",
+          "generate_tests",
+          "get_test_quality"
+        ],
+        "risk": "non-executing guarantee must remain fail-closed"
+      }
+    ],
+    "deferredTo": "F14-R10"
+  },
+  "singleCallFull": {
+    "mcpResponseEnvelope": 600,
+    "jsonSerializationOverhead": 758,
+    "filePaths": 113,
+    "canonicalIdentities": 198,
+    "graphNodeMetadata": 252,
+    "graphRelationships": 88,
+    "apiContracts": 90,
+    "sourceCode": 713,
+    "diagnostics": 2,
+    "evidenceProvenance": 105,
+    "integrityMetadata": 668,
+    "omissionMetadata": 4,
+    "repeatedEvidenceEstimate": 0,
+    "sessionReceiptsAndPointers": 0,
+    "other": 0,
+    "totalSerializedCharacters": 3391,
+    "utf8Bytes": 3391,
+    "modelFacingCodeAwareRawTokens": 406,
+    "transportOnlyCharacters": 1633,
+    "modelFacingCharacters": 1758
+  },
+  "singleCallCompact": {
+    "mcpResponseEnvelope": 614,
+    "jsonSerializationOverhead": 490,
+    "filePaths": 113,
+    "canonicalIdentities": 0,
+    "graphNodeMetadata": 252,
+    "graphRelationships": 88,
+    "apiContracts": 90,
+    "sourceCode": 713,
+    "diagnostics": 2,
+    "evidenceProvenance": 39,
+    "integrityMetadata": 513,
+    "omissionMetadata": 4,
+    "repeatedEvidenceEstimate": 0,
+    "sessionReceiptsAndPointers": 0,
+    "other": 116,
+    "totalSerializedCharacters": 2911,
+    "utf8Bytes": 2911,
+    "modelFacingCodeAwareRawTokens": 371,
+    "transportOnlyCharacters": 1605,
+    "modelFacingCharacters": 1306
+  },
+  "modelFacingVsTransport": {
+    "full": {
+      "modelFacingCharacters": 1758,
+      "transportOnlyCharacters": 1633
+    },
+    "compact": {
+      "modelFacingCharacters": 1306,
+      "transportOnlyCharacters": 1605
+    }
+  },
+  "validProject": {
+    "note": "fixtures/valid-project single-call full envelope measured",
+    "fullEnvelopeChars": 998
+  }
+}

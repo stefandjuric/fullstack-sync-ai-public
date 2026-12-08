@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R9",
+  "progressive": {
+    "levels": [
+      "DISCOVERY",
+      "TASK_CONTEXT",
+      "FULL_EVIDENCE"
+    ],
+    "packets": [
+      {
+        "level": "DISCOVERY",
+        "serializedCharacters": 2247,
+        "utf8Bytes": 2249,
+        "modelFacingCodeAwareRawTokens": 293,
+        "chunkTextsIncluded": 0,
+        "pointersOnly": 3
+      },
+      {
+        "level": "TASK_CONTEXT",
+        "serializedCharacters": 2579,
+        "utf8Bytes": 2581,
+        "modelFacingCodeAwareRawTokens": 334,
+        "chunkTextsIncluded": 3,
+        "pointersOnly": 0
+      },
+      {
+        "level": "FULL_EVIDENCE",
+        "serializedCharacters": 2580,
+        "utf8Bytes": 2582,
+        "modelFacingCodeAwareRawTokens": 334,
+        "chunkTextsIncluded": 3,
+        "pointersOnly": 0
+      }
+    ],
+    "cumulativeSerializedCharacters": 7406,
+    "cumulativeUtf8Bytes": 7412,
+    "additionalDisclosureSteps": 2,
+    "fullEvidenceRecoverable": true
+  },
+  "tradeoff": "progressive cumulative across all three levels exceeds single FULL/TASK packet — expected when all levels are requested",
+  "note": "Progressive levels measured on frozen step0 envelope; cumulative across DISCOVERY+TASK+FULL exceeds a single TASK/FULL packet when all levels are requested."
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R9",
+  "f14r8ClosedAs": "COMPLETE",
+  "f14r8Closure": {
+    "verdict": "F14_R8_STORAGE_EVALUATION_COMPLETE",
+    "decision": "Optimize existing JSON and in-memory loading",
+    "compactJsonAndSelectiveLazyAccepted": true,
+    "sqliteProductionMigrationRejected": true,
+    "fts5NotEquivalentToBm25": true,
+    "unexplainedStorageDivergences": 0,
+    "productionDefaultsUnchanged": true,
+    "selectiveLoadingVsFullMaterialization": "R8 cold selective load excludes edges; complete graph materialization requires lazy edge hydration and is a separate latency",
+    "r7TimingPreserved": {
+      "fullRefreshP50P95Ms": [
+        2024,
+        2357
+      ],
+      "experimentalRefreshP50P95Ms": [
+        531,
+        731
+      ],
+      "noChangeP50P95Ms": [
+        4,
+        7
+      ],
+      "displayedP50Ratio": 3.81,
+      "representativeSpeedup": 1.96,
+      "comparablePureStorageSpeedup": "unavailable"
+    }
+  },
+  "hardGates": {
+    "invalidEvidenceReferences": 0,
+    "integrityViolations": 0,
+    "budgetViolations": 0,
+    "staleEvidenceLeakage": 0,
+    "incorrectSessionSuppression": 0,
+    "fullEvidenceRecovery": true,
+    "productionToolCount": 19,
+    "productionDefaultsUnchanged": true,
+    "graphSchema": "1.1.0",
+    "bm25Schema": "1.1.0"
+  },
+  "researchTargets": {
+    "metadataHeavy20pct": true,
+    "multiCall15pct": true,
+    "measuredMetadataHeavySavingsFraction": 0.23945738720141552,
+    "measuredMultiCallSavingsFraction": 0.1505620713445071,
+    "multiCallArm": "B_compact_json_sequence"
+  },
+  "acceptedConfigurations": [
+    "C_optimized_refs (experimental library)",
+    "B_compact_json experimental representation (already exists)",
+    "D_text_packet as alternate model-facing form (experimental)",
+    "B_compact_json sequence (~15% cumulative vs full)"
+  ],
+  "rejectedConfigurations": [
+    "new production MCP tools / schema changes",
+    "unsafe history-only session suppression",
+    "claiming code-aware tokens equal LLM tokens",
+    "H_combined as stronger-than-B multi-call win on this fixture (combined \u22480.4% only)"
+  ],
+  "hypotheses": {
+    "H1_metadata_refs_reduce_model_facing_size": true,
+    "H2_progressive_discovery_smaller_initial": true,
+    "H3_progressive_may_increase_cumulative": true,
+    "H4_session_dedup_with_cheap_pointers_can_reduce_sequence_size": true,
+    "H5_text_packets_always_smaller": true,
+    "H6_fewer_tools_auto_reduce_tokens": false
+  },
+  "classification": "COMPLETE",
+  "verdict": "F14_R9_COMPACT_MCP_COMPLETE"
+}

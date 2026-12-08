@@ -95,6 +95,20 @@ export {
   type Model2VecEmbeddingProviderOptions,
 } from './model2vec-provider.js';
 export {
+  STRUCTURAL_PACKING_VERSION,
+  consolidateStructuralCandidates,
+  estimateDuplicateSourceChars,
+  spanFullyContained,
+  spansAdjacent,
+  spansOverlap,
+  structuralModeFlags,
+  type ConsolidatedStructuralCandidate,
+  type StructuralConsolidationReport,
+  type StructuralPackingFlags,
+  type StructuralPackingMode,
+  type StructuralProvenanceRef,
+} from './structural-packing.js';
+export {
   EMBEDDING_INDEX_VERSION,
   buildEmbeddingIndex,
   deserializeEmbeddingIndexCache,

@@ -41,7 +41,14 @@ import type {
   HybridCandidateSource,
   HybridGraphAssociation,
 } from './rrf.js';
+import {
+  consolidateStructuralCandidates,
+  type StructuralConsolidationReport,
+  type StructuralPackingMode,
+} from './structural-packing.js';
 import type { Bm25Index } from './types.js';
+
+export type { StructuralPackingMode, StructuralConsolidationReport };
 
 export const HYBRID_CONTEXT_VERSION = '0.1.0-experimental' as const;
 export const HYBRID_COMPACT_CONTEXT_VERSION = '0.2.0-experimental-compact' as const;
@@ -258,6 +265,11 @@ export interface HybridOmissionSummary {
   readonly omittedEvidencePointers?: readonly string[];
   /** Experimental reservation plan version when packingPolicy uses reservations. */
   readonly reservationVersion?: string;
+  /** F14-R5 structural consolidation summary when enabled. */
+  readonly structuralPackingVersion?: string;
+  readonly structuralOverlapsMerged?: number;
+  readonly structuralAdjacentMerged?: number;
+  readonly structuralDuplicateCharsAvoided?: number;
 }
 
 export interface HybridContextEnvelope {
@@ -352,6 +364,11 @@ export interface AssembleHybridContextOptions extends HybridRetrievalOptions {
    * Set false to isolate strict reservation-only packing (ablation arm C).
    */
   readonly redistributeUnusedReservations?: boolean;
+  /**
+   * F14-R5 experimental structural candidate consolidation before pack (default `'off'`).
+   * Retrieval ranking remains unchanged. Keep embeddings disabled for primary packing ablations.
+   */
+  readonly structuralPackingMode?: StructuralPackingMode;
   /** Enable bounded rescue opportunity for high-ranked lexical-only orphan chunks (default true). */
   readonly enableOrphanPreservation?: boolean;
   /** Maximum rescued lexical-only orphans (default 2). */
@@ -1301,6 +1318,7 @@ export function assembleHybridContextWithReceipt(
   const maxOneHopDiagnostics = Math.max(0, options?.maxOneHopDiagnostics ?? 6);
   const packingPolicy: HybridPackingPolicy = options?.packingPolicy ?? 'rank-first';
   const redistributeUnusedReservations = options?.redistributeUnusedReservations ?? true;
+  const structuralPackingMode: StructuralPackingMode = options?.structuralPackingMode ?? 'off';
   const strictIntegrity = options?.strictIntegrity ?? true;
   const verifyFreshness = options?.verifyFreshness ?? true;
   const enableOrphanPreservation = options?.enableOrphanPreservation ?? true;
@@ -1344,6 +1362,21 @@ export function assembleHybridContextWithReceipt(
   const nodeById = new Map(snapshot.nodes.map((n) => [n.id, n]));
   for (const cand of retrievalResult.candidates) {
     verifyCandidateIntegrity(cand, nodeById, snapshot.fileHashes, strictIntegrity, verifyFreshness);
+  }
+
+  // F14-R5: optional structural consolidation before pack (ranking unchanged).
+  const structuralReport: StructuralConsolidationReport = consolidateStructuralCandidates(
+    retrievalResult.candidates,
+    structuralPackingMode,
+  );
+  const packingCandidates: readonly FusedHybridCandidate[] =
+    structuralPackingMode === 'off'
+      ? retrievalResult.candidates
+      : structuralReport.candidates.map((c) => c.primary);
+  if (structuralPackingMode !== 'off') {
+    for (const cand of packingCandidates) {
+      verifyCandidateIntegrity(cand, nodeById, snapshot.fileHashes, strictIntegrity, verifyFreshness);
+    }
   }
 
   const graphFingerprint = computeSnapshotFingerprint(snapshot);
@@ -1434,6 +1467,11 @@ export function assembleHybridContextWithReceipt(
   let admittedStarved = 0;
   const omittedEvidencePointers: string[] = [];
   let reservationVersion: string | undefined;
+  if (structuralPackingMode !== 'off') {
+    for (const c of structuralReport.candidates) {
+      for (const ptr of c.omittedPointers) omittedEvidencePointers.push(ptr);
+    }
+  }
 
   let totalScopedOperationsCount = primaryOperations.length;
   let totalScopedDiagsCount = primaryDiagnostics.length;
@@ -1837,6 +1875,14 @@ export function assembleHybridContextWithReceipt(
         ? { omittedEvidencePointers: [...omittedEvidencePointers].sort((a, b) => a.localeCompare(b)) }
         : {}),
       ...(reservationVersion ? { reservationVersion } : {}),
+      ...(structuralPackingMode !== 'off'
+        ? {
+            structuralPackingVersion: structuralReport.version,
+            structuralOverlapsMerged: structuralReport.overlapsMerged,
+            structuralAdjacentMerged: structuralReport.adjacentMerged,
+            structuralDuplicateCharsAvoided: structuralReport.duplicateCharsAvoided,
+          }
+        : {}),
     };
 
     const budgetTruncated =
@@ -2218,7 +2264,7 @@ export function assembleHybridContextWithReceipt(
   );
 
   let topBm25Score = 0;
-  for (const cand of retrievalResult.candidates) {
+  for (const cand of packingCandidates) {
     if (cand.bm25Score !== null && cand.bm25Score > topBm25Score) {
       topBm25Score = cand.bm25Score;
     }
@@ -2226,7 +2272,7 @@ export function assembleHybridContextWithReceipt(
 
   const qualifyingOrphans: FusedHybridCandidate[] = [];
   if (enableOrphanPreservation && maxOrphanRescues > 0 && topBm25Score > 0) {
-    for (const cand of retrievalResult.candidates) {
+    for (const cand of packingCandidates) {
       if (
         cand.isOrphan &&
         cand.bm25Rank !== null &&
@@ -2248,7 +2294,7 @@ export function assembleHybridContextWithReceipt(
   // cannot be silently reordered by a bulk accept.
   const nonOverlappingAll: FusedHybridCandidate[] = [];
   let fastPathOverlaps = 0;
-  for (const cand of retrievalResult.candidates) {
+  for (const cand of packingCandidates) {
     let ov = false;
     for (const prev of nonOverlappingAll) {
       if (prev.file === cand.file && spansOverlap(prev.span, cand.span)) {
@@ -2286,7 +2332,7 @@ export function assembleHybridContextWithReceipt(
     const phaseCharCeiling = characterBudget - deferredOpsReserveChars;
     const reservationCandidates = [];
     const seenFiles = new Set<string>();
-    for (const cand of retrievalResult.candidates) {
+    for (const cand of packingCandidates) {
       if (overlapsRetained(cand, retainedChunks)) {
         omittedChunksByOverlap += 1;
         continue;
@@ -2371,7 +2417,7 @@ export function assembleHybridContextWithReceipt(
 
     // Pass 2 — optional redistribution of unused reservations + unallocated pool.
     if (redistributeUnusedReservations) {
-      for (const cand of retrievalResult.candidates) {
+      for (const cand of packingCandidates) {
         if (processedIds.has(cand.chunkId)) continue;
         processedIds.add(cand.chunkId);
         if (overlapsRetained(cand, retainedChunks)) {
@@ -2480,7 +2526,7 @@ export function assembleHybridContextWithReceipt(
     if (!packingUsesSizeAwareSelection(packingPolicy)) {
       // rank-first and source-protected: deterministic fused-rank order.
       let orphanRescueAttempted = false;
-      for (const cand of retrievalResult.candidates) {
+      for (const cand of packingCandidates) {
         if (processedIds.has(cand.chunkId)) continue;
 
         if (
@@ -2500,7 +2546,7 @@ export function assembleHybridContextWithReceipt(
         attemptOrphanRescue();
       }
     } else {
-      const queue = [...retrievalResult.candidates];
+      const queue = [...packingCandidates];
       let protectedProcessed = 0;
       let orphanRescueAttempted = false;
       const useAdaptive = packingUsesAdaptiveMarginal(packingPolicy);
@@ -2523,7 +2569,7 @@ export function assembleHybridContextWithReceipt(
         'other-source': 0,
       };
       if (useAdaptive) {
-        for (const cand of retrievalResult.candidates) {
+        for (const cand of packingCandidates) {
           categoryAvailable[classifyChunkEvidenceCategory(cand)] += 1;
         }
       }

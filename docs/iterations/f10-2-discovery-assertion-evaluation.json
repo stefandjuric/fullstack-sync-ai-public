@@ -1,0 +1,66 @@
+{
+  "iteration": "F10.2",
+  "title": "Static Test Discovery and Assertion Intelligence",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "schemaVersion": "1.0.0",
+  "report": {
+    "frontend": {
+      "filesDiscovered": 11,
+      "testCasesDiscovered": 17,
+      "assertionsDiscovered": 22,
+      "unsupportedAssertions": 1,
+      "helperUnresolvedAssertions": 1,
+      "requiredCaseHits": {
+        "numerator": 12,
+        "denominator": 12,
+        "ratio": 1
+      },
+      "negativeUnrelatedZeroCases": true,
+      "duplicateNameDistinctIds": true
+    },
+    "backend": {
+      "roslynAvailable": true,
+      "testCasesDiscovered": 10,
+      "assertionsDiscovered": 18,
+      "parameterizedCount": 6,
+      "memberDataUnresolved": true
+    },
+    "targets": {
+      "testDiscoveryPrecision": 0.95,
+      "testDiscoveryRecall": 0.9,
+      "assertionExtractionPrecision": 0.9,
+      "assertionExtractionRecall": 0.85
+    },
+    "gates": {
+      "requiredCasesMet": true,
+      "zeroExecutionRefs": true,
+      "zeroSatisfactionClaims": true
+    }
+  },
+  "snapshotSummary": {
+    "suiteCount": 16,
+    "testCaseCount": 27,
+    "assertionCount": 40,
+    "associationCount": 0,
+    "unassignedTestCount": 27,
+    "ambiguousAssociationCount": 0,
+    "scenarioCount": 0,
+    "executionReferenceCount": 0,
+    "manuallyConstructedRecordCount": 0,
+    "frameworkIds": [
+      "mstest",
+      "nunit",
+      "react-testing-library",
+      "unknown",
+      "vitest",
+      "xunit"
+    ],
+    "notes": [
+      "F10.2 analyzer-derived inventory",
+      "Static modifiers are not execution results",
+      "Requirement satisfaction NOT claimed"
+    ]
+  },
+  "backendAnalysisNote": "roslyn-observations-present"
+}

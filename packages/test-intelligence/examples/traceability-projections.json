@@ -1,0 +1,1356 @@
+{
+  "getAssociationsForTest": {
+    "items": [
+      {
+        "association": {
+          "id": "tassoc:335fe33ecc4fb925",
+          "testCaseId": "tc:139e51612340e97a",
+          "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+          "classification": "DIRECT_STATIC_EVIDENCE",
+          "reviewStatus": "proposed",
+          "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+          "evidenceIds": [
+            "tev:4cf7f5e0d4ac7e7d"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "satisfactionClaim": "unverified",
+          "relationshipType": "asserts-observed-outcome",
+          "assertionId": "tassert:bd8521ade517b1ba",
+          "subjectRole": "subject-under-test",
+          "behavioralEvidenceKind": "structural-only"
+        },
+        "subject": {
+          "id": "tsubj:f4a4c22f9a5a80b0",
+          "kind": "function",
+          "canonicalId": "fn:web/src/lib/validateTitle.ts:validateTitle",
+          "displayName": "validateTitle",
+          "graphNodeId": "FUNCTION:web/src/lib/validateTitle.ts:validateTitle",
+          "featureId": "feat:content-create",
+          "businessRuleId": "rule:title-min-length"
+        },
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "association": {
+          "id": "tassoc:7b28adaf6c6da711",
+          "testCaseId": "tc:139e51612340e97a",
+          "subjectRefId": "tsubj:eee2788445bfc5ef",
+          "classification": "STALE",
+          "reviewStatus": "stale",
+          "reason": "Stale evidence for removed symbol",
+          "evidenceIds": [
+            "tev:d0a2a2833ea25586"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "historical",
+          "analysisLimitations": [
+            "Historical evidence must not be presented as current",
+            "Historical/stale evidence must not be presented as current",
+            "Original sourceSnapshotId was snap:historical-old"
+          ],
+          "satisfactionClaim": "unverified",
+          "relationshipType": "invokes-symbol"
+        },
+        "subject": {
+          "id": "tsubj:eee2788445bfc5ef",
+          "kind": "function",
+          "canonicalId": "fn:removed-historical-symbol",
+          "displayName": "removedHistorical",
+          "unresolvedReason": "Subject removed from current catalog"
+        },
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "association": {
+          "id": "tassoc:a945fc7e082ca0da",
+          "testCaseId": "tc:139e51612340e97a",
+          "subjectRefId": "tsubj:96b2a58778d05e65",
+          "classification": "INDIRECT_STATIC_EVIDENCE",
+          "reviewStatus": "proposed",
+          "reason": "Setup helper invocation of createDraftFixture (function-call) — not primary SUT",
+          "evidenceIds": [
+            "tev:ef7a2ac7eb2bcd85"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "analysisLimitations": [
+            "Setup helper is not classified as the primary subject under test"
+          ],
+          "satisfactionClaim": "unverified",
+          "relationshipType": "setup-only",
+          "subjectRole": "setup-helper",
+          "behavioralEvidenceKind": "structural-only"
+        },
+        "subject": {
+          "id": "tsubj:96b2a58778d05e65",
+          "kind": "function",
+          "canonicalId": "fn:web/src/lib/setupHelpers.ts:createDraftFixture",
+          "displayName": "createDraftFixture"
+        },
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "association": {
+          "id": "tassoc:b18156e30a076a06",
+          "testCaseId": "tc:139e51612340e97a",
+          "subjectRefId": "tsubj:7dddd41ac95d1666",
+          "classification": "INFERRED",
+          "reviewStatus": "proposed",
+          "reason": "Subject fn:web/src/lib/validateTitle.ts:validateTitle carries feature id; Feature frontend symbol ref fn:web/src/lib/validateTitle.ts:validateTitle; Subject rule:title-min-length carries feature id",
+          "evidenceIds": [
+            "ev:rule-title",
+            "tev:d0a2a2833ea25586"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "analysisLimitations": [
+            "Feature association is not a feature coverage claim",
+            "Do not merge distinct features that only share infrastructure"
+          ],
+          "satisfactionClaim": "unverified",
+          "relationshipType": "related-to-feature",
+          "subjectRole": "subject-under-test",
+          "behavioralEvidenceKind": "structural-only"
+        },
+        "subject": {
+          "id": "tsubj:7dddd41ac95d1666",
+          "kind": "feature",
+          "canonicalId": "feat:content-create",
+          "displayName": "Content Create",
+          "featureId": "feat:content-create"
+        },
+        "testCaseId": "tc:139e51612340e97a"
+      },
+      {
+        "association": {
+          "id": "tassoc:b8b0a50307d9f741",
+          "testCaseId": "tc:139e51612340e97a",
+          "subjectRefId": "tsubj:30a356c6dae70a2e",
+          "classification": "DIRECT_STATIC_EVIDENCE",
+          "reviewStatus": "proposed",
+          "reason": "Assertion operands consistent with structured condition on rule rule:title-min-length",
+          "evidenceIds": [
+            "tev:4cf7f5e0d4ac7e7d",
+            "ev:rule-title"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "analysisLimitations": [
+            "Supported assertion match does not prove implementation correctness"
+          ],
+          "satisfactionClaim": "unverified",
+          "relationshipType": "related-to-business-rule",
+          "assertionId": "tassert:bd8521ade517b1ba",
+          "subjectRole": "subject-under-test",
+          "behavioralEvidenceKind": "assertion-outcome-supported"
+        },
+        "subject": {
+          "id": "tsubj:30a356c6dae70a2e",
+          "kind": "validation-rule",
+          "canonicalId": "rule:title-min-length",
+          "displayName": "Title length must be at least 3",
+          "featureId": "feat:content-create",
+          "businessRuleId": "rule:title-min-length"
+        },
+        "testCaseId": "tc:139e51612340e97a"
+      }
+    ],
+    "totalCount": 8,
+    "omittedCount": 3,
+    "nextOffset": 5
+  },
+  "getTestsForBusinessRule": {
+    "items": [
+      {
+        "testCase": {
+          "id": "tc:139e51612340e97a",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:f9d8594ebc1491cf\u0000accepts titles with length >= 3\u0000\u0000",
+          "name": "accepts titles with length >= 3",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:f9d8594ebc1491cf",
+          "file": "src/__tests__/validate-title.test.ts",
+          "symbolName": "accepts titles with length >= 3",
+          "span": {
+            "startLine": 6,
+            "startColumn": 3,
+            "endLine": 9,
+            "endColumn": 5
+          },
+          "contentHash": "ae6959701c5949fe3acdb5cb9b1011f1bfea41a7334950c1b1e9e5b52a2efbb6",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:bd8521ade517b1ba"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:96b2a58778d05e65",
+            "tsubj:eee2788445bfc5ef",
+            "tsubj:f4a4c22f9a5a80b0"
+          ],
+          "evidenceIds": [
+            "tev:d0a2a2833ea25586"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:335fe33ecc4fb925",
+            "testCaseId": "tc:139e51612340e97a",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:4cf7f5e0d4ac7e7d"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:bd8521ade517b1ba",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:b8b0a50307d9f741",
+            "testCaseId": "tc:139e51612340e97a",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion operands consistent with structured condition on rule rule:title-min-length",
+            "evidenceIds": [
+              "tev:4cf7f5e0d4ac7e7d",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Supported assertion match does not prove implementation correctness"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:bd8521ade517b1ba",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "assertion-outcome-supported"
+          },
+          {
+            "id": "tassoc:deb031ece6451f94",
+            "testCaseId": "tc:139e51612340e97a",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "HUMAN_REVIEWED",
+            "reviewStatus": "accepted",
+            "reason": "Direct static invocation of validateTitle via function-call",
+            "evidenceIds": [
+              "tev:4ee5e8544b23771c"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "reviewedBy": "architect",
+            "reviewedAt": "2026-12-01T00:00:00.000Z",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "invokes-symbol",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          }
+        ]
+      },
+      {
+        "testCase": {
+          "id": "tc:3aeedf4d15e732e8",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:45df6255c8c639eb\u0000checks length and truthiness separately\u0000\u0000",
+          "name": "checks length and truthiness separately",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:45df6255c8c639eb",
+          "file": "src/__tests__/multi-assert.test.ts",
+          "symbolName": "checks length and truthiness separately",
+          "span": {
+            "startLine": 5,
+            "startColumn": 3,
+            "endLine": 10,
+            "endColumn": 5
+          },
+          "contentHash": "203f3dfd9e45286546fddad904add65569447c3b6b84b09557678d8c405d844c",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:421a2839b9106263",
+            "tassert:5be4661f5537ad32",
+            "tassert:ac2f23d568eda935"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:f4a4c22f9a5a80b0"
+          ],
+          "evidenceIds": [
+            "tev:7c6567ee7120df0a"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:32828df21feb58af",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:2725a1804d624886"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:ac2f23d568eda935",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:8592f772cb8db68f",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Direct static invocation of validateTitle via function-call",
+            "evidenceIds": [
+              "tev:c73de8c39264d155"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "invokes-symbol",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:c2ff6ae2b15aa95b",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:8be6be6b8f99d637"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:5be4661f5537ad32",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:ccbee63387006fdb",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion operands consistent with structured condition on rule rule:title-min-length",
+            "evidenceIds": [
+              "tev:2725a1804d624886",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Supported assertion match does not prove implementation correctness"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:ac2f23d568eda935",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "assertion-outcome-supported"
+          },
+          {
+            "id": "tassoc:e8930145066a2068",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:38bbbdaa14b7d931"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:421a2839b9106263",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          }
+        ]
+      },
+      {
+        "testCase": {
+          "id": "tc:ab5731caa6220647",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:f9d8594ebc1491cf\u0000rejects short titles\u0000\u0000",
+          "name": "rejects short titles",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:f9d8594ebc1491cf",
+          "file": "src/__tests__/validate-title.test.ts",
+          "symbolName": "rejects short titles",
+          "span": {
+            "startLine": 11,
+            "startColumn": 3,
+            "endLine": 13,
+            "endColumn": 5
+          },
+          "contentHash": "b7d5975df5dcc7d3f93ebf172f82e4dad07fe1c2740692a7dc56f92410b95e60",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:723f88d40abe5e24"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:f4a4c22f9a5a80b0"
+          ],
+          "evidenceIds": [
+            "tev:3dc86d8363f32a7f"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:939c874ab2aa65c3",
+            "testCaseId": "tc:ab5731caa6220647",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:4a2cdf95e03c0b23"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:723f88d40abe5e24",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:ac7b31c8093a3325",
+            "testCaseId": "tc:ab5731caa6220647",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Potential behavioral relationship to rule rule:title-min-length; evidence incomplete",
+            "evidenceIds": [
+              "tev:4a2cdf95e03c0b23",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Incomplete evidence — not a confirmed scenario match"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:723f88d40abe5e24",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "potential-behavioral"
+          },
+          {
+            "id": "tassoc:bf119057091c5310",
+            "testCaseId": "tc:ab5731caa6220647",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Direct static invocation of validateTitle via function-call",
+            "evidenceIds": [
+              "tev:5f5a8567e54c17e5"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "invokes-symbol",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          }
+        ]
+      },
+      {
+        "testCase": {
+          "id": "tc:c8831408d7ce9053",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000ambiguous formatlabel a\u0000\u0000",
+          "name": "ambiguous formatLabel A",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:e6c77615878f63c6",
+          "file": "src/__tests__/negative-controls.test.ts",
+          "symbolName": "ambiguous formatLabel A",
+          "span": {
+            "startLine": 15,
+            "startColumn": 3,
+            "endLine": 19,
+            "endColumn": 5
+          },
+          "contentHash": "ffd04eac2109a3d80da392a05b4686751525343c6ba13d801544e78a32bbebc0",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:f728321c149d3310"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:a1903cc53e39e97e",
+            "tsubj:b23f21f3e3d4182b"
+          ],
+          "evidenceIds": [
+            "tev:39592650f873e996"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:9fe3985df86fdd34",
+            "testCaseId": "tc:c8831408d7ce9053",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Potential behavioral relationship to rule rule:title-min-length; evidence incomplete",
+            "evidenceIds": [
+              "tev:7b0468b732124c55",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Incomplete evidence — not a confirmed scenario match"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:f728321c149d3310",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "potential-behavioral"
+          }
+        ]
+      }
+    ],
+    "totalCount": 4,
+    "omittedCount": 0,
+    "nextOffset": null
+  },
+  "getTestsForFeature": {
+    "items": [
+      {
+        "testCase": {
+          "id": "tc:139e51612340e97a",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:f9d8594ebc1491cf\u0000accepts titles with length >= 3\u0000\u0000",
+          "name": "accepts titles with length >= 3",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:f9d8594ebc1491cf",
+          "file": "src/__tests__/validate-title.test.ts",
+          "symbolName": "accepts titles with length >= 3",
+          "span": {
+            "startLine": 6,
+            "startColumn": 3,
+            "endLine": 9,
+            "endColumn": 5
+          },
+          "contentHash": "ae6959701c5949fe3acdb5cb9b1011f1bfea41a7334950c1b1e9e5b52a2efbb6",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:bd8521ade517b1ba"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:96b2a58778d05e65",
+            "tsubj:eee2788445bfc5ef",
+            "tsubj:f4a4c22f9a5a80b0"
+          ],
+          "evidenceIds": [
+            "tev:d0a2a2833ea25586"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:335fe33ecc4fb925",
+            "testCaseId": "tc:139e51612340e97a",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:4cf7f5e0d4ac7e7d"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:bd8521ade517b1ba",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:b18156e30a076a06",
+            "testCaseId": "tc:139e51612340e97a",
+            "subjectRefId": "tsubj:7dddd41ac95d1666",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Subject fn:web/src/lib/validateTitle.ts:validateTitle carries feature id; Feature frontend symbol ref fn:web/src/lib/validateTitle.ts:validateTitle; Subject rule:title-min-length carries feature id",
+            "evidenceIds": [
+              "ev:rule-title",
+              "tev:d0a2a2833ea25586"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Feature association is not a feature coverage claim",
+              "Do not merge distinct features that only share infrastructure"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-feature",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:b8b0a50307d9f741",
+            "testCaseId": "tc:139e51612340e97a",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion operands consistent with structured condition on rule rule:title-min-length",
+            "evidenceIds": [
+              "tev:4cf7f5e0d4ac7e7d",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Supported assertion match does not prove implementation correctness"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:bd8521ade517b1ba",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "assertion-outcome-supported"
+          },
+          {
+            "id": "tassoc:deb031ece6451f94",
+            "testCaseId": "tc:139e51612340e97a",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "HUMAN_REVIEWED",
+            "reviewStatus": "accepted",
+            "reason": "Direct static invocation of validateTitle via function-call",
+            "evidenceIds": [
+              "tev:4ee5e8544b23771c"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "reviewedBy": "architect",
+            "reviewedAt": "2026-12-01T00:00:00.000Z",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "invokes-symbol",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          }
+        ]
+      },
+      {
+        "testCase": {
+          "id": "tc:3aeedf4d15e732e8",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:45df6255c8c639eb\u0000checks length and truthiness separately\u0000\u0000",
+          "name": "checks length and truthiness separately",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:45df6255c8c639eb",
+          "file": "src/__tests__/multi-assert.test.ts",
+          "symbolName": "checks length and truthiness separately",
+          "span": {
+            "startLine": 5,
+            "startColumn": 3,
+            "endLine": 10,
+            "endColumn": 5
+          },
+          "contentHash": "203f3dfd9e45286546fddad904add65569447c3b6b84b09557678d8c405d844c",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:421a2839b9106263",
+            "tassert:5be4661f5537ad32",
+            "tassert:ac2f23d568eda935"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:f4a4c22f9a5a80b0"
+          ],
+          "evidenceIds": [
+            "tev:7c6567ee7120df0a"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:32828df21feb58af",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:2725a1804d624886"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:ac2f23d568eda935",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:8592f772cb8db68f",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Direct static invocation of validateTitle via function-call",
+            "evidenceIds": [
+              "tev:c73de8c39264d155"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "invokes-symbol",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:9b34fb3fd66a4b16",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:7dddd41ac95d1666",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Subject fn:web/src/lib/validateTitle.ts:validateTitle carries feature id; Feature frontend symbol ref fn:web/src/lib/validateTitle.ts:validateTitle; Subject rule:title-min-length carries feature id",
+            "evidenceIds": [
+              "ev:rule-title",
+              "tev:7c6567ee7120df0a"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Feature association is not a feature coverage claim",
+              "Do not merge distinct features that only share infrastructure"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-feature",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:c2ff6ae2b15aa95b",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:8be6be6b8f99d637"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:5be4661f5537ad32",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:ccbee63387006fdb",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion operands consistent with structured condition on rule rule:title-min-length",
+            "evidenceIds": [
+              "tev:2725a1804d624886",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Supported assertion match does not prove implementation correctness"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:ac2f23d568eda935",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "assertion-outcome-supported"
+          },
+          {
+            "id": "tassoc:e8930145066a2068",
+            "testCaseId": "tc:3aeedf4d15e732e8",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:38bbbdaa14b7d931"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:421a2839b9106263",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          }
+        ]
+      },
+      {
+        "testCase": {
+          "id": "tc:ab5731caa6220647",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:f9d8594ebc1491cf\u0000rejects short titles\u0000\u0000",
+          "name": "rejects short titles",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:f9d8594ebc1491cf",
+          "file": "src/__tests__/validate-title.test.ts",
+          "symbolName": "rejects short titles",
+          "span": {
+            "startLine": 11,
+            "startColumn": 3,
+            "endLine": 13,
+            "endColumn": 5
+          },
+          "contentHash": "b7d5975df5dcc7d3f93ebf172f82e4dad07fe1c2740692a7dc56f92410b95e60",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:723f88d40abe5e24"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:f4a4c22f9a5a80b0"
+          ],
+          "evidenceIds": [
+            "tev:3dc86d8363f32a7f"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:9343f3f3f47b9bbe",
+            "testCaseId": "tc:ab5731caa6220647",
+            "subjectRefId": "tsubj:7dddd41ac95d1666",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Subject fn:web/src/lib/validateTitle.ts:validateTitle carries feature id; Feature frontend symbol ref fn:web/src/lib/validateTitle.ts:validateTitle; Subject rule:title-min-length carries feature id",
+            "evidenceIds": [
+              "ev:rule-title",
+              "tev:3dc86d8363f32a7f"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Feature association is not a feature coverage claim",
+              "Do not merge distinct features that only share infrastructure"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-feature",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:939c874ab2aa65c3",
+            "testCaseId": "tc:ab5731caa6220647",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Assertion equality owned by test; structural link to fn:web/src/lib/validateTitle.ts:validateTitle",
+            "evidenceIds": [
+              "tev:4a2cdf95e03c0b23"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "asserts-observed-outcome",
+            "assertionId": "tassert:723f88d40abe5e24",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:ac7b31c8093a3325",
+            "testCaseId": "tc:ab5731caa6220647",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Potential behavioral relationship to rule rule:title-min-length; evidence incomplete",
+            "evidenceIds": [
+              "tev:4a2cdf95e03c0b23",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Incomplete evidence — not a confirmed scenario match"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:723f88d40abe5e24",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "potential-behavioral"
+          },
+          {
+            "id": "tassoc:bf119057091c5310",
+            "testCaseId": "tc:ab5731caa6220647",
+            "subjectRefId": "tsubj:f4a4c22f9a5a80b0",
+            "classification": "DIRECT_STATIC_EVIDENCE",
+            "reviewStatus": "proposed",
+            "reason": "Direct static invocation of validateTitle via function-call",
+            "evidenceIds": [
+              "tev:5f5a8567e54c17e5"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "satisfactionClaim": "unverified",
+            "relationshipType": "invokes-symbol",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          }
+        ]
+      },
+      {
+        "testCase": {
+          "id": "tc:c8831408d7ce9053",
+          "revision": 1,
+          "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000ambiguous formatlabel a\u0000\u0000",
+          "name": "ambiguous formatLabel A",
+          "framework": "vitest",
+          "projectId": "fixture-test-intelligence-traceability",
+          "suiteId": "tsuite:e6c77615878f63c6",
+          "file": "src/__tests__/negative-controls.test.ts",
+          "symbolName": "ambiguous formatLabel A",
+          "span": {
+            "startLine": 15,
+            "startColumn": 3,
+            "endLine": 19,
+            "endColumn": 5
+          },
+          "contentHash": "ffd04eac2109a3d80da392a05b4686751525343c6ba13d801544e78a32bbebc0",
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "staticModifiers": {},
+          "discoveryStatus": "observed-static",
+          "assertionIds": [
+            "tassert:f728321c149d3310"
+          ],
+          "subjectRefIds": [
+            "tsubj:30a356c6dae70a2e",
+            "tsubj:744d83e05d798786",
+            "tsubj:7dddd41ac95d1666",
+            "tsubj:a1903cc53e39e97e",
+            "tsubj:b23f21f3e3d4182b"
+          ],
+          "evidenceIds": [
+            "tev:39592650f873e996"
+          ],
+          "coverageClaim": "discovered-only"
+        },
+        "associations": [
+          {
+            "id": "tassoc:11d68ee172249de1",
+            "testCaseId": "tc:c8831408d7ce9053",
+            "subjectRefId": "tsubj:7dddd41ac95d1666",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Subject rule:title-min-length carries feature id; Business rule rule:title-min-length listed on feature; Rule rule:title-min-length membership includes feature",
+            "evidenceIds": [
+              "ev:rule-title",
+              "tev:39592650f873e996"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Feature association is not a feature coverage claim",
+              "Do not merge distinct features that only share infrastructure"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-feature",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "structural-only"
+          },
+          {
+            "id": "tassoc:9fe3985df86fdd34",
+            "testCaseId": "tc:c8831408d7ce9053",
+            "subjectRefId": "tsubj:30a356c6dae70a2e",
+            "classification": "INFERRED",
+            "reviewStatus": "proposed",
+            "reason": "Potential behavioral relationship to rule rule:title-min-length; evidence incomplete",
+            "evidenceIds": [
+              "tev:7b0468b732124c55",
+              "ev:rule-title"
+            ],
+            "sourceSnapshotId": "snap:f10-3-traceability",
+            "freshness": "current",
+            "analysisLimitations": [
+              "Incomplete evidence — not a confirmed scenario match"
+            ],
+            "satisfactionClaim": "unverified",
+            "relationshipType": "related-to-business-rule",
+            "assertionId": "tassert:f728321c149d3310",
+            "subjectRole": "subject-under-test",
+            "behavioralEvidenceKind": "potential-behavioral"
+          }
+        ]
+      }
+    ],
+    "totalCount": 4,
+    "omittedCount": 0,
+    "nextOffset": null
+  },
+  "getUnassignedTests": {
+    "items": [
+      {
+        "id": "tc:12e7891aa5adc89a",
+        "revision": 1,
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000unassigned smoke\u0000\u0000",
+        "name": "unassigned smoke",
+        "framework": "vitest",
+        "projectId": "fixture-test-intelligence-traceability",
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "symbolName": "unassigned smoke",
+        "span": {
+          "startLine": 30,
+          "startColumn": 3,
+          "endLine": 32,
+          "endColumn": 5
+        },
+        "contentHash": "d75413a934530f5e8a404093f451d9e206fbab02a25a39987fe6b07671c4f6ae",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "staticModifiers": {},
+        "discoveryStatus": "observed-static",
+        "assertionIds": [
+          "tassert:cbfcb0b71c5e02d0"
+        ],
+        "subjectRefIds": [],
+        "evidenceIds": [
+          "tev:77248ee971aa4cc1"
+        ],
+        "coverageClaim": "discovered-only"
+      },
+      {
+        "id": "tc:6784e599bc6e22e5",
+        "revision": 1,
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000create form unrelated to publish rules\u0000\u0000",
+        "name": "create form unrelated to publish rules",
+        "framework": "vitest",
+        "projectId": "fixture-test-intelligence-traceability",
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "symbolName": "create form unrelated to publish rules",
+        "span": {
+          "startLine": 25,
+          "startColumn": 3,
+          "endLine": 28,
+          "endColumn": 5
+        },
+        "contentHash": "0d7dd7bd623caae9834dcc420cafee90e9dc4885bc8ce0e7ce561d858c8bc615",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "staticModifiers": {},
+        "discoveryStatus": "observed-static",
+        "assertionIds": [
+          "tassert:ef627c05e1be8ccf"
+        ],
+        "subjectRefIds": [],
+        "evidenceIds": [
+          "tev:c0d94d058159f6e4"
+        ],
+        "coverageClaim": "discovered-only"
+      },
+      {
+        "id": "tc:7fb87f474ca895d9",
+        "revision": 1,
+        "logicalKey": "testcase\u0000vitest\u0000fixture-test-intelligence-traceability\u0000tsuite:e6c77615878f63c6\u0000imports helper without invoking it\u0000\u0000",
+        "name": "imports helper without invoking it",
+        "framework": "vitest",
+        "projectId": "fixture-test-intelligence-traceability",
+        "suiteId": "tsuite:e6c77615878f63c6",
+        "file": "src/__tests__/negative-controls.test.ts",
+        "symbolName": "imports helper without invoking it",
+        "span": {
+          "startLine": 11,
+          "startColumn": 3,
+          "endLine": 13,
+          "endColumn": 5
+        },
+        "contentHash": "7c8fae47d0d464257edb322a6b6127b8318e2022d356b64d69d24b10261b89e8",
+        "sourceSnapshotId": "snap:f10-3-traceability",
+        "staticModifiers": {},
+        "discoveryStatus": "observed-static",
+        "assertionIds": [
+          "tassert:550442a48d9de7c3"
+        ],
+        "subjectRefIds": [],
+        "evidenceIds": [
+          "tev:ea517a1abdf2d6e3"
+        ],
+        "coverageClaim": "discovered-only"
+      }
+    ],
+    "totalCount": 3,
+    "omittedCount": 0,
+    "nextOffset": null
+  },
+  "getUnresolvedAssociations": {
+    "items": [
+      {
+        "association": {
+          "id": "tassoc:1694c78e0cc9c6e2",
+          "testCaseId": "tc:3aeedf4d15e732e8",
+          "subjectRefId": "tsubj:744d83e05d798786",
+          "classification": "UNRESOLVED",
+          "reviewStatus": "unresolved",
+          "reason": "Natural-language requirement without reliably comparable structured criteria — not machine-verifiable",
+          "evidenceIds": [
+            "tev:7c6567ee7120df0a"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "analysisLimitations": [
+            "Lexical similarity alone is not proof of requirement satisfaction",
+            "Do not treat natural-language-only requirements as machine-verifiable"
+          ],
+          "satisfactionClaim": "unverified",
+          "relationshipType": "related-to-requirement-revision",
+          "subjectRole": "unresolved",
+          "behavioralEvidenceKind": "unsupported-semantic",
+          "requirementRevision": 1
+        },
+        "subject": {
+          "id": "tsubj:744d83e05d798786",
+          "kind": "approved-requirement",
+          "canonicalId": "req:title-quality@1",
+          "displayName": "Natural-language-only title quality",
+          "requirementId": "req:title-quality"
+        },
+        "testCaseId": "tc:3aeedf4d15e732e8"
+      },
+      {
+        "association": {
+          "id": "tassoc:1e903eff727f7ebd",
+          "testCaseId": "tc:c8831408d7ce9053",
+          "subjectRefId": "tsubj:a1903cc53e39e97e",
+          "classification": "AMBIGUOUS",
+          "reviewStatus": "unresolved",
+          "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+          "evidenceIds": [
+            "tev:18c86ea46f8b1a62"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "satisfactionClaim": "unverified",
+          "relationshipType": "invokes-symbol",
+          "subjectRole": "unresolved",
+          "behavioralEvidenceKind": "ambiguous",
+          "candidateCanonicalIds": [
+            "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+            "fn:web/src/lib/validateTitle.ts:formatLabel"
+          ]
+        },
+        "subject": {
+          "id": "tsubj:a1903cc53e39e97e",
+          "kind": "function",
+          "canonicalId": "fn:web/src/lib/validateTitle.ts:formatLabel",
+          "displayName": "formatLabel",
+          "unresolvedReason": "Ambiguous unqualified name"
+        },
+        "testCaseId": "tc:c8831408d7ce9053"
+      },
+      {
+        "association": {
+          "id": "tassoc:3406958623a35493",
+          "testCaseId": "tc:d0d48b568310333d",
+          "subjectRefId": "tsubj:a1903cc53e39e97e",
+          "classification": "AMBIGUOUS",
+          "reviewStatus": "unresolved",
+          "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+          "evidenceIds": [
+            "tev:796b4adf51ea9862"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "satisfactionClaim": "unverified",
+          "relationshipType": "invokes-symbol",
+          "subjectRole": "unresolved",
+          "behavioralEvidenceKind": "ambiguous",
+          "candidateCanonicalIds": [
+            "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+            "fn:web/src/lib/validateTitle.ts:formatLabel"
+          ]
+        },
+        "subject": {
+          "id": "tsubj:a1903cc53e39e97e",
+          "kind": "function",
+          "canonicalId": "fn:web/src/lib/validateTitle.ts:formatLabel",
+          "displayName": "formatLabel",
+          "unresolvedReason": "Ambiguous unqualified name"
+        },
+        "testCaseId": "tc:d0d48b568310333d"
+      },
+      {
+        "association": {
+          "id": "tassoc:50c22757528ceade",
+          "testCaseId": "tc:d0d48b568310333d",
+          "subjectRefId": "tsubj:b23f21f3e3d4182b",
+          "classification": "AMBIGUOUS",
+          "reviewStatus": "unresolved",
+          "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+          "evidenceIds": [
+            "tev:796b4adf51ea9862"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "satisfactionClaim": "unverified",
+          "relationshipType": "invokes-symbol",
+          "subjectRole": "unresolved",
+          "behavioralEvidenceKind": "ambiguous",
+          "candidateCanonicalIds": [
+            "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+            "fn:web/src/lib/validateTitle.ts:formatLabel"
+          ]
+        },
+        "subject": {
+          "id": "tsubj:b23f21f3e3d4182b",
+          "kind": "function",
+          "canonicalId": "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+          "displayName": "formatLabel",
+          "unresolvedReason": "Ambiguous unqualified name"
+        },
+        "testCaseId": "tc:d0d48b568310333d"
+      },
+      {
+        "association": {
+          "id": "tassoc:524ccb36d31816b4",
+          "testCaseId": "tc:c8831408d7ce9053",
+          "subjectRefId": "tsubj:b23f21f3e3d4182b",
+          "classification": "AMBIGUOUS",
+          "reviewStatus": "unresolved",
+          "reason": "Ambiguous source identity for 'formatLabel' — multiple candidates",
+          "evidenceIds": [
+            "tev:18c86ea46f8b1a62"
+          ],
+          "sourceSnapshotId": "snap:f10-3-traceability",
+          "freshness": "current",
+          "satisfactionClaim": "unverified",
+          "relationshipType": "invokes-symbol",
+          "subjectRole": "unresolved",
+          "behavioralEvidenceKind": "ambiguous",
+          "candidateCanonicalIds": [
+            "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+            "fn:web/src/lib/validateTitle.ts:formatLabel"
+          ]
+        },
+        "subject": {
+          "id": "tsubj:b23f21f3e3d4182b",
+          "kind": "function",
+          "canonicalId": "fn:web/src/lib/formatLabelAlt.ts:formatLabel",
+          "displayName": "formatLabel",
+          "unresolvedReason": "Ambiguous unqualified name"
+        },
+        "testCaseId": "tc:c8831408d7ce9053"
+      }
+    ],
+    "totalCount": 8,
+    "omittedCount": 3,
+    "nextOffset": 5
+  },
+  "docsBridgeSample": [
+    {
+      "id": "test:ba078972a6701087",
+      "framework": "vitest",
+      "file": "src/__tests__/negative-controls.test.ts",
+      "symbolName": "unassigned smoke",
+      "featureIds": [],
+      "ruleIds": [],
+      "requirementIds": [],
+      "evidenceIds": [
+        "tev:77248ee971aa4cc1"
+      ],
+      "confidence": "medium",
+      "coverageClaim": "discovered-only"
+    },
+    {
+      "id": "test:f3396b1dc2f021e0",
+      "framework": "vitest",
+      "file": "src/__tests__/validate-title.test.ts",
+      "symbolName": "accepts titles with length >= 3",
+      "featureIds": [
+        "feat:content-create"
+      ],
+      "ruleIds": [
+        "rule:title-min-length"
+      ],
+      "requirementIds": [
+        "req:title-quality",
+        "req:title-quality@1"
+      ],
+      "evidenceIds": [
+        "tev:d0a2a2833ea25586"
+      ],
+      "confidence": "medium",
+      "coverageClaim": "discovered-only"
+    },
+    {
+      "id": "test:bb9de2412ae4c3cc",
+      "framework": "vitest",
+      "file": "src/__tests__/multi-assert.test.ts",
+      "symbolName": "checks length and truthiness separately",
+      "featureIds": [
+        "feat:content-create"
+      ],
+      "ruleIds": [
+        "rule:title-min-length"
+      ],
+      "requirementIds": [
+        "req:title-quality",
+        "req:title-quality@1"
+      ],
+      "evidenceIds": [
+        "tev:7c6567ee7120df0a"
+      ],
+      "confidence": "medium",
+      "coverageClaim": "discovered-only"
+    }
+  ]
+}

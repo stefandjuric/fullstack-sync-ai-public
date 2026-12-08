@@ -28,6 +28,8 @@ const SEMANTIC_EDGE_TYPES = [
   'CONSUMES_API',
   'CALLS',
   'USES_HOOK',
+  'USES_DTO',
+  'DEPENDS_ON',
   'RENDERS',
   'REFERENCES',
   'ENCLOSED_BY',
@@ -41,7 +43,7 @@ const RELATION_EDGE_TYPES: Record<ImpactRelation, readonly EdgeType[]> = {
 
 const RELATION_MODE_NOTE: Record<ImpactRelation, string> = {
   semantic:
-    'The walk crosses CONSUMES_API, CALLS, USES_HOOK, RENDERS, REFERENCES, and ENCLOSED_BY. It does not cross IMPORTS.',
+    'The walk crosses CONSUMES_API, CALLS, USES_HOOK, USES_DTO, DEPENDS_ON, RENDERS, REFERENCES, and ENCLOSED_BY. It does not cross IMPORTS.',
   module:
     'The walk crosses IMPORTS only. A start node with no outgoing IMPORTS edge has no module dependents.',
   all: 'The walk may cross every supported edge type. Each path step keeps its own edge type.',

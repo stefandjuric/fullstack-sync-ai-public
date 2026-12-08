@@ -13,9 +13,16 @@ const EXCLUDED_DIRECTORIES = new Set([
   'fixtures',
   '__fixtures__',
   '.git',
+  '.turbo',
+  '.cache',
+  'storybook-static',
 ]);
 
-const EXCLUDED_FILE = /\.(?:test|spec)\.tsx?$|\.d\.ts$/;
+/** Production source analysis excludes declaration tests/specs and ambient defs. */
+const PRODUCTION_EXCLUDED_FILE = /\.(?:test|spec)\.tsx?$|\.d\.ts$/;
+/** Supported static test-analysis file names (F10.2). */
+const TEST_FILE_NAME =
+  /\.(?:test|spec)\.(?:tsx?|jsx?)$/;
 const MAX_FILE_BYTES = 1_500_000;
 
 export function listFrontendFiles(
@@ -23,12 +30,33 @@ export function listFrontendFiles(
   include?: string[],
   exclude?: string[],
 ): string[] {
+  return listFrontendFilesInternal(frontendRoot, include, exclude, 'production');
+}
+
+/**
+ * Explicit test-analysis discovery path. Does not change production source analysis.
+ * Finds `*.test|spec.{ts,tsx,js,jsx}` and files under `__tests__` with those extensions.
+ */
+export function listFrontendTestFiles(
+  frontendRoot: string,
+  include?: string[],
+  exclude?: string[],
+): string[] {
+  return listFrontendFilesInternal(frontendRoot, include, exclude, 'tests');
+}
+
+function listFrontendFilesInternal(
+  frontendRoot: string,
+  include: string[] | undefined,
+  exclude: string[] | undefined,
+  mode: 'production' | 'tests',
+): string[] {
   if (!fs.existsSync(frontendRoot) || !fs.statSync(frontendRoot).isDirectory()) {
     throw new AnalyzerError(`Frontend root does not exist or is not a directory: ${frontendRoot}`);
   }
   const rootReal = fs.realpathSync(frontendRoot);
   const files: string[] = [];
-  walk(rootReal, rootReal, files);
+  walk(rootReal, rootReal, files, mode);
   const includePatterns = (include ?? []).map(globToRegExp);
   const excludePatterns = (exclude ?? []).map(globToRegExp);
   return files.filter((file) => {
@@ -40,7 +68,12 @@ export function listFrontendFiles(
   });
 }
 
-function walk(directory: string, rootReal: string, files: string[]): void {
+function walk(
+  directory: string,
+  rootReal: string,
+  files: string[],
+  mode: 'production' | 'tests',
+): void {
   const entries = fs.readdirSync(directory, { withFileTypes: true });
   for (const entry of entries) {
     if (entry.name.startsWith('.')) continue;
@@ -50,17 +83,30 @@ function walk(directory: string, rootReal: string, files: string[]): void {
       if (EXCLUDED_DIRECTORIES.has(entry.name)) continue;
       const real = fs.realpathSync(full);
       if (!isInside(rootReal, real)) continue;
-      walk(full, rootReal, files);
+      walk(full, rootReal, files, mode);
       continue;
     }
     if (!entry.isFile()) continue;
-    if (!/\.tsx?$/.test(entry.name) || EXCLUDED_FILE.test(entry.name)) continue;
+    if (!isEligibleFile(entry.name, full, mode)) continue;
     const real = fs.realpathSync(full);
     if (!isInside(rootReal, real)) continue;
     const size = fs.statSync(real).size;
     if (size > MAX_FILE_BYTES) continue;
     files.push(real);
   }
+}
+
+function isEligibleFile(name: string, fullPath: string, mode: 'production' | 'tests'): boolean {
+  if (mode === 'production') {
+    return /\.tsx?$/.test(name) && !PRODUCTION_EXCLUDED_FILE.test(name);
+  }
+  // Test analysis: convention names, or any .ts/.tsx/.js/.jsx under __tests__.
+  if (TEST_FILE_NAME.test(name)) return true;
+  const parts = fullPath.split(path.sep);
+  if (parts.includes('__tests__') && /\.(?:tsx?|jsx?)$/.test(name) && !name.endsWith('.d.ts')) {
+    return true;
+  }
+  return false;
 }
 
 function isInside(root: string, candidate: string): boolean {

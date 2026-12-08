@@ -1,4 +1,8 @@
+import type { EdgeType } from '@fssync/core';
 import type {
+  CompactOperation,
+  CompactSymbolTuple,
+  CompactTaskContextEnvelope,
   ContextDiagnostic,
   ContextNode,
   ContextPathEdge,
@@ -235,6 +239,255 @@ export function validateEnvelopeIntegrity(envelope: TaskContextEnvelope): Envelo
     if (!referencedEvidenceIds.has(evId)) {
       errors.push(`Orphaned evidence entry "${evId}" is not referenced by any retained item.`);
     }
+  }
+
+  const serialized = JSON.stringify(envelope);
+  if (envelope.retrieval.serializedCharacters !== serialized.length) {
+    errors.push(
+      `serializedCharacters (${envelope.retrieval.serializedCharacters}) does not match actual JSON length (${serialized.length}).`,
+    );
+  }
+  if (serialized.length > envelope.retrieval.characterBudget) {
+    errors.push(
+      `Serialized length (${serialized.length}) exceeds characterBudget (${envelope.retrieval.characterBudget}).`,
+    );
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Reconstructs the canonical graph node ID for a symbol tuple in a compact task context envelope.
+ */
+export function reconstructCompactNodeId(
+  file: string | undefined,
+  symbol: CompactSymbolTuple,
+): string {
+  const [ref, name, kind, , loc, explicitId] = symbol;
+  if (explicitId !== undefined) {
+    if (explicitId.startsWith(':') && kind === 'call' && file && loc) {
+      const start = loc.split('-')[0]!;
+      const spaceIdx = name.indexOf(' ');
+      const srcMethod = spaceIdx > 0 ? name.slice(0, spaceIdx) : '';
+      const srcPath = spaceIdx > 0 ? name.slice(spaceIdx + 1) : name;
+      if (explicitId.startsWith(':=:')) {
+        const rest = explicitId.slice(3);
+        return `call:${file}:${start}:${name}:${rest}:${srcMethod}:${srcPath}`;
+      }
+      if (explicitId.endsWith(':=')) {
+        const middle = explicitId.slice(1, -2);
+        return `call:${file}:${start}:${middle}:${srcMethod}:${srcPath}`;
+      }
+      return `call:${file}:${start}${explicitId}`;
+    }
+    return explicitId;
+  }
+  if (kind === 'mod' && file) return `module:${file}`;
+  if (file && loc) {
+    const start = loc.split('-')[0]!;
+    const prefix =
+      kind === 'fn' ? 'function' : kind === 'hook' ? 'hook' : kind === 'cmp' ? 'component' : null;
+    if (prefix) return `${prefix}:${file}:${start}:${name}`;
+  }
+  return ref;
+}
+
+/**
+ * Reconstructs the canonical graph node ID for a compact operation entry.
+ */
+export function reconstructCompactOperationNodeId(op: CompactOperation): string {
+  return op.nodeId ?? `operation:${op.method} ${op.path}`;
+}
+
+/**
+ * Expands grouped compact adjacency edges back into directed static graph edges (`sourceRef -> targetRef`).
+ */
+export function expandCompactEdges(
+  envelope: CompactTaskContextEnvelope,
+): { sourceRef: string; targetRef: string; type: EdgeType }[] {
+  const result: { sourceRef: string; targetRef: string; type: EdgeType }[] = [];
+  for (const [edgeType, byTarget] of Object.entries(envelope.edges) as [
+    EdgeType,
+    Record<string, string[]>,
+  ][]) {
+    if (!byTarget) continue;
+    for (const [targetRef, sourceRefs] of Object.entries(byTarget)) {
+      for (const sourceRef of sourceRefs) {
+        result.push({ sourceRef, targetRef, type: edgeType });
+      }
+    }
+  }
+  return result;
+}
+
+/**
+ * Verifies referential integrity, unique refs, zero dangling edge/callsite/diagnostic/seed/file refs,
+ * accurate retained counts, and exact serialized character accounting on a compact context envelope.
+ */
+export function validateCompactEnvelopeIntegrity(
+  envelope: CompactTaskContextEnvelope,
+): EnvelopeIntegrityResult {
+  const errors: string[] = [];
+  const refs = new Set<string>();
+  const fileRefs = new Set<string>();
+  let symbolCount = 0;
+
+  for (const group of envelope.files) {
+    if (fileRefs.has(group.f)) errors.push(`Duplicate file ref "${group.f}".`);
+    fileRefs.add(group.f);
+    for (const sym of group.syms) {
+      symbolCount += 1;
+      const ref = sym[0];
+      if (refs.has(ref)) errors.push(`Duplicate ref "${ref}".`);
+      refs.add(ref);
+    }
+  }
+  for (const sym of envelope.unfiled ?? []) {
+    symbolCount += 1;
+    const ref = sym[0];
+    if (refs.has(ref)) errors.push(`Duplicate ref "${ref}".`);
+    refs.add(ref);
+  }
+  for (const op of envelope.operations) {
+    if (refs.has(op.ref)) errors.push(`Duplicate ref "${op.ref}".`);
+    refs.add(op.ref);
+  }
+
+  for (const seed of envelope.seeds.resolved) {
+    if (!refs.has(seed.ref)) {
+      errors.push(`Resolved seed "${seed.input}" references missing ref "${seed.ref}".`);
+    }
+  }
+  for (const amb of envelope.seeds.ambiguous) {
+    for (const match of amb.matches) {
+      if (!refs.has(match.ref)) {
+        errors.push(`Ambiguous match "${match.nodeId}" references missing ref "${match.ref}".`);
+      }
+    }
+  }
+
+  const expandedEdges = expandCompactEdges(envelope);
+  for (const edge of expandedEdges) {
+    if (!refs.has(edge.sourceRef)) {
+      errors.push(`Edge [${edge.sourceRef}, ${edge.targetRef}, ${edge.type}] references missing sourceRef.`);
+    }
+    if (!refs.has(edge.targetRef)) {
+      errors.push(`Edge [${edge.sourceRef}, ${edge.targetRef}, ${edge.type}] references missing targetRef.`);
+    }
+  }
+
+  const checkFileRef = (fileField: string, contextLabel: string): void => {
+    if (/^f[1-9]\d*$/.test(fileField) && !fileRefs.has(fileField)) {
+      errors.push(`${contextLabel} references missing file ref "${fileField}".`);
+    }
+  };
+
+  for (const op of envelope.operations) {
+    const opLabel = `Operation "${reconstructCompactOperationNodeId(op)}"`;
+    for (const [fileField, , callRef, viaRef] of op.callsites) {
+      checkFileRef(fileField, `${opLabel} callsite`);
+      if (callRef !== null && !refs.has(callRef)) {
+        errors.push(`${opLabel} callsite references missing callRef "${callRef}".`);
+      }
+      if (viaRef !== null && !refs.has(viaRef)) {
+        errors.push(`${opLabel} callsite references missing viaRef "${viaRef}".`);
+      }
+    }
+  }
+
+  let diagnosticOccurrenceCount = 0;
+  for (const diag of envelope.diagnostics) {
+    const [fileField, , , , sites] = diag;
+    checkFileRef(fileField, `Diagnostic in "${fileField}"`);
+    for (const site of sites) {
+      diagnosticOccurrenceCount += 1;
+      const atIdx = site.indexOf('@');
+      if (atIdx !== -1) {
+        const ownerRef = site.slice(atIdx + 1);
+        if (!refs.has(ownerRef)) {
+          errors.push(`Diagnostic site "${site}" in "${fileField}" references missing ownerRef "${ownerRef}".`);
+        }
+      }
+    }
+  }
+
+  for (const omission of envelope.analysisOmissions ?? []) {
+    checkFileRef(omission.file, `Analysis omission at ${omission.file}:${omission.line}`);
+  }
+
+  if (envelope.snippets !== undefined) {
+    const intervalsByFile = new Map<string, [number, number][]>();
+    let redactedCount = 0;
+    for (const snip of envelope.snippets) {
+      checkFileRef(snip.f, `Snippet at ${snip.f}:${snip.lines[0]}-${snip.lines[1]}`);
+      if (snip.sym !== null && !refs.has(snip.sym)) {
+        errors.push(`Snippet at ${snip.f}:${snip.lines[0]} references missing sym "${snip.sym}".`);
+      }
+      const [startLine, endLine] = snip.lines;
+      if (!Number.isInteger(startLine) || !Number.isInteger(endLine) || startLine < 1 || endLine < startLine) {
+        errors.push(`Snippet at ${snip.f} has invalid line range [${startLine}, ${endLine}].`);
+      } else {
+        const expectedLineCount = endLine - startLine + 1;
+        const actualLineCount = snip.code.split('\n').length;
+        if (actualLineCount !== expectedLineCount) {
+          errors.push(
+            `Snippet at ${snip.f}:${startLine}-${endLine} has ${actualLineCount} lines in code, expected ${expectedLineCount}.`,
+          );
+        }
+        const existing = intervalsByFile.get(snip.f) ?? [];
+        if (existing.some(([s, e]) => startLine <= e && endLine >= s)) {
+          errors.push(`Snippet at ${snip.f}:${startLine}-${endLine} overlaps another snippet in the same file.`);
+        }
+        existing.push([startLine, endLine]);
+        intervalsByFile.set(snip.f, existing);
+      }
+      if (snip.redacted === true) redactedCount += 1;
+    }
+
+    if (envelope.retrieval.retained.snippets !== envelope.snippets.length) {
+      errors.push(
+        `retained.snippets (${envelope.retrieval.retained.snippets}) does not match actual count (${envelope.snippets.length}).`,
+      );
+    }
+    if (envelope.snippetSummary) {
+      if (envelope.snippetSummary.retained !== envelope.snippets.length) {
+        errors.push(
+          `snippetSummary.retained (${envelope.snippetSummary.retained}) does not match actual count (${envelope.snippets.length}).`,
+        );
+      }
+      if (envelope.snippetSummary.redacted !== redactedCount) {
+        errors.push(
+          `snippetSummary.redacted (${envelope.snippetSummary.redacted}) does not match actual count (${redactedCount}).`,
+        );
+      }
+      for (const issue of envelope.snippetSummary.issues ?? []) {
+        if (issue.file !== '*') {
+          checkFileRef(issue.file, `Snippet issue for "${issue.file}"`);
+        }
+      }
+    }
+  }
+
+  const totalRetainedNodes = symbolCount + envelope.operations.length;
+  if (envelope.retrieval.retained.nodes !== totalRetainedNodes) {
+    errors.push(
+      `retained.nodes (${envelope.retrieval.retained.nodes}) does not match actual count (${totalRetainedNodes}).`,
+    );
+  }
+  if (envelope.retrieval.retained.operations !== envelope.operations.length) {
+    errors.push(
+      `retained.operations (${envelope.retrieval.retained.operations}) does not match actual count (${envelope.operations.length}).`,
+    );
+  }
+  if (envelope.retrieval.retained.edges !== expandedEdges.length) {
+    errors.push(
+      `retained.edges (${envelope.retrieval.retained.edges}) does not match actual count (${expandedEdges.length}).`,
+    );
+  }
+  if (envelope.retrieval.retained.diagnostics !== diagnosticOccurrenceCount) {
+    errors.push(
+      `retained.diagnostics (${envelope.retrieval.retained.diagnostics}) does not match actual count (${diagnosticOccurrenceCount}).`,
+    );
   }
 
   const serialized = JSON.stringify(envelope);

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F13.3",
+  "updatedAt": "2026-12-06",
+  "packageStatus": "READY_FOR_LIMITED_INDEPENDENT_PILOT",
+  "evaluationStatus": "AWAITING_INDEPENDENT_PARTICIPANTS",
+  "publicationStatus": "NOT_READY_FOR_PUBLICATION",
+  "targetParticipantRange": { "min": 1, "max": 3 },
+  "exitGateRequiresCompletedIndependentEvaluations": 1,
+  "package": {
+    "path": ".local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz",
+    "sha256": "029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866",
+    "bytes": 696275,
+    "entries": 434,
+    "version": "0.1.0-preview.1",
+    "license": "Apache-2.0",
+    "private": true,
+    "cliCommands": 8,
+    "mcpTools": 19,
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA"
+  },
+  "sourceCandidate": {
+    "contentManifestSha256": "a1ae2efe8296616fac63d132cf274876bc2483dca86516e2d21a9777a13b9d24",
+    "files": 645,
+    "distribution": "INTERNAL_USE_ONLY"
+  },
+  "ownerDecisions": {
+    "A": "APPROVED",
+    "B": "OWNER_CONFIRMED",
+    "C": "APPROVED_LIMITED_PILOT",
+    "D": "ACKNOWLEDGED",
+    "E": "ACCEPTED_NPM_PACKAGE",
+    "F": "APPROVED_INTERNAL_USE_ONLY",
+    "G": "APPROVED_LIMITED_PILOT_PACKAGE",
+    "H": "APPROVED",
+    "I": "AUTHORIZED",
+    "J": "NOT_AUTHORIZED"
+  },
+  "counts": {
+    "participantsContacted": 0,
+    "participantsAccepted": 0,
+    "installationsAttempted": 0,
+    "installationsSucceeded": 0,
+    "completedIndependentEvaluations": 0,
+    "pass": 0,
+    "partial": 0,
+    "fail": 0,
+    "notVerified": 0
+  },
+  "participants": [],
+  "successCriteria": {
+    "PASS": "Independent install on Linux with pinned SHA; genuine useful result on authorized real project; ≥1 answer verified against source; limitations understood; refresh attempted or explicitly N/A; questionnaire returned; continued-use intent recorded as positive or thoughtfully negative with evidence.",
+    "PARTIAL": "Install and partial workflow succeeded, but usefulness/accuracy/refresh/feedback incomplete or mixed.",
+    "FAIL": "Cannot install/use as documented on supported stack, or evidence repeatedly unsupported/misleading without recoverable value.",
+    "NOT_VERIFIED": "No completed independent evaluation yet, or only internal/synthetic runs."
+  },
+  "distinctions": {
+    "installationSuccess": "Package installs and CLI version matches",
+    "technicalWorkflowSuccess": "init/doctor/scan/refresh/MCP path works",
+    "evidenceAccuracy": "Cited evidence matches source; unsupported claims caught",
+    "developerUsefulness": "Participant finds value for a real task",
+    "willingnessToContinue": "Questionnaire continued-use score / narrative"
+  },
+  "notes": [
+    "No outreach or distribution performed in the F13.3 preparation session.",
+    "A prepared runbook is not a completed pilot.",
+    "Internal synthetic tests are not independent developer feedback."
+  ]
+}

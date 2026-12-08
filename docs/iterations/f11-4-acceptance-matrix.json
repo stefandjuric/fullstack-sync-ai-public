@@ -1,0 +1,103 @@
+{
+  "iteration": "F11.4",
+  "schemaVersion": "1.0.0",
+  "frozenAt": "2026-12-06",
+  "overallIterationVerdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "publicAlphaCapabilityClassification": [
+    {
+      "capability": "React/TypeScript static analysis",
+      "classification": "ENABLED_BY_DEFAULT",
+      "supportedScope": "Primary frontend analyzer path",
+      "knownLimitations": ["Unsupported syntax becomes UNRESOLVED_CALL or ignored"],
+      "releaseRecommendation": "ship"
+    },
+    {
+      "capability": "ASP.NET Core / C# static analysis",
+      "classification": "AVAILABLE_WITH_EXPLICIT_CONFIGURATION",
+      "supportedScope": "Roslyn semantic when .NET SDK available; static-subset fallback labeled",
+      "knownLimitations": ["Policy types without DI/endpoint linkage may lack graph membership"],
+      "releaseRecommendation": "ship-with-limitations"
+    },
+    {
+      "capability": "API contract intelligence",
+      "classification": "ENABLED_BY_DEFAULT",
+      "releaseRecommendation": "ship"
+    },
+    {
+      "capability": "Unified Dependency Graph + change impact",
+      "classification": "ENABLED_BY_DEFAULT",
+      "knownLimitations": ["Reachability is not runtime/breakage prediction"],
+      "releaseRecommendation": "ship"
+    },
+    {
+      "capability": "Living Documentation",
+      "classification": "ENABLED_BY_DEFAULT",
+      "knownLimitations": ["Approved requirements never auto-approved from observations"],
+      "releaseRecommendation": "ship"
+    },
+    {
+      "capability": "Test discovery / assertion / traceability / impact",
+      "classification": "ENABLED_BY_DEFAULT",
+      "supportedScope": "Static + passive; HTTP route evidence from xUnit assertions now associates to operations/endpoints",
+      "knownLimitations": ["NO_IMPACT_IDENTIFIED ≠ safe-to-skip"],
+      "releaseRecommendation": "ship-with-limitations"
+    },
+    {
+      "capability": "Gap detection",
+      "classification": "ENABLED_BY_DEFAULT",
+      "knownLimitations": ["Potential findings are review hints; technical guards no longer expanded as product gaps"],
+      "releaseRecommendation": "ship-with-review"
+    },
+    {
+      "capability": "Risk-based planning",
+      "classification": "EXPERIMENTAL",
+      "knownLimitations": ["Recommendations only; not execution authorization"],
+      "releaseRecommendation": "ship-experimental"
+    },
+    {
+      "capability": "Deterministic test generation",
+      "classification": "EXPERIMENTAL",
+      "supportedScope": "Requires complete GenerationSemantics; missing outcomes block deterministic mode",
+      "knownLimitations": ["Real-world handoffs often incomplete without caller semantics"],
+      "releaseRecommendation": "ship-experimental"
+    },
+    {
+      "capability": "Agent-assisted generation packages",
+      "classification": "EXPERIMENTAL",
+      "knownLimitations": ["Reviewable packages only; no auto-apply; no LLM calls from product"],
+      "releaseRecommendation": "ship-experimental"
+    },
+    {
+      "capability": "MCP tools (19)",
+      "classification": "ENABLED_BY_DEFAULT",
+      "supportedScope": "Passive read of CLI-generated artifacts; no analyzer by default",
+      "knownLimitations": ["Missing artifacts recover via fssync refresh"],
+      "releaseRecommendation": "ship"
+    },
+    {
+      "capability": "Controlled target execution",
+      "classification": "DISABLED_FOR_PUBLIC_ALPHA",
+      "releaseRecommendation": "keep-disabled"
+    },
+    {
+      "capability": "Dashboard / external integrations / OTel / Storybook",
+      "classification": "NOT_SUPPORTED",
+      "releaseRecommendation": "defer"
+    }
+  ],
+  "criticalControls": {
+    "allZero": true,
+    "fabricatedImpactPaths": 0,
+    "unsupportedGraphMembershipClaims": 0,
+    "fileLevelFanoutRegressions": 0,
+    "fabricatedExpectedOutcomes": 0,
+    "weakenedPolarity": 0,
+    "silentDowngrade": 0,
+    "approvedRequirementMutations": 0,
+    "satisfactionClaims": 0,
+    "targetExecution": 0,
+    "mutationExecution": 0,
+    "autoApply": 0
+  }
+}

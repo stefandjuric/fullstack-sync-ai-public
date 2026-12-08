@@ -1,17 +1,31 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import type { GraphEdge, GraphNode, ProjectGraphSnapshot, SymbolSpan } from '@fssync/core';
+import {
+  buildGraphChunkIndex,
+  SOURCE_CHUNK_SCHEMA_VERSION,
+  type GraphEdge,
+  type GraphNode,
+  type ProjectGraphSnapshot,
+  type SourceChunk,
+  type SymbolSpan,
+} from '@fssync/core';
 import type { TaskOperationContract } from '@fssync/context';
 import { describe, expect, it } from 'vitest';
 import {
+  EVAL_DATASET_V2_VERSION,
   EVAL_DATASET_VERSION,
   EvalDatasetError,
+  SYNPRIVX_COMPACT_EVAL_DATASET,
   SYNPRIVX_EVAL_DATASET,
   aggregateRuns,
   behaviorUnit,
+  compactMetadataStrategy,
+  compactSnippetsStrategy,
   computeLatencyStats,
+  createGraphAssistedChunkStrategy,
   createLocalBpeTokenizer,
   diagnosticUnit,
   evaluateStrategyResult,
@@ -22,6 +36,7 @@ import {
   nodeToUnitId,
   operationUnit,
   runBenchmark,
+  runProjectBenchmark,
   snapshotUnitSet,
   symbolUnit,
   taskContextStrategy,
@@ -653,6 +668,531 @@ describe('@fssync/eval', () => {
     });
     expect(withoutTokens.settings.tokenizer).toBeNull();
     expect(withoutTokens.runs.every((run) => run.metrics.payloadTokens === null)).toBe(true);
+  });
+
+  it('validates the separately versioned SYNPRIVX_COMPACT_EVAL_DATASET (v2.0.0) while preserving v1.0.0 unchanged', () => {
+    const v1 = validateEvalDataset(SYNPRIVX_EVAL_DATASET);
+    const v2 = validateEvalDataset(SYNPRIVX_COMPACT_EVAL_DATASET);
+    expect(v1.datasetVersion).toBe(EVAL_DATASET_VERSION);
+    expect(v1.tasks).toHaveLength(6);
+    expect(v2.datasetVersion).toBe(EVAL_DATASET_V2_VERSION);
+    expect(v2.id).toBe('synprivx-f6-3d-v2');
+    expect(v2.tasks).toHaveLength(7);
+    expect(v2.tasks.slice(0, 6).map((t) => t.id)).toEqual(v1.tasks.map((t) => t.id));
+    expect(v2.tasks[6]!.id).toBe('content-editor-editorial-flow');
+    for (const task of v2.tasks) {
+      expect(task.evidenceRequirements?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('evaluates v2, compact-metadata, and compact-snippets with behavioral evidence coverage, dual tokens, and determinism', () => {
+    const baseSnapshot = syntheticSnapshot();
+    const extendedSpans: SymbolSpan[] = [
+      ...(baseSnapshot.symbolSpans ?? []),
+      { nodeId: 'component:SavedPage', file: PAGE, line: 1, column: 1, endLine: 10, endColumn: 2 },
+      { nodeId: 'function:queryFn', file: PAGE, line: 3, column: 1, endLine: 6, endColumn: 2 },
+    ];
+    const snapshot: ProjectGraphSnapshot = { ...baseSnapshot, symbolSpans: extendedSpans };
+
+    const pageLines = [
+      'export function SavedPage() {',
+      '  const enabled = signedIn && view === "content";',
+      '  const queryFn = () => {',
+      '    return fetch("/api/example/bookmarks");',
+      '  };',
+      '  return null;',
+      '  // pad 7',
+      '  // pad 8',
+      '  // pad 9',
+      '}',
+    ];
+    const libLines = Array.from({ length: 24 }, (_, idx) => {
+      const lineNo = idx + 1;
+      if (lineNo === 11) return 'export function flattenUnique(pages, idOf) {';
+      if (lineNo === 16) return '  const id = idOf(item);';
+      if (lineNo === 22) return '}';
+      return `  // line ${lineNo}`;
+    });
+
+    const createSourceProvider = () => ({
+      readFile(file: string) {
+        if (file === PAGE) return { status: 'ok' as const, lines: pageLines };
+        if (file === LIB) return { status: 'ok' as const, lines: libLines };
+        return { status: 'missing' as const, reason: 'not in memory fixture' };
+      },
+    });
+
+    const task: EvalTask = {
+      ...syntheticTask(),
+      evidenceRequirements: [
+        {
+          id: 'ev-flatten',
+          title: 'flattenUnique deduplication helper',
+          scope: 'analyzable',
+          basis: 'savedLibrary.ts:11-22',
+          spans: [
+            {
+              file: LIB,
+              startLine: 11,
+              endLine: 22,
+              requiredCodeFragments: ['function flattenUnique', 'idOf(item)'],
+              analyzableOwnerUnitId: symbolUnit(LIB, 'flattenUnique'),
+            },
+          ],
+        },
+        {
+          id: 'ev-backend-gap',
+          title: 'Backend endpoint outside frontend scope',
+          scope: 'outside-frontend-scope',
+          basis: 'Backend C# handler not scanned',
+          spans: [],
+        },
+      ],
+    };
+
+    const dataset: EvalDataset = {
+      ...syntheticDataset(),
+      datasetVersion: EVAL_DATASET_V2_VERSION,
+      tasks: [task],
+    };
+
+    const verification = {
+      projectCommitActual: dataset.checkpoints.expectedCommit,
+      projectCommitMatches: true,
+      openapiSha256Actual: dataset.checkpoints.openapiArtifact.expectedSha256,
+      openapiSha256Matches: true,
+      openapiOperationCountActual: 37,
+      openapiOperationCountMatches: true,
+      verified: true,
+      warnings: [],
+    };
+
+    const dualTokenizers = {
+      o200kBase: createLocalBpeTokenizer('o200k_base'),
+      cl100kBase: createLocalBpeTokenizer('cl100k_base'),
+    };
+
+    const runA = runBenchmark({
+      dataset,
+      snapshot,
+      operations: syntheticOperations(),
+      coldBuildDurationMs: 5,
+      verification,
+      strategies: [taskContextStrategy, compactMetadataStrategy, compactSnippetsStrategy],
+      budgets: [8_000, 16_000],
+      warmupRuns: 0,
+      measuredRuns: 1,
+      dualTokenizers,
+      createSourceProvider,
+    });
+
+    const runB = runBenchmark({
+      dataset,
+      snapshot,
+      operations: syntheticOperations(),
+      coldBuildDurationMs: 5,
+      verification,
+      strategies: [taskContextStrategy, compactMetadataStrategy, compactSnippetsStrategy],
+      budgets: [8_000, 16_000],
+      warmupRuns: 0,
+      measuredRuns: 1,
+      dualTokenizers,
+      createSourceProvider,
+    });
+
+    // Determinism across repeated runs (metrics & aggregates identical).
+    expect(runA.runs.map((r) => r.metrics)).toEqual(runB.runs.map((r) => r.metrics));
+    expect(runA.aggregates.every((a) => a.integrityViolations === 0 && a.budgetViolations === 0)).toBe(
+      true,
+    );
+
+    const v2At16k = runA.runs.find(
+      (r) => r.strategyId === 'deterministic-task-context' && r.characterBudget === 16_000,
+    )!;
+    const metaAt16k = runA.runs.find(
+      (r) => r.strategyId === 'compact-metadata' && r.characterBudget === 16_000,
+    )!;
+    const snipAt16k = runA.runs.find(
+      (r) => r.strategyId === 'compact-snippets' && r.characterBudget === 16_000,
+    )!;
+
+    expect(metaAt16k.metrics.serializedCharacters).toBeLessThan(v2At16k.metrics.serializedCharacters);
+    expect(metaAt16k.metrics.dualPayloadTokens!.o200kBase).toBeLessThan(
+      v2At16k.metrics.dualPayloadTokens!.o200kBase,
+    );
+    expect(metaAt16k.metrics.dualPayloadTokens!.cl100kBase).toBeLessThan(
+      v2At16k.metrics.dualPayloadTokens!.cl100kBase,
+    );
+
+    // Metadata-only does NOT claim behavioral snippet coverage (`snippets-not-requested`).
+    expect(metaAt16k.metrics.sourceEvidence!.completeCount).toBe(0);
+    expect(metaAt16k.metrics.sourceEvidence!.attribution.snippetsNotRequested).toEqual(['ev-flatten']);
+    expect(metaAt16k.metrics.sourceEvidence!.attribution.analyzerBlindSpot).toEqual([
+      'ev-backend-gap',
+    ]);
+
+    // Compact with snippets covers the analyzable evidence item and cleanly separates the backend blind spot.
+    expect(snipAt16k.metrics.sourceEvidence!.completeCount).toBe(1);
+    expect(snipAt16k.metrics.sourceEvidence!.analyzableCompleteCoverageRate).toBe(1);
+    expect(snipAt16k.metrics.sourceEvidence!.uniqueSourceLines).toBeGreaterThan(0);
+    expect(snipAt16k.metrics.sourceEvidence!.duplicateOrOverlappingLines).toBe(0);
+    expect(snipAt16k.metrics.sourceEvidence!.attribution.analyzerBlindSpot).toEqual([
+      'ev-backend-gap',
+    ]);
+
+    const md = formatEvalMarkdown(runA);
+    expect(md).toContain('Behavioral source evidence coverage');
+    expect(md).toContain('Mean o200k');
+  });
+
+  it('preserves decomposed-header completeness in createGraphAssistedChunkStrategy and records provenance in runProjectBenchmark', () => {
+    const snap: ProjectGraphSnapshot = {
+      schemaVersion: '1.1.0',
+      analysisDurationMs: 1,
+      nodeCount: 1,
+      edgeCount: 0,
+      nodes: [node('component:web/src/SavedPage.tsx:1:1:SavedPage', 'REACT_COMPONENT', 'SavedPage', PAGE, 1)],
+      edges: [],
+      omissions: [],
+      diagnostics: [],
+    };
+    const headerChunk: SourceChunk = {
+      schemaVersion: SOURCE_CHUNK_SCHEMA_VERSION,
+      id: 'chunk:header',
+      file: PAGE,
+      kind: 'component',
+      symbolName: 'SavedPage',
+      enclosingSymbol: null,
+      span: { startLine: 1, startColumn: 1, endLine: 2, endColumn: 30 },
+      text: 'export function SavedPage() {\n  return <div />;',
+      contentHash: createHash('sha256')
+        .update('export function SavedPage() {\n  return <div />;', 'utf8')
+        .digest('hex'),
+      sourceFileHash: null,
+      graphNodeIds: ['component:web/src/SavedPage.tsx:1:1:SavedPage'],
+      parentChunkId: null,
+      childChunkIds: ['chunk:child'],
+      completeness: 'decomposed-header',
+      oversized: false,
+      redacted: false,
+      untrustedSourceData: true,
+    };
+    const childChunk: SourceChunk = {
+      schemaVersion: SOURCE_CHUNK_SCHEMA_VERSION,
+      id: 'chunk:child',
+      file: PAGE,
+      kind: 'mutation-config',
+      symbolName: 'remove',
+      enclosingSymbol: 'SavedPage',
+      span: { startLine: 4, startColumn: 1, endLine: 4, endColumn: 20 },
+      text: 'const remove = () => 1;',
+      contentHash: createHash('sha256').update('const remove = () => 1;', 'utf8').digest('hex'),
+      sourceFileHash: null,
+      graphNodeIds: [],
+      parentChunkId: 'chunk:header',
+      childChunkIds: [],
+      completeness: 'complete',
+      oversized: false,
+      redacted: false,
+      untrustedSourceData: true,
+    };
+
+    const index = buildGraphChunkIndex(snap, [headerChunk, childChunk]);
+    const strategy = createGraphAssistedChunkStrategy({ index });
+    const res = strategy.retrieve({
+      snapshot: snap,
+      operations: [],
+      task: syntheticTask(),
+      characterBudget: 16_000,
+    });
+
+    expect(res.integrityCheck).toEqual({ valid: true, errors: [] });
+    expect(res.snippetTelemetry?.snippets.map((s) => s.status)).toEqual([
+      'decomposed-header',
+      'complete',
+    ]);
+
+    // Offline project benchmark with strategyKeys captures provenance & graphChunkIndexAudit
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-eval-prov-'));
+    fs.mkdirSync(path.join(tmpRoot, 'apps/web/src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpRoot, 'apps/web/src/SavedPage.tsx'),
+      'export function SavedPage() { return <div>ok</div>; }\n',
+      'utf8',
+    );
+    const openapiJson = JSON.stringify({
+      openapi: '3.0.3',
+      info: { title: 'Test', version: '1.0.0' },
+      paths: {
+        '/api/saved': {
+          get: { operationId: 'getSaved', responses: { '200': { description: 'ok' } } },
+        },
+      },
+    });
+    fs.writeFileSync(path.join(tmpRoot, 'openapi.json'), openapiJson, 'utf8');
+    fs.writeFileSync(
+      path.join(tmpRoot, 'fssync.config.json'),
+      JSON.stringify({
+        frontend: { root: './apps/web' },
+        backend: { openapi: './openapi.json' },
+      }),
+      'utf8',
+    );
+    const ds: EvalDataset = {
+      ...syntheticDataset(),
+      checkpoints: {
+        ...syntheticDataset().checkpoints,
+        openapiArtifact: {
+          description: 'test',
+          expectedSha256: createHash('sha256').update(openapiJson, 'utf8').digest('hex'),
+          expectedOperationCount: 1,
+          expectedOpenApiVersion: '3.0.3',
+        },
+      },
+      tasks: [
+        {
+          ...syntheticTask(),
+          query: {
+            symbols: ['SavedPage'],
+            direction: 'dependencies',
+            maxDepth: 2,
+            relation: 'semantic',
+          },
+        },
+      ],
+    };
+
+    const report = runProjectBenchmark({
+      dataset: ds,
+      projectRoot: tmpRoot,
+      configPath: 'fssync.config.json',
+      strategyKeys: ['compact-metadata', 'experimental-graph-chunks'],
+      budgets: [16_000],
+      warmupRuns: 0,
+      measuredRuns: 1,
+    });
+
+    expect(report.provenance).toBeDefined();
+    expect(report.provenance!.datasetId).toBe(ds.id);
+    expect(report.provenance!.provenanceVerified).toBe(true);
+    expect(report.provenance!.targetRepo.inputsStableDuringRun).toBe(true);
+    expect(report.provenance!.targetRepo.changedDuringRun).toEqual([]);
+    // Non-git temp dir clearly distinguishes unavailable git data from a clean tree
+    expect(report.provenance!.targetRepo.gitAvailable).toBe(false);
+    expect(report.provenance!.targetRepo.workingTreeClean).toBeNull();
+    expect(report.provenance!.targetRepo.gitHead).toBeNull();
+    expect(report.provenance!.targetRepo.gitStatusShort).toBeNull();
+    expect(report.provenance!.strategyVersions['experimental-graph-chunks']).toContain('0.1.0-experimental');
+    expect(report.provenance!.targetRepo.frontendFileCount).toBe(1);
+    expect(report.provenance!.targetRepo.frontendFileCountAfter).toBe(1);
+    expect(report.provenance!.targetRepo.frontendContentFingerprint).toMatch(/^[0-9a-f]{64}$/);
+    expect(report.provenance!.targetRepo.snapshotContentFingerprint).toBe(
+      report.provenance!.targetRepo.frontendContentFingerprint,
+    );
+    expect(report.provenance!.targetRepo.frontendContentFingerprintAfter).toBe(
+      report.provenance!.targetRepo.frontendContentFingerprint,
+    );
+    expect(Object.keys(report.provenance!.targetRepo.frontendFileManifest)).toEqual([
+      'apps/web/src/SavedPage.tsx',
+    ]);
+    expect(report.graphChunkIndexAudit?.summary.totalChunks).toBeGreaterThanOrEqual(1);
+    const md = formatEvalMarkdown(report);
+    expect(md).toContain('Target frontend fingerprint');
+
+    // Portable scannerRepo independence check: never assumes workspace has .git,
+    // and proves process.cwd() (even a different real git repo) does not affect scannerRepo.
+    const originalCwd = process.cwd();
+    const nonRepoCwd = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-eval-cwd-'));
+    try {
+      process.chdir(nonRepoCwd);
+      const fromNonRepoCwd = runProjectBenchmark({
+        dataset: ds,
+        projectRoot: tmpRoot,
+        configPath: 'fssync.config.json',
+        strategyKeys: ['compact-metadata'],
+        budgets: [16_000],
+        warmupRuns: 0,
+        measuredRuns: 1,
+      });
+      expect(fromNonRepoCwd.provenance!.scannerRepo.resolvedFrom).toBe('scanner-package-location');
+      expect(fromNonRepoCwd.provenance!.scannerRepo).toEqual(report.provenance!.scannerRepo);
+    } finally {
+      process.chdir(originalCwd);
+    }
+
+    // Exercise available clean Git checkout vs unavailable Git AND prove cwd pointing at a
+    // different Git repo does not hijack scannerRepo.
+    let gitBinaryAvailable = false;
+    try {
+      execFileSync('git', ['--version'], { stdio: 'ignore' });
+      gitBinaryAvailable = true;
+    } catch {
+      // git binary unavailable in this environment
+    }
+    if (gitBinaryAvailable) {
+      const gitTargetRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-eval-git-target-'));
+      fs.mkdirSync(path.join(gitTargetRoot, 'apps/web/src'), { recursive: true });
+      fs.writeFileSync(
+        path.join(gitTargetRoot, 'apps/web/src/SavedPage.tsx'),
+        'export function SavedPage() { return <div>clean git</div>; }\n',
+        'utf8',
+      );
+      fs.writeFileSync(path.join(gitTargetRoot, 'openapi.json'), openapiJson, 'utf8');
+      fs.writeFileSync(
+        path.join(gitTargetRoot, 'fssync.config.json'),
+        JSON.stringify({
+          frontend: { root: './apps/web' },
+          backend: { openapi: './openapi.json' },
+        }),
+        'utf8',
+      );
+      execFileSync('git', ['-C', gitTargetRoot, 'init'], { stdio: 'ignore' });
+      execFileSync('git', ['-C', gitTargetRoot, 'config', 'user.email', 'test@example.com'], {
+        stdio: 'ignore',
+      });
+      execFileSync('git', ['-C', gitTargetRoot, 'config', 'user.name', 'Test'], {
+        stdio: 'ignore',
+      });
+      execFileSync('git', ['-C', gitTargetRoot, 'add', '.'], { stdio: 'ignore' });
+      execFileSync('git', ['-C', gitTargetRoot, 'commit', '-m', 'init'], { stdio: 'ignore' });
+      const gitTargetHead = execFileSync('git', ['-C', gitTargetRoot, 'rev-parse', 'HEAD'], {
+        encoding: 'utf8',
+      }).trim();
+
+      try {
+        process.chdir(gitTargetRoot);
+        const fromOtherGitCwd = runProjectBenchmark({
+          dataset: ds,
+          projectRoot: gitTargetRoot,
+          configPath: 'fssync.config.json',
+          strategyKeys: ['compact-metadata'],
+          budgets: [16_000],
+          warmupRuns: 0,
+          measuredRuns: 1,
+        });
+        // Target repo has verified clean git metadata
+        expect(fromOtherGitCwd.provenance!.targetRepo.gitAvailable).toBe(true);
+        expect(fromOtherGitCwd.provenance!.targetRepo.workingTreeClean).toBe(true);
+        expect(fromOtherGitCwd.provenance!.targetRepo.gitHead).toBe(gitTargetHead);
+        expect(fromOtherGitCwd.provenance!.targetRepo.gitStatusShort).toEqual([]);
+        // Scanner repo MUST NOT pick up gitTargetRoot's HEAD from process.cwd()
+        expect(fromOtherGitCwd.provenance!.scannerRepo.resolvedFrom).toBe(
+          'scanner-package-location',
+        );
+        expect(fromOtherGitCwd.provenance!.scannerRepo).toEqual(report.provenance!.scannerRepo);
+        expect(fromOtherGitCwd.provenance!.scannerRepo.gitHead).not.toBe(gitTargetHead);
+      } finally {
+        process.chdir(originalCwd);
+      }
+    }
+
+    // Detects a newly ADDED eligible frontend file during benchmark execution even when Git is unavailable
+    const addedFile = path.join(tmpRoot, 'apps/web/src/AddedDuringRun.tsx');
+    let addedOnce = false;
+    const addingStrategy = {
+      id: 'adding-probe',
+      label: 'Adding probe',
+      supportsBudget: true,
+      retrieve(input: Parameters<typeof compactMetadataStrategy.retrieve>[0]) {
+        if (!addedOnce) {
+          addedOnce = true;
+          fs.writeFileSync(
+            addedFile,
+            'export function AddedDuringRun() { return <span>new</span>; }\n',
+            'utf8',
+          );
+        }
+        return compactMetadataStrategy.retrieve(input);
+      },
+    };
+    const addedDriftReport = runProjectBenchmark({
+      dataset: ds,
+      projectRoot: tmpRoot,
+      configPath: 'fssync.config.json',
+      strategies: [addingStrategy],
+      budgets: [16_000],
+      warmupRuns: 0,
+      measuredRuns: 1,
+    });
+    expect(addedDriftReport.provenance!.targetRepo.gitAvailable).toBe(false);
+    expect(addedDriftReport.provenance!.provenanceVerified).toBe(false);
+    expect(addedDriftReport.provenance!.targetRepo.inputsStableDuringRun).toBe(false);
+    expect(addedDriftReport.provenance!.targetRepo.frontendFileCount).toBe(1);
+    expect(addedDriftReport.provenance!.targetRepo.frontendFileCountAfter).toBe(2);
+    expect(addedDriftReport.provenance!.targetRepo.changedDuringRun).toContain(
+      'frontend-file-added:apps/web/src/AddedDuringRun.tsx',
+    );
+    expect(addedDriftReport.provenance!.targetRepo.frontendContentFingerprintAfter).not.toBe(
+      addedDriftReport.provenance!.targetRepo.frontendContentFingerprint,
+    );
+    fs.rmSync(addedFile, { force: true });
+
+    // Detects target input mutation occurring during benchmark execution
+    const targetFile = path.join(tmpRoot, 'apps/web/src/SavedPage.tsx');
+    let mutatedOnce = false;
+    const mutatingStrategy = {
+      id: 'mutating-probe',
+      label: 'Mutating probe',
+      supportsBudget: true,
+      retrieve(input: Parameters<typeof compactMetadataStrategy.retrieve>[0]) {
+        if (!mutatedOnce) {
+          mutatedOnce = true;
+          fs.writeFileSync(
+            targetFile,
+            'export function SavedPage() { return <div>changed mid-run</div>; }\n',
+            'utf8',
+          );
+        }
+        return compactMetadataStrategy.retrieve(input);
+      },
+    };
+    const driftedReport = runProjectBenchmark({
+      dataset: ds,
+      projectRoot: tmpRoot,
+      configPath: 'fssync.config.json',
+      strategies: [mutatingStrategy],
+      budgets: [16_000],
+      warmupRuns: 0,
+      measuredRuns: 1,
+    });
+    expect(driftedReport.provenance!.provenanceVerified).toBe(false);
+    expect(driftedReport.provenance!.targetRepo.inputsStableDuringRun).toBe(false);
+    expect(driftedReport.provenance!.targetRepo.changedDuringRun).toContain(
+      'frontend-file-changed:apps/web/src/SavedPage.tsx',
+    );
+    expect(driftedReport.provenance!.targetRepo.frontendContentFingerprintAfter).not.toBe(
+      driftedReport.provenance!.targetRepo.frontendContentFingerprint,
+    );
+
+    // failOnInputDrift throws when target changes during run
+    mutatedOnce = false;
+    expect(() =>
+      runProjectBenchmark({
+        dataset: ds,
+        projectRoot: tmpRoot,
+        configPath: 'fssync.config.json',
+        strategies: [
+          {
+            ...mutatingStrategy,
+            retrieve(input) {
+              if (!mutatedOnce) {
+                mutatedOnce = true;
+                fs.writeFileSync(
+                  targetFile,
+                  'export function SavedPage() { return <div>changed again</div>; }\n',
+                  'utf8',
+                );
+              }
+              return compactMetadataStrategy.retrieve(input);
+            },
+          },
+        ],
+        budgets: [16_000],
+        warmupRuns: 0,
+        measuredRuns: 1,
+        failOnInputDrift: true,
+      }),
+    ).toThrow(/Benchmark input drift detected/);
   });
 });
 

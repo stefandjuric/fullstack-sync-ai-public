@@ -1,4 +1,6 @@
 .local/
+# Sanitized release-export staging (never commit candidates)
+.local/release-export/
 node_modules/
 dist/
 coverage/
@@ -25,3 +27,10 @@ secrets.json
 fixtures/**/scanner-executed.txt
 fixtures/**/scanner-executed-shell.txt
 fixtures/**/ran.txt
+
+# .NET analyzer build outputs (local)
+tools/csharp-analyzer/**/bin/
+tools/csharp-analyzer/**/obj/
+
+__pycache__/
+*.pyc

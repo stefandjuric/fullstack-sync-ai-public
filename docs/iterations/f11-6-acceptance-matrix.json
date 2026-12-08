@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F11.6",
+  "updatedAt": "2026-12-06",
+  "f11_6Verdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "installationVerdict": "INSTALLATION_VERIFIED",
+  "cliVerdict": "CLI_VERIFIED",
+  "mcpVerdict": "MCP_TRANSPORT_VERIFIED",
+  "roslynVerdict": "ROSLYN_VERIFIED",
+  "sourceBuildVerdict": "SOURCE_BUILD_VERIFIED",
+  "cleanEnvironmentVerdict": "CLEAN_ENVIRONMENT_PARTIAL",
+  "licenseStatus": "LICENSE_APPROVAL_REQUIRED",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+  "gates": {
+    "independentPackageInstallation": true,
+    "noUnresolvedRequiredRuntimeDependencies": true,
+    "workingInstalledCli": true,
+    "workingInstalledMcpTransport": true,
+    "workingReactAspNetAnalysisPath": true,
+    "zeroUnauthorizedTargetSourceModifications": true,
+    "zeroTargetExecution": true,
+    "zeroTargetTestExecution": true,
+    "zeroTargetApplicationBuilds": true,
+    "zeroAutomaticTestProposalApplication": true,
+    "zeroApprovedRequirementLoss": true,
+    "zeroSilentAnalyzerDowngrade": true,
+    "zeroPrivateApplicationMaterialInNpmCandidate": true,
+    "zeroConfirmedSecrets": true,
+    "zeroUnresolvedSensitiveForPublicationEligibility": false,
+    "zeroUnresolvedSensitiveNote": "Historical private-name mentions and heuristic indicators still block publication eligibility until F12/owner acknowledgement",
+    "zeroExternalPublication": true,
+    "zeroFabricatedLicenseClaims": true,
+    "missingOwnerLicenseApprovalRemainsBlocker": true,
+    "developmentHeadPreserved": true
+  },
+  "scenarioSummary": {
+    "pass": 35,
+    "partial": 1,
+    "fail": 0,
+    "partialIds": ["V26"]
+  },
+  "recommendedArchitectDecision": "ACCEPT_F11_6_CLEAN_ENVIRONMENT_VERIFICATION_AND_AUTHORIZE_F12",
+  "f12Prerequisites": [
+    "Owner license approval",
+    "Residual historical private-name rewrite/exclude",
+    "Heuristic acknowledgement sign-off",
+    "Optional absolute path policy hardening for public alpha messaging",
+    "Keep controlled execution DISABLED_FOR_PUBLIC_ALPHA"
+  ]
+}

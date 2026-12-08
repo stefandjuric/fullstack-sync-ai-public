@@ -1,0 +1,21 @@
+{
+  "id": "req:admin-publish-no-republish-v1",
+  "revision": 1,
+  "statement": "An admin must not republish content that is already published.",
+  "acceptanceCriteria": [
+    "When status is Published, publish returns a conflict outcome.",
+    "The requirement is human-approved and must not be overwritten by extraction."
+  ],
+  "status": "approved",
+  "approval": {
+    "approvedBy": "fixture-author",
+    "approvedAt": "2026-01-01T00:00:00.000Z",
+    "source": "human",
+    "note": "Frozen for F9.3 requirement preservation"
+  },
+  "featureIds": [],
+  "businessRuleIds": [],
+  "testIds": [],
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

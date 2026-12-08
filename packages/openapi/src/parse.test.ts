@@ -163,6 +163,49 @@ describe('parseOpenApi', () => {
     expect(schema?.properties?.children?.items?.circular).toBe(true);
   });
 
+  it('reads a nullable oneOf ref as the referenced object schema', () => {
+    const contract = parseOpenApi({
+      openapi: '3.1.0',
+      info: { title: 'Nullable', version: '1.0.0' },
+      paths: {
+        '/api/items': {
+          get: {
+            responses: {
+              '200': {
+                description: 'ok',
+                content: {
+                  'application/json': {
+                    schema: {
+                      type: 'object',
+                      properties: {
+                        author: {
+                          oneOf: [{ type: 'null' }, { $ref: '#/components/schemas/Author' }],
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      components: {
+        schemas: {
+          Author: {
+            type: 'object',
+            required: ['id'],
+            properties: { id: { type: 'string' } },
+          },
+        },
+      },
+    });
+    const author = contract.operations[0]?.responses[0]?.schema?.properties?.author;
+    expect(author?.kind).toBe('object');
+    expect(author?.nullable).toBe(true);
+    expect(author?.properties?.id?.kind).toBe('string');
+  });
+
   it('rejects remote refs without fetching them', () => {
     const original = globalThis.fetch;
     globalThis.fetch = () => {

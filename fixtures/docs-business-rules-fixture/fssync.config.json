@@ -1,0 +1,12 @@
+{
+  "frontend": {
+    "root": "./web",
+    "tsconfig": "./web/tsconfig.json"
+  },
+  "backend": {
+    "openapi": "./openapi.json",
+    "root": "./api",
+    "framework": "aspnet-core",
+    "csharpAnalyzer": "auto"
+  }
+}

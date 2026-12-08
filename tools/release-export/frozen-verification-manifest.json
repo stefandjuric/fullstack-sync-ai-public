@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "policyVersion": "1.0.0",
+  "frozenAt": "2026-12-05",
+  "iteration": "F11.2",
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Approved source included",
+      "expectation": "Allowlisted PUBLIC_SOURCE files appear in include set with hashes"
+    },
+    {
+      "id": "S02",
+      "title": "Required package manifest included",
+      "expectation": "Required workspace package.json files are included when present"
+    },
+    {
+      "id": "S03",
+      "title": "Explicitly eligible uncommitted source included",
+      "expectation": "UNTRACKED_ELIGIBLE files under allowlist are includable"
+    },
+    {
+      "id": "S04",
+      "title": "Unknown untracked file excluded",
+      "expectation": "Untracked files outside allowlist never enter the candidate"
+    },
+    {
+      "id": "S05",
+      "title": "Private evaluation artifact excluded",
+      "expectation": "scripts/ evaluation and non-allowlisted campaign artifacts excluded"
+    },
+    {
+      "id": "S06",
+      "title": ".local snapshot excluded",
+      "expectation": ".local content never included"
+    },
+    {
+      "id": "S07",
+      "title": ".git history excluded",
+      "expectation": "Zero .git content in staging"
+    },
+    {
+      "id": "S08",
+      "title": "Environment file containing credentials rejected",
+      "expectation": ".env with values rejected without printing secrets"
+    },
+    {
+      "id": "S09",
+      "title": "Synthetic secret sentinel detected without disclosure",
+      "expectation": "Finding reports category/location only; diagnostics omit secret values"
+    },
+    {
+      "id": "S10",
+      "title": "Developer-specific absolute path detected",
+      "expectation": "ABSOLUTE_DEVELOPER_PATH finding emitted"
+    },
+    {
+      "id": "S11",
+      "title": "Private project material excluded",
+      "expectation": "synprivx/synprivy path markers excluded"
+    },
+    {
+      "id": "S12",
+      "title": "Path traversal rejected",
+      "expectation": "assertRelativeSafe rejects ../ traversal"
+    },
+    {
+      "id": "S13",
+      "title": "External symlink rejected",
+      "expectation": "Symlink escaping repo root rejected"
+    },
+    {
+      "id": "S14",
+      "title": "Destination collision rejected",
+      "expectation": "Case-insensitive duplicate destinations rejected"
+    },
+    {
+      "id": "S15",
+      "title": "Unsafe destination rejected",
+      "expectation": "Staging outside .local/ or outside repo rejected"
+    },
+    {
+      "id": "S16",
+      "title": "Missing required workspace dependency detected",
+      "expectation": "MISSING_WORKSPACE_DEPENDENCY when required package absent"
+    },
+    {
+      "id": "S17",
+      "title": "Unknown fixture provenance requires review",
+      "expectation": "fixtures outside allowlist classified UNKNOWN / excluded"
+    },
+    {
+      "id": "S18",
+      "title": "Unapproved license blocks publication eligibility",
+      "expectation": "publicationEligibility remains NOT_READY_FOR_PUBLICATION"
+    },
+    {
+      "id": "S19",
+      "title": "Identical source and policy produce identical content manifests",
+      "expectation": "contentManifestSha256 stable across two plans"
+    },
+    {
+      "id": "S20",
+      "title": "Source repository remains unchanged by export operations",
+      "expectation": "source integrity fingerprint identical before/after"
+    },
+    {
+      "id": "S21",
+      "title": "Passive execution-report dependency is not accidentally omitted",
+      "expectation": "passive.ts included when test-execution package present"
+    },
+    {
+      "id": "S22",
+      "title": "Private metadata is absent from public-facing manifest",
+      "expectation": "public manifest has no /home/ or /Users/ absolute paths"
+    },
+    {
+      "id": "S23",
+      "title": "Oversized or unsupported file type rejected",
+      "expectation": "Files over maxFileSizeBytes or binary content excluded"
+    },
+    {
+      "id": "S24",
+      "title": "Unknown content cannot silently enter the candidate",
+      "expectation": "Non-allowlisted paths never include=true"
+    }
+  ]
+}

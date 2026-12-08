@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F11.5",
+  "updatedAt": "2026-12-06",
+  "f11_5Verdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "technicalPackageReadiness": "PACKAGE_CREATED",
+  "sourceExportStatus": "SOURCE_EXPORT_REVIEW_REQUIRED",
+  "installationSmoke": "INSTALLATION_SMOKE_BLOCKED",
+  "installationSmokeDetail": "npm offline registry install BLOCKED_DEPENDENCY; isolated extract+vendored-deps smoke PASSED (not claimed as clean registry install)",
+  "licenseStatus": "LICENSE_APPROVAL_REQUIRED",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+  "gates": {
+    "zeroConfirmedSecretsInPublicCandidate": true,
+    "zeroUnresolvedSensitiveForPublicationEligibility": false,
+    "zeroUnresolvedSensitiveNote": "Heuristic hits remain classified synthetic but still block publication eligibility until F12 owner review acknowledges heuristics≠proof and residual private-name docs",
+    "zeroPrivateApplicationMaterial": true,
+    "zeroPrivateGitHistory": true,
+    "zeroFabricatedLicenseClaims": true,
+    "zeroUnresolvedRequiredRuntimeDepsForTechnicalCandidate": true,
+    "zeroUnsafeExecutionEntryPoints": true,
+    "zeroUnauthorizedTargetSourceChanges": true,
+    "zeroAutomaticTargetExecution": true,
+    "zeroAutomaticDependencyDownloads": true,
+    "zeroExternalPublication": true,
+    "missingOwnerLicenseApprovalRemainsBlocker": true
+  },
+  "recommendedArchitectDecision": "ACCEPT_F11_5_TECHNICAL_PACKAGING_AND_AUTHORIZE_F11_6",
+  "f11_6Prerequisites": [
+    "Clean disposable environment with network-authorized dependency install OR pre-seeded offline cache",
+    "Verify CLI/MCP from clean npm install of local tarball",
+    "Verify Roslyn source-build path on a machine with .NET SDK",
+    "Do not treat F11.5 extract smoke as F11.6 completion",
+    "Keep LICENSE unapproved until owner decision",
+    "F12 still owns residual public-doc private-name rewrite"
+  ]
+}

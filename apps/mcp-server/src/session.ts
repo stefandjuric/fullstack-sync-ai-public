@@ -3,12 +3,13 @@ import path from 'node:path';
 import {
   assembleTaskContext,
   TaskContextError,
-  type TaskContextEnvelope,
   type TaskContextRequest,
+  type TaskContextResult,
 } from '@fssync/context';
 import {
   analyzeChangeImpact,
   buildProjectDependencyGraph,
+  createProjectSourceProvider,
   formatError,
   loadConfig,
   pathSpecificity,
@@ -17,6 +18,7 @@ import {
   redactText,
   scanProject,
   type Finding,
+  type FssyncConfig,
   type ImpactQuery,
   type ProjectGraphSnapshot,
   type ScanReport,
@@ -30,6 +32,27 @@ import {
   type HttpMethod,
 } from '@fssync/openapi';
 import { pageGraph, type GraphPage, type GraphQuery } from './graph-page.js';
+import {
+  assembleVerifiedAdaptiveGraphFirstContext,
+  type AdaptiveGraphFirstEnvelope,
+  type ExperimentalAdaptiveGraphFirstRequest,
+} from './adaptive-graph-first.js';
+import {
+  assembleAnalyzeApiChange,
+  type AnalyzeApiChangeEnvelope,
+  type AnalyzeApiChangeRequest,
+} from './analyze-api-change.js';
+import {
+  assembleVerifiedHybridContext,
+  buildVerifiedHybridIndex,
+  hybridProfileDefaultsForMode,
+  verifyHybridInputsFresh,
+  type CachedHybridIndex,
+  type ExperimentalHybridTaskRequest,
+  type HybridContextEnvelope,
+  type HybridExecutionHooks,
+  type HybridTaskContextMode,
+} from './hybrid-context.js';
 import { presentImpact, type ImpactPage } from './impact-page.js';
 import { resolveConfigPath, resolveProjectPath, ToolInputError } from './paths.js';
 
@@ -53,14 +76,18 @@ const MAX_FINDING_LIMIT = 100;
 interface GraphCache {
   projectPath: string;
   configPath: string;
+  config: FssyncConfig;
   fingerprint: string;
   snapshot: ProjectGraphSnapshot;
   contract: ApiContract;
+  hybrid?: CachedHybridIndex;
 }
 
 export class ScanSession {
   private state: ScanState | null = null;
   private graphCache: GraphCache | null = null;
+
+  constructor(private readonly hybridHooks?: HybridExecutionHooks) {}
 
   scan(projectPath: string, configPath: string | undefined): Record<string, unknown> {
     const projectRoot = resolveProjectPath(projectPath);
@@ -170,20 +197,30 @@ export class ScanSession {
     configPath: string | undefined,
     request: TaskContextRequest,
     maxOutputChars: number,
-  ): TaskContextEnvelope {
+  ): TaskContextResult {
     const loaded = this.loadGraph(projectPath, configPath);
     const operations = loaded.contract.operations.map(taskOperation);
     const timing = {
       cached: loaded.cached,
       analysisDurationMs: loaded.snapshot.analysisDurationMs,
     };
-    let envelope: TaskContextEnvelope;
+    const sourceProvider =
+      request.includeSnippets === true && request.format === 'compact'
+        ? createProjectSourceProvider({
+            projectRoot: loaded.projectPath,
+            ...(loaded.snapshot.fileHashes !== undefined
+              ? { fileHashes: loaded.snapshot.fileHashes }
+              : {}),
+          })
+        : undefined;
+    let envelope: TaskContextResult;
     try {
       const started = Date.now();
       assembleTaskContext(loaded.snapshot, request, {
         operations,
         maxSerializedChars: maxOutputChars,
         maxUtf8Bytes: maxOutputChars,
+        ...(sourceProvider ? { sourceProvider } : {}),
         timing: { ...timing, assemblyDurationMs: 0 },
       });
       const assemblyDurationMs = Date.now() - started;
@@ -191,6 +228,7 @@ export class ScanSession {
         operations,
         maxSerializedChars: maxOutputChars,
         maxUtf8Bytes: maxOutputChars,
+        ...(sourceProvider ? { sourceProvider } : {}),
         timing: { ...timing, assemblyDurationMs },
       });
     } catch (error) {
@@ -203,6 +241,247 @@ export class ScanSession {
       throw new ToolInputError(
         `Task context exceeds the ${maxOutputChars} byte output limit (${text.length} characters, ${bytes} UTF-8 bytes). Lower characterBudget or maxDepth.`,
       );
+    }
+    return envelope;
+  }
+
+  /**
+   * Opt-in experimental compact hybrid context assembly (`0.2.0-experimental-compact`).
+   * Reuses the cached project graph snapshot and lazily builds/caches verified chunk + BM25 indices
+   * bound to that snapshot's fingerprint. Revalidates project fingerprint and source file hashes
+   * after initial construction and before returning every response (including cached calls),
+   * evicting stale cache entries and failing closed on any drift or integrity-receipt error.
+   *
+   * Profiles:
+   * - `experimental-hybrid` (default arg): F6.5c rank-first packing
+   * - `experimental-hybrid-combined`: F8.19 combined discovery + F8.20 adaptive-combined packing
+   *
+   * Embeddings are never invoked on either profile.
+   */
+  experimentalHybridTaskContext(
+    projectPath: string,
+    configPath: string | undefined,
+    request: ExperimentalHybridTaskRequest,
+    maxOutputChars: number,
+    profile: HybridTaskContextMode = 'experimental-hybrid',
+  ): HybridContextEnvelope {
+    const loaded = this.loadGraph(projectPath, configPath);
+    let hybridIndex = loaded.cache.hybrid;
+    if (!hybridIndex) {
+      try {
+        const built = buildVerifiedHybridIndex({
+          projectRoot: loaded.projectPath,
+          config: loaded.cache.config,
+          snapshot: loaded.snapshot,
+          ...(this.hybridHooks?.createSourceProvider
+            ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+            : {}),
+        });
+        this.hybridHooks?.onAfterHybridIndexBuild?.();
+        verifyHybridInputsFresh({
+          projectRoot: loaded.projectPath,
+          configPath: loaded.cache.configPath,
+          config: loaded.cache.config,
+          expectedFingerprint: loaded.cache.fingerprint,
+          snapshotFileHashes: built.snapshotFileHashes,
+          stage: 'post-construction',
+          ...(this.hybridHooks?.createSourceProvider
+            ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+            : {}),
+        });
+        hybridIndex = built;
+        loaded.cache.hybrid = hybridIndex;
+      } catch (error) {
+        this.graphCache = null;
+        throw error;
+      }
+    }
+    const operations = loaded.contract.operations.map(taskOperation);
+    const envelope = assembleVerifiedHybridContext({
+      snapshot: loaded.snapshot,
+      hybridIndex,
+      operations,
+      request,
+      maxOutputChars,
+      profileDefaults: hybridProfileDefaultsForMode(profile),
+      ...(this.hybridHooks ? { hooks: this.hybridHooks } : {}),
+    });
+    try {
+      this.hybridHooks?.onBeforeFinalFreshnessCheck?.();
+      verifyHybridInputsFresh({
+        projectRoot: loaded.projectPath,
+        configPath: loaded.cache.configPath,
+        config: loaded.cache.config,
+        expectedFingerprint: loaded.cache.fingerprint,
+        snapshotFileHashes: hybridIndex.snapshotFileHashes,
+        envelopeFiles: Object.values(envelope.files),
+        stage: 'pre-return',
+        ...(this.hybridHooks?.createSourceProvider
+          ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+          : {}),
+      });
+    } catch (error) {
+      this.graphCache = null;
+      throw error;
+    }
+    return envelope;
+  }
+
+  /**
+   * Opt-in experimental integrated adaptive graph-first context assembly
+   * (`0.3.1-experimental-adaptive-graph-first`) combining graph-first hybrid retrieval
+   * with optional verified complete-file coalescing and exact final serialized UTF-8 byte
+   * budgeting. Reuses the cached graph snapshot and verified hybrid index, revalidating
+   * project fingerprint and source file hashes fail-closed before returning.
+   */
+  experimentalAdaptiveGraphFirstTaskContext(
+    projectPath: string,
+    configPath: string | undefined,
+    request: ExperimentalAdaptiveGraphFirstRequest,
+    maxOutputChars: number,
+  ): AdaptiveGraphFirstEnvelope {
+    const loaded = this.loadGraph(projectPath, configPath);
+    let hybridIndex = loaded.cache.hybrid;
+    if (!hybridIndex) {
+      try {
+        const built = buildVerifiedHybridIndex({
+          projectRoot: loaded.projectPath,
+          config: loaded.cache.config,
+          snapshot: loaded.snapshot,
+          ...(this.hybridHooks?.createSourceProvider
+            ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+            : {}),
+        });
+        this.hybridHooks?.onAfterHybridIndexBuild?.();
+        verifyHybridInputsFresh({
+          projectRoot: loaded.projectPath,
+          configPath: loaded.cache.configPath,
+          config: loaded.cache.config,
+          expectedFingerprint: loaded.cache.fingerprint,
+          snapshotFileHashes: built.snapshotFileHashes,
+          stage: 'post-construction',
+          ...(this.hybridHooks?.createSourceProvider
+            ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+            : {}),
+        });
+        hybridIndex = built;
+        loaded.cache.hybrid = hybridIndex;
+      } catch (error) {
+        this.graphCache = null;
+        throw error;
+      }
+    }
+    const operations = loaded.contract.operations.map(taskOperation);
+    const envelope = assembleVerifiedAdaptiveGraphFirstContext({
+      projectRoot: loaded.projectPath,
+      snapshotFingerprint: loaded.cache.fingerprint,
+      snapshot: loaded.snapshot,
+      hybridIndex,
+      operations,
+      request,
+      maxOutputChars,
+      ...(this.hybridHooks ? { hooks: this.hybridHooks } : {}),
+    });
+    try {
+      this.hybridHooks?.onBeforeFinalFreshnessCheck?.();
+      verifyHybridInputsFresh({
+        projectRoot: loaded.projectPath,
+        configPath: loaded.cache.configPath,
+        config: loaded.cache.config,
+        expectedFingerprint: loaded.cache.fingerprint,
+        snapshotFileHashes: hybridIndex.snapshotFileHashes,
+        envelopeFiles: Object.values(envelope.files),
+        stage: 'pre-return',
+        ...(this.hybridHooks?.createSourceProvider
+          ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+          : {}),
+      });
+    } catch (error) {
+      this.graphCache = null;
+      throw error;
+    }
+    return envelope;
+  }
+
+  /**
+   * Opt-in experimental task-oriented composite operation (`analyze_api_change`).
+   * Combines contract lookup, static direct callers, semantic impact dependents,
+   * static cache/mutation clues, and verified complete-file/fragment source in one
+   * UTF-8 byte-budgeted response with fail-closed freshness checks.
+   */
+  analyzeApiChange(
+    projectPath: string,
+    configPath: string | undefined,
+    request: AnalyzeApiChangeRequest,
+    maxOutputChars: number,
+  ): AnalyzeApiChangeEnvelope {
+    const loaded = this.loadGraph(projectPath, configPath);
+    let hybridIndex = loaded.cache.hybrid;
+    if (!hybridIndex) {
+      try {
+        const built = buildVerifiedHybridIndex({
+          projectRoot: loaded.projectPath,
+          config: loaded.cache.config,
+          snapshot: loaded.snapshot,
+          ...(this.hybridHooks?.createSourceProvider
+            ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+            : {}),
+        });
+        this.hybridHooks?.onAfterHybridIndexBuild?.();
+        verifyHybridInputsFresh({
+          projectRoot: loaded.projectPath,
+          configPath: loaded.cache.configPath,
+          config: loaded.cache.config,
+          expectedFingerprint: loaded.cache.fingerprint,
+          snapshotFileHashes: built.snapshotFileHashes,
+          stage: 'post-construction',
+          ...(this.hybridHooks?.createSourceProvider
+            ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+            : {}),
+        });
+        hybridIndex = built;
+        loaded.cache.hybrid = hybridIndex;
+      } catch (error) {
+        this.graphCache = null;
+        throw error;
+      }
+    }
+    const operations = loaded.contract.operations.map(taskOperation);
+    const envelope = assembleAnalyzeApiChange({
+      projectRoot: loaded.projectPath,
+      snapshotFingerprint: loaded.cache.fingerprint,
+      snapshot: loaded.snapshot,
+      contract: loaded.contract,
+      operations,
+      hybridIndex,
+      request,
+      maxOutputChars,
+      cached: loaded.cached,
+      ...(this.hybridHooks ? { hooks: this.hybridHooks } : {}),
+    });
+    const envelopeFiles = Array.from(
+      new Set([
+        ...envelope.completeFiles.map((cf) => cf.f),
+        ...envelope.fragments.map((fr) => fr.f),
+      ]),
+    );
+    try {
+      this.hybridHooks?.onBeforeFinalFreshnessCheck?.();
+      verifyHybridInputsFresh({
+        projectRoot: loaded.projectPath,
+        configPath: loaded.cache.configPath,
+        config: loaded.cache.config,
+        expectedFingerprint: loaded.cache.fingerprint,
+        snapshotFileHashes: hybridIndex.snapshotFileHashes,
+        envelopeFiles,
+        stage: 'pre-return',
+        ...(this.hybridHooks?.createSourceProvider
+          ? { createSourceProvider: this.hybridHooks.createSourceProvider }
+          : {}),
+      });
+    } catch (error) {
+      this.graphCache = null;
+      throw error;
     }
     return envelope;
   }
@@ -281,10 +560,17 @@ export class ScanSession {
   private loadGraph(
     projectPath: string,
     configPath: string | undefined,
-  ): { snapshot: ProjectGraphSnapshot; contract: ApiContract; cached: boolean } {
+  ): {
+    projectPath: string;
+    snapshot: ProjectGraphSnapshot;
+    contract: ApiContract;
+    cached: boolean;
+    cache: GraphCache;
+  } {
     const projectRoot = resolveProjectPath(projectPath);
     const resolvedConfig = resolveConfigPath(projectRoot, configPath);
-    const options = { projectRoot, config: loadConfig(resolvedConfig) };
+    const config = loadConfig(resolvedConfig);
+    const options = { projectRoot, config };
     const fingerprint = projectGraphFingerprint(options, resolvedConfig);
     const cache = this.graphCache;
     const hit =
@@ -298,16 +584,20 @@ export class ScanSession {
       : parseOpenApi(
           fs.readFileSync(path.resolve(projectRoot, options.config.backend.openapi), 'utf8'),
         );
+    const activeCache: GraphCache = hit
+      ? cache
+      : {
+          projectPath: projectRoot,
+          configPath: resolvedConfig,
+          config,
+          fingerprint,
+          snapshot,
+          contract,
+        };
     if (!hit) {
-      this.graphCache = {
-        projectPath: projectRoot,
-        configPath: resolvedConfig,
-        fingerprint,
-        snapshot,
-        contract,
-      };
+      this.graphCache = activeCache;
     }
-    return { snapshot, contract, cached: hit };
+    return { projectPath: projectRoot, snapshot, contract, cached: hit, cache: activeCache };
   }
 
   private requireScan(): ScanState {
@@ -320,6 +610,15 @@ export class ScanSession {
 
 export function toolFailure(error: unknown): string {
   if (error instanceof ToolInputError) return error.message;
+  if (
+    error &&
+    typeof error === 'object' &&
+    'name' in error &&
+    (error as { name: string }).name === 'DocumentationToolError' &&
+    error instanceof Error
+  ) {
+    return error.message;
+  }
   return formatError(error);
 }
 

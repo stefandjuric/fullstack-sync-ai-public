@@ -1,0 +1,50 @@
+{
+  "snapshotId": "example-fixture-20261204",
+  "analyzer": "roslyn-semantic",
+  "endpointDetection": {
+    "vsOpenApi": {
+      "truePositives": 32,
+      "falsePositives": 37,
+      "falseNegatives": 1,
+      "precision": 0.4638,
+      "recall": 0.9697,
+      "openapiOperations": 33,
+      "roslynOperations": 69,
+      "numerator_precision": "32/69",
+      "numerator_recall": "32/33"
+    },
+    "vsManualWorkflowSample": {
+      "truePositives": 16,
+      "falseNegatives": 0,
+      "sampleSize": 16,
+      "recall": 1.0,
+      "numerator_recall": "16/16",
+      "misses": []
+    }
+  },
+  "counts": {
+    "endpoints": 69,
+    "uniqueMethodPath": 69,
+    "apiPrefixed": 65,
+    "diRegistrations": 10,
+    "efModels": 14,
+    "tests": 125,
+    "authDeclarations": 90,
+    "analysisDurationMs": 7936,
+    "efEntitiesSample": [
+      "BookDetails",
+      "Bookmark",
+      "CardBookmark",
+      "Category",
+      "Content",
+      "MediaAsset",
+      "KnowledgeCollection"
+    ],
+    "note": "EF/test counts from follow-up Roslyn analyze with syntax fallbacks (efcore+tests features)."
+  },
+  "limitations": [
+    "DTO field-level OpenAPI schema matching not fully scored in this pass",
+    "Static-subset comparison deferred to remediation backlog numeric table",
+    "Retrieval budget matrix not re-run against historical datasets (no historical mutation)"
+  ]
+}

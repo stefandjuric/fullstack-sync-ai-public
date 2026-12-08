@@ -1,0 +1,58 @@
+{
+  "iteration": "F9.2",
+  "artifactVersion": "f9-2-business-rule-evaluation-v1",
+  "generatedAt": "2026-12-05T02:22:00.000Z",
+  "status": "complete-gates-passed",
+  "fixtureId": "docs-business-rules-v1",
+  "fixturePath": "fixtures/docs-business-rules-fixture",
+  "documentationSchemaVersion": "1.0.0",
+  "backendMode": "roslyn-semantic",
+  "counts": {
+    "frontendObservations": 14,
+    "backendObservations": 12,
+    "rulesAfterDedupe": 23,
+    "evidence": 26
+  },
+  "metrics": {
+    "supportedExpected": 12,
+    "supportedMatched": 12,
+    "supportedPrecisionNumerator": 12,
+    "supportedPrecisionDenominator": 12,
+    "supportedRecallNumerator": 12,
+    "supportedRecallDenominator": 12,
+    "negativeControls": 3,
+    "negativeControlsPassed": 3,
+    "falsePositives": [],
+    "falseNegatives": [],
+    "categoryAccuracyNumerator": 11,
+    "categoryAccuracyDenominator": 12,
+    "frontendMatched": 6,
+    "frontendExpected": 6,
+    "backendMatched": 6,
+    "backendExpected": 6
+  },
+  "gates": {
+    "precisionOk": true,
+    "recallOk": true,
+    "negativesOk": true,
+    "precisionTarget": 0.9,
+    "recallTarget": 0.85
+  },
+  "precision": 1,
+  "recall": 1,
+  "categoryAccuracy": 0.9166666666666666,
+  "synprivxSmoke": {
+    "skipped": false,
+    "snapshot": ".local/example-fixture-snapshot",
+    "backendMode": "roslyn-semantic",
+    "frontendObservationCount": 171,
+    "backendObservationCount": 1271,
+    "ruleCount": 1115,
+    "artifact": "packages/docs/examples/f9-2-synprivx-smoke.json",
+    "note": "Bounded admin-workflow-adjacent smoke only; not F9.8. Noise from low-level guards expected."
+  },
+  "tests": {
+    "packagesDocs": { "passed": 18, "failed": 0 },
+    "noExecute": { "passed": 6, "failed": 0 }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixtureId": "fixture-test-intelligence-traceability",
+  "scenarioIds": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I24",
+    "I25",
+    "I26"
+  ],
+  "expectationsModule": "frozen-impact-expectations.ts",
+  "targets": {
+    "directImpactedTestPrecision": 0.95,
+    "directImpactedTestRecall": 0.9,
+    "indirectImpactedTestPrecision": 0.9,
+    "indirectImpactedTestRecall": 0.85
+  },
+  "criticalNegativeControls": [
+    "import-only-not-confirmed-as-direct",
+    "unrelated-same-file-not-direct",
+    "shared-infra-not-feature-merge",
+    "mocked-frontend-not-backend-verification",
+    "historical-not-relabeled-current",
+    "incomplete-not-confirmed-deletion",
+    "empty-impact-not-safe-skip-when-incomplete",
+    "cross-project-rejected",
+    "requirement-association-not-satisfaction",
+    "affected-test-not-failed-execution",
+    "removed-test-not-executable",
+    "formatting-only-not-behavioral"
+  ]
+}

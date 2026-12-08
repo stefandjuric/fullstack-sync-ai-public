@@ -8,10 +8,16 @@ import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { InMemoryTransport } from '@modelcontextprotocol/client';
 import { scanProject, loadConfig } from '@fssync/core';
-import { validateEnvelopeIntegrity, type TaskContextEnvelope } from '@fssync/context';
+import {
+  validateCompactEnvelopeIntegrity,
+  validateEnvelopeIntegrity,
+  type CompactTaskContextEnvelope,
+  type TaskContextEnvelope,
+} from '@fssync/context';
 import { afterEach, describe, expect, it } from 'vitest';
 import { boundOutput } from './limits.js';
 import { createFssyncServer } from './server.js';
+import { PRODUCTION_TOOL_NAMES } from './tool-names.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const validRoot = path.join(repoRoot, 'fixtures/valid-project');
@@ -34,15 +40,8 @@ describe('MCP server', () => {
   it('lists the scanner tools', async () => {
     const client = await connect();
     const listed = await client.listTools();
-    expect(listed.tools.map((tool) => tool.name).sort()).toEqual([
-      'get_change_impact',
-      'get_contract_operation',
-      'get_dependency_graph',
-      'get_findings',
-      'get_scan_summary',
-      'get_task_context',
-      'scan_project',
-    ]);
+    expect(listed.tools.map((tool) => tool.name).sort()).toEqual([...PRODUCTION_TOOL_NAMES].sort());
+    expect(listed.tools).toHaveLength(19);
     const graphTool = listed.tools.find((tool) => tool.name === 'get_dependency_graph');
     expect(graphTool?.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: false });
     const impactTool = listed.tools.find((tool) => tool.name === 'get_change_impact');
@@ -738,7 +737,7 @@ describe('MCP server', () => {
     clients.push(client);
     await client.connect(transport);
     const listed = await client.listTools();
-    expect(listed.tools).toHaveLength(7);
+    expect(listed.tools).toHaveLength(19);
     const impactTool = listed.tools.find((tool) => tool.name === 'get_change_impact');
     expect(JSON.stringify(impactTool?.inputSchema ?? {})).toContain('ENCLOSED_BY');
     const root = writeMiniProject({
@@ -960,6 +959,174 @@ describe('MCP server', () => {
     expect(result.text).toMatch(/minimum context envelope/);
     expect(result.text).not.toContain('"contextVersion"');
     expect(result.json).toBeNull();
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  it('supports optional format="compact" on get_task_context while keeping v2 as default and validating format', async () => {
+    const root = writeMiniProject({
+      openapi: {
+        openapi: '3.0.3',
+        info: { title: 'compact-mcp', version: '1' },
+        paths: {
+          '/api/items': {
+            get: { operationId: 'ListItems', responses: { '200': { description: 'ok' } } },
+          },
+        },
+      },
+      source: 'export function getItems() { return fetch("/api/items"); }\n',
+    });
+    fs.writeFileSync(
+      path.join(root, 'web/src/Page.tsx'),
+      [
+        'import { getItems } from "./api";',
+        'export function Page() {',
+        '  const load = () => getItems();',
+        '  return <main>{String(load)}</main>;',
+        '}',
+        '',
+      ].join('\n'),
+    );
+
+    const client = await connect();
+
+    // Documentation tools are registered; get_task_context still carries optional format.
+    const tools = await client.listTools();
+    expect(tools.tools.map((t) => t.name).sort()).toEqual([...PRODUCTION_TOOL_NAMES].sort());
+
+    // Default format remains v2.
+    const v2Default = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependencies',
+      relation: 'semantic',
+      symbols: [{ name: 'Page', file: 'web/src/Page.tsx' }],
+    });
+    expect(v2Default.isError).toBeFalsy();
+    expect(v2Default.json?.contextVersion).toBe('2.0.0');
+    expect(validateEnvelopeIntegrity(v2Default.json as unknown as TaskContextEnvelope)).toEqual({
+      valid: true,
+      errors: [],
+    });
+
+    // Explicit format="compact" returns a valid compact envelope with retained API operation.
+    const compactRaw = await client.callTool({
+      name: 'get_task_context',
+      arguments: {
+        projectPath: root,
+        direction: 'dependencies',
+        relation: 'semantic',
+        format: 'compact',
+        symbols: [{ name: 'Page', file: 'web/src/Page.tsx' }],
+      },
+    });
+    expect(compactRaw.isError).toBeFalsy();
+    const block = compactRaw.content[0];
+    const compactText = block && block.type === 'text' ? block.text : '';
+    const compactEnv = JSON.parse(compactText) as CompactTaskContextEnvelope;
+    expect(compactEnv.format).toBe('compact');
+    expect(compactEnv.compactVersion).toBe('1.0.0');
+    expect(compactEnv.operations).toHaveLength(1);
+    expect(compactEnv.operations[0]?.method).toBe('GET');
+    expect(compactEnv.operations[0]?.path).toBe('/api/items');
+    expect(compactEnv.operations[0]?.opId).toBe('ListItems');
+    expect(validateCompactEnvelopeIntegrity(compactEnv)).toEqual({ valid: true, errors: [] });
+    // Existing MCP wrapper behavior (`content` + `structuredContent`) is preserved.
+    expect(compactRaw.structuredContent).toEqual(compactEnv);
+    expect(compactText.length).toBeLessThan(v2Default.text.length);
+
+    // Invalid format value is rejected by MCP schema validation.
+    const invalidFormat = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependencies',
+      format: 'xml',
+      symbols: ['Page'],
+    });
+    expect(invalidFormat.isError).toBe(true);
+
+    // Extremely small budget in compact mode rejects explicitly without truncated JSON.
+    const tinyClient = await connect({ maxOutputChars: 200 });
+    const tinyCompact = await call(tinyClient, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependencies',
+      format: 'compact',
+      symbols: ['Page'],
+      characterBudget: 200,
+    });
+    expect(tinyCompact.isError).toBe(true);
+    expect(tinyCompact.text).toMatch(/minimum compact context envelope/);
+    expect(tinyCompact.json).toBeNull();
+
+    // includeSnippets: true in compact mode returns verified AST snippets with exact source lines.
+    const withSnippetsRaw = await client.callTool({
+      name: 'get_task_context',
+      arguments: {
+        projectPath: root,
+        direction: 'dependencies',
+        relation: 'semantic',
+        format: 'compact',
+        includeSnippets: true,
+        symbols: [{ name: 'Page', file: 'web/src/Page.tsx' }],
+      },
+    });
+    expect(withSnippetsRaw.isError).toBeFalsy();
+    const snipBlock = withSnippetsRaw.content[0];
+    const snipText = snipBlock && snipBlock.type === 'text' ? snipBlock.text : '';
+    const snipEnv = JSON.parse(snipText) as CompactTaskContextEnvelope;
+    expect(validateCompactEnvelopeIntegrity(snipEnv)).toEqual({ valid: true, errors: [] });
+    expect(withSnippetsRaw.structuredContent).toEqual(snipEnv);
+    expect(snipEnv.query.includeSnippets).toBe(true);
+    expect(snipEnv.snippets?.length).toBeGreaterThanOrEqual(2);
+    expect(snipEnv.snippets?.some((s) => s.code.includes('fetch("/api/items")'))).toBe(true);
+    expect(snipEnv.uncertainty).toContain('source-snippets-untrusted-data');
+
+    // Incompatible parameter combinations (includeSnippets=true with default or explicit v2) are rejected.
+    const incompatibleDefault = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependencies',
+      includeSnippets: true,
+      symbols: ['Page'],
+    });
+    expect(incompatibleDefault.isError).toBe(true);
+    expect(incompatibleDefault.text).toMatch(/only supported when format is "compact"/);
+
+    const incompatibleV2 = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependencies',
+      format: 'v2',
+      includeSnippets: true,
+      symbols: ['Page'],
+    });
+    expect(incompatibleV2.isError).toBe(true);
+    expect(incompatibleV2.text).toMatch(/only supported when format is "compact"/);
+
+    // Invalid includeSnippets type rejected by MCP Zod schema.
+    const invalidSnipType = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependencies',
+      format: 'compact',
+      includeSnippets: 'yes',
+      symbols: ['Page'],
+    });
+    expect(invalidSnipType.isError).toBe(true);
+
+    // Modifying a file on disk refreshes the snapshot via fingerprint and extracts fresh lines safely.
+    fs.writeFileSync(
+      path.join(root, 'web/src/api.ts'),
+      '// refreshed header\nexport function getItems() { return fetch("/api/items"); }\n',
+    );
+    const refreshed = await call(client, 'get_task_context', {
+      projectPath: root,
+      direction: 'dependencies',
+      relation: 'semantic',
+      format: 'compact',
+      includeSnippets: true,
+      symbols: [{ name: 'Page', file: 'web/src/Page.tsx' }],
+    });
+    expect(refreshed.isError).toBeFalsy();
+    const refreshedEnv = refreshed.json as unknown as CompactTaskContextEnvelope;
+    expect(validateCompactEnvelopeIntegrity(refreshedEnv)).toEqual({ valid: true, errors: [] });
+    const apiSnip = refreshedEnv.snippets?.find((s) => s.code.includes('getItems'));
+    expect(apiSnip?.lines).toEqual([2, 2]);
+
     fs.rmSync(root, { recursive: true, force: true });
   });
 

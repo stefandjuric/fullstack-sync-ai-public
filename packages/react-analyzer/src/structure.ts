@@ -1,3 +1,4 @@
+import path from 'node:path';
 import {
   Node,
   SyntaxKind,
@@ -20,6 +21,12 @@ import {
   type VariableDeclaration,
 } from 'ts-morph';
 import { unwrapExpression } from './bindings.js';
+import {
+  compareChunkDescriptors,
+  extractAstChunksFromSourceFile,
+  type AstChunkDescriptor,
+  type AstChunkExtractionOptions,
+} from './chunks.js';
 import { isScannedFile, openFrontendProject, safeRelativePath } from './project.js';
 import type { AnalyzeOptions } from './types.js';
 
@@ -142,6 +149,22 @@ export interface StructureAnalysis {
   edges: StructureEdge[];
   diagnostics: StructureDiagnostic[];
   classificationCounts: DiagnosticClassificationCounts;
+  /**
+   * SHA-256 hex digests of the exact raw source bytes parsed into this analysis,
+   * keyed by project-relative POSIX path.
+   */
+  fileHashes?: Readonly<Record<string, string>>;
+  /**
+   * Optional AST-aware chunk descriptors extracted during the same parse pass when
+   * `analyzeStructure(options, { includeChunks: true })` is requested.
+   */
+  chunks?: AstChunkDescriptor[];
+}
+
+export interface AnalyzeStructureExtraOptions {
+  /** When true, extracts deterministic AST chunk descriptors in the same parse pass. */
+  includeChunks?: boolean;
+  chunkOptions?: AstChunkExtractionOptions;
 }
 
 type FunctionLike = FunctionDeclaration | FunctionExpression | ArrowFunction | MethodDeclaration;
@@ -175,8 +198,11 @@ const AMBIGUOUS = '\u0000ambiguous';
 const HOOK_NAME = /^use[A-Z]/;
 const ALIAS_HOPS = 8;
 
-export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
-  const { project, files } = openFrontendProject(options);
+export function analyzeStructure(
+  options: AnalyzeOptions,
+  extra?: AnalyzeStructureExtraOptions,
+): StructureAnalysis {
+  const { project, files, fileHashesByPath } = openFrontendProject(options);
   const nodes = new Map<string, StructureNode>();
   const spans: Span[] = [];
   const index = new Map<string, string>();
@@ -194,6 +220,12 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
     })
     .sort((left, right) => left.file.localeCompare(right.file));
 
+  const fileHashes: Record<string, string> = {};
+  for (const entry of scanned) {
+    const hash = fileHashesByPath.get(path.resolve(entry.sourceFile.getFilePath()));
+    if (hash) fileHashes[entry.file] = hash;
+  }
+
   for (const entry of scanned) addModule(entry.sourceFile, entry.file);
   for (const entry of scanned) collectFunctions(entry.sourceFile, entry.file);
   for (const entry of scanned) collectZustandStores(entry.sourceFile, entry.file);
@@ -206,8 +238,24 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
   collectOwnership();
 
   const uniqueDiagnostics = dedupeDiagnostics(diagnostics);
+  const sortedNodes = [...nodes.values()].sort((left, right) => left.id.localeCompare(right.id));
+  let chunks: AstChunkDescriptor[] | undefined;
+  if (extra?.includeChunks) {
+    const collected: AstChunkDescriptor[] = [];
+    for (const entry of scanned) {
+      collected.push(
+        ...extractAstChunksFromSourceFile(entry.sourceFile, entry.file, {
+          ...extra.chunkOptions,
+          structureNodes: sortedNodes,
+        }),
+      );
+    }
+    collected.sort(compareChunkDescriptors);
+    chunks = collected;
+  }
+
   return {
-    nodes: [...nodes.values()].sort((left, right) => left.id.localeCompare(right.id)),
+    nodes: sortedNodes,
     edges: [...edges.values()]
       .map((edge) => ({
         source: edge.source,
@@ -221,6 +269,8 @@ export function analyzeStructure(options: AnalyzeOptions): StructureAnalysis {
       .sort(compareEdges),
     diagnostics: uniqueDiagnostics,
     classificationCounts: countDiagnosticClassifications(uniqueDiagnostics),
+    fileHashes,
+    ...(chunks ? { chunks } : {}),
   };
 
   function addModule(sourceFile: SourceFile, file: string): void {

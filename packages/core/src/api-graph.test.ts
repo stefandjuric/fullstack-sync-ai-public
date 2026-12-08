@@ -305,14 +305,14 @@ describe('buildDependencyGraph', () => {
     const result = buildDependencyGraph([
       match({ call: { file: 'apps\\web\\src\\api.ts' } }),
       match({
-        call: { file: '/home/devuser/Desktop/example-eval-app/apps/web/src/api.ts', line: 11 },
+        call: { file: '/home/alice/projects/demo-app/apps/web/src/api.ts', line: 11 },
       }),
     ]);
     expect(result.graph.getNodes().find((node) => node.type === 'API_CALL')?.filePath).toBe(
       'apps/web/src/api.ts',
     );
-    expect(JSON.stringify(result.graph.toJSON())).not.toContain('/home/devuser');
-    expect(JSON.stringify(result.omissions)).not.toContain('/home/devuser');
+    expect(JSON.stringify(result.graph.toJSON())).not.toContain('/home/alice');
+    expect(JSON.stringify(result.omissions)).not.toContain('/home/alice');
     expect(result.omissions.map((item) => item.reason)).toEqual(['unsafe-path']);
   });
 

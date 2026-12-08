@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "schemaVersion": "1.0.0",
+    "projectId": "fixture-test-intelligence-traceability",
+    "changeId": "chg:I01",
+    "completeness": "partial",
+    "compatibility": "partially-compatible",
+    "coverage": {
+      "changedSubjectsResolved": 1,
+      "changedSubjectsUnresolved": 0,
+      "findingsCount": 3,
+      "directlyAffectedTests": 3,
+      "indirectlyAffectedTests": 0,
+      "potentiallyAffectedTests": 0,
+      "unresolvedPaths": 0,
+      "recommendedTests": 3,
+      "removedTestsReported": 0,
+      "broaderVerificationRecommended": false,
+      "analysisComplete": true,
+      "notes": [
+        "Impact identifies existing tests associated with changed subjects via static evidence. Reachability and association do not predict test failure, prove requirement satisfaction, or guarantee that unselected tests are safe to skip."
+      ]
+    },
+    "findingCount": 3,
+    "recommendationCount": 3,
+    "unresolvedPathCount": 0,
+    "note": "Impact identifies existing tests associated with changed subjects via static evidence. Reachability and association do not predict test failure, prove requirement satisfaction, or guarantee that unselected tests are safe to skip.",
+    "diagnostics": []
+  },
+  "impactedTests": {
+    "items": [
+      {
+        "testCaseId": "tc:139e51612340e97a",
+        "testName": "accepts titles with length >= 3",
+        "category": "recommended-direct",
+        "classification": "DIRECTLY_AFFECTED",
+        "reasonCodes": [
+          "changed-subject-directly-associated"
+        ],
+        "reasons": [
+          "Test directly associated with changed subject fn:web/src/lib/validateTitle.ts:validateTitle"
+        ],
+        "findingIds": [
+          "timpact:a049d61a40b91181"
+        ],
+        "executable": true,
+        "limitations": [
+          "Direct structural impact does not prove the test will fail",
+          "Selection is not an optimal or sufficient test plan",
+          "Unselected tests are not guaranteed safe to skip"
+        ]
+      },
+      {
+        "testCaseId": "tc:3aeedf4d15e732e8",
+        "testName": "checks length and truthiness separately",
+        "category": "recommended-direct",
+        "classification": "DIRECTLY_AFFECTED",
+        "reasonCodes": [
+          "changed-subject-directly-associated"
+        ],
+        "reasons": [
+          "Test directly associated with changed subject fn:web/src/lib/validateTitle.ts:validateTitle"
+        ],
+        "findingIds": [
+          "timpact:8cb9bcd411022816"
+        ],
+        "executable": true,
+        "limitations": [
+          "Direct structural impact does not prove the test will fail",
+          "Selection is not an optimal or sufficient test plan",
+          "Unselected tests are not guaranteed safe to skip"
+        ]
+      },
+      {
+        "testCaseId": "tc:ab5731caa6220647",
+        "testName": "rejects short titles",
+        "category": "recommended-direct",
+        "classification": "DIRECTLY_AFFECTED",
+        "reasonCodes": [
+          "changed-subject-directly-associated"
+        ],
+        "reasons": [
+          "Test directly associated with changed subject fn:web/src/lib/validateTitle.ts:validateTitle"
+        ],
+        "findingIds": [
+          "timpact:28bd0d3b35f49bb9"
+        ],
+        "executable": true,
+        "limitations": [
+          "Direct structural impact does not prove the test will fail",
+          "Selection is not an optimal or sufficient test plan",
+          "Unselected tests are not guaranteed safe to skip"
+        ]
+      }
+    ],
+    "totalCount": 3,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-traceability",
+      "changeId": "chg:I01",
+      "testIntelligenceSourceSnapshotId": "snap:f10-3-traceability"
+    },
+    "completeness": "partial"
+  },
+  "byBusinessRule": {
+    "items": [
+      {
+        "id": "timpact:a049d61a40b91181",
+        "classification": "DIRECTLY_AFFECTED",
+        "testCaseId": "tc:139e51612340e97a",
+        "testName": "accepts titles with length >= 3",
+        "subjectCanonicalId": "fn:web/src/lib/validateTitle.ts:validateTitle",
+        "associationId": "tassoc:335fe33ecc4fb925",
+        "assertionIds": [
+          "tassert:bd8521ade517b1ba"
+        ],
+        "apiOperationIds": [],
+        "businessRuleIds": [
+          "rule:title-min-length"
+        ],
+        "featureIds": [
+          "feat:content-create"
+        ],
+        "requirementKeys": [],
+        "reasonCodes": [
+          "changed-subject-directly-associated"
+        ],
+        "reasons": [
+          "Test directly associated with changed subject fn:web/src/lib/validateTitle.ts:validateTitle"
+        ],
+        "paths": [
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          },
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          }
+        ],
+        "evidenceIds": [
+          "tev:4cf7f5e0d4ac7e7d",
+          "tev:4ee5e8544b23771c"
+        ],
+        "freshness": "current",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Direct structural impact does not prove the test will fail"
+        ]
+      },
+      {
+        "id": "timpact:8cb9bcd411022816",
+        "classification": "DIRECTLY_AFFECTED",
+        "testCaseId": "tc:3aeedf4d15e732e8",
+        "testName": "checks length and truthiness separately",
+        "subjectCanonicalId": "fn:web/src/lib/validateTitle.ts:validateTitle",
+        "associationId": "tassoc:32828df21feb58af",
+        "assertionIds": [
+          "tassert:421a2839b9106263",
+          "tassert:5be4661f5537ad32",
+          "tassert:ac2f23d568eda935"
+        ],
+        "apiOperationIds": [],
+        "businessRuleIds": [
+          "rule:title-min-length"
+        ],
+        "featureIds": [
+          "feat:content-create"
+        ],
+        "requirementKeys": [],
+        "reasonCodes": [
+          "changed-subject-directly-associated"
+        ],
+        "reasons": [
+          "Test directly associated with changed subject fn:web/src/lib/validateTitle.ts:validateTitle"
+        ],
+        "paths": [
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          },
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          },
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          },
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          }
+        ],
+        "evidenceIds": [
+          "tev:2725a1804d624886",
+          "tev:38bbbdaa14b7d931",
+          "tev:8be6be6b8f99d637",
+          "tev:c73de8c39264d155"
+        ],
+        "freshness": "current",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Direct structural impact does not prove the test will fail"
+        ]
+      },
+      {
+        "id": "timpact:28bd0d3b35f49bb9",
+        "classification": "DIRECTLY_AFFECTED",
+        "testCaseId": "tc:ab5731caa6220647",
+        "testName": "rejects short titles",
+        "subjectCanonicalId": "fn:web/src/lib/validateTitle.ts:validateTitle",
+        "associationId": "tassoc:939c874ab2aa65c3",
+        "assertionIds": [
+          "tassert:723f88d40abe5e24"
+        ],
+        "apiOperationIds": [],
+        "businessRuleIds": [
+          "rule:title-min-length"
+        ],
+        "featureIds": [
+          "feat:content-create"
+        ],
+        "requirementKeys": [],
+        "reasonCodes": [
+          "changed-subject-directly-associated"
+        ],
+        "reasons": [
+          "Test directly associated with changed subject fn:web/src/lib/validateTitle.ts:validateTitle"
+        ],
+        "paths": [
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          },
+          {
+            "kind": "direct-dependency",
+            "steps": [
+              "fn:web/src/lib/validateTitle.ts:validateTitle"
+            ]
+          }
+        ],
+        "evidenceIds": [
+          "tev:4a2cdf95e03c0b23",
+          "tev:5f5a8567e54c17e5"
+        ],
+        "freshness": "current",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "limitations": [
+          "Direct structural impact does not prove the test will fail"
+        ]
+      }
+    ],
+    "totalCount": 3,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-traceability",
+      "changeId": "chg:I01",
+      "testIntelligenceSourceSnapshotId": "snap:f10-3-traceability"
+    },
+    "completeness": "partial"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "run:example-blocked-unauthorized",
+  "lifecycle": "NOT_AUTHORIZED",
+  "mode": "TRUSTED_FIXTURE",
+  "framework": "vitest",
+  "failureClassifications": [
+    {
+      "code": "UNAUTHORIZED",
+      "observed": "Execution rejected without valid authorization",
+      "suspectedCause": "missing-or-invalid-authorization",
+      "unresolvedCausality": false,
+      "evidenceIds": []
+    }
+  ],
+  "requirementSatisfactionClaim": "unverified",
+  "approvedRequirementsMutated": false,
+  "automaticRepairPerformed": false,
+  "originalSourceIntegrityPreserved": true,
+  "limitations": ["Generation-ready status is not execution authorization"]
+}

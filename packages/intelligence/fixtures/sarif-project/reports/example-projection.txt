@@ -1,0 +1,9 @@
+SARIF import projection (sarif)
+completeness=complete freshness=current
+findings=4 suppressed=1 diagnostics=0
+severity: error=1 warning=2 note=1 none=0 unknown=0
+locations: resolved=5 unresolved=0
+- [warning/fail] no-unused src/app.ts corr=ambiguous: unusedHelper is unused
+- [error/fail] security-hotspot app.ts corr=unresolved suppressed: token [redacted] found
+- [note/informational] style-note src/util.ts corr=exact: prefer const
+- [warning/fail] X001 src/util.ts corr=exact: other finding

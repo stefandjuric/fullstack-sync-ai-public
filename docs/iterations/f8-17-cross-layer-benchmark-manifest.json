@@ -1,0 +1,35 @@
+{
+  "manifestVersion": "1.0.0",
+  "iteration": "F8.17",
+  "datasetId": "synprivx-f8-17-cross-layer-v1",
+  "snapshot": {
+    "projectPath": "/home/devuser/Desktop/fullstack-sync-ai/.local/example-fixture-snapshot",
+    "configPath": "/home/devuser/Desktop/fullstack-sync-ai/.local/example-fixture-snapshot/fssync.config.json",
+    "sourceCommit": "2e4516c153ba0db90d12053589e4719d07e0e156",
+    "openApiPinned": true
+  },
+  "budgets": [8000, 16000, 32000, 262144],
+  "strategies": [
+    "compact-metadata",
+    "compact-snippets",
+    "bm25-lexical",
+    "experimental-graph-chunks",
+    "hybrid-seeded",
+    "hybrid-seed-free"
+  ],
+  "taskMix": {
+    "frontendFocused": 3,
+    "backendFocused": 3,
+    "crossLayer": 6,
+    "total": 12
+  },
+  "reproducibility": {
+    "script": "scripts/f8-17-cross-layer-eval.mjs",
+    "output": "docs/iterations/f8-17-cross-layer-retrieval-evaluation.json",
+    "notes": [
+      "Historical F6 benchmark datasets are reused unchanged.",
+      "This benchmark is isolated as a separate versioned manifest and output artifact.",
+      "No external AI provider calls are part of this script."
+    ]
+  }
+}

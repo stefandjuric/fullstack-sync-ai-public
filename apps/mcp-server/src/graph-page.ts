@@ -3,6 +3,7 @@ import {
   NODE_TYPES,
   redactText,
   type EdgeType,
+  type FrameworkCoverageSummary,
   type GraphEdge,
   type GraphNode,
   type NodeType,
@@ -55,6 +56,7 @@ export interface GraphPage {
   omissions: ProjectGraphSnapshot['omissions'];
   diagnostics: ProjectGraphDiagnostic[];
   diagnosticCounts: ProjectGraphSnapshot['diagnosticCounts'];
+  frameworkCoverage?: FrameworkCoverageSummary;
   nodes: GraphNode[];
   edges: GraphEdge[];
   pagination: {
@@ -155,6 +157,7 @@ export function pageGraph(
     omissions,
     diagnostics,
     diagnosticCounts: snapshot.diagnosticCounts,
+    ...(snapshot.frameworkCoverage ? { frameworkCoverage: snapshot.frameworkCoverage } : {}),
     nodes,
     edges,
     pagination: {

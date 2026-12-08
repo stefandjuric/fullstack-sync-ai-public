@@ -1,18 +1,33 @@
 import { analyzeChangeImpact, type GraphNode, type ProjectGraphSnapshot } from '@fssync/core';
 import {
   assembleTaskContext,
+  expandCompactEdges,
+  reconstructCompactNodeId,
+  reconstructCompactOperationNodeId,
   resolveDiagnosticEvidence,
   resolveNodeProvenance,
+  validateCompactEnvelopeIntegrity,
+  validateEnvelopeIntegrity,
+  type CompactSymbolKind,
+  type CompactTaskContextEnvelope,
 } from '@fssync/context';
 import type {
   CanonicalUnitId,
   EvalTaskQuery,
+  ReturnedSourceSnippet,
   RetrievedItem,
   RetrievalStrategy,
   StrategyInput,
   StrategyResult,
+  StrategySnippetTelemetry,
 } from './types.js';
-import { contractToUnitId, diagnosticToUnitId, nodeToUnitId } from './units.js';
+import {
+  contractToUnitId,
+  diagnosticToUnitId,
+  diagnosticUnit,
+  nodeToUnitId,
+  operationUnit,
+} from './units.js';
 
 const DEFAULT_MAX_OUTPUT_CHARS = 256 * 1024;
 
@@ -251,6 +266,7 @@ export const taskContextStrategy: RetrievalStrategy = {
     }
 
     const serialized = JSON.stringify(envelope);
+    const integrityCheck = validateEnvelopeIntegrity(envelope);
 
     return {
       strategyId: this.id,
@@ -269,11 +285,322 @@ export const taskContextStrategy: RetrievalStrategy = {
       unretrievedBeyondDepth: envelope.retrieval.unretrievedBeyondDepth,
       budgetTruncated: envelope.retrieval.budgetTruncated,
       omittedByBudget: { ...envelope.retrieval.omittedByBudget },
+      integrityCheck,
       serializedCharacters: serialized.length,
       utf8Bytes: Buffer.byteLength(serialized, 'utf8'),
       serializedPayload: serialized,
       rawPayload: envelope,
     };
+  },
+};
+
+const COMPACT_KIND_TO_NODE_TYPE: Readonly<Record<CompactSymbolKind, GraphNode['type']>> = {
+  op: 'API_OPERATION',
+  call: 'API_CALL',
+  dto: 'DTO',
+  hook: 'REACT_HOOK',
+  fn: 'FUNCTION',
+  cmp: 'REACT_COMPONENT',
+  mod: 'MODULE',
+  test: 'TEST',
+};
+
+const COMPACT_TYPE_ORDER: Readonly<Record<GraphNode['type'], number>> = {
+  API_OPERATION: 0,
+  API_CALL: 1,
+  DTO: 2,
+  REACT_HOOK: 3,
+  FUNCTION: 4,
+  REACT_COMPONENT: 5,
+  MODULE: 6,
+  TEST: 7,
+};
+
+function runCompactStrategy(
+  strategyId: string,
+  strategyLabel: string,
+  includeSnippets: boolean,
+  input: StrategyInput,
+): StrategyResult {
+  const budget = input.characterBudget ?? DEFAULT_MAX_OUTPUT_CHARS;
+  const sourceProvider = includeSnippets
+    ? (input.createSourceProvider ? input.createSourceProvider() : input.sourceProvider)
+    : undefined;
+
+  const envelope = assembleTaskContext(
+    input.snapshot,
+    {
+      format: 'compact',
+      ...(includeSnippets ? { includeSnippets: true } : {}),
+      ...(input.task.query.description ? { description: input.task.query.description } : {}),
+      ...(input.task.query.nodeIds ? { nodeIds: input.task.query.nodeIds } : {}),
+      ...(input.task.query.symbols ? { symbols: input.task.query.symbols } : {}),
+      ...(input.task.query.files ? { files: input.task.query.files } : {}),
+      ...(input.task.query.operations ? { operations: input.task.query.operations } : {}),
+      direction: input.task.query.direction,
+      maxDepth: input.task.query.maxDepth,
+      relation: input.task.query.relation,
+      ...(input.task.query.edgeType ? { edgeType: input.task.query.edgeType } : {}),
+      ...(input.task.query.classifications
+        ? { classifications: input.task.query.classifications }
+        : {}),
+      characterBudget: budget,
+    },
+    {
+      operations: input.operations,
+      maxSerializedChars: DEFAULT_MAX_OUTPUT_CHARS,
+      maxUtf8Bytes: DEFAULT_MAX_OUTPUT_CHARS,
+      ...(sourceProvider ? { sourceProvider } : {}),
+    },
+  );
+
+  return compactEnvelopeToStrategyResult(strategyId, strategyLabel, budget, envelope);
+}
+
+export function compactEnvelopeToStrategyResult(
+  strategyId: string,
+  strategyLabel: string,
+  budget: number,
+  envelope: CompactTaskContextEnvelope,
+  serializedOverride?: string,
+): StrategyResult {
+  const integrityCheck = validateCompactEnvelopeIntegrity(envelope);
+  const seedRefSet = new Set(envelope.seeds.resolved.map((seed) => seed.ref));
+  const filePathByRef = new Map(envelope.files.map((group) => [group.f, group.path]));
+  const resolveFile = (field: string): string => filePathByRef.get(field) ?? field;
+
+  // Count directed static edge evidence per ref purely from the compact envelope.
+  const expandedEdges = expandCompactEdges(envelope);
+  const edgeCountByRef = new Map<string, number>();
+  for (const edge of expandedEdges) {
+    edgeCountByRef.set(edge.sourceRef, (edgeCountByRef.get(edge.sourceRef) ?? 0) + 1);
+    edgeCountByRef.set(edge.targetRef, (edgeCountByRef.get(edge.targetRef) ?? 0) + 1);
+  }
+
+  interface ReconstructedNode {
+    ref: string;
+    canonicalId: string;
+    type: GraphNode['type'];
+    unitId: CanonicalUnitId;
+    kind: RetrievedItem['kind'];
+    distance: number;
+    isSeed: boolean;
+    evidenceCount: number;
+  }
+
+  const reconstructedNodes: ReconstructedNode[] = [];
+  for (const group of envelope.files) {
+    for (const sym of group.syms) {
+      const nodeType = COMPACT_KIND_TO_NODE_TYPE[sym[2]];
+      const canonicalId = reconstructCompactNodeId(group.path, sym);
+      const mapped = nodeToUnitId({
+        id: canonicalId,
+        type: nodeType,
+        name: sym[1],
+        filePath: group.path,
+      });
+      reconstructedNodes.push({
+        ref: sym[0],
+        canonicalId,
+        type: nodeType,
+        unitId: mapped.unitId,
+        kind: mapped.kind,
+        distance: sym[3],
+        isSeed: seedRefSet.has(sym[0]),
+        evidenceCount: edgeCountByRef.get(sym[0]) ?? 0,
+      });
+    }
+  }
+
+  for (const sym of envelope.unfiled ?? []) {
+    const nodeType = COMPACT_KIND_TO_NODE_TYPE[sym[2]];
+    const canonicalId = reconstructCompactNodeId(undefined, sym);
+    const mapped = nodeToUnitId({
+      id: canonicalId,
+      type: nodeType,
+      name: sym[1],
+    });
+    reconstructedNodes.push({
+      ref: sym[0],
+      canonicalId,
+      type: nodeType,
+      unitId: mapped.unitId,
+      kind: mapped.kind,
+      distance: sym[3],
+      isSeed: seedRefSet.has(sym[0]),
+      evidenceCount: edgeCountByRef.get(sym[0]) ?? 0,
+    });
+  }
+
+  for (const op of envelope.operations) {
+    const canonicalId = reconstructCompactOperationNodeId(op);
+    const unitId = operationUnit(op.method, op.path);
+    const edgeEvidence = (edgeCountByRef.get(op.ref) ?? 0) + op.callsites.length;
+    reconstructedNodes.push({
+      ref: op.ref,
+      canonicalId,
+      type: 'API_OPERATION',
+      unitId,
+      kind: 'operation',
+      distance: op.d,
+      isSeed: seedRefSet.has(op.ref),
+      evidenceCount: edgeEvidence,
+    });
+  }
+
+  // Reconstruct canonical retrieval ranking order purely from compact envelope fields
+  // (seeds first, shorter distance, semantic type rank, canonical id).
+  reconstructedNodes.sort(
+    (left, right) =>
+      Number(right.isSeed) - Number(left.isSeed) ||
+      left.distance - right.distance ||
+      COMPACT_TYPE_ORDER[left.type] - COMPACT_TYPE_ORDER[right.type] ||
+      left.canonicalId.localeCompare(right.canonicalId),
+  );
+
+  const rankedItems: RetrievedItem[] = [];
+  const seedUnitIds: CanonicalUnitId[] = [];
+  const seenSeedUnits = new Set<CanonicalUnitId>();
+
+  for (const node of reconstructedNodes) {
+    if (node.isSeed && !seenSeedUnits.has(node.unitId)) {
+      seenSeedUnits.add(node.unitId);
+      seedUnitIds.push(node.unitId);
+    }
+    rankedItems.push({
+      unitId: node.unitId,
+      kind: node.kind,
+      rank: rankedItems.length + 1,
+      distance: node.distance,
+      isSeed: node.isSeed,
+      hasEvidence: node.isSeed || node.evidenceCount > 0,
+      evidenceCount: node.evidenceCount,
+      nodeId: node.canonicalId,
+    });
+  }
+
+  const returnedOperationUnits = envelope.operations.map((op) => operationUnit(op.method, op.path));
+  for (const opUnit of returnedOperationUnits) {
+    rankedItems.push({
+      unitId: opUnit,
+      kind: 'operation',
+      rank: rankedItems.length + 1,
+      distance: null,
+      hasEvidence: true,
+      evidenceCount: 1,
+    });
+  }
+
+  const returnedDiagnosticUnits: CanonicalUnitId[] = [];
+  for (const group of envelope.diagnostics) {
+    const file = resolveFile(group[0]);
+    const reason = group[2];
+    const sites = group[4];
+    for (const site of sites) {
+      const atIdx = site.indexOf('@');
+      const coords = atIdx >= 0 ? site.slice(0, atIdx) : site;
+      const lineStr = coords.split(':')[0] ?? '0';
+      const line = Number.parseInt(lineStr, 10);
+      const hasOwner = atIdx >= 0;
+      const unitId = diagnosticUnit(file, line, reason);
+      returnedDiagnosticUnits.push(unitId);
+      rankedItems.push({
+        unitId,
+        kind: 'diagnostic',
+        rank: rankedItems.length + 1,
+        distance: null,
+        hasEvidence: hasOwner || group[1] !== 'unclassified',
+        evidenceCount: hasOwner ? 1 : 0,
+      });
+    }
+  }
+
+  let snippetTelemetry: StrategySnippetTelemetry | undefined;
+  if (envelope.snippetSummary) {
+    const snippets: ReturnedSourceSnippet[] = (envelope.snippets ?? []).map((snip) => ({
+      file: resolveFile(snip.f),
+      startLine: snip.lines[0],
+      endLine: snip.lines[1],
+      status: snip.status,
+      redacted: snip.redacted === true,
+      code: snip.code,
+    }));
+    const missing = (envelope.snippetSummary.issues ?? []).filter(
+      (issue) => issue.status === 'missing',
+    ).length;
+    snippetTelemetry = {
+      requested: envelope.snippetSummary.requested,
+      candidates: envelope.snippetSummary.candidates,
+      retained: envelope.snippetSummary.retained,
+      omittedByBudget: envelope.snippetSummary.omittedByBudget,
+      omittedByOverlap: envelope.snippetSummary.omittedByOverlap,
+      unavailable: envelope.snippetSummary.unavailable,
+      stale: envelope.snippetSummary.stale,
+      rejected: envelope.snippetSummary.rejected,
+      redacted: envelope.snippetSummary.redacted,
+      missing,
+      snippets,
+    };
+  }
+
+  const serialized = serializedOverride ?? JSON.stringify(envelope);
+
+  return {
+    strategyId,
+    strategyLabel,
+    characterBudget: budget,
+    seedUnitIds,
+    rankedItems,
+    returnedOperationUnits,
+    returnedDiagnosticUnits,
+    returnedNodeCount: envelope.retrieval.retained.nodes,
+    returnedDiagnosticCount: envelope.retrieval.retained.diagnostics,
+    globalDiagnosticCount: envelope.retrieval.diagnosticsSummary.global,
+    ambiguousSeedCount: envelope.seeds.ambiguous.length,
+    missingSeedCount: envelope.seeds.missing.length,
+    boundedByDepth: envelope.retrieval.boundedByDepth,
+    unretrievedBeyondDepth: envelope.retrieval.unretrievedBeyondDepth,
+    budgetTruncated: envelope.retrieval.budgetTruncated,
+    omittedByBudget: {
+      nodes: envelope.retrieval.omittedByBudget.nodes,
+      relationships: envelope.retrieval.omittedByBudget.edges,
+      diagnostics: envelope.retrieval.omittedByBudget.diagnostics,
+      operations: envelope.retrieval.omittedByBudget.operations,
+      analysisOmissions: envelope.retrieval.omittedByBudget.analysisOmissions,
+      ...(envelope.retrieval.omittedByBudget.snippets !== undefined
+        ? { snippets: envelope.retrieval.omittedByBudget.snippets }
+        : {}),
+    },
+    integrityCheck,
+    ...(snippetTelemetry ? { snippetTelemetry } : {}),
+    serializedCharacters: serialized.length,
+    utf8Bytes: Buffer.byteLength(serialized, 'utf8'),
+    serializedPayload: serialized,
+    rawPayload: envelope,
+  };
+}
+
+/**
+ * Compact task-context strategy (metadata-only, `format: 'compact'`, `includeSnippets: false`).
+ */
+export const compactMetadataStrategy: RetrievalStrategy = {
+  id: 'compact-metadata',
+  label: 'Compact task context (metadata-only)',
+  supportsBudget: true,
+  retrieve(input: StrategyInput): StrategyResult {
+    return runCompactStrategy(this.id, this.label, false, input);
+  },
+};
+
+/**
+ * Compact task-context strategy with safe AST source snippets (`format: 'compact'`, `includeSnippets: true`).
+ */
+export const compactSnippetsStrategy: RetrievalStrategy = {
+  id: 'compact-snippets',
+  label: 'Compact task context (with snippets)',
+  supportsBudget: true,
+  retrieve(input: StrategyInput): StrategyResult {
+    return runCompactStrategy(this.id, this.label, true, input);
   },
 };
 

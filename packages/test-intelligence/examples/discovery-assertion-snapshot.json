@@ -1,0 +1,4008 @@
+{
+  "executionMetadata": {
+    "analyzedAt": "2026-12-05T23:14:43.657Z",
+    "durationMs": 0
+  },
+  "snapshot": {
+    "assertions": [
+      {
+        "actualExpression": "true",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:9f69faa24d50d00f"
+        ],
+        "id": "tassert:073896161bd3d390",
+        "polarity": "positive",
+        "target": "toBeTruthy",
+        "testCaseId": "tc:e193af3e6107af0b"
+      },
+      {
+        "actualExpression": "Array.Empty<int>()",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:d9a04b4875952cbb"
+        ],
+        "expectedValueOrCondition": "empty",
+        "id": "tassert:10f05662c8b4747d",
+        "polarity": "positive",
+        "target": "Assert.Empty",
+        "testCaseId": "tc:4bf6a6ffd33a399d"
+      },
+      {
+        "analysisClassification": "unresolved-semantics",
+        "category": "unresolved",
+        "evidenceIds": [
+          "tev:9b31068e321542f0"
+        ],
+        "id": "tassert:1c99baa08f746b8a",
+        "polarity": "positive",
+        "target": "Assert.Greater",
+        "testCaseId": "tc:025ed345bb646921",
+        "unresolvedReason": "Unrecognized assertion API: Greater"
+      },
+      {
+        "actualExpression": "\"x\"",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:562fc5b82a25f96a"
+        ],
+        "expectedValueOrCondition": "null",
+        "id": "tassert:1d59bdb1081bbc47",
+        "polarity": "negative",
+        "target": "Assert.IsNotNull",
+        "testCaseId": "tc:8571f47fe2b0e2d2"
+      },
+      {
+        "analysisClassification": "observed-source",
+        "category": "mock-interaction",
+        "evidenceIds": [
+          "tev:b920a9aab3dd419f"
+        ],
+        "expectedMockInteraction": "mock.Verify(s => s.Run(), Times.Once)",
+        "id": "tassert:2e98ac463978215c",
+        "polarity": "positive",
+        "target": "Moq.Verify",
+        "testCaseId": "tc:4a63f5f7750e9572"
+      },
+      {
+        "actualExpression": "2 + 2",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:95c78604ed3d719f"
+        ],
+        "expectedValueOrCondition": "4",
+        "id": "tassert:317d24c8e0d74bf2",
+        "polarity": "positive",
+        "target": "toEqual",
+        "testCaseId": "tc:bdb613c6efe010a9"
+      },
+      {
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:34249e6a54f9174a"
+        ],
+        "expectedValueOrCondition": "\"hi\"",
+        "id": "tassert:3814fd676e0c518e",
+        "polarity": "positive",
+        "target": "Assert.IsType",
+        "testCaseId": "tc:708bdd0c8686f09a"
+      },
+      {
+        "actualExpression": "1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:dff9aceff5e5dd3e"
+        ],
+        "expectedValueOrCondition": "1",
+        "id": "tassert:41984a766ca17327",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:6fe00680a4e05b0f"
+      },
+      {
+        "actualExpression": "string.IsNullOrEmpty(status)",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:ead456a884e0cca4"
+        ],
+        "expectedValueOrCondition": "false",
+        "id": "tassert:5015dcc8fe55394d",
+        "polarity": "negative",
+        "target": "Assert.False",
+        "testCaseId": "tc:ef4851d72d9ec73d"
+      },
+      {
+        "actualExpression": "a + 1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:d74f0676fc9bcd27"
+        ],
+        "expectedValueOrCondition": "b",
+        "id": "tassert:579258afb3da3bfe",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:ed624d2fc82151af"
+      },
+      {
+        "actualExpression": "el",
+        "analysisClassification": "observed-source",
+        "category": "ui-behavior",
+        "evidenceIds": [
+          "tev:b5dfadd0f119341f"
+        ],
+        "expectedUiBehavior": "toBeVisible",
+        "id": "tassert:59d8cf56fe6e51a0",
+        "polarity": "positive",
+        "target": "toBeVisible",
+        "testCaseId": "tc:65840ed88e5669c7"
+      },
+      {
+        "actualExpression": "false",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:27e9dcd3a86f7db3"
+        ],
+        "expectedValueOrCondition": "false",
+        "id": "tassert:5d26439065e44e98",
+        "polarity": "negative",
+        "target": "Assert.False",
+        "testCaseId": "tc:07a481373a662c82"
+      },
+      {
+        "actualExpression": "1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:bb153b385f202f12"
+        ],
+        "expectedValueOrCondition": "1",
+        "id": "tassert:607e2303f0dee5d5",
+        "polarity": "positive",
+        "target": "Assert.AreEqual",
+        "testCaseId": "tc:5e4ad39fd7087d30"
+      },
+      {
+        "actualExpression": "'outer'",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:06fb519ccb40d27a"
+        ],
+        "id": "tassert:68cd9b76e4c60889",
+        "polarity": "positive",
+        "target": "toBeTruthy",
+        "testCaseId": "tc:f73e9424e3146881"
+      },
+      {
+        "actualExpression": "true",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:ef8efbbf10dc2de9"
+        ],
+        "id": "tassert:7f5924c2aa4ac5b0",
+        "polarity": "positive",
+        "target": "toBeDefined",
+        "testCaseId": "tc:ae390ed688d5b33f"
+      },
+      {
+        "actualExpression": "400",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:be14c0867e21f811"
+        ],
+        "expectedValueOrCondition": "400",
+        "id": "tassert:8942b829491d4d08",
+        "polarity": "positive",
+        "target": "Assert.Equal",
+        "testCaseId": "tc:ef4851d72d9ec73d"
+      },
+      {
+        "actualExpression": "el",
+        "analysisClassification": "observed-source",
+        "category": "ui-behavior",
+        "evidenceIds": [
+          "tev:222276749e878d7e"
+        ],
+        "expectedUiBehavior": "toBeInTheDocument",
+        "id": "tassert:8a75569d12852d96",
+        "polarity": "positive",
+        "target": "toBeInTheDocument",
+        "testCaseId": "tc:65840ed88e5669c7"
+      },
+      {
+        "actualExpression": "1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:fb991f91e7b76a78"
+        ],
+        "expectedValueOrCondition": "1",
+        "id": "tassert:9b89f80e591d139a",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:7fa99e7ca5337276"
+      },
+      {
+        "actualExpression": "1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:3f2252aa3ee95d23"
+        ],
+        "expectedValueOrCondition": "0",
+        "id": "tassert:9cc5e76477783a80",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:e07f0002ba78af9e"
+      },
+      {
+        "actualExpression": "1",
+        "analysisClassification": "unresolved-semantics",
+        "analysisLimitations": [
+          "Custom matchers are not executed or interpreted."
+        ],
+        "category": "unsupported",
+        "evidenceIds": [
+          "tev:9dd3bdb3de9860ce"
+        ],
+        "expectedValueOrCondition": "1",
+        "id": "tassert:9d4a905c2a86be16",
+        "polarity": "positive",
+        "target": "toBeMagic",
+        "testCaseId": "tc:baeaf35d76985ec2",
+        "unresolvedReason": "Unknown or custom matcher: toBeMagic"
+      },
+      {
+        "actualExpression": "() => throw new InvalidOperationException()",
+        "analysisClassification": "observed-source",
+        "category": "exception",
+        "evidenceIds": [
+          "tev:df20a897abc7c83b"
+        ],
+        "expectedException": "() => throw new InvalidOperationException()",
+        "id": "tassert:a3258143f1c8e457",
+        "polarity": "positive",
+        "target": "Assert.Throws",
+        "testCaseId": "tc:708bdd0c8686f09a"
+      },
+      {
+        "actualExpression": "fn",
+        "analysisClassification": "observed-source",
+        "category": "mock-interaction",
+        "evidenceIds": [
+          "tev:6adc58ea4b0a4998"
+        ],
+        "expectedMockInteraction": "expect(fn).toHaveBeenCalledTimes(1)",
+        "expectedValueOrCondition": "1",
+        "id": "tassert:a706b0b3915249e0",
+        "polarity": "positive",
+        "target": "toHaveBeenCalledTimes",
+        "testCaseId": "tc:6e4aac9775cc9205"
+      },
+      {
+        "actualExpression": "string.IsNullOrEmpty(value)",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:93d9054d1c68ad95"
+        ],
+        "expectedValueOrCondition": "false",
+        "id": "tassert:af4acedca81fe924",
+        "polarity": "negative",
+        "target": "Assert.IsFalse",
+        "testCaseId": "tc:85157df4ed45d478"
+      },
+      {
+        "actualExpression": "fn",
+        "analysisClassification": "observed-source",
+        "category": "mock-interaction",
+        "evidenceIds": [
+          "tev:67d23acda0f3fb5a"
+        ],
+        "expectedMockInteraction": "expect(fn).toHaveBeenCalled()",
+        "id": "tassert:b0087f23e6489683",
+        "polarity": "positive",
+        "target": "toHaveBeenCalled",
+        "testCaseId": "tc:6e4aac9775cc9205"
+      },
+      {
+        "actualExpression": "true",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:1ef3132de317a45f"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:b3fcd004120103bb",
+        "polarity": "positive",
+        "target": "Assert.IsTrue",
+        "testCaseId": "tc:5e4ad39fd7087d30"
+      },
+      {
+        "actualExpression": "el",
+        "analysisClassification": "observed-source",
+        "category": "ui-behavior",
+        "evidenceIds": [
+          "tev:ac40a93a50c87dc8"
+        ],
+        "expectedUiBehavior": "toHaveTextContent",
+        "expectedValueOrCondition": "'Go'",
+        "id": "tassert:ba1dcf6612204296",
+        "polarity": "positive",
+        "target": "toHaveTextContent",
+        "testCaseId": "tc:65840ed88e5669c7"
+      },
+      {
+        "actualExpression": "a + 1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:d6e1b419e2b3855d"
+        ],
+        "expectedValueOrCondition": "b",
+        "id": "tassert:bb66f7846df8db83",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:3e1d20bdf94d8afb"
+      },
+      {
+        "actualExpression": "1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:daf3f41c49a54791"
+        ],
+        "expectedValueOrCondition": "1",
+        "id": "tassert:cd4a4c417689fac5",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:641a62ed42ae3669"
+      },
+      {
+        "actualExpression": "{ a: 1 }",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:80feb7bdb97a5997"
+        ],
+        "expectedValueOrCondition": "{ a: 2 }",
+        "id": "tassert:d493243aafb202c8",
+        "polarity": "negative",
+        "target": "toEqual",
+        "testCaseId": "tc:6fe00680a4e05b0f"
+      },
+      {
+        "actualExpression": "fn",
+        "analysisClassification": "observed-source",
+        "category": "mock-interaction",
+        "evidenceIds": [
+          "tev:be6e0c76d3e29105"
+        ],
+        "expectedMockInteraction": "expect(fn).toHaveBeenCalledWith('a')",
+        "expectedValueOrCondition": "'a'",
+        "id": "tassert:d54aba2515f0e8cd",
+        "polarity": "positive",
+        "target": "toHaveBeenCalledWith",
+        "testCaseId": "tc:6e4aac9775cc9205"
+      },
+      {
+        "actualExpression": "1",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:4614d2ed8bd22510"
+        ],
+        "expectedValueOrCondition": "1",
+        "id": "tassert:dee9a749c61c3e5b",
+        "polarity": "positive",
+        "target": "Assert.AreEqual",
+        "testCaseId": "tc:8571f47fe2b0e2d2"
+      },
+      {
+        "actualExpression": "true",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:e85a252ba757ffb1"
+        ],
+        "id": "tassert:e59ff9f15c6787bc",
+        "polarity": "positive",
+        "target": "toBeTruthy",
+        "testCaseId": "tc:ed6aef3d4bdecdd7"
+      },
+      {
+        "actualExpression": "value",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:3ea1237ed052c482"
+        ],
+        "expectedValueOrCondition": "empty",
+        "id": "tassert:e9dad27a249ee4d1",
+        "polarity": "negative",
+        "target": "Assert.NotEmpty",
+        "testCaseId": "tc:8f3de4360e8e75e4"
+      },
+      {
+        "actualExpression": "true",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:e49919e0344d4764"
+        ],
+        "expectedValueOrCondition": "true",
+        "id": "tassert:ef32b23aa0daaeec",
+        "polarity": "positive",
+        "target": "Assert.True",
+        "testCaseId": "tc:07a481373a662c82"
+      },
+      {
+        "actualExpression": "'sibling'",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:7cfc0973942fdfe7"
+        ],
+        "id": "tassert:f2df8c7a831013f3",
+        "polarity": "positive",
+        "target": "toBeTruthy",
+        "testCaseId": "tc:e6e1af20d9da98ca"
+      },
+      {
+        "actualExpression": "new[] { 1 }",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:f81d692f93f39c79"
+        ],
+        "expectedValueOrCondition": "single-element",
+        "id": "tassert:f4247961ba1ed6dc",
+        "polarity": "positive",
+        "target": "Assert.Single",
+        "testCaseId": "tc:4bf6a6ffd33a399d"
+      },
+      {
+        "actualExpression": "200",
+        "analysisClassification": "observed-source",
+        "category": "equality",
+        "evidenceIds": [
+          "tev:0c8203e2a39067ad"
+        ],
+        "expectedValueOrCondition": "200",
+        "id": "tassert:f654107c63742bae",
+        "polarity": "positive",
+        "target": "Assert.Equal",
+        "testCaseId": "tc:07a481373a662c82"
+      },
+      {
+        "actualExpression": "Promise.reject(new Error('x'))",
+        "analysisClassification": "observed-source",
+        "analysisLimitations": [
+          "async-modifier:rejects"
+        ],
+        "category": "exception",
+        "evidenceIds": [
+          "tev:fde73fc512953ef2"
+        ],
+        "id": "tassert:f72c6ce9b21c919a",
+        "polarity": "positive",
+        "target": "toThrow",
+        "testCaseId": "tc:6fe00680a4e05b0f"
+      },
+      {
+        "actualExpression": "\"x\"",
+        "analysisClassification": "observed-source",
+        "category": "truthiness",
+        "evidenceIds": [
+          "tev:6ca2a0403b279448"
+        ],
+        "expectedValueOrCondition": "null",
+        "id": "tassert:f7367a363f0b41ac",
+        "polarity": "negative",
+        "target": "Assert.NotNull",
+        "testCaseId": "tc:07a481373a662c82"
+      },
+      {
+        "actualExpression": "Promise.resolve(3)",
+        "analysisClassification": "observed-source",
+        "analysisLimitations": [
+          "async-modifier:resolves"
+        ],
+        "category": "equality",
+        "evidenceIds": [
+          "tev:0081139b7168195c"
+        ],
+        "expectedValueOrCondition": "3",
+        "id": "tassert:fd80f710e65f444f",
+        "polarity": "positive",
+        "target": "toBe",
+        "testCaseId": "tc:6fe00680a4e05b0f"
+      }
+    ],
+    "associations": [],
+    "compatibility": {
+      "analyzerCompatibilityNotes": [
+        "F10.2 static discovery from react-analyzer test path + Roslyn tests",
+        "Protocol additive fields on Roslyn tests; version remains 1.0.0-roslyn"
+      ],
+      "documentationSchemaVersion": "1.0.0",
+      "graphSchemaVersion": "1.1.0",
+      "sourceChunkSchemaVersion": "1.0.0"
+    },
+    "completeness": {
+      "assertionExtraction": "partial",
+      "associations": "none",
+      "execution": "none",
+      "limitations": [
+        "No requirement associations or satisfaction claims",
+        "No test execution results",
+        "Dynamic parameterized expansion unresolved",
+        "Helper-mediated assertion ownership may be unresolved",
+        "E2E frameworks unsupported beyond identification"
+      ],
+      "staticDiscovery": "partial"
+    },
+    "configuration": {
+      "frameworks": [
+        {
+          "displayName": "mstest",
+          "id": "mstest",
+          "supportStatus": "partial-observation"
+        },
+        {
+          "displayName": "nunit",
+          "id": "nunit",
+          "supportStatus": "partial-observation"
+        },
+        {
+          "displayName": "react-testing-library",
+          "id": "react-testing-library",
+          "supportStatus": "partial-observation"
+        },
+        {
+          "displayName": "unknown",
+          "id": "unknown",
+          "supportStatus": "partial-observation"
+        },
+        {
+          "displayName": "vitest",
+          "id": "vitest",
+          "supportStatus": "partial-observation"
+        },
+        {
+          "displayName": "xunit",
+          "id": "xunit",
+          "supportStatus": "partial-observation"
+        }
+      ],
+      "includeManuallyConstructed": false,
+      "notes": [
+        "Static discovery only — no target test execution"
+      ]
+    },
+    "coverage": {
+      "facets": {
+        "assertion-evidence": {
+          "count": 40,
+          "present": true
+        },
+        "execution-results": {
+          "count": 0,
+          "present": false
+        },
+        "instrumented-code-coverage": {
+          "present": false
+        },
+        "mutation-testing": {
+          "present": false
+        },
+        "requirement-satisfaction": {
+          "notes": "Never claimed from static discovery",
+          "present": false
+        },
+        "requirement-traceability": {
+          "count": 0,
+          "present": false
+        },
+        "scenario-association": {
+          "count": 0,
+          "present": false
+        },
+        "static-associations": {
+          "count": 0,
+          "present": false
+        },
+        "test-inventory": {
+          "count": 27,
+          "present": true
+        }
+      },
+      "forbiddenClaims": {
+        "aggregateCoveragePercent": null,
+        "associatedTestPasses": false,
+        "businessRuleCompletelyCovered": false,
+        "featureFullyTested": false,
+        "requirementSatisfied": false
+      }
+    },
+    "diagnostics": [
+      {
+        "code": "ASSERTION_OWNERSHIP_UNRESOLVED",
+        "id": "tdiag:65390fba5616e4ff",
+        "message": "Assertion toBeGreaterThan ownership unresolved in src/helpers/shared-helper.test.ts",
+        "severity": "info"
+      },
+      {
+        "code": "TEST_FRAMEWORK_UNKNOWN",
+        "id": "tdiag:d89a5b21635469d2",
+        "message": "No Vitest/Jest/Playwright import evidence in file",
+        "severity": "info"
+      }
+    ],
+    "evidence": [
+      {
+        "confidence": "high",
+        "contentHash": "e65488f4d32f1589ad499a32e553c22739704e7c68eca2c523cc228e86ca3e89",
+        "directness": "direct",
+        "file": "src/assertions/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:0081139b7168195c",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(Promise.resolve(3)).resolves.toBe(3)",
+        "sourceFileHash": "f9686f300be4d39a4c06c5347ec570837e09c1e8a3bc9b7edfdcfdfd49416e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 48,
+          "endLine": 7,
+          "startColumn": 5,
+          "startLine": 7
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "e2d2a695e190fb54",
+        "directness": "direct",
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:04398521d61d5137",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 18,
+          "startColumn": 17,
+          "startLine": 18
+        },
+        "symbolName": "MSTestDiscoveryTests.DataRow_cases",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "7949363729d30193a9dffa85a126e5908250cf12cdb39a9cc13b82b58c08cd09",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:06fb519ccb40d27a",
+        "kind": "file-span",
+        "redactedExcerpt": "expect('outer').toBeTruthy()",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 33,
+          "endLine": 11,
+          "startColumn": 5,
+          "startLine": 11
+        },
+        "symbolName": "toBeTruthy",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "ca9268184239f9b66f435f55cf74fc11f1fd84537341d66878aae60917221c4b",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:0baa061f80963296",
+        "kind": "file-span",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 13,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "outer",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "507f0255a68500fdeda901c1bcbaf505f9d222ab46a0ecf0562c772fdd1407f3",
+        "directness": "direct",
+        "file": "src/helpers/shared-helper.test.ts",
+        "freshness": "current",
+        "id": "tev:0c35d023c60bc57f",
+        "kind": "file-span",
+        "sourceFileHash": "8fa352c76210e2bf45e6be43084fb385c9c43ce454009d377b216858763b8c6b",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 15,
+          "startColumn": 1,
+          "startLine": 7
+        },
+        "symbolName": "shared helper",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "d136f780b5bd60e2",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:0c8203e2a39067ad",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 31,
+          "endLine": 13,
+          "startColumn": 9,
+          "startLine": 13
+        },
+        "symbolName": "Assert.Equal",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "3b66a2d5ee0c1157",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:0f2eb859581cafe3",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 42,
+          "endLine": 11,
+          "startColumn": 17,
+          "startLine": 11
+        },
+        "symbolName": "XunitDiscoveryTests.Fact_equality_and_boolean",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "28000a8ee7026f19806758279237188bbfe43a20384a579982bcd8fb77b22cba",
+        "directness": "direct",
+        "file": "src/negative/custom-matcher.test.ts",
+        "freshness": "current",
+        "id": "tev:19306020897107bd",
+        "kind": "test",
+        "sourceFileHash": "6ef1fc29beb5d019d462f8cdaf79b4d8e376d8c952a92cb078369c15187d909e",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 7,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "uses unsupported matcher",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "9807b04e86c0278e0b3c2ab66a1bf9a357618fdd252c21944ed3ee247e0489bd",
+        "directness": "direct",
+        "file": "src/assertions/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:1a5dbe07b51bfdd2",
+        "kind": "test",
+        "sourceFileHash": "f9686f300be4d39a4c06c5347ec570837e09c1e8a3bc9b7edfdcfdfd49416e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "checks several things",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "64e2eb4581298bfc",
+        "directness": "direct",
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:1ef3132de317a45f",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 28,
+          "endLine": 11,
+          "startColumn": 9,
+          "startLine": 11
+        },
+        "symbolName": "Assert.IsTrue",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b27627215a98dd3074653c53793db17cdf55e1ef91ca795327777a263fc4fd6b",
+        "directness": "direct",
+        "file": "src/aliases/imported-aliases.test.ts",
+        "freshness": "current",
+        "id": "tev:1efd96159732b720",
+        "kind": "test",
+        "sourceFileHash": "2c7bca6d4a12cd257b00d7407293df82d277553566f75467fc18576e2520f842",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 6,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "aliased case",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "c582bfc88378be46c1d40c6c408c50a472323667359f0f30f96d4dc53cd83265",
+        "directness": "direct",
+        "file": "src/rtl/component.test.tsx",
+        "freshness": "current",
+        "id": "tev:222276749e878d7e",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(el).toBeInTheDocument()",
+        "sourceFileHash": "a55998f8828937d22333acb248bf8c0540e35f28f2e424f888529fad98ec98e1",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 35,
+          "endLine": 13,
+          "startColumn": 5,
+          "startLine": 13
+        },
+        "symbolName": "toBeInTheDocument",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "031f2471c6c94ddab30db5cef2d949b98dfefa317d16501a81a3be3b8caea9e9",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:22ee4ce1fc7634df",
+        "kind": "file-span",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 19,
+          "startColumn": 1,
+          "startLine": 15
+        },
+        "symbolName": "sibling",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "d899480fbf6dd557b92936582d3bcce2d9ed5b7545e65fe46bcf62faf1aff010",
+        "directness": "direct",
+        "file": "src/params/parameterized.test.ts",
+        "freshness": "current",
+        "id": "tev:259e764427ee5abb",
+        "kind": "test",
+        "sourceFileHash": "4dd54f1621593ded12b524705f2c3c1bbece9617c0ed7cd4c28f2493790329b2",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 14,
+          "startColumn": 3,
+          "startLine": 12
+        },
+        "symbolName": "dynamic each %s",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "35e42268df1ed36a",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:27e9dcd3a86f7db3",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 28,
+          "endLine": 15,
+          "startColumn": 9,
+          "startLine": 15
+        },
+        "symbolName": "Assert.False",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "00f8f679d471fa51ea817086b9145de9f51d49bff255b8f2dfc98a97b079f6fd",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:295b766a18c17712",
+        "kind": "test",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 6,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "skipped case",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "ca473d8465c7108ed65f3c8590fcb78e4c6e9831f64f5251765dcea3b1dcb983",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:321b2a59bcf019c2",
+        "kind": "file-span",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 17,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "modifiers",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "401f5a918821fda9",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:34249e6a54f9174a",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 36,
+          "endLine": 22,
+          "startColumn": 9,
+          "startLine": 22
+        },
+        "symbolName": "Assert.IsType",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b91b534dc313ab44bc7a8d3bc60a3767a3a4d30351f6d8e2e68cdb1a8a3c6039",
+        "directness": "direct",
+        "file": "src/helpers/shared-helper.test.ts",
+        "freshness": "current",
+        "id": "tev:3671e7fb3b6ca2ff",
+        "kind": "test",
+        "sourceFileHash": "8fa352c76210e2bf45e6be43084fb385c9c43ce454009d377b216858763b8c6b",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 14,
+          "startColumn": 3,
+          "startLine": 12
+        },
+        "symbolName": "other case",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "cb519b145bf8c139",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:390f5eb845d6090e",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 38,
+          "endLine": 67,
+          "startColumn": 21,
+          "startLine": 67
+        },
+        "symbolName": "NestedXunitTests.Nested_class_fact",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "27a58ce3f7228942",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:3b413809efde017d",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 48,
+          "startColumn": 17,
+          "startLine": 48
+        },
+        "symbolName": "XunitDiscoveryTests.Mock_verify_interaction",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "6ac3490ba6676cc6",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:3c911cc747d888d9",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 29,
+          "startColumn": 17,
+          "startLine": 29
+        },
+        "symbolName": "XunitDiscoveryTests.Theory_with_inline_data",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "32a95a6e9b620281",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:3ea1237ed052c482",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 31,
+          "endLine": 39,
+          "startColumn": 9,
+          "startLine": 39
+        },
+        "symbolName": "Assert.NotEmpty",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b79c0ca7c763374c452effed10d339cb3e42687cc6765e5e05c16d118ba02dd8",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:3ef8053f9b168da4",
+        "kind": "test",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 8
+        },
+        "symbolName": "focused case",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "36d848134701803e6d5c2eebab1c700fae48b39623a989231a81085460aeeb45",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:3f2252aa3ee95d23",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(1).toBe(0)",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 22,
+          "endLine": 5,
+          "startColumn": 5,
+          "startLine": 5
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "17d47c3b95f4f5c3",
+        "directness": "direct",
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:4614d2ed8bd22510",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 11,
+          "startColumn": 9,
+          "startLine": 11
+        },
+        "symbolName": "Assert.AreEqual",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "3c49b35a2acb26ed",
+        "directness": "direct",
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:46267e2a38ee22cf",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 9,
+          "startColumn": 17,
+          "startLine": 9
+        },
+        "symbolName": "MSTestDiscoveryTests.Simple_method",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "a516286bca3f170c421b496c6096220a5e7b789281c16cd932c44a7ae6c87818",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:5540e272db929b77",
+        "kind": "test",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 18,
+          "startColumn": 3,
+          "startLine": 16
+        },
+        "symbolName": "validates duplicate name",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "5b3fddb01c61fa88",
+        "directness": "direct",
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:562fc5b82a25f96a",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 12,
+          "startColumn": 9,
+          "startLine": 12
+        },
+        "symbolName": "Assert.IsNotNull",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "2b5b2cb8fd737f319038ebf2c918948b438dc1f2d8c54f7c362365ff267d0efb",
+        "directness": "direct",
+        "file": "src/__tests__/dir-convention.test.ts",
+        "freshness": "current",
+        "id": "tev:570b24503643be8b",
+        "kind": "file-span",
+        "sourceFileHash": "3c8738d78942da7cf617e90ee788a6a208b193167d853fce6651ea53b14617d6",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 7,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "__tests__ convention",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "53b0d99fb8a0545cf26ec6ebeed57561439f8b3c396552a56ad1ed3e2faa38f8",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:5c97ee6f96c9d437",
+        "kind": "test",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 25,
+          "endLine": 12,
+          "startColumn": 3,
+          "startLine": 12
+        },
+        "symbolName": "todo case",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "bee0c1e9502e4e0f09afbfa2d36f09b0ac26f1d6a15ad58e0e8fea7e5687d38f",
+        "directness": "direct",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "freshness": "current",
+        "id": "tev:60cd6ab1ae750e8c",
+        "kind": "file-span",
+        "sourceFileHash": "571898aaa2c39b86c45ca33c23989274fd99058cd4e2c799f7a319b110d06e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 12,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "mocks",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "d3177eb9a1999e0f",
+        "directness": "direct",
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:664dfbaddb8d100d",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 16,
+          "startColumn": 17,
+          "startLine": 16
+        },
+        "symbolName": "NUnitDiscoveryTests.TestCase_rows",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "2eefc3bb2ab49f523e7c7427c1a90073f4027fe4d8327342772d9d4e4b1f65d4",
+        "directness": "direct",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "freshness": "current",
+        "id": "tev:67d23acda0f3fb5a",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(fn).toHaveBeenCalled()",
+        "sourceFileHash": "571898aaa2c39b86c45ca33c23989274fd99058cd4e2c799f7a319b110d06e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 34,
+          "endLine": 8,
+          "startColumn": 5,
+          "startLine": 8
+        },
+        "symbolName": "toHaveBeenCalled",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "04d97b32aea065a7fa0e394b130a46b456bda6b9664b0019bbaa4012ac709d9a",
+        "directness": "direct",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "freshness": "current",
+        "id": "tev:6adc58ea4b0a4998",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(fn).toHaveBeenCalledTimes(1)",
+        "sourceFileHash": "571898aaa2c39b86c45ca33c23989274fd99058cd4e2c799f7a319b110d06e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 9,
+          "startColumn": 5,
+          "startLine": 9
+        },
+        "symbolName": "toHaveBeenCalledTimes",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "c888d41579adb4e3",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:6ca2a0403b279448",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 28,
+          "endLine": 16,
+          "startColumn": 9,
+          "startLine": 16
+        },
+        "symbolName": "Assert.NotNull",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "1eb10a2b47402b77b8aa313ab347c03ac248ccaab22217d236b4be2c1e7defa7",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:7039befb4703a839",
+        "kind": "test",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 7,
+          "endLine": 7,
+          "startColumn": 5,
+          "startLine": 5
+        },
+        "symbolName": "nested leaf",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "02a16876a9bc80a7106810b734658fd09965b704c0492efcac8d40340d28f858",
+        "directness": "direct",
+        "file": "src/params/parameterized.test.ts",
+        "freshness": "current",
+        "id": "tev:7788d5f285392c83",
+        "kind": "test",
+        "sourceFileHash": "4dd54f1621593ded12b524705f2c3c1bbece9617c0ed7cd4c28f2493790329b2",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "static each %s",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "cc64de0fc1675b19ce7605ef4bdd0119f775fe65d6b57180af7fd38862636874",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:7cfc0973942fdfe7",
+        "kind": "file-span",
+        "redactedExcerpt": "expect('sibling').toBeTruthy()",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 35,
+          "endLine": 17,
+          "startColumn": 5,
+          "startLine": 17
+        },
+        "symbolName": "toBeTruthy",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "9a318b2d139e6259",
+        "directness": "direct",
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:7d95bb504b9fcb8e",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 28,
+          "endLine": 8,
+          "startColumn": 17,
+          "startLine": 8
+        },
+        "symbolName": "NUnitDiscoveryTests.Simple_test",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "c6eda137104d787c672aa44c70e7fc88a9673bf95247db32390baefeb0cfd166",
+        "directness": "direct",
+        "file": "src/assertions/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:80feb7bdb97a5997",
+        "kind": "file-span",
+        "redactedExcerpt": "expect({ a: 1 }).not.toEqual({ a: 2 })",
+        "sourceFileHash": "f9686f300be4d39a4c06c5347ec570837e09c1e8a3bc9b7edfdcfdfd49416e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 43,
+          "endLine": 6,
+          "startColumn": 5,
+          "startLine": 6
+        },
+        "symbolName": "toEqual",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "3f2ad9a47735479410b728f4a28507aea20e382cf74e01e92af328b353e50fb8",
+        "directness": "direct",
+        "file": "src/helpers/shared-helper.test.ts",
+        "freshness": "current",
+        "id": "tev:82d927bb5fcf1e13",
+        "kind": "test",
+        "sourceFileHash": "8fa352c76210e2bf45e6be43084fb385c9c43ce454009d377b216858763b8c6b",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 8
+        },
+        "symbolName": "calls helper",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "90c1b2c794cd2062",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:845f5fee7dc827b2",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 37,
+          "startColumn": 17,
+          "startLine": 37
+        },
+        "symbolName": "XunitDiscoveryTests.Theory_with_member_data",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "e3e83202ff158e63",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:8615ab0aca37c853",
+        "kind": "test",
+        "note": "inferred",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 20,
+          "startColumn": 17,
+          "startLine": 20
+        },
+        "symbolName": "XunitDiscoveryTests.Fact_type_and_exception",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "81c4d721deb71a21",
+        "directness": "direct",
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:93d9054d1c68ad95",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 52,
+          "endLine": 20,
+          "startColumn": 9,
+          "startLine": 20
+        },
+        "symbolName": "Assert.IsFalse",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b32a791597c33c9a4d0e6d63896c1d88054c08d4de925d4797dc33525307d2f5",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:94b3def620571f8c",
+        "kind": "test",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 16,
+          "startColumn": 3,
+          "startLine": 14
+        },
+        "symbolName": "concurrent case",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "cf4c98f32f83d908ffb370779016db9dda472461bd0a4ba285179b6e4d941e6f",
+        "directness": "direct",
+        "file": "src/aliases/imported-aliases.test.ts",
+        "freshness": "current",
+        "id": "tev:95c78604ed3d719f",
+        "kind": "file-span",
+        "redactedExcerpt": "assertThat(2 + 2).toEqual(4)",
+        "sourceFileHash": "2c7bca6d4a12cd257b00d7407293df82d277553566f75467fc18576e2520f842",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 33,
+          "endLine": 5,
+          "startColumn": 5,
+          "startLine": 5
+        },
+        "symbolName": "toEqual",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "low",
+        "contentHash": "82b22849419acf77",
+        "directness": "direct",
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:9b31068e321542f0",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 33,
+          "endLine": 18,
+          "startColumn": 9,
+          "startLine": 18
+        },
+        "symbolName": "Assert.Greater",
+        "unresolvedReason": "Unrecognized assertion API: Greater",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "low",
+        "contentHash": "9188957ca64b408f6b00e0c070fda9aae6836f08480bb92904cce80f84a41d74",
+        "directness": "direct",
+        "file": "src/negative/custom-matcher.test.ts",
+        "freshness": "current",
+        "id": "tev:9dd3bdb3de9860ce",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(1).toBeMagic(1)",
+        "sourceFileHash": "6ef1fc29beb5d019d462f8cdaf79b4d8e376d8c952a92cb078369c15187d909e",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 27,
+          "endLine": 6,
+          "startColumn": 5,
+          "startLine": 6
+        },
+        "symbolName": "toBeMagic",
+        "unresolvedReason": "Unknown or custom matcher: toBeMagic",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "2acb837cb4347ef3035149b23ff4ee0dd9308e67327e534e06f34f9095d61f8c",
+        "directness": "direct",
+        "file": "src/helpers/shared-helper.test.ts",
+        "freshness": "current",
+        "id": "tev:9f69faa24d50d00f",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(true).toBeTruthy()",
+        "sourceFileHash": "8fa352c76210e2bf45e6be43084fb385c9c43ce454009d377b216858763b8c6b",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 13,
+          "startColumn": 5,
+          "startLine": 13
+        },
+        "symbolName": "toBeTruthy",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "a0be0f60ab83dac3a4a318102dd9a678a2f79aa7f6176d6d3db14261d85163de",
+        "directness": "direct",
+        "file": "src/rtl/component.test.tsx",
+        "freshness": "current",
+        "id": "tev:a0861d2f4535afd3",
+        "kind": "file-span",
+        "sourceFileHash": "a55998f8828937d22333acb248bf8c0540e35f28f2e424f888529fad98ec98e1",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 16,
+          "startColumn": 1,
+          "startLine": 8
+        },
+        "symbolName": "Button",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "2752052bb4b41907b8f8d415e822d92744771a3ce21adaf8660217af57444ac0",
+        "directness": "indirect",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "freshness": "current",
+        "id": "tev:a3e089efc4712a22",
+        "kind": "file-span",
+        "sourceFileHash": "571898aaa2c39b86c45ca33c23989274fd99058cd4e2c799f7a319b110d06e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 23,
+          "endLine": 5,
+          "startColumn": 16,
+          "startLine": 5
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "8697f0931ee301dc12087d11e309a10e8fd7c389c96a83e61faed332c5a2f262",
+        "directness": "direct",
+        "file": "src/__tests__/dir-convention.test.ts",
+        "freshness": "current",
+        "id": "tev:a451d87d99b8b208",
+        "kind": "test",
+        "sourceFileHash": "3c8738d78942da7cf617e90ee788a6a208b193167d853fce6651ea53b14617d6",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 6,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "is discovered",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "201961f9caecfa762409d47cbc297bd4586e8d14de385b8740dbfeb0bd7aec68",
+        "directness": "direct",
+        "file": "src/rtl/component.test.tsx",
+        "freshness": "current",
+        "id": "tev:ac40a93a50c87dc8",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(el).toHaveTextContent('Go')",
+        "sourceFileHash": "a55998f8828937d22333acb248bf8c0540e35f28f2e424f888529fad98ec98e1",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 39,
+          "endLine": 12,
+          "startColumn": 5,
+          "startLine": 12
+        },
+        "symbolName": "toHaveTextContent",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "e1cf18e857d01fd9ff2ad15f0584646f62027f0109047ad6b2f375be59857430",
+        "directness": "indirect",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "freshness": "current",
+        "id": "tev:af4bd083393f6c42",
+        "kind": "file-span",
+        "sourceFileHash": "571898aaa2c39b86c45ca33c23989274fd99058cd4e2c799f7a319b110d06e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 27,
+          "endLine": 6,
+          "startColumn": 5,
+          "startLine": 6
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "62f9138ef40670550c2e4f749f2f8fea47737302e64c46bb3c5f587db7f94e26",
+        "directness": "direct",
+        "file": "src/rtl/component.test.tsx",
+        "freshness": "current",
+        "id": "tev:b5dfadd0f119341f",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(el).toBeVisible()",
+        "sourceFileHash": "a55998f8828937d22333acb248bf8c0540e35f28f2e424f888529fad98ec98e1",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 29,
+          "endLine": 14,
+          "startColumn": 5,
+          "startLine": 14
+        },
+        "symbolName": "toBeVisible",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "750e53aa0c67d63e90ea7d2dee9c6187b18aef5f4fe5ed40bce18f8045f8b618",
+        "directness": "direct",
+        "file": "src/params/parameterized.test.ts",
+        "freshness": "current",
+        "id": "tev:b89e051266bbd06b",
+        "kind": "file-span",
+        "sourceFileHash": "4dd54f1621593ded12b524705f2c3c1bbece9617c0ed7cd4c28f2493790329b2",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 15,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "parameterized",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "ba063cf8b21b7fdf",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:b920a9aab3dd419f",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 46,
+          "endLine": 53,
+          "startColumn": 9,
+          "startLine": 53
+        },
+        "symbolName": "Moq.Verify",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "17d47c3b95f4f5c3",
+        "directness": "direct",
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:bb153b385f202f12",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 10,
+          "startColumn": 9,
+          "startLine": 10
+        },
+        "symbolName": "Assert.AreEqual",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "8e5a442b3d8cd60d",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:be14c0867e21f811",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 31,
+          "endLine": 32,
+          "startColumn": 9,
+          "startLine": 32
+        },
+        "symbolName": "Assert.Equal",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "d5a4a8d587fdecbd41c11dead6a2d84456b232999d2bfaf3aef6a5a67e8e8529",
+        "directness": "direct",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "freshness": "current",
+        "id": "tev:be6e0c76d3e29105",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(fn).toHaveBeenCalledWith('a')",
+        "sourceFileHash": "571898aaa2c39b86c45ca33c23989274fd99058cd4e2c799f7a319b110d06e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 41,
+          "endLine": 10,
+          "startColumn": 5,
+          "startLine": 10
+        },
+        "symbolName": "toHaveBeenCalledWith",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "d5056ec6fe551946e8a53a9a56e984f97b4128de695c85c3f0d81cd098aad5a2",
+        "directness": "indirect",
+        "file": "src/rtl/component.test.tsx",
+        "freshness": "current",
+        "id": "tev:c3c44eb10dbae034",
+        "kind": "file-span",
+        "sourceFileHash": "a55998f8828937d22333acb248bf8c0540e35f28f2e424f888529fad98ec98e1",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 34,
+          "endLine": 10,
+          "startColumn": 5,
+          "startLine": 10
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "d027f6b4e5f7710bfa481bcb33de43babbf2f84ea50db37f0374201f23a501e0",
+        "directness": "direct",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "freshness": "current",
+        "id": "tev:c825c95bc5f085ae",
+        "kind": "test",
+        "sourceFileHash": "571898aaa2c39b86c45ca33c23989274fd99058cd4e2c799f7a319b110d06e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 11,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "verifies mock calls",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "61180b082a12af65fb421d90bb9c1431d26e627446f2cd21ee0ca25de54e53ae",
+        "directness": "direct",
+        "file": "src/params/parameterized.test.ts",
+        "freshness": "current",
+        "id": "tev:d6e1b419e2b3855d",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(a + 1).toBe(b)",
+        "sourceFileHash": "4dd54f1621593ded12b524705f2c3c1bbece9617c0ed7cd4c28f2493790329b2",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 26,
+          "endLine": 13,
+          "startColumn": 5,
+          "startLine": 13
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "61180b082a12af65fb421d90bb9c1431d26e627446f2cd21ee0ca25de54e53ae",
+        "directness": "direct",
+        "file": "src/params/parameterized.test.ts",
+        "freshness": "current",
+        "id": "tev:d74f0676fc9bcd27",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(a + 1).toBe(b)",
+        "sourceFileHash": "4dd54f1621593ded12b524705f2c3c1bbece9617c0ed7cd4c28f2493790329b2",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 26,
+          "endLine": 8,
+          "startColumn": 5,
+          "startLine": 8
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "b04d0998001d61aa",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:d9a04b4875952cbb",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 45,
+          "endLine": 69,
+          "startColumn": 13,
+          "startLine": 69
+        },
+        "symbolName": "Assert.Empty",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "8684350d20e02936c52681e5da07102cc28821026a4c0634a250813d9523777d",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:daf3f41c49a54791",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(1).toBe(1)",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 24,
+          "endLine": 6,
+          "startColumn": 7,
+          "startLine": 6
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "2ca099a187565810",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:df20a897abc7c83b",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 94,
+          "endLine": 23,
+          "startColumn": 9,
+          "startLine": 23
+        },
+        "symbolName": "Assert.Throws",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "8684350d20e02936c52681e5da07102cc28821026a4c0634a250813d9523777d",
+        "directness": "direct",
+        "file": "src/assertions/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:dff9aceff5e5dd3e",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(1).toBe(1)",
+        "sourceFileHash": "f9686f300be4d39a4c06c5347ec570837e09c1e8a3bc9b7edfdcfdfd49416e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 22,
+          "endLine": 5,
+          "startColumn": 5,
+          "startLine": 5
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "1a1edf4dbfad807b",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:e49919e0344d4764",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 26,
+          "endLine": 14,
+          "startColumn": 9,
+          "startLine": 14
+        },
+        "symbolName": "Assert.True",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "13f1860f8a650d22f2885586ccebd8afa3eb44e65020113811e2984db0ad0ec9",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:e536270240a21a19",
+        "kind": "file-span",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 8,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "symbolName": "inner",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "2acb837cb4347ef3035149b23ff4ee0dd9308e67327e534e06f34f9095d61f8c",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:e85a252ba757ffb1",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(true).toBeTruthy()",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 15,
+          "startColumn": 5,
+          "startLine": 15
+        },
+        "symbolName": "toBeTruthy",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "eeed42fb9ae9207140fa58e08031ed439a028ac3857dae3d9dcb509b420a4ad8",
+        "directness": "direct",
+        "file": "src/assertions/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:ea2b2d19e961f635",
+        "kind": "file-span",
+        "sourceFileHash": "f9686f300be4d39a4c06c5347ec570837e09c1e8a3bc9b7edfdcfdfd49416e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 10,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "multi-assert",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "f0d43302705c25e8",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:ead456a884e0cca4",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 51,
+          "endLine": 31,
+          "startColumn": 9,
+          "startLine": 31
+        },
+        "symbolName": "Assert.False",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "750570799914c66f4217a790999946f5a120a87b82e67d93f417374078a02e93",
+        "directness": "direct",
+        "file": "src/__tests__/dir-convention.test.ts",
+        "freshness": "current",
+        "id": "tev:ef8efbbf10dc2de9",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(true).toBeDefined()",
+        "sourceFileHash": "3c8738d78942da7cf617e90ee788a6a208b193167d853fce6651ea53b14617d6",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 31,
+          "endLine": 5,
+          "startColumn": 5,
+          "startLine": 5
+        },
+        "symbolName": "toBeDefined",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "9b59db19797bcbccccf39a26cec76bb8d5b92a01ebfbf53603cf019f44df681d",
+        "directness": "direct",
+        "file": "src/negative/custom-matcher.test.ts",
+        "freshness": "current",
+        "id": "tev:f00f45626c653f7b",
+        "kind": "file-span",
+        "sourceFileHash": "6ef1fc29beb5d019d462f8cdaf79b4d8e376d8c952a92cb078369c15187d909e",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 8,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "custom matcher",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "53555fe5964d9fd4a7842fd0dcf8db029a53f2c6f656daa2ea12bf50264218d9",
+        "directness": "direct",
+        "file": "src/aliases/imported-aliases.test.ts",
+        "freshness": "current",
+        "id": "tev:f08ad68c00a70230",
+        "kind": "file-span",
+        "sourceFileHash": "2c7bca6d4a12cd257b00d7407293df82d277553566f75467fc18576e2520f842",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 3,
+          "endLine": 7,
+          "startColumn": 1,
+          "startLine": 3
+        },
+        "symbolName": "aliased suite",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "895ab07181d3d9ef56ef24a1d2a508a7f92d9b5f3391bfb76959b7bd60e46f33",
+        "directness": "direct",
+        "file": "src/nested/nested-suites.test.ts",
+        "freshness": "current",
+        "id": "tev:f4d4fa6615f4bbd3",
+        "kind": "test",
+        "sourceFileHash": "a8662aa94ca53af05a6fd4f4da40e069d72272dc1eee619c0adcac4eec0839c7",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 12,
+          "startColumn": 3,
+          "startLine": 10
+        },
+        "symbolName": "validates duplicate name",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "cfbaaf0dd63642ee",
+        "directness": "direct",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "freshness": "current",
+        "id": "tev:f81d692f93f39c79",
+        "kind": "file-span",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 39,
+          "endLine": 70,
+          "startColumn": 13,
+          "startLine": 70
+        },
+        "symbolName": "Assert.Single",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "8684350d20e02936c52681e5da07102cc28821026a4c0634a250813d9523777d",
+        "directness": "direct",
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "freshness": "current",
+        "id": "tev:fb991f91e7b76a78",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(1).toBe(1)",
+        "sourceFileHash": "6e2b87c9287167f79ac2ac3a6a2e285178ca9d46817db7fb1979bc902d60bd69",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 22,
+          "endLine": 9,
+          "startColumn": 5,
+          "startLine": 9
+        },
+        "symbolName": "toBe",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "9f5d9afa220c5144d137caa25f99fcbd9dac00bd531960f930c4a48b0d4c9986",
+        "directness": "direct",
+        "file": "src/rtl/component.test.tsx",
+        "freshness": "current",
+        "id": "tev:fd1d878468bc1f8a",
+        "kind": "test",
+        "sourceFileHash": "a55998f8828937d22333acb248bf8c0540e35f28f2e424f888529fad98ec98e1",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 15,
+          "startColumn": 3,
+          "startLine": 9
+        },
+        "symbolName": "renders label",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "2c1fdaf99bd005354c111585515e20c5b69d7ef6d0d83823d0e7be67709e0ad3",
+        "directness": "direct",
+        "file": "src/assertions/multi-assert.test.ts",
+        "freshness": "current",
+        "id": "tev:fde73fc512953ef2",
+        "kind": "file-span",
+        "redactedExcerpt": "expect(Promise.reject(new Error('x'))).rejects.toThrow()",
+        "sourceFileHash": "f9686f300be4d39a4c06c5347ec570837e09c1e8a3bc9b7edfdcfdfd49416e56",
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 61,
+          "endLine": 8,
+          "startColumn": 5,
+          "startLine": 8
+        },
+        "symbolName": "toThrow",
+        "untrustedSourceData": true
+      }
+    ],
+    "evidenceLinks": [
+      {
+        "evidenceId": "tev:3ea1237ed052c482",
+        "id": "tevl:0073201755b7d163",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:be6e0c76d3e29105",
+        "id": "tevl:037cc2720c8e956c",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:f4d4fa6615f4bbd3",
+        "id": "tevl:05c9f5c3c47fdbaa",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:1efd96159732b720",
+        "id": "tevl:08ff5faa6d4712dc",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:67d23acda0f3fb5a",
+        "id": "tevl:0f9c9d61c180306f",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:f00f45626c653f7b",
+        "id": "tevl:123496e692caf3ca",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:06fb519ccb40d27a",
+        "id": "tevl:1a2740757c6d8da4",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:27e9dcd3a86f7db3",
+        "id": "tevl:1b514206593a3407",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:e49919e0344d4764",
+        "id": "tevl:1bb5ae3a624968e4",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:7788d5f285392c83",
+        "id": "tevl:1d6baa7741700450",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:be14c0867e21f811",
+        "id": "tevl:1f106dca4a2e768b",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:f81d692f93f39c79",
+        "id": "tevl:210cb8d6b30cb96b",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:1ef3132de317a45f",
+        "id": "tevl:22ea346c1523c315",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:d74f0676fc9bcd27",
+        "id": "tevl:265fa1de62757745",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:46267e2a38ee22cf",
+        "id": "tevl:27aa10b8deb6743e",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:222276749e878d7e",
+        "id": "tevl:2a5c5bddc69b8a69",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:a0861d2f4535afd3",
+        "id": "tevl:2b63e41ef81848d5",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:6ca2a0403b279448",
+        "id": "tevl:2d414e1d0b0749d0",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:8615ab0aca37c853",
+        "id": "tevl:313f3e4f244184ae",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:fde73fc512953ef2",
+        "id": "tevl:360655b569ba018d",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:22ee4ce1fc7634df",
+        "id": "tevl:37647c887ea8e5fa",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:3671e7fb3b6ca2ff",
+        "id": "tevl:3ac24fcb690d6f15",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:3c911cc747d888d9",
+        "id": "tevl:3ad3c3fa46e3367e",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:93d9054d1c68ad95",
+        "id": "tevl:3cb05dcd6e88763d",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:7d95bb504b9fcb8e",
+        "id": "tevl:3effabcd2dda0536",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:9f69faa24d50d00f",
+        "id": "tevl:450ce70a06bbcc2f",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:b5dfadd0f119341f",
+        "id": "tevl:48c4c543861ae78c",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:7cfc0973942fdfe7",
+        "id": "tevl:50608dff9a1c81e3",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:259e764427ee5abb",
+        "id": "tevl:50ba669ccda26f63",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:a451d87d99b8b208",
+        "id": "tevl:5bcb843fbc09a6ca",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:0baa061f80963296",
+        "id": "tevl:5e0fd78cdc460f86",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:1a5dbe07b51bfdd2",
+        "id": "tevl:664e8bf39a2c6b67",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:fb991f91e7b76a78",
+        "id": "tevl:66711c6f37182e86",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:3ef8053f9b168da4",
+        "id": "tevl:6abe7b63aaaef43c",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:845f5fee7dc827b2",
+        "id": "tevl:6b5f366c56d4e17f",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:ef8efbbf10dc2de9",
+        "id": "tevl:6c01db9a0518410a",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:3b413809efde017d",
+        "id": "tevl:6f4778b0163e5fd2",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:0f2eb859581cafe3",
+        "id": "tevl:71be94b360e9c3ca",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:fd1d878468bc1f8a",
+        "id": "tevl:71e4705fefb7e47a",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:664dfbaddb8d100d",
+        "id": "tevl:7a4a6dd596b550a7",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:0c35d023c60bc57f",
+        "id": "tevl:7b80511addf13e7f",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:0081139b7168195c",
+        "id": "tevl:821b6fca10c0a9df",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:d6e1b419e2b3855d",
+        "id": "tevl:85cbc2a8ead33f44",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:6adc58ea4b0a4998",
+        "id": "tevl:889d5ae4a326e017",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:f08ad68c00a70230",
+        "id": "tevl:8e36079f31144f35",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:3f2252aa3ee95d23",
+        "id": "tevl:8f37fad593267cc4",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:5540e272db929b77",
+        "id": "tevl:90423422f2a97ba4",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:9dd3bdb3de9860ce",
+        "id": "tevl:90b3f32e6799945e",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:321b2a59bcf019c2",
+        "id": "tevl:98eafea1b1ff2747",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:d9a04b4875952cbb",
+        "id": "tevl:9c1f006356d9277b",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:ead456a884e0cca4",
+        "id": "tevl:a0b335b6177025bd",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:0c8203e2a39067ad",
+        "id": "tevl:a0c5bc12b59129aa",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:ea2b2d19e961f635",
+        "id": "tevl:a5bb057768625393",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:295b766a18c17712",
+        "id": "tevl:a845f5d69bccd24d",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:94b3def620571f8c",
+        "id": "tevl:a8dca72e7d69c679",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:5c97ee6f96c9d437",
+        "id": "tevl:aa48bccf5fc8e4f8",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:9b31068e321542f0",
+        "id": "tevl:aa7602e84edd095e",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:e536270240a21a19",
+        "id": "tevl:b59a9ca8e1881a3e",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:04398521d61d5137",
+        "id": "tevl:b9f2d1036b4b53e5",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:bb153b385f202f12",
+        "id": "tevl:c5816a0b203d9be5",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:80feb7bdb97a5997",
+        "id": "tevl:c61178dc99445a49",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:c825c95bc5f085ae",
+        "id": "tevl:c7e4d818df62e45a",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:60cd6ab1ae750e8c",
+        "id": "tevl:cc6a62202058c764",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:4614d2ed8bd22510",
+        "id": "tevl:ce02342bb5ba52df",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:390f5eb845d6090e",
+        "id": "tevl:d16c52b03fd84acd",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:34249e6a54f9174a",
+        "id": "tevl:d347444756cf8be3",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:e85a252ba757ffb1",
+        "id": "tevl:d775fea930c7ec94",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:df20a897abc7c83b",
+        "id": "tevl:e334d4db048c76f2",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:95c78604ed3d719f",
+        "id": "tevl:e49ca045de97bdb5",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:570b24503643be8b",
+        "id": "tevl:f00ef65591198ed5",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:b89e051266bbd06b",
+        "id": "tevl:f676d72bfe458169",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:562fc5b82a25f96a",
+        "id": "tevl:f8a542fc8c20ff69",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:daf3f41c49a54791",
+        "id": "tevl:fa18f0269c85bc73",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:ac40a93a50c87dc8",
+        "id": "tevl:fa35c1082f49ad8a",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:82d927bb5fcf1e13",
+        "id": "tevl:fb146e1660d8690b",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:19306020897107bd",
+        "id": "tevl:fb9587f793302f8b",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:dff9aceff5e5dd3e",
+        "id": "tevl:fd6d80f5a25bdae0",
+        "role": "assertion"
+      },
+      {
+        "evidenceId": "tev:7039befb4703a839",
+        "id": "tevl:fdf8a9aa0e15fd12",
+        "role": "identity"
+      },
+      {
+        "evidenceId": "tev:b920a9aab3dd419f",
+        "id": "tevl:ffafbc4b08184246",
+        "role": "assertion"
+      }
+    ],
+    "executionReferences": [],
+    "frameworkSupportMatrix": [
+      {
+        "assertions": "supported",
+        "fileDiscovery": "supported",
+        "frameworkId": "vitest",
+        "invocationObservations": "partial",
+        "mockInteractions": "partial",
+        "notes": "Static Vitest imports, describe/it/test, common matchers, vi.fn/spyOn. Dynamic each tables unresolved.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "supported",
+        "suiteDiscovery": "supported",
+        "testCaseDiscovery": "supported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "supported",
+        "fileDiscovery": "supported",
+        "frameworkId": "jest",
+        "invocationObservations": "partial",
+        "mockInteractions": "partial",
+        "notes": "Same adapter path as Vitest when @jest/globals imports establish identity.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "supported",
+        "suiteDiscovery": "supported",
+        "testCaseDiscovery": "supported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "supported",
+        "frameworkId": "react-testing-library",
+        "invocationObservations": "partial",
+        "mockInteractions": "unsupported",
+        "notes": "RTL/jest-dom matchers and render/renderHook when imports confirm library identity.",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "supported",
+        "frameworkId": "xunit",
+        "invocationObservations": "partial",
+        "mockInteractions": "partial",
+        "notes": "Roslyn Fact/Theory/InlineData; MemberData/ClassData referenced not executed. Moq Verify bounded.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "partial",
+        "suiteDiscovery": "supported",
+        "testCaseDiscovery": "supported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "partial",
+        "frameworkId": "nunit",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "partial",
+        "notes": "Bounded Test/TestCase discovery and common Assert APIs where Roslyn evidence allows.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "partial",
+        "suiteDiscovery": "partial",
+        "testCaseDiscovery": "partial",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "partial",
+        "fileDiscovery": "partial",
+        "frameworkId": "mstest",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "notes": "Bounded TestClass/TestMethod/DataRow discovery; DynamicData referenced not executed.",
+        "parameterizedDeclarations": "partial",
+        "setupObservations": "partial",
+        "suiteDiscovery": "partial",
+        "testCaseDiscovery": "partial",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "unsupported",
+        "fileDiscovery": "partial",
+        "frameworkId": "playwright",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "notes": "Import may be identified; comprehensive E2E analysis is out of F10.2 scope.",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "unsupported",
+        "fileDiscovery": "partial",
+        "frameworkId": "unknown",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      },
+      {
+        "assertions": "unsupported",
+        "fileDiscovery": "unsupported",
+        "frameworkId": "unsupported",
+        "invocationObservations": "unsupported",
+        "mockInteractions": "unsupported",
+        "parameterizedDeclarations": "unsupported",
+        "setupObservations": "unsupported",
+        "suiteDiscovery": "unsupported",
+        "testCaseDiscovery": "unsupported",
+        "unsupportedDynamicBehavior": "explicit"
+      }
+    ],
+    "frameworks": [
+      {
+        "displayName": "mstest",
+        "id": "mstest",
+        "supportStatus": "partial-observation"
+      },
+      {
+        "displayName": "nunit",
+        "id": "nunit",
+        "supportStatus": "partial-observation"
+      },
+      {
+        "displayName": "react-testing-library",
+        "id": "react-testing-library",
+        "supportStatus": "partial-observation"
+      },
+      {
+        "displayName": "unknown",
+        "id": "unknown",
+        "supportStatus": "partial-observation"
+      },
+      {
+        "displayName": "vitest",
+        "id": "vitest",
+        "supportStatus": "partial-observation"
+      },
+      {
+        "displayName": "xunit",
+        "id": "xunit",
+        "supportStatus": "partial-observation"
+      }
+    ],
+    "identity": {
+      "projectId": "f10-2-discovery-fixture",
+      "sourceSnapshotId": "snap-f10-2-discovery"
+    },
+    "invocationObservations": [
+      {
+        "evidenceIds": [
+          "tev:3b413809efde017d"
+        ],
+        "expression": "mock.Verify(s => s.Run(), Times.Once)",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "id": "tinv:130c9cc1f36fda0b",
+        "kind": "mock-verify",
+        "limitations": [
+          "Mock interaction observation is not proof of real dependency execution."
+        ],
+        "testCaseId": "tc:4a63f5f7750e9572"
+      },
+      {
+        "evidenceIds": [
+          "tev:c3c44eb10dbae034"
+        ],
+        "expression": "render(<Button label=\"Go\" />)",
+        "file": "src/rtl/component.test.tsx",
+        "id": "tinv:1ba3c0021940739f",
+        "kind": "render",
+        "limitations": [
+          "Render call observed; runtime DOM not executed."
+        ],
+        "span": {
+          "endColumn": 34,
+          "endLine": 10,
+          "startColumn": 5,
+          "startLine": 10
+        },
+        "testCaseId": "tc:65840ed88e5669c7"
+      },
+      {
+        "evidenceIds": [
+          "tev:8615ab0aca37c853"
+        ],
+        "expression": "InvalidOperationException",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "id": "tinv:318bd395e103a191",
+        "kind": "service-call",
+        "limitations": [
+          "Referenced-symbol observation from Roslyn; not proof the symbol executed at runtime."
+        ],
+        "testCaseId": "tc:708bdd0c8686f09a"
+      },
+      {
+        "evidenceIds": [
+          "tev:04398521d61d5137"
+        ],
+        "expression": "bool string.IsNullOrEmpty(string? value)",
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "id": "tinv:44c1bf54d580195c",
+        "kind": "function-call",
+        "limitations": [
+          "Referenced-symbol observation from Roslyn; not proof the symbol executed at runtime."
+        ],
+        "testCaseId": "tc:85157df4ed45d478"
+      },
+      {
+        "evidenceIds": [
+          "tev:a3e089efc4712a22"
+        ],
+        "expression": "vi.fn()",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "id": "tinv:4c3b04b1eff2d007",
+        "kind": "mock-setup",
+        "limitations": [
+          "Mock setup is not proof of real dependency execution."
+        ],
+        "span": {
+          "endColumn": 23,
+          "endLine": 5,
+          "startColumn": 16,
+          "startLine": 5
+        },
+        "testCaseId": "tc:6e4aac9775cc9205"
+      },
+      {
+        "evidenceIds": [
+          "tev:3b413809efde017d"
+        ],
+        "expression": "ISampleService",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "id": "tinv:b700428a0e2c7bed",
+        "kind": "service-call",
+        "limitations": [
+          "Referenced-symbol observation from Roslyn; not proof the symbol executed at runtime."
+        ],
+        "testCaseId": "tc:4a63f5f7750e9572"
+      },
+      {
+        "evidenceIds": [
+          "tev:af4bd083393f6c42"
+        ],
+        "expression": "fn.mockReturnValue(42)",
+        "file": "src/mocks/mock-interactions.test.ts",
+        "id": "tinv:baa24670812b1548",
+        "kind": "mock-return",
+        "limitations": [
+          "Mock return configuration is not an assertion."
+        ],
+        "span": {
+          "endColumn": 27,
+          "endLine": 6,
+          "startColumn": 5,
+          "startLine": 6
+        },
+        "testCaseId": "tc:6e4aac9775cc9205"
+      },
+      {
+        "evidenceIds": [
+          "tev:3c911cc747d888d9"
+        ],
+        "expression": "bool string.IsNullOrEmpty(string? value)",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "id": "tinv:d5af4bffe2acbfd8",
+        "kind": "function-call",
+        "limitations": [
+          "Referenced-symbol observation from Roslyn; not proof the symbol executed at runtime."
+        ],
+        "testCaseId": "tc:ef4851d72d9ec73d"
+      },
+      {
+        "evidenceIds": [
+          "tev:390f5eb845d6090e"
+        ],
+        "expression": "Array",
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "id": "tinv:dad2f1721503d199",
+        "kind": "service-call",
+        "limitations": [
+          "Referenced-symbol observation from Roslyn; not proof the symbol executed at runtime."
+        ],
+        "testCaseId": "tc:4bf6a6ffd33a399d"
+      }
+    ],
+    "lifecycleObservations": [],
+    "scenarios": [],
+    "schemaVersion": "1.0.0",
+    "subjects": [],
+    "suites": [
+      {
+        "file": "src/negative/custom-matcher.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:0c9b5b84d31f54ec",
+        "name": "custom matcher",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "custom matcher",
+        "testCaseIds": [
+          "tc:baeaf35d76985ec2"
+        ]
+      },
+      {
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:111c74246b62c0ae",
+        "name": "modifiers",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "modifiers",
+        "testCaseIds": [
+          "tc:7fa99e7ca5337276",
+          "tc:e075ac4c72f8acf2",
+          "tc:e07f0002ba78af9e",
+          "tc:ed6aef3d4bdecdd7"
+        ]
+      },
+      {
+        "file": "src/rtl/component.test.tsx",
+        "framework": "vitest",
+        "id": "tsuite:16dacf019a804cac",
+        "name": "Button",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "Button",
+        "testCaseIds": [
+          "tc:65840ed88e5669c7"
+        ]
+      },
+      {
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "framework": "nunit",
+        "id": "tsuite:3500a93033c7c17d",
+        "name": "NUnitDiscoveryTests",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "NUnitDiscoveryTests",
+        "testCaseIds": [
+          "tc:025ed345bb646921",
+          "tc:5e4ad39fd7087d30"
+        ]
+      },
+      {
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "framework": "mstest",
+        "id": "tsuite:3fdee4ccc14f612d",
+        "name": "MSTestDiscoveryTests",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "MSTestDiscoveryTests",
+        "testCaseIds": [
+          "tc:85157df4ed45d478",
+          "tc:8571f47fe2b0e2d2"
+        ]
+      },
+      {
+        "file": "src/nested/nested-suites.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:5f1d878e1ae36b63",
+        "name": "sibling",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "sibling",
+        "testCaseIds": [
+          "tc:e6e1af20d9da98ca"
+        ]
+      },
+      {
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tsuite:62cf06c84a0c41ab",
+        "name": "NestedXunitTests",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "NestedXunitTests",
+        "testCaseIds": [
+          "tc:4bf6a6ffd33a399d"
+        ]
+      },
+      {
+        "file": "src/mocks/mock-interactions.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:7fc1ed16c2b6f9ab",
+        "name": "mocks",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "mocks",
+        "testCaseIds": [
+          "tc:6e4aac9775cc9205"
+        ]
+      },
+      {
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tsuite:a1a736de5d107a4c",
+        "name": "XunitDiscoveryTests",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "XunitDiscoveryTests",
+        "testCaseIds": [
+          "tc:07a481373a662c82",
+          "tc:4a63f5f7750e9572",
+          "tc:708bdd0c8686f09a",
+          "tc:8f3de4360e8e75e4",
+          "tc:ef4851d72d9ec73d"
+        ]
+      },
+      {
+        "file": "src/nested/nested-suites.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:a5dff90c87932c73",
+        "name": "inner",
+        "parentSuiteId": "tsuite:e206cf03379e13e8",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "inner",
+        "testCaseIds": [
+          "tc:641a62ed42ae3669"
+        ]
+      },
+      {
+        "file": "src/params/parameterized.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:cec9b5db05581a3c",
+        "name": "parameterized",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "parameterized",
+        "testCaseIds": [
+          "tc:3e1d20bdf94d8afb",
+          "tc:ed624d2fc82151af"
+        ]
+      },
+      {
+        "file": "src/helpers/shared-helper.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:d9b19fc45e0bcd98",
+        "name": "shared helper",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "shared helper",
+        "testCaseIds": [
+          "tc:ce4226b43bb28152",
+          "tc:e193af3e6107af0b"
+        ]
+      },
+      {
+        "file": "src/__tests__/dir-convention.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:da2e954f1f93dc72",
+        "name": "__tests__ convention",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "__tests__ convention",
+        "testCaseIds": [
+          "tc:ae390ed688d5b33f"
+        ]
+      },
+      {
+        "file": "src/nested/nested-suites.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:e206cf03379e13e8",
+        "name": "outer",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "outer",
+        "testCaseIds": [
+          "tc:f73e9424e3146881"
+        ]
+      },
+      {
+        "file": "src/aliases/imported-aliases.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:e80a006e2d98b4b2",
+        "name": "aliased suite",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "aliased suite",
+        "testCaseIds": [
+          "tc:bdb613c6efe010a9"
+        ]
+      },
+      {
+        "file": "src/assertions/multi-assert.test.ts",
+        "framework": "vitest",
+        "id": "tsuite:f76fed891cd7cae9",
+        "name": "multi-assert",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "symbolName": "multi-assert",
+        "testCaseIds": [
+          "tc:6fe00680a4e05b0f"
+        ]
+      }
+    ],
+    "summary": {
+      "ambiguousAssociationCount": 0,
+      "assertionCount": 40,
+      "associationCount": 0,
+      "executionReferenceCount": 0,
+      "frameworkIds": [
+        "mstest",
+        "nunit",
+        "react-testing-library",
+        "unknown",
+        "vitest",
+        "xunit"
+      ],
+      "manuallyConstructedRecordCount": 0,
+      "notes": [
+        "F10.2 analyzer-derived inventory",
+        "Static modifiers are not execution results",
+        "Requirement satisfaction NOT claimed"
+      ],
+      "scenarioCount": 0,
+      "suiteCount": 16,
+      "testCaseCount": 27,
+      "unassignedTestCount": 27
+    },
+    "testCases": [
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:1c99baa08f746b8a"
+        ],
+        "contentHash": "d3177eb9a1999e0f",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:664dfbaddb8d100d"
+        ],
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "framework": "nunit",
+        "id": "tc:025ed345bb646921",
+        "logicalKey": "testcase\u0000nunit\u0000f10-2-discovery-fixture\u0000tsuite:3500a93033c7c17d\u0000testcase_rows\u0000\u0000param:testcase:2",
+        "name": "TestCase_rows",
+        "parameterized": {
+          "caseCountKnown": 2,
+          "isParameterized": true,
+          "parameterShapeFingerprint": "param:TestCase:2",
+          "theoryOrEachLabel": "TestCase"
+        },
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 16,
+          "startColumn": 17,
+          "startLine": 16
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:3500a93033c7c17d",
+        "symbolName": "NUnitDiscoveryTests.TestCase_rows"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:5d26439065e44e98",
+          "tassert:ef32b23aa0daaeec",
+          "tassert:f654107c63742bae",
+          "tassert:f7367a363f0b41ac"
+        ],
+        "contentHash": "3b66a2d5ee0c1157",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:0f2eb859581cafe3"
+        ],
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tc:07a481373a662c82",
+        "logicalKey": "testcase\u0000xunit\u0000f10-2-discovery-fixture\u0000tsuite:a1a736de5d107a4c\u0000fact_equality_and_boolean\u0000\u0000",
+        "name": "Fact_equality_and_boolean",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 42,
+          "endLine": 11,
+          "startColumn": 17,
+          "startLine": 11
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:a1a736de5d107a4c",
+        "symbolName": "XunitDiscoveryTests.Fact_equality_and_boolean"
+      },
+      {
+        "analysisLimitations": [
+          "Dynamic or non-literal each() table — rows not expanded"
+        ],
+        "assertionIds": [
+          "tassert:bb66f7846df8db83"
+        ],
+        "contentHash": "d899480fbf6dd557b92936582d3bcce2d9ed5b7545e65fe46bcf62faf1aff010",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:259e764427ee5abb"
+        ],
+        "file": "src/params/parameterized.test.ts",
+        "framework": "vitest",
+        "id": "tc:3e1d20bdf94d8afb",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:cec9b5db05581a3c\u0000dynamic each %s\u0000\u0000",
+        "name": "dynamic each %s",
+        "parameterized": {
+          "isParameterized": true,
+          "theoryOrEachLabel": "each",
+          "unresolvedReason": "Dynamic or non-literal each() table — rows not expanded"
+        },
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 14,
+          "startColumn": 3,
+          "startLine": 12
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:cec9b5db05581a3c",
+        "symbolName": "dynamic each %s"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:2e98ac463978215c"
+        ],
+        "contentHash": "27a58ce3f7228942",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:3b413809efde017d"
+        ],
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tc:4a63f5f7750e9572",
+        "logicalKey": "testcase\u0000xunit\u0000f10-2-discovery-fixture\u0000tsuite:a1a736de5d107a4c\u0000mock_verify_interaction\u0000\u0000",
+        "name": "Mock_verify_interaction",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 48,
+          "startColumn": 17,
+          "startLine": 48
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:a1a736de5d107a4c",
+        "symbolName": "XunitDiscoveryTests.Mock_verify_interaction"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:10f05662c8b4747d",
+          "tassert:f4247961ba1ed6dc"
+        ],
+        "contentHash": "cb519b145bf8c139",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:390f5eb845d6090e"
+        ],
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tc:4bf6a6ffd33a399d",
+        "logicalKey": "testcase\u0000xunit\u0000f10-2-discovery-fixture\u0000tsuite:62cf06c84a0c41ab\u0000nested_class_fact\u0000\u0000",
+        "name": "Nested_class_fact",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 38,
+          "endLine": 67,
+          "startColumn": 21,
+          "startLine": 67
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:62cf06c84a0c41ab",
+        "symbolName": "NestedXunitTests.Nested_class_fact"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:607e2303f0dee5d5",
+          "tassert:b3fcd004120103bb"
+        ],
+        "contentHash": "9a318b2d139e6259",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:7d95bb504b9fcb8e"
+        ],
+        "file": "api.Tests/NUnitSamples/NUnitDiscoveryTests.cs",
+        "framework": "nunit",
+        "id": "tc:5e4ad39fd7087d30",
+        "logicalKey": "testcase\u0000nunit\u0000f10-2-discovery-fixture\u0000tsuite:3500a93033c7c17d\u0000simple_test\u0000\u0000",
+        "name": "Simple_test",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 28,
+          "endLine": 8,
+          "startColumn": 17,
+          "startLine": 8
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:3500a93033c7c17d",
+        "symbolName": "NUnitDiscoveryTests.Simple_test"
+      },
+      {
+        "assertionIds": [
+          "tassert:cd4a4c417689fac5"
+        ],
+        "contentHash": "1eb10a2b47402b77b8aa313ab347c03ac248ccaab22217d236b4be2c1e7defa7",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:7039befb4703a839"
+        ],
+        "file": "src/nested/nested-suites.test.ts",
+        "framework": "vitest",
+        "id": "tc:641a62ed42ae3669",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:a5dff90c87932c73\u0000nested leaf\u0000\u0000",
+        "name": "nested leaf",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 7,
+          "endLine": 7,
+          "startColumn": 5,
+          "startLine": 5
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:a5dff90c87932c73",
+        "symbolName": "nested leaf"
+      },
+      {
+        "assertionIds": [
+          "tassert:59d8cf56fe6e51a0",
+          "tassert:8a75569d12852d96",
+          "tassert:ba1dcf6612204296"
+        ],
+        "contentHash": "9f5d9afa220c5144d137caa25f99fcbd9dac00bd531960f930c4a48b0d4c9986",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:fd1d878468bc1f8a"
+        ],
+        "file": "src/rtl/component.test.tsx",
+        "framework": "vitest",
+        "id": "tc:65840ed88e5669c7",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:16dacf019a804cac\u0000renders label\u0000\u0000",
+        "name": "renders label",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 15,
+          "startColumn": 3,
+          "startLine": 9
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:16dacf019a804cac",
+        "symbolName": "renders label"
+      },
+      {
+        "assertionIds": [
+          "tassert:a706b0b3915249e0",
+          "tassert:b0087f23e6489683",
+          "tassert:d54aba2515f0e8cd"
+        ],
+        "contentHash": "d027f6b4e5f7710bfa481bcb33de43babbf2f84ea50db37f0374201f23a501e0",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:c825c95bc5f085ae"
+        ],
+        "file": "src/mocks/mock-interactions.test.ts",
+        "framework": "vitest",
+        "id": "tc:6e4aac9775cc9205",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:7fc1ed16c2b6f9ab\u0000verifies mock calls\u0000\u0000",
+        "name": "verifies mock calls",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 11,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:7fc1ed16c2b6f9ab",
+        "symbolName": "verifies mock calls"
+      },
+      {
+        "assertionIds": [
+          "tassert:41984a766ca17327",
+          "tassert:d493243aafb202c8",
+          "tassert:f72c6ce9b21c919a",
+          "tassert:fd80f710e65f444f"
+        ],
+        "contentHash": "9807b04e86c0278e0b3c2ab66a1bf9a357618fdd252c21944ed3ee247e0489bd",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:1a5dbe07b51bfdd2"
+        ],
+        "file": "src/assertions/multi-assert.test.ts",
+        "framework": "vitest",
+        "id": "tc:6fe00680a4e05b0f",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:f76fed891cd7cae9\u0000checks several things\u0000\u0000",
+        "name": "checks several things",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:f76fed891cd7cae9",
+        "symbolName": "checks several things"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:3814fd676e0c518e",
+          "tassert:a3258143f1c8e457"
+        ],
+        "contentHash": "e3e83202ff158e63",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:8615ab0aca37c853"
+        ],
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tc:708bdd0c8686f09a",
+        "logicalKey": "testcase\u0000xunit\u0000f10-2-discovery-fixture\u0000tsuite:a1a736de5d107a4c\u0000fact_type_and_exception\u0000\u0000",
+        "name": "Fact_type_and_exception",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 20,
+          "startColumn": 17,
+          "startLine": 20
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:a1a736de5d107a4c",
+        "symbolName": "XunitDiscoveryTests.Fact_type_and_exception"
+      },
+      {
+        "assertionIds": [
+          "tassert:9b89f80e591d139a"
+        ],
+        "contentHash": "b79c0ca7c763374c452effed10d339cb3e42687cc6765e5e05c16d118ba02dd8",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:3ef8053f9b168da4"
+        ],
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "framework": "vitest",
+        "id": "tc:7fa99e7ca5337276",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:111c74246b62c0ae\u0000focused case\u0000\u0000",
+        "name": "focused case",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 8
+        },
+        "staticModifiers": {
+          "focused": true
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:111c74246b62c0ae",
+        "symbolName": "focused case"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:af4acedca81fe924"
+        ],
+        "contentHash": "e2d2a695e190fb54",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:04398521d61d5137"
+        ],
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "framework": "mstest",
+        "id": "tc:85157df4ed45d478",
+        "logicalKey": "testcase\u0000mstest\u0000f10-2-discovery-fixture\u0000tsuite:3fdee4ccc14f612d\u0000datarow_cases\u0000\u0000param:datarow:2",
+        "name": "DataRow_cases",
+        "parameterized": {
+          "caseCountKnown": 2,
+          "isParameterized": true,
+          "parameterShapeFingerprint": "param:DataRow:2",
+          "theoryOrEachLabel": "DataRow"
+        },
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 18,
+          "startColumn": 17,
+          "startLine": 18
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:3fdee4ccc14f612d",
+        "symbolName": "MSTestDiscoveryTests.DataRow_cases"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:1d59bdb1081bbc47",
+          "tassert:dee9a749c61c3e5b"
+        ],
+        "contentHash": "3c49b35a2acb26ed",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:46267e2a38ee22cf"
+        ],
+        "file": "api.Tests/MSTestSamples/MSTestDiscoveryTests.cs",
+        "framework": "mstest",
+        "id": "tc:8571f47fe2b0e2d2",
+        "logicalKey": "testcase\u0000mstest\u0000f10-2-discovery-fixture\u0000tsuite:3fdee4ccc14f612d\u0000simple_method\u0000\u0000",
+        "name": "Simple_method",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 30,
+          "endLine": 9,
+          "startColumn": 17,
+          "startLine": 9
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:3fdee4ccc14f612d",
+        "symbolName": "MSTestDiscoveryTests.Simple_method"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred).",
+          "Dynamic parameter source referenced but not executed"
+        ],
+        "assertionIds": [
+          "tassert:e9dad27a249ee4d1"
+        ],
+        "contentHash": "90c1b2c794cd2062",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:845f5fee7dc827b2"
+        ],
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tc:8f3de4360e8e75e4",
+        "logicalKey": "testcase\u0000xunit\u0000f10-2-discovery-fixture\u0000tsuite:a1a736de5d107a4c\u0000theory_with_member_data\u0000\u0000param:memberdata:unknown",
+        "name": "Theory_with_member_data",
+        "parameterized": {
+          "isParameterized": true,
+          "parameterShapeFingerprint": "param:MemberData:unknown",
+          "theoryOrEachLabel": "MemberData",
+          "unresolvedReason": "Dynamic parameter source referenced but not executed"
+        },
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 37,
+          "startColumn": 17,
+          "startLine": 37
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:a1a736de5d107a4c",
+        "symbolName": "XunitDiscoveryTests.Theory_with_member_data"
+      },
+      {
+        "assertionIds": [
+          "tassert:7f5924c2aa4ac5b0"
+        ],
+        "contentHash": "8697f0931ee301dc12087d11e309a10e8fd7c389c96a83e61faed332c5a2f262",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:a451d87d99b8b208"
+        ],
+        "file": "src/__tests__/dir-convention.test.ts",
+        "framework": "vitest",
+        "id": "tc:ae390ed688d5b33f",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:da2e954f1f93dc72\u0000is discovered\u0000\u0000",
+        "name": "is discovered",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 6,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:da2e954f1f93dc72",
+        "symbolName": "is discovered"
+      },
+      {
+        "assertionIds": [
+          "tassert:9d4a905c2a86be16"
+        ],
+        "contentHash": "28000a8ee7026f19806758279237188bbfe43a20384a579982bcd8fb77b22cba",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:19306020897107bd"
+        ],
+        "file": "src/negative/custom-matcher.test.ts",
+        "framework": "vitest",
+        "id": "tc:baeaf35d76985ec2",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:0c9b5b84d31f54ec\u0000uses unsupported matcher\u0000\u0000",
+        "name": "uses unsupported matcher",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 7,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:0c9b5b84d31f54ec",
+        "symbolName": "uses unsupported matcher"
+      },
+      {
+        "assertionIds": [
+          "tassert:317d24c8e0d74bf2"
+        ],
+        "contentHash": "b27627215a98dd3074653c53793db17cdf55e1ef91ca795327777a263fc4fd6b",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:1efd96159732b720"
+        ],
+        "file": "src/aliases/imported-aliases.test.ts",
+        "framework": "vitest",
+        "id": "tc:bdb613c6efe010a9",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:e80a006e2d98b4b2\u0000aliased case\u0000\u0000",
+        "name": "aliased case",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 6,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:e80a006e2d98b4b2",
+        "symbolName": "aliased case"
+      },
+      {
+        "assertionIds": [],
+        "contentHash": "3f2ad9a47735479410b728f4a28507aea20e382cf74e01e92af328b353e50fb8",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:82d927bb5fcf1e13"
+        ],
+        "file": "src/helpers/shared-helper.test.ts",
+        "framework": "vitest",
+        "id": "tc:ce4226b43bb28152",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:d9b19fc45e0bcd98\u0000calls helper\u0000\u0000",
+        "name": "calls helper",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 10,
+          "startColumn": 3,
+          "startLine": 8
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:d9b19fc45e0bcd98",
+        "symbolName": "calls helper"
+      },
+      {
+        "analysisLimitations": [
+          "Static todo modifier — not an execution result."
+        ],
+        "assertionIds": [],
+        "contentHash": "53b0d99fb8a0545cf26ec6ebeed57561439f8b3c396552a56ad1ed3e2faa38f8",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:5c97ee6f96c9d437"
+        ],
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "framework": "vitest",
+        "id": "tc:e075ac4c72f8acf2",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:111c74246b62c0ae\u0000todo case\u0000\u0000",
+        "name": "todo case",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 25,
+          "endLine": 12,
+          "startColumn": 3,
+          "startLine": 12
+        },
+        "staticModifiers": {
+          "todo": true
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:111c74246b62c0ae",
+        "symbolName": "todo case"
+      },
+      {
+        "analysisLimitations": [
+          "Static skip modifier — not an execution SKIPPED result."
+        ],
+        "assertionIds": [
+          "tassert:9cc5e76477783a80"
+        ],
+        "contentHash": "00f8f679d471fa51ea817086b9145de9f51d49bff255b8f2dfc98a97b079f6fd",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:295b766a18c17712"
+        ],
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "framework": "vitest",
+        "id": "tc:e07f0002ba78af9e",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:111c74246b62c0ae\u0000skipped case\u0000\u0000",
+        "name": "skipped case",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 6,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "staticModifiers": {
+          "skipped": true
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:111c74246b62c0ae",
+        "symbolName": "skipped case"
+      },
+      {
+        "assertionIds": [
+          "tassert:073896161bd3d390"
+        ],
+        "contentHash": "b91b534dc313ab44bc7a8d3bc60a3767a3a4d30351f6d8e2e68cdb1a8a3c6039",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:3671e7fb3b6ca2ff"
+        ],
+        "file": "src/helpers/shared-helper.test.ts",
+        "framework": "vitest",
+        "id": "tc:e193af3e6107af0b",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:d9b19fc45e0bcd98\u0000other case\u0000\u0000",
+        "name": "other case",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 14,
+          "startColumn": 3,
+          "startLine": 12
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:d9b19fc45e0bcd98",
+        "symbolName": "other case"
+      },
+      {
+        "assertionIds": [
+          "tassert:f2df8c7a831013f3"
+        ],
+        "contentHash": "a516286bca3f170c421b496c6096220a5e7b789281c16cd932c44a7ae6c87818",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:5540e272db929b77"
+        ],
+        "file": "src/nested/nested-suites.test.ts",
+        "framework": "vitest",
+        "id": "tc:e6e1af20d9da98ca",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:5f1d878e1ae36b63\u0000validates duplicate name\u0000\u0000",
+        "name": "validates duplicate name",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 18,
+          "startColumn": 3,
+          "startLine": 16
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:5f1d878e1ae36b63",
+        "symbolName": "validates duplicate name"
+      },
+      {
+        "assertionIds": [
+          "tassert:579258afb3da3bfe"
+        ],
+        "contentHash": "02a16876a9bc80a7106810b734658fd09965b704c0492efcac8d40340d28f858",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:7788d5f285392c83"
+        ],
+        "file": "src/params/parameterized.test.ts",
+        "framework": "vitest",
+        "id": "tc:ed624d2fc82151af",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:cec9b5db05581a3c\u0000static each %s\u0000\u0000each-rows:2",
+        "name": "static each %s",
+        "parameterized": {
+          "caseCountKnown": 2,
+          "isParameterized": true,
+          "parameterShapeFingerprint": "each-rows:2",
+          "theoryOrEachLabel": "each"
+        },
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 9,
+          "startColumn": 3,
+          "startLine": 4
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:cec9b5db05581a3c",
+        "symbolName": "static each %s"
+      },
+      {
+        "assertionIds": [
+          "tassert:e59ff9f15c6787bc"
+        ],
+        "contentHash": "b32a791597c33c9a4d0e6d63896c1d88054c08d4de925d4797dc33525307d2f5",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:94b3def620571f8c"
+        ],
+        "file": "src/modifiers/skip-only-todo.test.ts",
+        "framework": "vitest",
+        "id": "tc:ed6aef3d4bdecdd7",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:111c74246b62c0ae\u0000concurrent case\u0000\u0000",
+        "name": "concurrent case",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 16,
+          "startColumn": 3,
+          "startLine": 14
+        },
+        "staticModifiers": {
+          "concurrent": true
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:111c74246b62c0ae",
+        "symbolName": "concurrent case"
+      },
+      {
+        "analysisLimitations": [
+          "Test attribute recognized by syntax fallback (inferred)."
+        ],
+        "assertionIds": [
+          "tassert:5015dcc8fe55394d",
+          "tassert:8942b829491d4d08"
+        ],
+        "contentHash": "6ac3490ba6676cc6",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "partial",
+        "evidenceIds": [
+          "tev:3c911cc747d888d9"
+        ],
+        "file": "api.Tests/XunitSamples/XunitDiscoveryTests.cs",
+        "framework": "xunit",
+        "id": "tc:ef4851d72d9ec73d",
+        "logicalKey": "testcase\u0000xunit\u0000f10-2-discovery-fixture\u0000tsuite:a1a736de5d107a4c\u0000theory_with_inline_data\u0000\u0000param:inlinedata:2",
+        "name": "Theory_with_inline_data",
+        "parameterized": {
+          "caseCountKnown": 2,
+          "isParameterized": true,
+          "parameterShapeFingerprint": "param:InlineData:2",
+          "theoryOrEachLabel": "InlineData"
+        },
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 40,
+          "endLine": 29,
+          "startColumn": 17,
+          "startLine": 29
+        },
+        "subjectRefIds": [],
+        "suiteId": "tsuite:a1a736de5d107a4c",
+        "symbolName": "XunitDiscoveryTests.Theory_with_inline_data"
+      },
+      {
+        "assertionIds": [
+          "tassert:68cd9b76e4c60889"
+        ],
+        "contentHash": "895ab07181d3d9ef56ef24a1d2a508a7f92d9b5f3391bfb76959b7bd60e46f33",
+        "coverageClaim": "discovered-only",
+        "discoveryStatus": "observed-static",
+        "evidenceIds": [
+          "tev:f4d4fa6615f4bbd3"
+        ],
+        "file": "src/nested/nested-suites.test.ts",
+        "framework": "vitest",
+        "id": "tc:f73e9424e3146881",
+        "logicalKey": "testcase\u0000vitest\u0000f10-2-discovery-fixture\u0000tsuite:e206cf03379e13e8\u0000validates duplicate name\u0000\u0000",
+        "name": "validates duplicate name",
+        "projectId": "f10-2-discovery-fixture",
+        "revision": 1,
+        "sourceSnapshotId": "snap-f10-2-discovery",
+        "span": {
+          "endColumn": 5,
+          "endLine": 12,
+          "startColumn": 3,
+          "startLine": 10
+        },
+        "staticModifiers": {},
+        "subjectRefIds": [],
+        "suiteId": "tsuite:e206cf03379e13e8",
+        "symbolName": "validates duplicate name"
+      }
+    ]
+  }
+}

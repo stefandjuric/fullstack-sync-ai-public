@@ -1,0 +1,13 @@
+{
+  "fixture": "multi-run.sarif",
+  "expectedLogicalFindingCountAfterDedupe": 4,
+  "expectedRuleIds": [
+    "no-unused",
+    "security-hotspot",
+    "style-note",
+    "X001"
+  ],
+  "expectedSuppressedCount": 1,
+  "expectedDuplicateCollapsed": 1,
+  "notes": "Hand-authored synthetic SARIF (not authentic scanner output)."
+}

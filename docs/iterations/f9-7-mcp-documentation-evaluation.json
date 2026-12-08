@@ -1,0 +1,133 @@
+{
+  "iteration": "F9.7",
+  "date": "2026-12-05",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "f8_23": "BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE",
+  "productionToolCount": 13,
+  "productionTools": [
+    "detect_documentation_drift",
+    "get_business_rules",
+    "get_change_impact",
+    "get_contract_operation",
+    "get_dependency_graph",
+    "get_documentation_status",
+    "get_feature_context",
+    "get_findings",
+    "get_requirements",
+    "get_scan_summary",
+    "get_task_context",
+    "list_features",
+    "scan_project"
+  ],
+  "documentationTools": [
+    "list_features",
+    "get_feature_context",
+    "get_business_rules",
+    "get_requirements",
+    "detect_documentation_drift",
+    "get_documentation_status"
+  ],
+  "getTaskContextEnrichment": {
+    "implemented": false,
+    "reason": "Deferred — would expand F9.7 scope; production get_task_context defaults unchanged."
+  },
+  "analyzerInvocationsDuringReadOnly": 0,
+  "note": "Read-only handlers load persisted artifacts only; prepareDocumentationMcpFixture discovery cost is test setup, not MCP retrieval.",
+  "measurements": [
+    {
+      "name": "cold_get_documentation_status",
+      "ms": 6,
+      "serializedCharacters": 3120,
+      "serializedUtf8Bytes": 3120,
+      "ok": true,
+      "status": "CURRENT",
+      "freshness": "CURRENT"
+    },
+    {
+      "name": "warm_get_documentation_status",
+      "ms": 5,
+      "serializedCharacters": 3120,
+      "serializedUtf8Bytes": 3120,
+      "ok": true,
+      "status": "CURRENT",
+      "freshness": "CURRENT"
+    },
+    {
+      "name": "list_features",
+      "ms": 4,
+      "serializedCharacters": 6028,
+      "serializedUtf8Bytes": 6028,
+      "ok": true,
+      "status": "ok",
+      "freshness": "CURRENT"
+    },
+    {
+      "name": "get_feature_context",
+      "ms": 5,
+      "serializedCharacters": 4554,
+      "serializedUtf8Bytes": 4554,
+      "ok": true,
+      "status": "ok",
+      "freshness": "CURRENT"
+    },
+    {
+      "name": "get_business_rules",
+      "ms": 6,
+      "serializedCharacters": 12032,
+      "serializedUtf8Bytes": 12036,
+      "ok": true,
+      "status": "ok",
+      "freshness": "CURRENT"
+    },
+    {
+      "name": "get_requirements",
+      "ms": 4,
+      "serializedCharacters": 3367,
+      "serializedUtf8Bytes": 3367,
+      "ok": true,
+      "status": "ok",
+      "freshness": "CURRENT"
+    },
+    {
+      "name": "detect_documentation_drift",
+      "ms": 8,
+      "serializedCharacters": 6952,
+      "serializedUtf8Bytes": 6958,
+      "ok": true,
+      "status": "ok",
+      "freshness": "CURRENT"
+    }
+  ],
+  "wireDuplication": "content text JSON equals structuredContent (documented MCP convention).",
+  "synprivxSmoke": {
+    "performed": false,
+    "reason": "Skipped — no frozen F9.6 documentation snapshot suitable for MCP-only read without reanalysis."
+  },
+  "f98CarryForward": [
+    "F9.5 precision/recall unavailable",
+    "F9.5 scenarios E–R unverified",
+    "Remaining F9.6 mutation scenarios",
+    "Limited full-regeneration equivalence evidence",
+    "High unassigned rule count",
+    "Real-world feature association accuracy",
+    "Actual MCP usability and response-size evaluation on real projects"
+  ],
+  "tests": {
+    "docsMcpFocused": {
+      "passed": 6,
+      "total": 6
+    },
+    "affectedMcpPlusNoExecute": {
+      "passed": 38,
+      "total": 38
+    },
+    "note": "Includes docs-tools, server, framework-integration, analyze-api-change, and no-execute suites."
+  },
+  "wallClockMs": 4970,
+  "limitations": [
+    "Read-only MCP does not refresh documentation.",
+    "get_task_context documentation enrichment deferred.",
+    "Freshness requires sourceSnapshotContentHash on artifacts.",
+    "F8.23 remains blocked / inconclusive."
+  ]
+}

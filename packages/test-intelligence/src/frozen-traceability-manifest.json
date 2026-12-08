@@ -1,0 +1,33 @@
+{
+  "iteration": "F10.3",
+  "title": "Frozen test traceability evaluation manifest",
+  "schemaVersion": "1.0.0",
+  "fixtureId": "fixture-test-intelligence-traceability",
+  "sourceOfTruth": "packages/test-intelligence/src/frozen-traceability-expectations.ts",
+  "doNotWeaken": true,
+  "targets": {
+    "directStructuralPrecision": 0.95,
+    "directStructuralRecall": 0.9,
+    "businessRulePrecision": 0.9,
+    "businessRuleSupportedRecall": 0.85,
+    "assertionOutcomePrecision": 0.9,
+    "assertionOutcomeSupportedRecall": 0.85,
+    "zeroCriticalFalseBehavioralClaims": true,
+    "zeroFalseRequirementSatisfactionClaims": true,
+    "zeroIncorrectFeatureMerges": true,
+    "validEvidenceForConfirmedAssociations": true
+  },
+  "groundTruthLevels": [
+    "test-to-source-structural",
+    "test-to-api",
+    "test-to-business-rule",
+    "assertion-to-rule-outcome",
+    "test-to-feature",
+    "test-to-requirement"
+  ],
+  "notes": [
+    "Recall denominators are frozen expected relationships, not generated associations alone",
+    "Unsupported and unresolved cases are reported separately",
+    "Do not force associations to hit numerical targets"
+  ]
+}

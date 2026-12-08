@@ -1,0 +1,48 @@
+FullStack Sync AI
+=================
+
+This product is licensed under the Apache License, Version 2.0.
+Owner Decision A (2026-12-06) selected Apache-2.0 as the project license.
+
+This NOTICE does not invent a personal or corporate copyright holder name.
+Copyright ownership / assignment confirmation remains owner Decision B
+(see docs/iterations/f13-2b-owner-decision-form.md).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---------------------------------------------------------------------------
+Third-party runtime dependencies (declared; not vendored in the preview
+tarball source tree; acquired separately at install time)
+
+License fields below were read from local package manifests in this
+workspace. This is attribution for redistribution review, not legal clearance.
+
+- typescript@5.9.3 — Apache-2.0
+- @modelcontextprotocol/server@2.4.0 — Apache-2.0
+- zod@4.6.7 — MIT
+- ts-morph@28.0.0 — MIT
+
+Preserve the corresponding upstream copyright and license notices when those
+packages are installed from the registry.
+
+---------------------------------------------------------------------------
+Optional Roslyn / .NET analyzer build dependencies
+
+`tools/csharp-analyzer` is first-party source that references NuGet packages
+at build time (including Microsoft.CodeAnalysis.CSharp, Microsoft.EntityFrameworkCore,
+FluentValidation, and System.Text.Json). The npm developer-preview tarball does
+not bundle prebuilt Roslyn DLLs. Binary redistribution of built analyzer
+outputs remains an owner policy decision (Decision C).
+
+Preserve Microsoft and other upstream notices when building or redistributing
+those dependencies under their respective licenses.

@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "status": "ok",
+  "freshness": "CURRENT",
+  "availability": "AVAILABLE_CURRENT",
+  "resultOrigin": "loaded-artifact",
+  "safety": {
+    "targetExecutionAuthorized": false,
+    "proposalAutoApplySupported": false,
+    "externalLlmInvoked": false,
+    "analyzerInvoked": false,
+    "mcpTriggeredExecutionSupported": false,
+    "requirementSatisfactionClaim": "unverified",
+    "f108ExecutionReadiness": "PARTIAL"
+  },
+  "total": 1,
+  "returned": 1,
+  "tests": [
+    {
+      "testCase": {
+        "id": "tc:example",
+        "name": "example",
+        "framework": "vitest",
+        "file": "tests/example.test.ts"
+      },
+      "assertions": [],
+      "subjects": [{ "canonicalId": "calc:add", "kind": "function" }],
+      "associations": [
+        {
+          "classification": "DIRECT_STATIC_EVIDENCE",
+          "satisfactionClaim": "unverified"
+        }
+      ]
+    }
+  ],
+  "note": "Illustrative shape from F10.9 MCP integration; see live fixture tests for exact ids."
+}

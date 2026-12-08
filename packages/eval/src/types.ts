@@ -1,17 +1,22 @@
 import type {
   DiagnosticClassification,
   EdgeType,
+  GraphChunkIndexSummary,
   ImpactRelation,
   ProjectGraphSnapshot,
+  SourceSnippetProvider,
 } from '@fssync/core';
 import type {
   OperationSeed,
+  SnippetCompleteness,
   SymbolSeed,
   TaskDirection,
   TaskOperationContract,
 } from '@fssync/context';
 
 export const EVAL_DATASET_VERSION = '1.0.0' as const;
+export const EVAL_DATASET_V2_VERSION = '2.0.0' as const;
+export type EvalDatasetVersion = typeof EVAL_DATASET_VERSION | typeof EVAL_DATASET_V2_VERSION;
 export const EVAL_REPORT_VERSION = '1.0.0' as const;
 export const DEFAULT_EVAL_BUDGETS = [8_000, 16_000, 32_000, 256 * 1024] as const;
 export const DEFAULT_EVAL_K_VALUES = [5, 10, 20] as const;
@@ -67,6 +72,41 @@ export interface EvalTaskQuery {
   classifications?: readonly DiagnosticClassification[];
 }
 
+export interface SourceEvidenceSpan {
+  /** Project-relative POSIX file path in the frozen target repository. */
+  file: string;
+  /** 1-based inclusive start line of the required behavioral evidence. */
+  startLine: number;
+  /** 1-based inclusive end line of the required behavioral evidence. */
+  endLine: number;
+  /**
+   * Exact code substrings from the frozen source that must appear in returned snippet code
+   * covering this span to count as complete behavioral evidence (symbol presence alone is never sufficient).
+   */
+  requiredCodeFragments: readonly string[];
+  /**
+   * Canonical unit id of the enclosing frontend symbol in the static graph, or `null`
+   * when outside static frontend symbol ownership (e.g. backend C# or module-level code).
+   */
+  analyzableOwnerUnitId: CanonicalUnitId | null;
+}
+
+export interface BehavioralEvidenceRequirement {
+  id: string;
+  title: string;
+  /** Optional linked behavior unit id from `task.relevant`. */
+  behaviorUnitId?: CanonicalUnitId;
+  /**
+   * Whether the frozen frontend snapshot can theoretically extract source snippets for this item:
+   * - `'analyzable'`: exists in scanned frontend `.ts`/`.tsx` source
+   * - `'outside-frontend-scope'`: lives in backend code, tests, or unscanned files (analyzer blind spot)
+   */
+  scope: 'analyzable' | 'outside-frontend-scope';
+  /** Independent frozen-source justification (file:lines). */
+  basis: string;
+  spans: readonly SourceEvidenceSpan[];
+}
+
 export interface EvalTask {
   id: string;
   title: string;
@@ -78,6 +118,8 @@ export interface EvalTask {
   candidates: readonly LabeledUnit[];
   /** Explicitly judged non-relevant units. Unlisted units are unjudged, never assumed irrelevant. */
   irrelevant: readonly IrrelevantUnit[];
+  /** Optional frozen-source behavioral evidence requirements evaluated against returned source snippets. */
+  evidenceRequirements?: readonly BehavioralEvidenceRequirement[];
   /** Explicit statement of known label incompleteness for this task. */
   incompleteLabelsNote: string;
 }
@@ -117,7 +159,7 @@ export interface RecordedLiveMcpObservation {
 }
 
 export interface EvalDataset {
-  datasetVersion: typeof EVAL_DATASET_VERSION;
+  datasetVersion: EvalDatasetVersion;
   id: string;
   description: string;
   checkpoints: CheckpointMetadata;
@@ -152,6 +194,131 @@ export interface StrategyInput {
   operations: readonly TaskOperationContract[];
   task: EvalTask;
   characterBudget?: number;
+  /** Optional read-only source provider factory (invoked per strategy call to avoid cross-run byte-cap bleed). */
+  createSourceProvider?: () => SourceSnippetProvider;
+  /** Optional direct read-only source provider for unit tests. */
+  sourceProvider?: SourceSnippetProvider;
+}
+
+export type EvalSnippetCompleteness = SnippetCompleteness | 'decomposed-header';
+
+export interface ReturnedSourceSnippet {
+  file: string;
+  startLine: number;
+  endLine: number;
+  status: EvalSnippetCompleteness;
+  redacted: boolean;
+  code: string;
+}
+
+export interface StrategySnippetTelemetry {
+  requested: boolean;
+  candidates: number;
+  retained: number;
+  omittedByBudget: number;
+  omittedByOverlap: number;
+  unavailable: number;
+  stale: number;
+  rejected: number;
+  redacted: number;
+  missing: number;
+  snippets: readonly ReturnedSourceSnippet[];
+}
+
+export interface DualTokenCounts {
+  o200kBase: number;
+  cl100kBase: number;
+}
+
+export type EvidenceCoverageStatus = 'complete' | 'partial' | 'missing';
+
+export type EvidenceFailureReason =
+  | 'covered'
+  | 'analyzer-blind-spot'
+  | 'retrieval-miss'
+  | 'snippet-extraction-gap'
+  | 'budget-omitted'
+  | 'snippets-not-requested';
+
+export interface EvidenceItemEvaluation {
+  id: string;
+  title: string;
+  scope: 'analyzable' | 'outside-frontend-scope';
+  status: EvidenceCoverageStatus;
+  failureReason: EvidenceFailureReason;
+  totalSpans: number;
+  completeSpans: number;
+  partialSpans: number;
+}
+
+export interface RetentionCount {
+  readonly retained: number;
+  readonly expected: number;
+  readonly retainedUnitIds: readonly CanonicalUnitId[];
+  readonly missingUnitIds: readonly CanonicalUnitId[];
+}
+
+/**
+ * Separates graph/metadata retention from source-implementation evidence.
+ * A symbol name or graph node is never treated as equivalent to its source body.
+ */
+export interface LayeredEvidenceMetrics {
+  readonly symbolDiscovery: RetentionCount;
+  readonly graphRelationshipRetention: RetentionCount;
+  readonly exactSourceFragmentRetention: RetentionCount;
+  readonly completeImplementationEvidence: RetentionCount;
+  readonly apiContractRetention: RetentionCount;
+  readonly businessRuleEvidence: RetentionCount;
+  readonly testEvidence: RetentionCount;
+  readonly frontendSourceRetention: RetentionCount;
+  readonly backendSourceRetention: RetentionCount;
+  readonly metadataOnlySymbolCount: number;
+  readonly sourceOnlySymbolCount: number;
+}
+
+export interface SourceEvidenceMetrics {
+  /** Total behavioral evidence items defined for this task. */
+  totalRequirements: number;
+  /** Behavioral evidence items in analyzable frontend source scope. */
+  analyzableRequirements: number;
+  /** Behavioral evidence items outside frontend static analysis scope (analyzer blind spots). */
+  outsideScopeRequirements: number;
+  completeCount: number;
+  partialCount: number;
+  missingCount: number;
+  /** Fraction of all requirements completely covered (`completeCount / totalRequirements`). */
+  completeCoverageRate: number | null;
+  /** Fraction of all requirements at least partially covered (`(complete + partial) / total`). */
+  anyCoverageRate: number | null;
+  /** Fraction of analyzable requirements completely covered. */
+  analyzableCompleteCoverageRate: number | null;
+  totalRequiredSpans: number;
+  retainedCompleteSpans: number;
+  retainedPartialSpans: number;
+  /** Unique 1-based (file, line) source lines returned across all snippets. */
+  uniqueSourceLines: number;
+  /** Duplicate or overlapping (file, line) source lines across returned snippets. */
+  duplicateOrOverlappingLines: number;
+  snippetCounts: {
+    requested: boolean;
+    candidates: number;
+    retained: number;
+    missing: number;
+    stale: number;
+    rejected: number;
+    redacted: number;
+    unavailable: number;
+    omittedByBudget: number;
+    omittedByOverlap: number;
+  };
+  attribution: {
+    analyzerBlindSpot: readonly string[];
+    retrievalMiss: readonly string[];
+    snippetExtractionGap: readonly string[];
+    budgetOmitted: readonly string[];
+    snippetsNotRequested: readonly string[];
+  };
+  items: readonly EvidenceItemEvaluation[];
 }
 
 export type TokenizerEncoding = 'o200k_base' | 'cl100k_base';
@@ -191,7 +358,15 @@ export interface StrategyResult {
     diagnostics: number;
     operations: number;
     analysisOmissions: number;
+    snippets?: number;
   };
+  /** Optional structural integrity validation result (`validateEnvelopeIntegrity` / `validateCompactEnvelopeIntegrity`). */
+  integrityCheck?: {
+    valid: boolean;
+    errors: readonly string[];
+  };
+  /** Optional source snippet telemetry returned by compact snippet strategies. */
+  snippetTelemetry?: StrategySnippetTelemetry;
   serializedCharacters: number;
   utf8Bytes: number;
   /** Exact serialized JSON string, used by optional eval-only tokenizer without re-serializing. */
@@ -293,6 +468,19 @@ export interface TaskEvaluationMetrics {
   utf8Bytes: number;
   /** Optional local BPE token count of the exact serialized payload (`null` when no tokenizer is enabled). */
   payloadTokens: number | null;
+  /** Optional dual local BPE counts (`o200k_base` and `cl100k_base`) strictly for serialized payloads. */
+  dualPayloadTokens?: DualTokenCounts;
+  /** True when the envelope passed structural reference integrity validation (or strategy has no validator). */
+  integrityValid?: boolean;
+  /** True when serialized size strictly respects `characterBudget` (or strategy is uncapped). */
+  budgetValid?: boolean;
+  /** Behavioral source evidence coverage metrics (distinct from graph retrieval coverage). */
+  sourceEvidence?: SourceEvidenceMetrics;
+  /**
+   * Separates graph/metadata retention from source-implementation retention.
+   * Present when the evaluator receives a snapshot with symbol span information.
+   */
+  layeredEvidence?: LayeredEvidenceMetrics;
   ambiguousSeedCount: number;
   missingSeedCount: number;
   boundedByDepth: boolean;
@@ -349,15 +537,107 @@ export interface AggregateStrategySummary {
   meanSerializedCharacters: number;
   meanUtf8Bytes: number;
   meanPayloadTokens: number | null;
+  totalSerializedCharacters?: number;
+  totalO200kTokens?: number | null;
+  totalCl100kTokens?: number | null;
+  meanO200kTokens?: number | null;
+  meanCl100kTokens?: number | null;
+  integrityViolations?: number;
+  budgetViolations?: number;
+  sourceEvidenceSummary?: {
+    totalRequirements: number;
+    analyzableRequirements: number;
+    outsideScopeRequirements: number;
+    completeCount: number;
+    partialCount: number;
+    missingCount: number;
+    completeCoverageRate: number | null;
+    anyCoverageRate: number | null;
+    analyzableCompleteCoverageRate: number | null;
+    totalRequiredSpans: number;
+    retainedCompleteSpans: number;
+    retainedPartialSpans: number;
+    totalUniqueSourceLines: number;
+    totalDuplicateOrOverlappingLines: number;
+    totalSnippetsRetained: number;
+    totalSnippetsMissing: number;
+    totalSnippetsStale: number;
+    totalSnippetsRejected: number;
+    totalSnippetsRedacted: number;
+    totalSnippetsUnavailable: number;
+    totalSnippetsBudgetOmitted: number;
+    totalSnippetsOverlapOmitted: number;
+    attributionCounts: {
+      analyzerBlindSpot: number;
+      retrievalMiss: number;
+      snippetExtractionGap: number;
+      budgetOmitted: number;
+      snippetsNotRequested: number;
+    };
+  };
   medianLatencyMs: number;
+}
+
+export interface RepoGitProvenance {
+  /** Explicitly distinguishes verified Git inspection from unavailable Git data. */
+  gitAvailable: boolean;
+  gitHead: string | null;
+  workingTreeClean: boolean | null;
+  gitStatusShort: readonly string[] | null;
+}
+
+export interface EvalReportProvenance {
+  generatedAt: string;
+  datasetId: string;
+  datasetVersion: EvalDatasetVersion;
+  strategyVersions: Readonly<Record<string, string>>;
+  /** True only when target Git status, config, OpenAPI, and analyzed frontend files did not change during the run. */
+  provenanceVerified: boolean;
+  provenanceWarnings: readonly string[];
+  targetRepo: RepoGitProvenance & {
+    /** Target Git state captured immediately before graph construction and benchmark execution. */
+    gitBefore: RepoGitProvenance;
+    /** Target Git state captured immediately after benchmark execution completes. */
+    gitAfter: RepoGitProvenance;
+    frontendRoot: string;
+    frontendFileCount: number;
+    frontendFileCountAfter: number;
+    /** SHA-256 over sorted `(projectRelativePath, sha256)` pairs of eligible frontend files captured BEFORE graph construction. */
+    frontendContentFingerprint: string;
+    /** SHA-256 over sorted `(projectRelativePath, sha256)` pairs from `snapshot.fileHashes`. */
+    snapshotContentFingerprint: string;
+    /** SHA-256 over sorted `(projectRelativePath, sha256)` pairs of eligible frontend files captured AFTER benchmark execution. */
+    frontendContentFingerprintAfter: string;
+    frontendFileManifest: Readonly<Record<string, string>>;
+    configSha256Before: string;
+    configSha256After: string | null;
+    openapiSha256Before: string;
+    openapiSha256After: string | null;
+    inputsStableDuringRun: boolean;
+    changedDuringRun: readonly string[];
+  };
+  scannerRepo: RepoGitProvenance & {
+    /** Provenance resolution source (always derived from the scanner installation/repository, never `process.cwd()`). */
+    resolvedFrom: 'scanner-package-location';
+  };
+}
+
+export interface EvalGraphChunkIndexAudit {
+  indexVersion: string;
+  chunkExtractionMs: number;
+  graphChunkIndexBuildMs: number;
+  summary: GraphChunkIndexSummary;
+  sourceExtractionIssuesCount: number;
 }
 
 export interface EvalReport {
   reportVersion: typeof EVAL_REPORT_VERSION;
-  datasetVersion: typeof EVAL_DATASET_VERSION;
+  datasetVersion: EvalDatasetVersion;
   datasetId: string;
   checkpoints: CheckpointMetadata;
   verification: CheckpointVerification;
+  provenance?: EvalReportProvenance;
+  graphChunkIndexAudit?: EvalGraphChunkIndexAudit;
   snapshotSummary: {
     schemaVersion: string;
     coldBuildDurationMs: number;

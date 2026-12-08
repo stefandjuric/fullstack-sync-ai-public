@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status": "ok",
+  "resultOrigin": "loaded-artifact",
+  "safety": {
+    "generationInvoked": false,
+    "runExistingExecuted": false
+  },
+  "items": [
+    {
+      "id": "plan:example",
+      "action": "EXTEND_EXISTING",
+      "priority": "P2",
+      "testLevel": "UNIT",
+      "generationHandoff": {
+        "readiness": "generation-ready",
+        "satisfactionClaim": "unverified"
+      }
+    }
+  ]
+}

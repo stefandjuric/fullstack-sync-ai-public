@@ -193,9 +193,15 @@ importers:
       '@fssync/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@fssync/docs':
+        specifier: workspace:*
+        version: link:../../packages/docs
       '@fssync/reporter':
         specifier: workspace:*
         version: link:../../packages/reporter
+      '@fssync/test-intelligence':
+        specifier: workspace:*
+        version: link:../../packages/test-intelligence
     devDependencies:
       '@types/node':
         specifier: ^24.10.0
@@ -212,9 +218,21 @@ importers:
       '@fssync/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@fssync/docs':
+        specifier: workspace:*
+        version: link:../../packages/docs
       '@fssync/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
+      '@fssync/retrieval':
+        specifier: workspace:*
+        version: link:../../packages/retrieval
+      '@fssync/test-execution':
+        specifier: workspace:*
+        version: link:../../packages/test-execution
+      '@fssync/test-intelligence':
+        specifier: workspace:*
+        version: link:../../packages/test-intelligence
       '@modelcontextprotocol/client':
         specifier: ^2.4.0
         version: 2.4.0
@@ -267,6 +285,22 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/docs:
+    dependencies:
+      '@fssync/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fssync/react-analyzer':
+        specifier: workspace:*
+        version: link:../react-analyzer
+      zod:
+        specifier: ^4.6.0
+        version: 4.6.7
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/eval:
     dependencies:
       '@fssync/context':
@@ -278,6 +312,9 @@ importers:
       '@fssync/openapi':
         specifier: workspace:*
         version: link:../openapi
+      '@fssync/retrieval':
+        specifier: workspace:*
+        version: link:../retrieval
       gpt-tokenizer:
         specifier: ^4.1.2
         version: 4.1.2
@@ -293,6 +330,22 @@ importers:
         version: 5.9.3
 
   packages/graph:
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/intelligence:
+    dependencies:
+      '@fssync/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fssync/docs':
+        specifier: workspace:*
+        version: link:../docs
+      zod:
+        specifier: ^4.6.0
+        version: 4.6.7
     devDependencies:
       typescript:
         specifier: 5.9.3
@@ -322,6 +375,53 @@ importers:
       '@fssync/core':
         specifier: workspace:*
         version: link:../core
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/retrieval:
+    dependencies:
+      '@fssync/context':
+        specifier: workspace:*
+        version: link:../context
+      '@fssync/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: ^24.10.0
+        version: 24.19.2
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/test-execution:
+    dependencies:
+      '@fssync/test-intelligence':
+        specifier: workspace:*
+        version: link:../test-intelligence
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      zod:
+        specifier: ^4.6.0
+        version: 4.6.7
+
+  packages/test-intelligence:
+    dependencies:
+      '@fssync/core':
+        specifier: workspace:*
+        version: link:../core
+      '@fssync/docs':
+        specifier: workspace:*
+        version: link:../docs
+      '@fssync/react-analyzer':
+        specifier: workspace:*
+        version: link:../react-analyzer
+      zod:
+        specifier: ^4.6.0
+        version: 4.6.7
     devDependencies:
       typescript:
         specifier: 5.9.3

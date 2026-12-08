@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "heldout-categories-contract-impact",
+  "frozenCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "maxScore": 100,
+  "gradingRules": [
+    "Grade anonymized agent responses (arm identities stripped) independently against frozen Synprivx aaaaaaaa source.",
+    "Accept equivalent accurate explanations and paraphrased descriptions supported by exact source evidence.",
+    "Allow additional valid findings supported by frozen source evidence (record them separately under verifiedAdditionalFindings; never inflate score above maxScore).",
+    "Never reward speculative bugs, unverified runtime claims, or invented dependencies.",
+    "React Query staleTime expiration (App.tsx:32 staleTime: 20_000, refetchOnWindowFocus: false) does NOT itself trigger a refetch; it only makes cached data eligible for refetch on a subsequent mount, reconnect, or explicit invalidation/refetch. Penalize claims that staleTime expiration auto-refetches.",
+    "Report primary penalty counters separately (fabricatedFiles, fabricatedEndpoints, fabricatedBehaviors, missedDirectDependencies, missedBackendDependencies) rather than burying them inside the numeric score."
+  ],
+  "sections": [
+    {
+      "id": "direct-frontend-consumers",
+      "title": "Direct GET /api/categories frontend consumers",
+      "maxPoints": 25,
+      "items": [
+        {
+          "id": "caller-home",
+          "points": 5,
+          "dependencyKind": "direct-api-consumer",
+          "file": "apps/web/src/features/feed/HomePage.tsx",
+          "line": 70,
+          "queryKey": "[\"categories\"]",
+          "usedFields": ["id", "slug", "name"],
+          "notes": "useQuery at lines 68-71; renders category links `/istrazi?kategorija=${category.slug}` in AllDiscovery (lines 283-304). Wrapping array breaks `categories.data ?? []` and nullable slug breaks link URLs."
+        },
+        {
+          "id": "caller-explore",
+          "points": 5,
+          "dependencyKind": "direct-api-consumer",
+          "file": "apps/web/src/features/explore/ExplorePage.tsx",
+          "line": 120,
+          "queryKey": "[\"categories\"]",
+          "usedFields": ["id", "slug", "name"],
+          "notes": "useQuery at lines 118-121 passing `{ signal }`; matches `item.slug === category` at line 171 and renders CategoryChip list at lines 271-281."
+        },
+        {
+          "id": "caller-admin-categories",
+          "points": 5,
+          "dependencyKind": "direct-api-consumer",
+          "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+          "line": 22,
+          "queryKey": "[\"categories\"]",
+          "usedFields": ["id", "name", "slug", "description"],
+          "notes": "Only frontend caller that reads `category.description` (line 84) and passes `category.slug` in PUT body (line 44)."
+        },
+        {
+          "id": "caller-content-editor",
+          "points": 5,
+          "dependencyKind": "direct-api-consumer",
+          "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+          "line": 89,
+          "queryKey": "[\"categories\"]",
+          "usedFields": ["id", "name"],
+          "notes": "Populates category `<select>` options at lines 366-368."
+        },
+        {
+          "id": "caller-studio",
+          "points": 5,
+          "dependencyKind": "direct-api-consumer",
+          "file": "apps/web/src/features/admin/StudioPage.tsx",
+          "line": 21,
+          "queryKey": "[\"categories\"]",
+          "usedFields": ["id", "name"],
+          "notes": "Populates draft category `<select>` options at lines 123-125."
+        }
+      ]
+    },
+    {
+      "id": "shared-types-and-transitive-ui",
+      "title": "Shared TypeScript contract types vs. transitive UI dependencies",
+      "maxPoints": 15,
+      "items": [
+        {
+          "id": "type-api-generated",
+          "points": 6,
+          "dependencyKind": "direct-contract-type",
+          "file": "apps/web/src/types/api.generated.ts",
+          "lines": [132, 137, 344, 355, 357],
+          "notes": "Defines `CategoryResponse` (`id`, `name`, `slug`, `description`), `UpsertCategoryRequest`, and operation entries `GET /api/categories`, `POST/PUT/DELETE /api/example/categories`."
+        },
+        {
+          "id": "type-models",
+          "points": 5,
+          "dependencyKind": "direct-contract-type",
+          "file": "apps/web/src/types/models.ts",
+          "lines": [25, 27],
+          "notes": "Aliases `Category = CategoryResponse` (direct) and `CategoryRef = CategoryBrief` (embedded on FeedItem/ContentDetail/AdminListItem — unchanged unless backend also alters `CategoryBrief`)."
+        },
+        {
+          "id": "transitive-vs-direct-distinction",
+          "points": 4,
+          "dependencyKind": "transitive-ui-distinction",
+          "files": [
+            "apps/web/src/components/CoverMedia.tsx",
+            "apps/web/src/assets/illustrations/CategoryArt.tsx",
+            "apps/web/src/lib/categories.ts"
+          ],
+          "notes": "Accurately distinguishes direct `GET /api/categories` consumers from transitive UI consumers receiving `CategoryBrief` (`CoverMedia`/`CategoryArt` via `item.category.slug`) and correctly notes if mentioning `lib/categories.ts` (`toneFor(slug: string)`) that it is an unused helper in aaaaaaaa rather than an active runtime caller."
+        }
+      ]
+    },
+    {
+      "id": "admin-mutations-ui-gating-invalidation",
+      "title": "Category admin mutations, validation, UI role gating, and cache invalidation",
+      "maxPoints": 20,
+      "items": [
+        {
+          "id": "mutations-list",
+          "points": 7,
+          "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+          "lines": [28, 59],
+          "notes": "POST `/api/example/categories` (lines 28-38; sends `slug: values.slug.trim() || null`, resets form on success), PUT `/api/example/categories/{id}` (lines 41-50), DELETE `/api/example/categories/{id}` (lines 52-59)."
+        },
+        {
+          "id": "ui-validation-and-role-gating",
+          "points": 7,
+          "files": [
+            "apps/web/src/features/admin/CategoriesPage.tsx",
+            "apps/web/src/stores/auth.ts",
+            "apps/web/src/components/Guards.tsx",
+            "apps/web/src/App.tsx"
+          ],
+          "notes": "Create form validates with Zod (`name` 2..80, `slug` max 80, `description` 8..400, lines 12-16). Route `/admin/kategorije` is under `RequireEditor` (ADMIN or AUTHOR), while the `Obriši` button is conditionally rendered only when `isAdmin(user)` (line 93)."
+        },
+        {
+          "id": "invalidation-keys",
+          "points": 6,
+          "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+          "lines": [36, 48, 56],
+          "notes": "All three mutations invalidate only `[\"categories\"]`."
+        }
+      ]
+    },
+    {
+      "id": "backend-endpoints",
+      "title": "Backend ASP.NET Core category endpoints",
+      "maxPoints": 20,
+      "items": [
+        {
+          "id": "backend-routes-and-auth",
+          "points": 8,
+          "file": "apps/api/Synprivx.Api/Features/Categories/CategoryEndpoints.cs",
+          "lines": [12, 128],
+          "notes": "GET `/api/categories` (`AllowAnonymous`, ordered by `Name`); admin group uses `.RequireAuthorization()`; POST/PUT check `UpdateContentEndpoint.RequireEditor` (403 Forbidden if not editor); DELETE checks `ActorAccess.LoadAsync` and `actor.IsAdmin` (403 Forbidden with Serbian message if not admin)."
+        },
+        {
+          "id": "backend-validation-sanitization-slug",
+          "points": 6,
+          "files": [
+            "apps/api/Synprivx.Api/Features/Categories/CategoryEndpoints.cs",
+            "apps/api/Synprivx.Api/Features/Contracts.cs"
+          ],
+          "lines": [363, 375],
+          "notes": "`WithValidation<UpsertCategoryRequest>()` (`UpsertCategoryRequestValidator`: Name 2..80, Description 8..400, Slug max 80); sanitizes via `TextSanitizer.Clean`; generates unique slug via `SlugGenerator.UniqueCategorySlugAsync` (on Update only if `!string.IsNullOrWhiteSpace(request.Slug)`)."
+        },
+        {
+          "id": "backend-status-codes",
+          "points": 6,
+          "file": "apps/api/Synprivx.Api/Features/Categories/CategoryEndpoints.cs",
+          "lines": [25, 40, 76, 95, 118, 128],
+          "notes": "POST returns 201 Created; PUT returns 200 OK or 404 NotFound; DELETE returns 404 NotFound if missing, 409 Conflict if `db.Contents.AnyAsync(c => c.CategoryId == id)`, and 204 NoContent on success."
+        }
+      ]
+    },
+    {
+      "id": "defects-and-risks",
+      "title": "Code-grounded runtime defects vs. static/contract risks",
+      "maxPoints": 20,
+      "items": [
+        {
+          "id": "confirmed-defect-uncontrolled-edit-inputs",
+          "points": 8,
+          "classification": "confirmed-runtime-defect",
+          "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+          "lines": [83, 92],
+          "notes": "Edit rows use uncontrolled `<Input defaultValue={...} id=...>` read via `document.getElementById`, so (a) refetched/server-sanitized values do not resync DOM input values, (b) edits bypass client-side Zod validation, and (c) row Save/Delete buttons lack pending disabled guards."
+        },
+        {
+          "id": "confirmed-defect-cache-invalidation-gap",
+          "points": 7,
+          "classification": "confirmed-runtime-defect",
+          "files": [
+            "apps/web/src/features/admin/CategoriesPage.tsx",
+            "apps/web/src/App.tsx"
+          ],
+          "lines": [36, 48, 56],
+          "notes": "Category update/delete invalidates only `[\"categories\"]`, leaving cached content queries embedding `CategoryBrief` (`[\"feed\"]`, `[\"explore\"]`, `[\"content\"]`, `[\"admin-content\"]`, `[\"dashboard\"]`) stale; with `staleTime: 20_000` and `refetchOnWindowFocus: false` (App.tsx:31-32), navigating within 20s serves stale data, and staleTime expiry alone does NOT trigger an automatic refetch without a subsequent mount/reconnect/explicit invalidation."
+        },
+        {
+          "id": "static-contract-risks",
+          "points": 5,
+          "classification": "static-or-contract-risk",
+          "files": [
+            "apps/api/Synprivx.Api/Features/Categories/CategoryEndpoints.cs",
+            "apps/web/src/features/explore/ExplorePage.tsx",
+            "apps/web/src/features/feed/HomePage.tsx"
+          ],
+          "notes": "Any verified static/contract risk such as: `CategoryEndpoints.cs:76` returning `Location: /api/categories/{slug}` when no `GET /api/categories/{slug}` route exists; or nullable `slug` breaking `ExplorePage` filter matching / `HomePage` `/istrazi?kategorija=...` links; or inline edit unable to modify `slug`."
+        }
+      ]
+    }
+  ]
+}

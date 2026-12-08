@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { Project, type SourceFile } from 'ts-morph';
@@ -9,10 +11,15 @@ import type { AnalyzeOptions } from './types.js';
  * Opens the same in-memory TypeScript project the call scan uses.
  * `noEmit` stays on, plugins are removed, and files come from the frontend
  * walk rather than from the scanned tsconfig's include list.
+ *
+ * Each scanned file is read once from disk, hashed from those exact raw bytes,
+ * and loaded into the in-memory project from that same buffer so AST spans and
+ * `fileHashes` always correspond to identical source bytes.
  */
 export function openFrontendProject(options: AnalyzeOptions): {
   project: Project;
   files: string[];
+  fileHashesByPath: ReadonlyMap<string, string>;
 } {
   const files = listFrontendFiles(options.frontendRoot, options.include, options.exclude);
   const project = new Project({
@@ -20,9 +27,17 @@ export function openFrontendProject(options: AnalyzeOptions): {
     skipAddingFilesFromTsConfig: true,
     skipFileDependencyResolution: false,
   });
-  for (const file of files) project.addSourceFileAtPath(file);
+  const fileHashesByPath = new Map<string, string>();
+  for (const file of files) {
+    const rawBytes = fs.readFileSync(file);
+    fileHashesByPath.set(path.resolve(file), createHash('sha256').update(rawBytes).digest('hex'));
+    // Strip a leading UTF-8 BOM so TypeScript AST column offsets on line 1 match
+    // TextDecoder('utf-8') in createProjectSourceProvider while fileHashes still hashes raw bytes.
+    const text = rawBytes.toString('utf8').replace(/^\uFEFF/, '');
+    project.createSourceFile(file, text, { overwrite: true });
+  }
   if (files.length > 0) project.getTypeChecker();
-  return { project, files };
+  return { project, files, fileHashesByPath };
 }
 
 export function relativePosix(root: string, file: string): string {

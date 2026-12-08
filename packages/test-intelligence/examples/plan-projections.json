@@ -1,0 +1,1986 @@
+{
+  "summary": {
+    "schemaVersion": "1.0.0",
+    "projectId": "fixture-test-intelligence-planning",
+    "sourceSnapshotId": "snap:plan-eval-1",
+    "testIntelligenceSnapshotId": "snap:plan-eval-1",
+    "documentationSnapshotId": "docs:plan-eval-1",
+    "gapReportIdentity": "fixture-test-intelligence-planning:snap:plan-eval-1",
+    "impactReportIdentity": "fixture-test-intelligence-planning:change:plan-eval-1",
+    "completeness": "complete",
+    "coverage": {
+      "candidateActionCount": 37,
+      "finalItemCount": 37,
+      "omittedItemCount": 0,
+      "deferredItemCount": 0,
+      "runExistingCount": 3,
+      "extendExistingCount": 1,
+      "addParameterCaseCount": 1,
+      "createNewTestCount": 19,
+      "reviewExpectationCount": 4,
+      "investigateCount": 7,
+      "broaderVerificationCount": 2,
+      "generationReadyCount": 19,
+      "generationBlockedCount": 2,
+      "criticalItemsExceedBudget": false,
+      "analysisComplete": true,
+      "notes": [
+        "Total candidates considered including omitted/deferred: 37"
+      ]
+    },
+    "actionCounts": {
+      "RUN_EXISTING": 3,
+      "EXTEND_EXISTING": 1,
+      "ADD_PARAMETER_CASE": 1,
+      "CREATE_NEW_TEST": 19,
+      "REVIEW_EXPECTATION": 4,
+      "INVESTIGATE": 7,
+      "BROADER_VERIFICATION": 2,
+      "DEFER": 0
+    },
+    "priorityCounts": {
+      "P0": 1,
+      "P1": 12,
+      "P2": 20,
+      "P3": 0,
+      "UNDETERMINED": 4
+    },
+    "note": "Risk-based test planning produces prioritized recommendations from impact and gap evidence. Plans are not authorization to modify or execute tests. Generation-ready items are handoffs for future controlled generation (F10.7) and do not generate code. Unknown risk and insufficient evidence remain explicit. Requirement satisfaction remains unverified."
+  },
+  "runExisting": {
+    "items": [
+      {
+        "id": "plan:run_existing:10dbc784556b",
+        "action": "RUN_EXISTING",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=unknown; technicalImpact=direct; evidenceConfidence=high; action=RUN_EXISTING; unknownBusinessCriticality=true",
+        "title": "Run existing test: runs when source changes",
+        "rationale": "Changed source with relevant existing test",
+        "scenarioIds": [],
+        "gapFindingIds": [],
+        "impactFindingIds": [
+          "if:run"
+        ],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [
+          "tc:run-existing"
+        ],
+        "existingAssertionIds": [
+          "as:run-1"
+        ],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "direct",
+          "changeExposure": "direct",
+          "evidenceConfidence": "high",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "matching",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [],
+          "inadequateLevels": [],
+          "intendedBehavior": "Execute existing test runs when source changes related to changed subjects",
+          "requiredVerificationBoundary": "Execute existing test runs when source changes related to changed subjects",
+          "whyAdequate": "Reuse existing test's proposed level UNIT.",
+          "frameworkEvidence": "vitest",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:plan-run"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "run-existing",
+          "testCaseId": "tc:run-existing",
+          "assertionIds": [
+            "as:run-1"
+          ],
+          "rationale": "Current existing test is relevant and valid for execution recommendation.",
+          "compatibleSetup": true,
+          "compatibleBoundary": true,
+          "compatibleScenarioContext": true,
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "not-applicable",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "impact-driven-execution",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Test identity remains valid and not removed"
+          ],
+          "inputs": [],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:plan-run"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": false,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "execution-only",
+        "humanReviewRequired": false,
+        "preconditions": [
+          "Test identity remains valid and not removed"
+        ],
+        "evidenceIds": [
+          "ev:plan-run"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:run_existing:c17d80e4b178",
+        "action": "RUN_EXISTING",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=unknown; technicalImpact=direct; evidenceConfidence=high; action=RUN_EXISTING; unknownBusinessCriticality=true",
+        "title": "Run existing test: shared helper consumer A",
+        "rationale": "Shared helper affecting multiple existing tests",
+        "scenarioIds": [],
+        "gapFindingIds": [],
+        "impactFindingIds": [
+          "if:shared"
+        ],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [
+          "tc:shared-a"
+        ],
+        "existingAssertionIds": [
+          "as:shared-a"
+        ],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "direct",
+          "changeExposure": "direct",
+          "evidenceConfidence": "high",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "matching",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [],
+          "inadequateLevels": [],
+          "intendedBehavior": "Execute existing test shared helper consumer A related to changed subjects",
+          "requiredVerificationBoundary": "Execute existing test shared helper consumer A related to changed subjects",
+          "whyAdequate": "Reuse existing test's proposed level UNIT.",
+          "frameworkEvidence": "vitest",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:plan-shared-a"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "run-existing",
+          "testCaseId": "tc:shared-a",
+          "assertionIds": [
+            "as:shared-a"
+          ],
+          "rationale": "Current existing test is relevant and valid for execution recommendation.",
+          "compatibleSetup": true,
+          "compatibleBoundary": true,
+          "compatibleScenarioContext": true,
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "not-applicable",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "impact-driven-execution",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Test identity remains valid and not removed"
+          ],
+          "inputs": [],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:plan-shared-a"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": false,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "execution-only",
+        "humanReviewRequired": false,
+        "preconditions": [
+          "Test identity remains valid and not removed"
+        ],
+        "evidenceIds": [
+          "ev:plan-shared-a"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:run_existing:c2365bc04168",
+        "action": "RUN_EXISTING",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=unknown; technicalImpact=direct; evidenceConfidence=high; action=RUN_EXISTING; unknownBusinessCriticality=true",
+        "title": "Run existing test: shared helper consumer B",
+        "rationale": "Shared helper affecting multiple existing tests",
+        "scenarioIds": [],
+        "gapFindingIds": [],
+        "impactFindingIds": [
+          "if:shared-b"
+        ],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [
+          "tc:shared-b"
+        ],
+        "existingAssertionIds": [
+          "as:shared-b"
+        ],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "direct",
+          "changeExposure": "direct",
+          "evidenceConfidence": "high",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "matching",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [],
+          "inadequateLevels": [],
+          "intendedBehavior": "Execute existing test shared helper consumer B related to changed subjects",
+          "requiredVerificationBoundary": "Execute existing test shared helper consumer B related to changed subjects",
+          "whyAdequate": "Reuse existing test's proposed level UNIT.",
+          "frameworkEvidence": "vitest",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:plan-shared-b"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "run-existing",
+          "testCaseId": "tc:shared-b",
+          "assertionIds": [
+            "as:shared-b"
+          ],
+          "rationale": "Current existing test is relevant and valid for execution recommendation.",
+          "compatibleSetup": true,
+          "compatibleBoundary": true,
+          "compatibleScenarioContext": true,
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "not-applicable",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "impact-driven-execution",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Test identity remains valid and not removed"
+          ],
+          "inputs": [],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:plan-shared-b"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": false,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "execution-only",
+        "humanReviewRequired": false,
+        "preconditions": [
+          "Test identity remains valid and not removed"
+        ],
+        "evidenceIds": [
+          "ev:plan-shared-b"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      }
+    ],
+    "totalCount": 3,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-planning",
+      "sourceSnapshotId": "snap:plan-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:plan-eval-1"
+    },
+    "completeness": "complete"
+  },
+  "createNew": {
+    "items": [
+      {
+        "id": "plan:create_new_test:f9cf79bffc54",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=high; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST",
+        "title": "Create new test for: Owner actor scenario must not merge",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:actor-owner"
+        ],
+        "gapFindingIds": [
+          "gf:actor-owner"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "high",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "ownership",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension ownership.",
+              "evidenceIds": [
+                "ev:gf:actor-owner"
+              ],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": false,
+          "limitations": []
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "INTEGRATION"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Owner actor scenario must not merge",
+          "requiredVerificationBoundary": "Owner actor scenario must not merge",
+          "whyAdequate": "Backend behavior without persistence/enforcement markers defaults to unit-level verification.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:actor-owner"
+          ],
+          "limitations": [
+            "actor:owner"
+          ]
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": [
+            "actor:owner"
+          ]
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Owner actor scenario must not merge"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:actor-owner"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:actor-owner"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [
+          "actor:owner"
+        ],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:866d931538a4",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=high; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST",
+        "title": "Create new test for: Actual endpoint authorization enforcement requiring integration verification",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:authz-endpoint"
+        ],
+        "gapFindingIds": [
+          "gf:authz-endpoint"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [
+          "POST /api/publish"
+        ],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "high",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "authorization",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension authorization.",
+              "evidenceIds": [
+                "ev:gf:authz-endpoint"
+              ],
+              "inventedFromKeyword": false
+            },
+            {
+              "dimension": "user-visible-behavior",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension user-visible-behavior.",
+              "evidenceIds": [
+                "ev:gf:authz-endpoint"
+              ],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": false,
+          "limitations": []
+        },
+        "testLevel": {
+          "selectedLevel": "INTEGRATION",
+          "minimumAdequateLevel": "INTEGRATION",
+          "acceptableHigherLevels": [
+            "END_TO_END"
+          ],
+          "inadequateLevels": [
+            "UNIT",
+            "COMPONENT"
+          ],
+          "intendedBehavior": "Actual endpoint authorization enforcement requiring integration verification",
+          "requiredVerificationBoundary": "Actual endpoint authorization enforcement requiring integration verification",
+          "whyAdequate": "Actual endpoint/middleware authorization enforcement requires an integration boundary.",
+          "whyLowerInsufficient": "A unit-tested predicate alone does not prove endpoint enforcement.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:authz-endpoint"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "INTEGRATION",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Actual endpoint authorization enforcement requiring integration verification"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:authz-endpoint"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:authz-endpoint"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:64458ccb8ab3",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=high; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST",
+        "title": "Create new test for: Authorization predicate suitable for a unit test",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:authz-pred"
+        ],
+        "gapFindingIds": [
+          "gf:authz-pred"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "high",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "authorization",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension authorization.",
+              "evidenceIds": [
+                "ev:gf:authz-pred"
+              ],
+              "inventedFromKeyword": false
+            },
+            {
+              "dimension": "user-visible-behavior",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension user-visible-behavior.",
+              "evidenceIds": [
+                "ev:gf:authz-pred"
+              ],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": false,
+          "limitations": []
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "COMPONENT"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Authorization predicate suitable for a unit test",
+          "requiredVerificationBoundary": "Authorization predicate suitable for a unit test",
+          "whyAdequate": "Behavior is locally testable without external enforcement or persistence boundaries.",
+          "higherWouldBeRedundant": "Component/integration/E2E would be unnecessarily expensive for a pure local check.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:authz-pred"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Authorization predicate suitable for a unit test"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:authz-pred"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:authz-pred"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:663b4b599c02",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P2",
+        "priorityRationale": "Priority P2; businessCriticality=unknown; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST; unknownBusinessCriticality=true",
+        "title": "Create new test for: Other actor scenario must not merge",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:actor-other"
+        ],
+        "gapFindingIds": [
+          "gf:actor-other"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P2",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "INTEGRATION"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Other actor scenario must not merge",
+          "requiredVerificationBoundary": "Other actor scenario must not merge",
+          "whyAdequate": "Backend behavior without persistence/enforcement markers defaults to unit-level verification.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:actor-other"
+          ],
+          "limitations": [
+            "actor:other"
+          ]
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": [
+            "actor:other"
+          ]
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Other actor scenario must not merge"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:actor-other"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:actor-other"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [
+          "actor:other"
+        ],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:63d1e3a7d4c4",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P2",
+        "priorityRationale": "Priority P2; businessCriticality=unknown; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST; unknownBusinessCriticality=true",
+        "title": "Create new test for: Backend enforcement must not merge with frontend",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:be-gap"
+        ],
+        "gapFindingIds": [
+          "gf:be-gap"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [
+          "POST /api/publish"
+        ],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P2",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "INTEGRATION",
+          "minimumAdequateLevel": "INTEGRATION",
+          "acceptableHigherLevels": [
+            "END_TO_END"
+          ],
+          "inadequateLevels": [
+            "UNIT",
+            "COMPONENT"
+          ],
+          "intendedBehavior": "Backend enforcement must not merge with frontend",
+          "requiredVerificationBoundary": "Backend enforcement must not merge with frontend",
+          "whyAdequate": "Actual endpoint/middleware authorization enforcement requires an integration boundary.",
+          "whyLowerInsufficient": "A unit-tested predicate alone does not prove endpoint enforcement.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:be-gap"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "INTEGRATION",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Backend enforcement must not merge with frontend"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:be-gap"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:be-gap"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      }
+    ],
+    "totalCount": 19,
+    "omittedCount": 14,
+    "nextOffset": 5,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-planning",
+      "sourceSnapshotId": "snap:plan-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:plan-eval-1"
+    },
+    "completeness": "complete"
+  },
+  "generationReady": {
+    "items": [
+      {
+        "id": "plan:create_new_test:f9cf79bffc54",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=high; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST",
+        "title": "Create new test for: Owner actor scenario must not merge",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:actor-owner"
+        ],
+        "gapFindingIds": [
+          "gf:actor-owner"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "high",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "ownership",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension ownership.",
+              "evidenceIds": [
+                "ev:gf:actor-owner"
+              ],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": false,
+          "limitations": []
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "INTEGRATION"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Owner actor scenario must not merge",
+          "requiredVerificationBoundary": "Owner actor scenario must not merge",
+          "whyAdequate": "Backend behavior without persistence/enforcement markers defaults to unit-level verification.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:actor-owner"
+          ],
+          "limitations": [
+            "actor:owner"
+          ]
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": [
+            "actor:owner"
+          ]
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Owner actor scenario must not merge"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:actor-owner"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:actor-owner"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [
+          "actor:owner"
+        ],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:866d931538a4",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=high; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST",
+        "title": "Create new test for: Actual endpoint authorization enforcement requiring integration verification",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:authz-endpoint"
+        ],
+        "gapFindingIds": [
+          "gf:authz-endpoint"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [
+          "POST /api/publish"
+        ],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "high",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "authorization",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension authorization.",
+              "evidenceIds": [
+                "ev:gf:authz-endpoint"
+              ],
+              "inventedFromKeyword": false
+            },
+            {
+              "dimension": "user-visible-behavior",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension user-visible-behavior.",
+              "evidenceIds": [
+                "ev:gf:authz-endpoint"
+              ],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": false,
+          "limitations": []
+        },
+        "testLevel": {
+          "selectedLevel": "INTEGRATION",
+          "minimumAdequateLevel": "INTEGRATION",
+          "acceptableHigherLevels": [
+            "END_TO_END"
+          ],
+          "inadequateLevels": [
+            "UNIT",
+            "COMPONENT"
+          ],
+          "intendedBehavior": "Actual endpoint authorization enforcement requiring integration verification",
+          "requiredVerificationBoundary": "Actual endpoint authorization enforcement requiring integration verification",
+          "whyAdequate": "Actual endpoint/middleware authorization enforcement requires an integration boundary.",
+          "whyLowerInsufficient": "A unit-tested predicate alone does not prove endpoint enforcement.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:authz-endpoint"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "INTEGRATION",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Actual endpoint authorization enforcement requiring integration verification"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:authz-endpoint"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:authz-endpoint"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:64458ccb8ab3",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P1",
+        "priorityRationale": "Priority P1; businessCriticality=high; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST",
+        "title": "Create new test for: Authorization predicate suitable for a unit test",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:authz-pred"
+        ],
+        "gapFindingIds": [
+          "gf:authz-pred"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "high",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P1",
+          "factors": [
+            {
+              "dimension": "authorization",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension authorization.",
+              "evidenceIds": [
+                "ev:gf:authz-pred"
+              ],
+              "inventedFromKeyword": false
+            },
+            {
+              "dimension": "user-visible-behavior",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension user-visible-behavior.",
+              "evidenceIds": [
+                "ev:gf:authz-pred"
+              ],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": false,
+          "limitations": []
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "COMPONENT"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Authorization predicate suitable for a unit test",
+          "requiredVerificationBoundary": "Authorization predicate suitable for a unit test",
+          "whyAdequate": "Behavior is locally testable without external enforcement or persistence boundaries.",
+          "higherWouldBeRedundant": "Component/integration/E2E would be unnecessarily expensive for a pure local check.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:authz-pred"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Authorization predicate suitable for a unit test"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:authz-pred"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:authz-pred"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:663b4b599c02",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P2",
+        "priorityRationale": "Priority P2; businessCriticality=unknown; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST; unknownBusinessCriticality=true",
+        "title": "Create new test for: Other actor scenario must not merge",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:actor-other"
+        ],
+        "gapFindingIds": [
+          "gf:actor-other"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P2",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "INTEGRATION"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Other actor scenario must not merge",
+          "requiredVerificationBoundary": "Other actor scenario must not merge",
+          "whyAdequate": "Backend behavior without persistence/enforcement markers defaults to unit-level verification.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:actor-other"
+          ],
+          "limitations": [
+            "actor:other"
+          ]
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": [
+            "actor:other"
+          ]
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Other actor scenario must not merge"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:actor-other"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:actor-other"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [
+          "actor:other"
+        ],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:63d1e3a7d4c4",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P2",
+        "priorityRationale": "Priority P2; businessCriticality=unknown; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST; unknownBusinessCriticality=true",
+        "title": "Create new test for: Backend enforcement must not merge with frontend",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:be-gap"
+        ],
+        "gapFindingIds": [
+          "gf:be-gap"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [
+          "POST /api/publish"
+        ],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P2",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "INTEGRATION",
+          "minimumAdequateLevel": "INTEGRATION",
+          "acceptableHigherLevels": [
+            "END_TO_END"
+          ],
+          "inadequateLevels": [
+            "UNIT",
+            "COMPONENT"
+          ],
+          "intendedBehavior": "Backend enforcement must not merge with frontend",
+          "requiredVerificationBoundary": "Backend enforcement must not merge with frontend",
+          "whyAdequate": "Actual endpoint/middleware authorization enforcement requires an integration boundary.",
+          "whyLowerInsufficient": "A unit-tested predicate alone does not prove endpoint enforcement.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:be-gap"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-ready",
+          "targetTestLevel": "INTEGRATION",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Backend enforcement must not merge with frontend"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:be-gap"
+          ],
+          "blockingUncertainties": [],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:be-gap"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      }
+    ],
+    "totalCount": 19,
+    "omittedCount": 14,
+    "nextOffset": 5,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-planning",
+      "sourceSnapshotId": "snap:plan-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:plan-eval-1"
+    },
+    "completeness": "complete"
+  },
+  "generationBlocked": {
+    "items": [
+      {
+        "id": "plan:create_new_test:96a3bd4742e3",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P2",
+        "priorityRationale": "Priority P2; businessCriticality=normal; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST",
+        "title": "Create new test for: Planning dependency requiring expectation review first",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:review-first"
+        ],
+        "gapFindingIds": [
+          "gf:review-first-gap"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [
+          "rule:title-min-length"
+        ],
+        "relatedRequirementIds": [
+          "req:status-policy"
+        ],
+        "relatedRequirementRevision": 2,
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "normal",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P2",
+          "factors": [
+            {
+              "dimension": "user-visible-behavior",
+              "level": "present",
+              "rationale": "Scenario/finding evidence references risk dimension user-visible-behavior.",
+              "evidenceIds": [
+                "ev:gf:review-first-gap"
+              ],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": false,
+          "limitations": []
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "INTEGRATION"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Planning dependency requiring expectation review first",
+          "requiredVerificationBoundary": "Planning dependency requiring expectation review first",
+          "whyAdequate": "Backend behavior without persistence/enforcement markers defaults to unit-level verification.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:review-first-gap"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-blocked",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "requirementRevision": 2,
+          "relatedRequirementIds": [
+            "req:status-policy"
+          ],
+          "relatedBusinessRuleIds": [
+            "rule:title-min-length"
+          ],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Planning dependency requiring expectation review first"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:review-first-gap"
+          ],
+          "blockingUncertainties": [
+            "Depends on plan:review_expectation:03b5ff353ac6"
+          ],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:review-first-gap"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [
+          "dep:plan:review_expectation:03b5ff353ac6->plan:create_new_test:96a3bd4742e3"
+        ],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      },
+      {
+        "id": "plan:create_new_test:57769f40df84",
+        "action": "CREATE_NEW_TEST",
+        "priority": "P2",
+        "priorityRationale": "Priority P2; businessCriticality=unknown; technicalImpact=potential; evidenceConfidence=low; action=CREATE_NEW_TEST; unknownBusinessCriticality=true",
+        "title": "Create new test for: Unknown business criticality scenario",
+        "rationale": "Meaningful scenario with explicit authority/provenance has missing or insufficient assertion evidence, and existing-test reuse is not adequate.",
+        "scenarioIds": [
+          "sc:unknown-crit"
+        ],
+        "gapFindingIds": [
+          "gf:unknown-crit"
+        ],
+        "impactFindingIds": [],
+        "relatedBusinessRuleIds": [
+          "rule:misc"
+        ],
+        "relatedRequirementIds": [],
+        "relatedFeatureIds": [],
+        "relatedApiOperations": [],
+        "existingTestCaseIds": [],
+        "existingAssertionIds": [],
+        "risk": {
+          "businessCriticality": "unknown",
+          "technicalImpact": "potential",
+          "changeExposure": "potential",
+          "evidenceConfidence": "low",
+          "analysisCompleteness": "complete",
+          "existingAssertionEvidence": "missing",
+          "planningUrgency": "P2",
+          "factors": [
+            {
+              "dimension": "unknown",
+              "level": "unknown",
+              "rationale": "No caller policy or structured criticality evidence available.",
+              "evidenceIds": [],
+              "inventedFromKeyword": false
+            }
+          ],
+          "unknownBusinessCriticality": true,
+          "limitations": [
+            "Business criticality unknown — not inferred from keywords alone."
+          ]
+        },
+        "testLevel": {
+          "selectedLevel": "UNIT",
+          "minimumAdequateLevel": "UNIT",
+          "acceptableHigherLevels": [
+            "INTEGRATION"
+          ],
+          "inadequateLevels": [],
+          "intendedBehavior": "Unknown business criticality scenario",
+          "requiredVerificationBoundary": "Unknown business criticality scenario",
+          "whyAdequate": "Backend behavior without persistence/enforcement markers defaults to unit-level verification.",
+          "alternativeLevelsWhenIncomplete": [],
+          "evidenceIds": [
+            "ev:gf:unknown-crit"
+          ],
+          "limitations": []
+        },
+        "reuse": {
+          "reuseKind": "no-adequate-reuse",
+          "assertionIds": [],
+          "rationale": "No adequate existing-test reuse established.",
+          "compatibleSetup": "unknown",
+          "compatibleBoundary": "unknown",
+          "compatibleScenarioContext": "unknown",
+          "parameterizedDeclarationKnown": false,
+          "dynamicParametersUnresolved": false,
+          "staticModifiersRequireReview": false,
+          "limitations": []
+        },
+        "generation": {
+          "readiness": "generation-blocked",
+          "targetTestLevel": "UNIT",
+          "scenarioOrigin": "inferred-proposal-requiring-review",
+          "relatedRequirementIds": [],
+          "relatedBusinessRuleIds": [
+            "rule:misc"
+          ],
+          "sourceSymbolIds": [],
+          "preconditions": [
+            "Expected behavior sufficiently specified"
+          ],
+          "inputs": [
+            "Unknown business criticality scenario"
+          ],
+          "expectedOutcomes": [],
+          "requiredAssertions": [],
+          "mockBoundaries": [],
+          "existingTestConventions": [],
+          "evidenceIds": [
+            "ev:gf:unknown-crit"
+          ],
+          "blockingUncertainties": [
+            "Depends on plan:investigate:a79a4add6cd9"
+          ],
+          "humanReviewRequired": true,
+          "characterizationOnly": false,
+          "normativeStatus": "not-a-requirement",
+          "satisfactionClaim": "unverified",
+          "executionStatusClaim": null
+        },
+        "codeChangeKind": "test-source-change",
+        "humanReviewRequired": true,
+        "preconditions": [
+          "Expected behavior sufficiently specified"
+        ],
+        "evidenceIds": [
+          "ev:gf:unknown-crit"
+        ],
+        "freshness": "current",
+        "originalSourceSnapshotIds": [],
+        "dependencyIds": [
+          "dep:plan:investigate:a79a4add6cd9->plan:create_new_test:57769f40df84"
+        ],
+        "deferred": false,
+        "omittedDueToBudget": false,
+        "redundantWithItemIds": [],
+        "limitations": [],
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "approvedRequirementMutated": false,
+        "testCodeGenerated": false,
+        "targetTestExecuted": false
+      }
+    ],
+    "totalCount": 2,
+    "omittedCount": 0,
+    "nextOffset": null,
+    "snapshotIdentity": {
+      "projectId": "fixture-test-intelligence-planning",
+      "sourceSnapshotId": "snap:plan-eval-1",
+      "testIntelligenceSourceSnapshotId": "snap:plan-eval-1"
+    },
+    "completeness": "complete"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "iteration": "F10.7",
+  "title": "Evidence-backed Hybrid Test Generation",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "schemaVersion": "1.0.0",
+  "generationContractSchemaVersion": "1.0.0",
+  "f10_6_evaluation_checkpoint": {
+    "planningActionAccuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "ratio": 1
+    },
+    "newTestRecommendationPrecision": {
+      "numerator": 9,
+      "denominator": 9,
+      "ratio": 1
+    },
+    "newTestRecommendationRecall": {
+      "numerator": 9,
+      "denominator": 9,
+      "ratio": 1
+    },
+    "adequateTestLevelSelection": {
+      "numerator": 8,
+      "denominator": 8,
+      "ratio": 1
+    },
+    "generationReadinessAccuracy": {
+      "numerator": 6,
+      "denominator": 6,
+      "ratio": 1
+    },
+    "evidenceReferenceAccuracy": {
+      "numerator": 220,
+      "denominator": 220,
+      "ratio": 1
+    },
+    "scenariosPassed": 36,
+    "scenariosTotal": 36,
+    "criticalNegatives": 22,
+    "namedMetricsMissingFromRetainedJson": [
+      "existing-test-reuse-accuracy",
+      "redundancy-elimination-accuracy",
+      "dependency-correctness"
+    ],
+    "generationReadyHandoffLimitation": "Example generation-ready handoffs often omit expectedOutcomes/requiredAssertions; F10.7 revalidation requires GenerationSemantics or blocks/agent-packages accordingly.",
+    "note": "Scenario pass counts are not substitutes for individual planning metrics. Individual metrics recovered from f10-6-planning-evaluation.json report.metrics."
+  },
+  "report": {
+    "metrics": {
+      "generationModeSelectionAccuracy": {
+        "numerator": 32,
+        "denominator": 32,
+        "ratio": 1
+      },
+      "deterministicGenerationPrecision": {
+        "numerator": 18,
+        "denominator": 18,
+        "ratio": 1
+      },
+      "supportedDeterministicGenerationRecall": {
+        "numerator": 18,
+        "denominator": 18,
+        "ratio": 1
+      },
+      "requiredAssertionPreservation": {
+        "numerator": 19,
+        "denominator": 19,
+        "ratio": 1
+      },
+      "staticSyntaxValidityForAcceptedDeterministic": {
+        "numerator": 19,
+        "denominator": 19,
+        "ratio": 1
+      },
+      "evidenceReferenceAccuracy": {
+        "numerator": 19,
+        "denominator": 19,
+        "ratio": 1
+      }
+    },
+    "falsePositives": [],
+    "falseNegatives": [],
+    "scenariosPassed": 40,
+    "scenariosTotal": 40,
+    "criticalNegativeControls": {
+      "no-generation-from-blocked-plan": true,
+      "no-forged-readiness": true,
+      "no-fabricated-expected-behavior": true,
+      "no-fabricated-signature": true,
+      "no-fabricated-import": true,
+      "no-fabricated-di": true,
+      "no-assertion-weakening": true,
+      "no-duplicate-parameter-rows": true,
+      "no-level-downgrade-for-deterministic": true,
+      "no-mock-replacing-persistence": true,
+      "no-historical-relabel": true,
+      "no-stale-patch-base": true,
+      "no-cross-project": true,
+      "no-unsafe-path-apply": true,
+      "no-target-app-modification": true,
+      "no-embedded-instruction-override": true,
+      "no-agent-package-as-executable-code": true,
+      "no-fabricated-execution": true,
+      "no-requirement-mutation": true,
+      "no-automatic-patch-application": true
+    },
+    "gates": {
+      "targetsMet": true,
+      "zeroFabricatedExecution": true,
+      "zeroSatisfactionClaims": true,
+      "zeroApprovedRequirementMutations": true,
+      "zeroUnauthorizedFileModifications": true,
+      "zeroUnsafeGenerationFromBlockedPlans": true
+    }
+  },
+  "performanceObservationExample": {
+    "inputValidationMs": 0,
+    "capabilityAssessmentMs": 0,
+    "deterministicGenerationMs": 0,
+    "staticValidationMs": 0,
+    "agentContextAssemblyMs": 0,
+    "totalGenerationMs": 0,
+    "generatedProposalCount": 1,
+    "agentAssistedPackageCount": 0,
+    "blockedItemCount": 0,
+    "serializedResultBytes": 9245,
+    "agentContextCharacters": 0,
+    "agentContextUtf8Bytes": 0,
+    "omittedEvidenceCount": 0,
+    "note": "Volatile timings; not semantic identity. Not token/CI/runtime savings claims."
+  },
+  "synprivxSmoke": {
+    "status": "skipped",
+    "reason": "No safe bounded compatible Synprivx artifact subset for F10.7; carry real-world generation evaluation to F10.10."
+  },
+  "regression": {
+    "command": "pnpm exec vitest run packages/test-intelligence packages/react-analyzer/src/frontend-test-observations.test.ts tests/no-execute.test.ts --pool=forks --maxWorkers=3",
+    "files": 9,
+    "tests": 175,
+    "passed": 175
+  }
+}

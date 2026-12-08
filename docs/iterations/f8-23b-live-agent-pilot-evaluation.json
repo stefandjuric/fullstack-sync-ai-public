@@ -1,0 +1,104 @@
+{
+  "iteration": "F8.23b",
+  "artifactVersion": "f8-23b-live-agent-pilot-evaluation-v1",
+  "generatedAt": "2026-12-05T02:10:00.000Z",
+  "status": "blocked-usage-limit",
+  "recommendation": "INCONCLUSIVE",
+  "taskId": "T2",
+  "frozenPrompt": "Trace admin content create/publish from the React editor form serialization through the ASP.NET handlers and OpenAPI operations. List business-rule checks visible in static source. Do not modify files.",
+  "model": {
+    "requested": "grok-4.7-high",
+    "autoForbidden": true,
+    "reportedInStreamArmA": "Grok 4.7 256K High"
+  },
+  "agentCli": {
+    "version": "2026.11.22-e9042b2",
+    "commandPattern": "agent -p --output-format stream-json --model <pin> --workspace <ws> --sandbox enabled --trust --force [--approve-mcps]"
+  },
+  "snapshot": {
+    "path": "/home/devuser/Desktop/fullstack-sync-ai/.local/example-fixture-snapshot",
+    "snapshotId": "example-fixture-20261204",
+    "gitCommit": "2e4516c153ba0db90d12053589e4719d07e0e156",
+    "openapiSha256": "acbd70244db1d4c995b94504bdc01185a6b82fabb098559faa537307f3aa36ee"
+  },
+  "workspaces": {
+    "a": "/home/devuser/Desktop/fullstack-sync-ai/.local/f8-23-runs/workspaces/t2-arm-a",
+    "b": "/home/devuser/Desktop/fullstack-sync-ai/.local/f8-23-runs/workspaces/t2-arm-b",
+    "c": "/home/devuser/Desktop/fullstack-sync-ai/.local/f8-23-runs/workspaces/t2-arm-c"
+  },
+  "capabilityVerification": {
+    "independentSessions": true,
+    "explicitModelSelection": true,
+    "mcpIsolationViaCursorDataDir": true,
+    "globalMcpFileModified": false,
+    "globalMcpSha256": "c2179c0723a28f6f18506c36a3c0c9de8c525d52407c924ddb82989f456ecc47",
+    "telemetryHooksAndStreamJson": true,
+    "rubricScorableAgainstSnapshot": true
+  },
+  "blocker": {
+    "type": "cursor_usage_limit",
+    "arm": "A",
+    "message": "ActionRequiredError: Increase limits for faster responses You're out of usage. Switch to Auto, or ask your admin to increase your limit to continue.",
+    "autoRejectedAsPolicy": true,
+    "armsNotStarted": ["B", "C"],
+    "paidSessionsCompleted": 0,
+    "paidSessionsAttempted": 1,
+    "maxAuthorizedSessions": 3
+  },
+  "arms": {
+    "A": {
+      "status": "failed_usage_limit",
+      "sessionId": "63f767fd-1990-4bf4-ae5e-535df3c89342",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationSeconds": 15,
+      "expectMcp": false,
+      "mcpPreflight": "fullstack-sync-ai: disabled",
+      "strategyVerified": null,
+      "rubricPass": null,
+      "tokens": {
+        "uncachedInput": null,
+        "cacheRead": null,
+        "output": null,
+        "total": null,
+        "accountingStatus": "unavailable"
+      },
+      "billedUsd": null,
+      "mcpCalls": null,
+      "fileReads": null,
+      "grepCalls": null,
+      "toolCalls": null,
+      "finalResponse": null,
+      "artifacts": {
+        "meta": ".local/f8-23-runs/artifacts/transcripts/t2-arm-a-meta.json",
+        "stream": ".local/f8-23-runs/artifacts/transcripts/t2-arm-a-stream.ndjson",
+        "stderr": ".local/f8-23-runs/artifacts/transcripts/t2-arm-a-stderr.log",
+        "hooks": ".local/f8-23-runs/artifacts/raw-telemetry/t2-arm-a-events.jsonl"
+      }
+    },
+    "B": {
+      "status": "not_started",
+      "expectMcp": true,
+      "expectedMode": "production",
+      "characterBudget": 16000
+    },
+    "C": {
+      "status": "not_started",
+      "expectMcp": true,
+      "expectedMode": "experimental-hybrid-combined",
+      "characterBudget": 16000,
+      "embeddings": false
+    }
+  },
+  "comparisons": {
+    "B_vs_A": null,
+    "C_vs_A": null,
+    "C_vs_B": null,
+    "note": "No completed arms; percentage deltas unavailable."
+  },
+  "unavailableMetrics": [
+    "provider_billed_usd_cost",
+    "all token/tool metrics for completed arms",
+    "rubric scores"
+  ]
+}

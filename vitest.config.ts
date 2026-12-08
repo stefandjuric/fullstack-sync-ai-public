@@ -1,8 +1,13 @@
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+// Heavy ts-morph type-checker and multi-process stdio MCP tests oversubscribe
+// CPU and disk I/O above 2 workers. Bounding workers to at most 2 prevents
+// cross-worker contention timeouts without globally raising testTimeout.
+const boundedMaxWorkers = Math.max(1, Math.min(2, Math.floor(os.availableParallelism() / 2)));
 
 export default defineConfig({
   resolve: {
@@ -12,14 +17,29 @@ export default defineConfig({
       '@fssync/core': path.join(root, 'packages/core/src/index.ts'),
       '@fssync/reporter': path.join(root, 'packages/reporter/src/index.ts'),
       '@fssync/graph': path.join(root, 'packages/graph/src/index.ts'),
+      '@fssync/context/complete-file': path.join(root, 'packages/context/src/complete-file-context.ts'),
       '@fssync/context': path.join(root, 'packages/context/src/index.ts'),
+      '@fssync/retrieval/graph-first': path.join(root, 'packages/retrieval/src/hybrid-graph-first.ts'),
+      '@fssync/retrieval': path.join(root, 'packages/retrieval/src/index.ts'),
       '@fssync/eval': path.join(root, 'packages/eval/src/index.ts'),
+      '@fssync/docs': path.join(root, 'packages/docs/src/index.ts'),
+      '@fssync/intelligence': path.join(root, 'packages/intelligence/src/index.ts'),
+      '@fssync/test-intelligence': path.join(root, 'packages/test-intelligence/src/index.ts'),
+      '@fssync/test-execution/passive': path.join(root, 'packages/test-execution/src/passive.ts'),
+      '@fssync/test-execution': path.join(root, 'packages/test-execution/src/index.ts'),
     },
   },
   test: {
     environment: 'node',
-    include: ['packages/**/*.test.ts', 'apps/**/*.test.ts', 'tests/**/*.test.ts'],
+    include: [
+      'packages/**/*.test.ts',
+      'apps/**/*.test.ts',
+      'tests/**/*.test.ts',
+      'tools/release-export/**/*.test.ts',
+      'scripts/**/*.test.ts',
+    ],
     exclude: ['**/dist/**', '**/node_modules/**', 'fixtures/**'],
+    maxWorkers: boundedMaxWorkers,
     testTimeout: 30_000,
     hookTimeout: 30_000,
   },

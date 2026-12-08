@@ -1,0 +1,9 @@
+{
+  "tool": "list_features",
+  "arguments": {
+    "projectPath": "/absolute/path/to/project",
+    "candidateStatus": "human-defined",
+    "characterBudget": 16000,
+    "limit": 50
+  }
+}

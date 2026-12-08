@@ -1,0 +1,135 @@
+{
+  "iteration": "F9.8",
+  "artifactVersion": "f9-8-acceptance-matrix-v1",
+  "frozenAt": "2026-12-05T10:36:00.000Z",
+  "note": "Updated after F9.8 evaluation. Implementation existence alone never implies PASS.",
+  "overallVerdict": "PARTIAL_REMEDIATION_REQUIRED",
+  "subsystems": [
+    {
+      "id": "documentation-foundation",
+      "implemented": true,
+      "tested": true,
+      "evaluated": "synthetic-foundation-fixture",
+      "unsupported": ["database-backed-store", "llm-rendering", "background-watcher"],
+      "unverified": [],
+      "limitations": ["Renderer does not re-redact author-supplied excerpts"],
+      "preF98Status": "PASS"
+    },
+    {
+      "id": "business-rule-extraction",
+      "implemented": true,
+      "tested": true,
+      "evaluated": "synthetic-docs-business-rules + bounded Synprivx smoke",
+      "unsupported": ["dynamic-runtime-behavior", "policy-body-resolution", "comment-as-observed"],
+      "unverified": ["full real-world extraction accuracy"],
+      "limitations": ["Low-level technical guards dominate Synprivx inventory"],
+      "preF98Status": "PARTIAL",
+      "f98Status": "PARTIAL",
+      "f98Phase": "B"
+    },
+    {
+      "id": "feature-discovery",
+      "implemented": true,
+      "tested": true,
+      "evaluated": "synthetic feature fixture + bounded Synprivx create/publish/unrelated + unassigned taxonomy sample",
+      "unsupported": ["llm-based-discovery", "forcing-all-technical-rules-into-features"],
+      "unverified": ["complete real-world association accuracy"],
+      "limitations": ["High unassigned by design after F9.4 precise ownership; 36 missing biz associations"],
+      "preF98Status": "PARTIAL",
+      "f98Status": "PARTIAL",
+      "f98Phase": "C"
+    },
+    {
+      "id": "requirement-lifecycle",
+      "implemented": true,
+      "tested": true,
+      "evaluated": "synthetic lifecycle examples + F9.8 synthetic eval requirements",
+      "unsupported": ["cryptographic-approval-identity", "auto-approval"],
+      "unverified": ["real-world Synprivx approved requirement workflows"],
+      "limitations": ["Local approvedBy strings are trust-boundary recordings only"],
+      "preF98Status": "PASS",
+      "f98Status": "PASS"
+    },
+    {
+      "id": "traceability",
+      "implemented": true,
+      "tested": true,
+      "evaluated": "F9.4 precise association + F9.8 focused create/publish + unassigned analysis",
+      "unsupported": ["satisfaction-from-association", "file-fan-out-as-direct"],
+      "unverified": ["complete real-world ownership study"],
+      "limitations": ["907 unassigned observations retained"],
+      "preF98Status": "PARTIAL",
+      "f98Status": "PARTIAL",
+      "f98Phase": "C"
+    },
+    {
+      "id": "drift-detection",
+      "implemented": true,
+      "tested": "scenarios A–R + comparator unit tests",
+      "evaluated": "A–R synthetic; Synprivx auth-drop + two controlled mutations",
+      "unsupported": ["unrestricted-symbolic-execution", "auto-requirement-rewrite"],
+      "unverified": [],
+      "limitations": ["Opaque/custom guards often unresolved"],
+      "preF98Status": "PARTIAL",
+      "f98Status": "PASS",
+      "f98Phase": "D"
+    },
+    {
+      "id": "incremental-documentation-updates",
+      "implemented": true,
+      "tested": true,
+      "evaluated": "M01–M16 on synthetic fixture expectations",
+      "unsupported": ["true-scoped-analyzer-execution"],
+      "unverified": ["full Synprivx incremental equivalence smoke"],
+      "limitations": ["Source changes trigger full-project React/ASP.NET analysis"],
+      "preF98Status": "PARTIAL",
+      "f98Status": "PASS",
+      "f98Phase": "E"
+    },
+    {
+      "id": "mcp-integration",
+      "implemented": true,
+      "tested": "docs MCP + server + no-execute",
+      "evaluated": "synthetic + Synprivx installed baseline; budgets 8k/16k/32k; tasks T1–T3",
+      "unsupported": ["mcp-triggered-regeneration", "get_task_context enrichment"],
+      "unverified": [],
+      "limitations": ["Read-only; large inventories need apiOperation filters under budgets"],
+      "preF98Status": "PARTIAL",
+      "f98Status": "PASS",
+      "f98Phase": "G"
+    },
+    {
+      "id": "safety",
+      "implemented": true,
+      "tested": "no-execute + persistence/isolation tests",
+      "evaluated": "synthetic safety gates + Phase F mutation preservation",
+      "unsupported": [],
+      "unverified": [],
+      "limitations": [],
+      "preF98Status": "PASS",
+      "f98Status": "PASS",
+      "f98Phase": "F+H"
+    },
+    {
+      "id": "performance",
+      "implemented": true,
+      "tested": false,
+      "evaluated": "synthetic MCP 4–8ms; Synprivx MCP ~0.7–3s; baseline discovery ~47s",
+      "unsupported": ["claiming analyzer incremental savings"],
+      "unverified": [],
+      "limitations": ["Full-project analyzer cost dominates updates"],
+      "preF98Status": "PARTIAL",
+      "f98Status": "PARTIAL",
+      "f98Phase": "G+H"
+    }
+  ],
+  "unsupportedCampaignCapabilities": [
+    "embeddings",
+    "paid AI agent sessions",
+    "new MCP tools",
+    "automatic requirement approval/modification",
+    "target application execution",
+    "live Synprivx/Synprivy modification",
+    "F10 test intelligence"
+  ]
+}

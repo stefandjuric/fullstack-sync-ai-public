@@ -1,0 +1,4651 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "fixture-test-intelligence-gaps",
+  "sourceSnapshotId": "snap:gap-eval-1",
+  "testIntelligenceSnapshotId": "snap:gap-eval-1",
+  "compatibility": {
+    "state": "partially-compatible",
+    "notes": [
+      "1 historical/stale associations present."
+    ],
+    "blockers": [],
+    "testIntelligence": "partially-compatible",
+    "documentation": "compatible",
+    "impact": "unavailable"
+  },
+  "completeness": "partial",
+  "note": "Gap analysis identifies potential missing or conflicting static assertion evidence for derived scenarios. Matching static evidence does not mean tests passed. Potential gaps are not defects. Derived scenarios are not approved requirements. Requirement satisfaction remains unverified.",
+  "derivedScenarios": [
+    {
+      "id": "gscene:08461754341be2bd",
+      "title": "rule:draft-only-publish: status=Draft (equals)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "enum-or-literal-state",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "status=Draft",
+      "expectedOrObservedOutcome": "canPublish true",
+      "rejectedOutcome": "403",
+      "conditionSubject": "status",
+      "conditionKind": "equals",
+      "conditionValue": "Draft",
+      "boundaryKind": "exact",
+      "layer": "backend",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:draft-only-publish"
+      ],
+      "analysisLimitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:15de6bee8f11b272",
+      "title": "rule:title-min-exclusive: length=3 (exact exclusive bound 3)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "numeric-boundary",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-exclusive"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "length=3",
+      "expectedOrObservedOutcome": "rejected",
+      "rejectedOutcome": "rejected",
+      "conditionSubject": "length",
+      "conditionKind": "numeric-bound",
+      "conditionValue": "3",
+      "boundaryKind": "exact",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-min-exclusive"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:1632c3add2d0c647",
+      "title": "rule:compound-draft-and-owner: compound AND condition",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "compound-bounded",
+      "relatedBusinessRuleIds": [
+        "rule:compound-draft-and-owner"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "status=Draft AND actor=owner",
+      "expectedOrObservedOutcome": "canPublish true",
+      "conditionKind": "and",
+      "conditionRaw": "status=Draft AND actor=owner",
+      "layer": "backend",
+      "complementaryInvented": false,
+      "derivationConfidence": "medium",
+      "evidenceIds": [
+        "ev:rule:compound-draft-and-owner"
+      ],
+      "analysisLimitations": [
+        "Compound condition preserved without exhaustive truth-table expansion",
+        "Bounded combination limit=4; Cartesian products are not generated",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:1d492dd91605133a",
+      "title": "rule:title-non-empty: required title present",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "required-field",
+      "relatedBusinessRuleIds": [
+        "rule:title-non-empty"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "title=non-empty",
+      "expectedOrObservedOutcome": "accepted",
+      "conditionSubject": "title",
+      "conditionKind": "not-equals",
+      "conditionValue": "non-empty",
+      "boundaryKind": "empty-vs-non-empty",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-non-empty"
+      ],
+      "analysisLimitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:1df92be355f3f401",
+      "title": "rule:required-title: required title present",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "required-field",
+      "relatedBusinessRuleIds": [
+        "rule:required-title"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "title=non-empty",
+      "expectedOrObservedOutcome": "accepted",
+      "conditionSubject": "title",
+      "conditionKind": "not-equals",
+      "conditionValue": "non-empty",
+      "boundaryKind": "empty-vs-non-empty",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:required-title"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:1f036fd0e4de9a1c",
+      "title": "rule:reject-archived-publish: status=Archived (equals)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "enum-or-literal-state",
+      "relatedBusinessRuleIds": [
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "status=Archived",
+      "expectedOrObservedOutcome": "StatusCode 400",
+      "rejectedOutcome": "400",
+      "conditionSubject": "status",
+      "conditionKind": "equals",
+      "conditionValue": "Archived",
+      "boundaryKind": "exact",
+      "layer": "backend",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:reject-archived-publish"
+      ],
+      "analysisLimitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:334d9b8b353644ee",
+      "title": "req:only-draft-may-publish@2: status=Draft",
+      "origin": "approved-structured-acceptance",
+      "authority": "approved-expectation",
+      "derivationMethod": "structured-acceptance-criterion",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish",
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [
+        "req:only-draft-may-publish"
+      ],
+      "relatedRequirementRevision": 2,
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "status=Draft",
+      "expectedOrObservedOutcome": "success",
+      "rejectedOutcome": "400",
+      "conditionSubject": "status",
+      "conditionKind": "equals",
+      "conditionValue": "Draft",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [],
+      "analysisLimitations": [
+        "Matching a derived scenario does not claim full requirement satisfaction",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:47d826fb7185a8e6",
+      "title": "rule:orphan-editorial-guard: editorialOk is truthy",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "boolean-guard",
+      "relatedBusinessRuleIds": [
+        "rule:orphan-editorial-guard"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "editorialOk=truthy",
+      "expectedOrObservedOutcome": "editorialOk true",
+      "conditionSubject": "editorialOk",
+      "conditionKind": "truthy",
+      "conditionValue": "true",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:orphan-editorial-guard"
+      ],
+      "analysisLimitations": [
+        "No graph membership",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:5454aa798c7d0028",
+      "title": "rule:admin-publish: role=admin (equals)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "enum-or-literal-state",
+      "relatedBusinessRuleIds": [
+        "rule:admin-publish"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "actor": "admin",
+      "preconditions": [],
+      "input": "role=admin",
+      "expectedOrObservedOutcome": "200",
+      "conditionSubject": "role",
+      "conditionKind": "equals",
+      "conditionValue": "admin",
+      "boundaryKind": "exact",
+      "layer": "backend",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:admin-publish"
+      ],
+      "analysisLimitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:564c51fbd6c4737e",
+      "title": "rule:title-min-length-pos-only: length=3 (>= 3)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "numeric-boundary",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length-pos-only"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "length=3",
+      "expectedOrObservedOutcome": "accepted",
+      "conditionSubject": "length",
+      "conditionKind": "numeric-bound",
+      "conditionValue": "3",
+      "boundaryKind": "min-inclusive",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-min-length-pos-only"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:578c6c180ec95f82",
+      "title": "rule:title-non-empty: required title missing/empty",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "required-field",
+      "relatedBusinessRuleIds": [
+        "rule:title-non-empty"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "title=empty",
+      "expectedOrObservedOutcome": "rejected",
+      "rejectedOutcome": "rejected",
+      "conditionSubject": "title",
+      "conditionKind": "not-equals",
+      "conditionValue": "empty",
+      "boundaryKind": "empty-vs-non-empty",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-non-empty"
+      ],
+      "analysisLimitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:58feb098161d0fa7",
+      "title": "rule:required-title: required title missing/empty",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "required-field",
+      "relatedBusinessRuleIds": [
+        "rule:required-title"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "title=empty",
+      "expectedOrObservedOutcome": "rejected",
+      "rejectedOutcome": "rejected",
+      "conditionSubject": "title",
+      "conditionKind": "not-equals",
+      "conditionValue": "empty",
+      "boundaryKind": "empty-vs-non-empty",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:required-title"
+      ],
+      "analysisLimitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:6ef335edf86537b5",
+      "title": "rule:price-min-decimal: unresolved non-integer boundary >= 0.01",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "unresolved-boundary",
+      "relatedBusinessRuleIds": [
+        "rule:price-min-decimal"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "conditionSubject": "price",
+      "conditionRaw": "price >= 0.01",
+      "boundaryKind": "unresolved",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "unresolved",
+      "evidenceIds": [
+        "ev:rule:price-min-decimal"
+      ],
+      "analysisLimitations": [
+        "Non-integer numeric domain — epsilon/increment not invented",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:7a0da23e6fdcb428",
+      "title": "rule:shared-validation: shared is truthy",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "boolean-guard",
+      "relatedBusinessRuleIds": [
+        "rule:shared-validation"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create",
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "shared=truthy",
+      "expectedOrObservedOutcome": "accepted",
+      "conditionSubject": "shared",
+      "conditionKind": "truthy",
+      "conditionValue": "true",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:shared-validation"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:805bd2b83055b986",
+      "title": "rule:title-min-length: length=2 (just below 3)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "numeric-boundary",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "length=2",
+      "expectedOrObservedOutcome": "rejected",
+      "rejectedOutcome": "rejected",
+      "conditionSubject": "length",
+      "conditionKind": "numeric-bound",
+      "conditionValue": "2",
+      "boundaryKind": "min-exclusive",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-min-length"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:856b852ddc5fd73b",
+      "title": "rule:title-min-length: length=3 (>= 3)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "numeric-boundary",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "length=3",
+      "expectedOrObservedOutcome": "accepted",
+      "conditionSubject": "length",
+      "conditionKind": "numeric-bound",
+      "conditionValue": "3",
+      "boundaryKind": "min-inclusive",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-min-length"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:907bdc09487aae82",
+      "title": "rule:publish-http: StatusCode=200 (equals)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "enum-or-literal-state",
+      "relatedBusinessRuleIds": [
+        "rule:publish-http"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "StatusCode=200",
+      "expectedOrObservedOutcome": "200",
+      "conditionSubject": "StatusCode",
+      "conditionKind": "equals",
+      "conditionValue": "200",
+      "boundaryKind": "exact",
+      "layer": "api-contract",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:publish-http"
+      ],
+      "analysisLimitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:9e535ed7231fb982",
+      "title": "rule:title-min-length-pos-only: length=2 (just below 3)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "numeric-boundary",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length-pos-only"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "length=2",
+      "expectedOrObservedOutcome": "rejected",
+      "rejectedOutcome": "rejected",
+      "conditionSubject": "length",
+      "conditionKind": "numeric-bound",
+      "conditionValue": "2",
+      "boundaryKind": "min-exclusive",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-min-length-pos-only"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:9f1313e84376b4a1",
+      "title": "req:title-quality@1: natural-language-only",
+      "origin": "approved-natural-language-requirement",
+      "authority": "approved-expectation",
+      "derivationMethod": "natural-language-requirement-unresolved",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length"
+      ],
+      "relatedRequirementIds": [
+        "req:title-quality"
+      ],
+      "relatedRequirementRevision": 1,
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "unresolved",
+      "evidenceIds": [],
+      "analysisLimitations": [
+        "Natural-language-only requirement is not machine-comparable without structured evidence",
+        "Lexical guessing into structured conditions is forbidden",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:b2493a87ad06b68a",
+      "title": "rule:title-min-exclusive: length=4 (just above 3)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "numeric-boundary",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-exclusive"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "length=4",
+      "expectedOrObservedOutcome": "accepted",
+      "conditionSubject": "length",
+      "conditionKind": "numeric-bound",
+      "conditionValue": "4",
+      "boundaryKind": "min-exclusive",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:title-min-exclusive"
+      ],
+      "analysisLimitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:d5195913a0d27de3",
+      "title": "rule:save-persists: saved is truthy",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "boolean-guard",
+      "relatedBusinessRuleIds": [
+        "rule:save-persists"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "saved=truthy",
+      "expectedOrObservedOutcome": "persisted",
+      "conditionSubject": "saved",
+      "conditionKind": "truthy",
+      "conditionValue": "true",
+      "layer": "persistence",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:save-persists"
+      ],
+      "analysisLimitations": [
+        "Persistence rule",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:da60bf4ab5535968",
+      "title": "rule:owner-can-edit: actorId=ownerId (equals)",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "enum-or-literal-state",
+      "relatedBusinessRuleIds": [
+        "rule:owner-can-edit"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "actor": "owner",
+      "preconditions": [],
+      "input": "actorId=ownerId",
+      "expectedOrObservedOutcome": "allowed",
+      "rejectedOutcome": "403",
+      "conditionSubject": "actorId",
+      "conditionKind": "equals",
+      "conditionValue": "ownerId",
+      "boundaryKind": "exact",
+      "layer": "backend",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:owner-can-edit"
+      ],
+      "analysisLimitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:ea15e8815f0b2b0f",
+      "title": "req:only-draft-may-publish@2: status=Archived",
+      "origin": "approved-structured-acceptance",
+      "authority": "approved-expectation",
+      "derivationMethod": "structured-acceptance-criterion",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish",
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [
+        "req:only-draft-may-publish"
+      ],
+      "relatedRequirementRevision": 2,
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "status=Archived",
+      "expectedOrObservedOutcome": "400",
+      "rejectedOutcome": "400",
+      "conditionSubject": "status",
+      "conditionKind": "equals",
+      "conditionValue": "Archived",
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [],
+      "analysisLimitations": [
+        "Matching a derived scenario does not claim full requirement satisfaction",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:eb2e2911679c984e",
+      "title": "req:only-draft-may-publish@2: NL criterion[2]",
+      "origin": "approved-natural-language-requirement",
+      "authority": "approved-expectation",
+      "derivationMethod": "natural-language-requirement-unresolved",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish",
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [
+        "req:only-draft-may-publish"
+      ],
+      "relatedRequirementRevision": 2,
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "layer": "unknown",
+      "complementaryInvented": false,
+      "derivationConfidence": "unresolved",
+      "evidenceIds": [],
+      "analysisLimitations": [
+        "Acceptance criterion text is not machine-structured: Published state also rejected",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    },
+    {
+      "id": "gscene:f4ac67f37ed9a089",
+      "title": "rule:frontend-publish-disabled: disabled is truthy",
+      "origin": "observed-business-rule",
+      "authority": "observed-implementation",
+      "derivationMethod": "boolean-guard",
+      "relatedBusinessRuleIds": [
+        "rule:frontend-publish-disabled"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "preconditions": [],
+      "input": "disabled=truthy",
+      "expectedOrObservedOutcome": "disabled true",
+      "conditionSubject": "disabled",
+      "conditionKind": "truthy",
+      "conditionValue": "true",
+      "layer": "frontend",
+      "complementaryInvented": false,
+      "derivationConfidence": "high",
+      "evidenceIds": [
+        "ev:rule:frontend-publish-disabled"
+      ],
+      "analysisLimitations": [
+        "Frontend UI restriction — not backend enforcement",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified"
+    }
+  ],
+  "evidenceAssessments": [
+    {
+      "scenarioId": "gscene:08461754341be2bd",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:conflict-observed",
+        "tc:draft-ok",
+        "tc:req-match"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:conflict-observed:subj:rule-draft-only:ta:conflict-observed",
+        "tassoc:tc:draft-ok:subj:rule-draft-only:ta:draft-ok",
+        "tassoc:tc:req-match:subj:rule-draft-only:ta:req-match"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:conflict-observed",
+          "testCaseId": "tc:conflict-observed",
+          "associationId": "tassoc:tc:conflict-observed:subj:rule-draft-only:ta:conflict-observed",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Matching input without relevant outcome assertion — partial evidence"
+          ],
+          "evidenceIds": [
+            "ev:gap-conflict",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:draft-ok",
+          "testCaseId": "tc:draft-ok",
+          "associationId": "tassoc:tc:draft-ok:subj:rule-draft-only:ta:draft-ok",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-draft",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:req-match",
+          "testCaseId": "tc:req-match",
+          "associationId": "tassoc:tc:req-match:subj:rule-draft-only:ta:req-match",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Matching input without relevant outcome assertion — partial evidence"
+          ],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-req"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:draft-ok"
+      ],
+      "partialAssertionIds": [
+        "ta:conflict-observed",
+        "ta:req-match"
+      ],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:15de6bee8f11b272",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:exclusive-bound"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:exclusive-bound:subj:rule-title-exclusive:ta:exclusive-reject"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:exclusive-reject",
+          "testCaseId": "tc:exclusive-bound",
+          "associationId": "tassoc:tc:exclusive-bound:subj:rule-title-exclusive:ta:exclusive-reject",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-exclusive",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:exclusive-reject"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:1632c3add2d0c647",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:compound"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:compound:subj:rule-compound:ta:compound"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:compound",
+          "testCaseId": "tc:compound",
+          "associationId": "tassoc:tc:compound:subj:rule-compound:ta:compound",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-compound",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:compound"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Compound condition preserved without exhaustive truth-table expansion",
+        "Bounded combination limit=4; Cartesian products are not generated",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:1d492dd91605133a",
+      "classification": "NO_MATCHING_TEST_EVIDENCE_IN_ANALYZED_SCOPE",
+      "candidateTestCaseIds": [],
+      "candidateAssociationIds": [],
+      "assertionMatches": [],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "No candidate tests associated with this scenario within analyzed scope",
+        "Absence of evidence in analyzed scope is not a global claim that no test exists"
+      ],
+      "limitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:1df92be355f3f401",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:required-neg",
+        "tc:required-pos"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:required-neg:subj:rule-required-title:ta:required-neg",
+        "tassoc:tc:required-pos:subj:rule-required-title:ta:required-pos"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:required-neg",
+          "testCaseId": "tc:required-neg",
+          "associationId": "tassoc:tc:required-neg:subj:rule-required-title:ta:required-neg",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-required"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:required-pos",
+          "testCaseId": "tc:required-pos",
+          "associationId": "tassoc:tc:required-pos:subj:rule-required-title:ta:required-pos",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-required"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:required-pos"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:1f036fd0e4de9a1c",
+      "classification": "CONFLICTING_TEST_EXPECTATION",
+      "candidateTestCaseIds": [
+        "tc:conflict-approved",
+        "tc:input-only",
+        "tc:multi-dim",
+        "tc:stale",
+        "tc:wrong-input"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:stale",
+        "tassoc:tc:conflict-approved:subj:rule-reject-archived:ta:conflict-approved",
+        "tassoc:tc:input-only:subj:rule-reject-archived:ta:input-only",
+        "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-state",
+        "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-status",
+        "tassoc:tc:wrong-input:subj:rule-reject-archived:ta:wrong-input"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:conflict-approved",
+          "testCaseId": "tc:conflict-approved",
+          "associationId": "tassoc:tc:conflict-approved:subj:rule-reject-archived:ta:conflict-approved",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": true,
+          "conflictKind": "observed-vs-test",
+          "notes": [
+            "Assertion expectation diverges from observed implementation outcome (neither auto-rewritten)"
+          ],
+          "evidenceIds": [
+            "ev:gap-conflict",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:input-only",
+          "testCaseId": "tc:input-only",
+          "associationId": "tassoc:tc:input-only:subj:rule-reject-archived:ta:input-only",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Matching input without relevant outcome assertion — partial evidence"
+          ],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:multi-state",
+          "testCaseId": "tc:multi-dim",
+          "associationId": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-state",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:multi-status",
+          "testCaseId": "tc:multi-dim",
+          "associationId": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-status",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "http-status"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:stale",
+          "testCaseId": "tc:stale",
+          "associationId": "tassoc:stale",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "http-status",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-stale"
+          ],
+          "freshness": "historical",
+          "originalSourceSnapshotId": "snap:historical-gap",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:wrong-input",
+          "testCaseId": "tc:wrong-input",
+          "associationId": "tassoc:tc:wrong-input:subj:rule-reject-archived:ta:wrong-input",
+          "matchedDimensions": [
+            "outcome",
+            "http-status",
+            "state"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:multi-state",
+        "ta:multi-status",
+        "ta:stale"
+      ],
+      "partialAssertionIds": [
+        "ta:input-only",
+        "ta:wrong-input"
+      ],
+      "conflictingAssertionIds": [
+        "ta:conflict-approved"
+      ],
+      "missingEvidenceDimensions": [
+        "outcome"
+      ],
+      "reasons": [
+        "Assertion expectation diverges from observed implementation outcome (neither auto-rewritten)",
+        "Other assertions also match; conflict retained without auto-correction"
+      ],
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "mixed",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:334d9b8b353644ee",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:conflict-approved",
+        "tc:conflict-observed",
+        "tc:draft-ok",
+        "tc:input-only",
+        "tc:multi-dim",
+        "tc:req-match",
+        "tc:req-partial",
+        "tc:stale",
+        "tc:wrong-input"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:stale",
+        "tassoc:tc:conflict-approved:subj:req-draft:ta:conflict-approved",
+        "tassoc:tc:conflict-observed:subj:rule-draft-only:ta:conflict-observed",
+        "tassoc:tc:draft-ok:subj:rule-draft-only:ta:draft-ok",
+        "tassoc:tc:input-only:subj:rule-reject-archived:ta:input-only",
+        "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-state",
+        "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-status",
+        "tassoc:tc:req-match:subj:req-draft:ta:req-match",
+        "tassoc:tc:req-partial:subj:req-draft:ta:req-partial",
+        "tassoc:tc:wrong-input:subj:rule-reject-archived:ta:wrong-input"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:conflict-approved",
+          "testCaseId": "tc:conflict-approved",
+          "associationId": "tassoc:tc:conflict-approved:subj:req-draft:ta:conflict-approved",
+          "matchedDimensions": [
+            "outcome",
+            "http-status",
+            "state"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-conflict",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:conflict-observed",
+          "testCaseId": "tc:conflict-observed",
+          "associationId": "tassoc:tc:conflict-observed:subj:rule-draft-only:ta:conflict-observed",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Matching input without relevant outcome assertion — partial evidence"
+          ],
+          "evidenceIds": [
+            "ev:gap-conflict",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:draft-ok",
+          "testCaseId": "tc:draft-ok",
+          "associationId": "tassoc:tc:draft-ok:subj:rule-draft-only:ta:draft-ok",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Matching input without relevant outcome assertion — partial evidence"
+          ],
+          "evidenceIds": [
+            "ev:gap-draft",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:input-only",
+          "testCaseId": "tc:input-only",
+          "associationId": "tassoc:tc:input-only:subj:rule-reject-archived:ta:input-only",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:multi-state",
+          "testCaseId": "tc:multi-dim",
+          "associationId": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-state",
+          "matchedDimensions": [
+            "outcome",
+            "state"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:multi-status",
+          "testCaseId": "tc:multi-dim",
+          "associationId": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-status",
+          "matchedDimensions": [
+            "outcome",
+            "http-status"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:req-match",
+          "testCaseId": "tc:req-match",
+          "associationId": "tassoc:tc:req-match:subj:req-draft:ta:req-match",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-req"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:req-partial",
+          "testCaseId": "tc:req-partial",
+          "associationId": "tassoc:tc:req-partial:subj:req-draft:ta:req-partial",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Matching input without relevant outcome assertion — partial evidence"
+          ],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-req"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:stale",
+          "testCaseId": "tc:stale",
+          "associationId": "tassoc:stale",
+          "matchedDimensions": [
+            "outcome",
+            "http-status",
+            "state"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-stale"
+          ],
+          "freshness": "historical",
+          "originalSourceSnapshotId": "snap:historical-gap",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:wrong-input",
+          "testCaseId": "tc:wrong-input",
+          "associationId": "tassoc:tc:wrong-input:subj:rule-reject-archived:ta:wrong-input",
+          "matchedDimensions": [
+            "outcome",
+            "http-status",
+            "state"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:req-match"
+      ],
+      "partialAssertionIds": [
+        "ta:conflict-approved",
+        "ta:conflict-observed",
+        "ta:draft-ok",
+        "ta:multi-state",
+        "ta:multi-status",
+        "ta:req-partial",
+        "ta:stale",
+        "ta:wrong-input"
+      ],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Matching a derived scenario does not claim full requirement satisfaction",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "mixed",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:47d826fb7185a8e6",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:orphan-rule"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:orphan-rule:subj:rule-orphan:ta:orphan"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:orphan",
+          "testCaseId": "tc:orphan-rule",
+          "associationId": "tassoc:tc:orphan-rule:subj:rule-orphan:ta:orphan",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-orphan"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:orphan"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "No graph membership",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:5454aa798c7d0028",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:authz-backend"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:authz-backend:subj:rule-authz:ta:authz-ok"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:authz-ok",
+          "testCaseId": "tc:authz-backend",
+          "associationId": "tassoc:tc:authz-backend:subj:rule-authz:ta:authz-ok",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "http-status",
+            "actor"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-authz",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:authz-ok"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:564c51fbd6c4737e",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:min-partial"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:min-partial:subj:rule-title-min-pos:ta:min-only-ok"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:min-only-ok",
+          "testCaseId": "tc:min-partial",
+          "associationId": "tassoc:tc:min-partial:subj:rule-title-min-pos:ta:min-only-ok",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:min-only-ok"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:578c6c180ec95f82",
+      "classification": "NO_MATCHING_TEST_EVIDENCE_IN_ANALYZED_SCOPE",
+      "candidateTestCaseIds": [],
+      "candidateAssociationIds": [],
+      "assertionMatches": [],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "No candidate tests associated with this scenario within analyzed scope",
+        "Absence of evidence in analyzed scope is not a global claim that no test exists"
+      ],
+      "limitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:58feb098161d0fa7",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:required-neg",
+        "tc:required-pos"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:required-neg:subj:rule-required-title:ta:required-neg",
+        "tassoc:tc:required-pos:subj:rule-required-title:ta:required-pos"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:required-neg",
+          "testCaseId": "tc:required-neg",
+          "associationId": "tassoc:tc:required-neg:subj:rule-required-title:ta:required-neg",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-required"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:required-pos",
+          "testCaseId": "tc:required-pos",
+          "associationId": "tassoc:tc:required-pos:subj:rule-required-title:ta:required-pos",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-required"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:required-neg"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:6ef335edf86537b5",
+      "classification": "UNRESOLVED_SCENARIO",
+      "candidateTestCaseIds": [],
+      "candidateAssociationIds": [],
+      "assertionMatches": [],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+        "Non-integer numeric domain — epsilon/increment not invented",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "limitations": [
+        "Non-integer numeric domain — epsilon/increment not invented",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:7a0da23e6fdcb428",
+      "classification": "PARTIAL_SCENARIO_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:shared-rule"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:shared-rule:subj:rule-shared-b:ta:shared"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:shared",
+          "testCaseId": "tc:shared-rule",
+          "associationId": "tassoc:tc:shared-rule:subj:rule-shared-b:ta:shared",
+          "matchedDimensions": [
+            "outcome"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-shared"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [
+        "ta:shared"
+      ],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [
+        "input"
+      ],
+      "reasons": [
+        "Existing tests verify only part of the scenario",
+        "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:805bd2b83055b986",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:min-boundary",
+        "tc:min-partial",
+        "tc:param-dynamic",
+        "tc:param-static",
+        "tc:structural-only"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:structural",
+        "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-ok",
+        "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-reject",
+        "tassoc:tc:min-partial:subj:rule-title-min:ta:min-only-ok",
+        "tassoc:tc:param-dynamic:subj:rule-title-min:ta:param-dynamic",
+        "tassoc:tc:param-static:subj:rule-title-min:ta:param-static"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:min-ok",
+          "testCaseId": "tc:min-boundary",
+          "associationId": "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-ok",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:min-reject",
+          "testCaseId": "tc:min-boundary",
+          "associationId": "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-reject",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:min-only-ok",
+          "testCaseId": "tc:min-partial",
+          "associationId": "tassoc:tc:min-partial:subj:rule-title-min:ta:min-only-ok",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:param-dynamic",
+          "testCaseId": "tc:param-dynamic",
+          "associationId": "tassoc:tc:param-dynamic:subj:rule-title-min:ta:param-dynamic",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome",
+            "parameter-row"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Dynamic parameterized rows unresolved — cannot assume all relevant values are included"
+          ],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:param-static",
+          "testCaseId": "tc:param-static",
+          "associationId": "tassoc:tc:param-static:subj:rule-title-min:ta:param-static",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": true,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "",
+          "testCaseId": "tc:structural-only",
+          "associationId": "tassoc:structural",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Structural association only — test name / invoke link is not scenario verification"
+          ],
+          "evidenceIds": [
+            "ev:gap-structural"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "structuralOnly": true
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:min-reject"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:856b852ddc5fd73b",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:min-boundary",
+        "tc:min-partial",
+        "tc:param-dynamic",
+        "tc:param-static",
+        "tc:structural-only"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:structural",
+        "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-ok",
+        "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-reject",
+        "tassoc:tc:min-partial:subj:rule-title-min:ta:min-only-ok",
+        "tassoc:tc:param-dynamic:subj:rule-title-min:ta:param-dynamic",
+        "tassoc:tc:param-static:subj:rule-title-min:ta:param-static"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:min-ok",
+          "testCaseId": "tc:min-boundary",
+          "associationId": "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-ok",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:min-reject",
+          "testCaseId": "tc:min-boundary",
+          "associationId": "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-reject",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:min-only-ok",
+          "testCaseId": "tc:min-partial",
+          "associationId": "tassoc:tc:min-partial:subj:rule-title-min:ta:min-only-ok",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:param-dynamic",
+          "testCaseId": "tc:param-dynamic",
+          "associationId": "tassoc:tc:param-dynamic:subj:rule-title-min:ta:param-dynamic",
+          "matchedDimensions": [
+            "outcome"
+          ],
+          "missingDimensions": [
+            "input",
+            "parameter-row"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Dynamic parameterized rows unresolved — cannot assume all relevant values are included",
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:param-static",
+          "testCaseId": "tc:param-static",
+          "associationId": "tassoc:tc:param-static:subj:rule-title-min:ta:param-static",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "parameter-row"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": true,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "",
+          "testCaseId": "tc:structural-only",
+          "associationId": "tassoc:structural",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Structural association only — test name / invoke link is not scenario verification"
+          ],
+          "evidenceIds": [
+            "ev:gap-structural"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "structuralOnly": true
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:min-ok",
+        "ta:min-only-ok",
+        "ta:param-static"
+      ],
+      "partialAssertionIds": [
+        "ta:param-dynamic"
+      ],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:907bdc09487aae82",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:mock-http"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:mock-http:subj:rule-http-mock:ta:mock-http"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:mock-http",
+          "testCaseId": "tc:mock-http",
+          "associationId": "tassoc:tc:mock-http:subj:rule-http-mock:ta:mock-http",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "http-status",
+            "mock-boundary"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-http"
+          ],
+          "freshness": "current",
+          "layer": "mock-interaction",
+          "parameterizedRowKnown": false,
+          "mockOnly": true,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:mock-http"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:9e535ed7231fb982",
+      "classification": "POTENTIAL_TEST_GAP",
+      "candidateTestCaseIds": [
+        "tc:min-partial"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:min-partial:subj:rule-title-min-pos:ta:min-only-ok"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:min-only-ok",
+          "testCaseId": "tc:min-partial",
+          "associationId": "tassoc:tc:min-partial:subj:rule-title-min-pos:ta:min-only-ok",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-min"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [
+        "input",
+        "outcome"
+      ],
+      "reasons": [
+        "Candidate tests exist but no matching or partial assertion evidence for this scenario",
+        "A potential test gap does not mean a defect exists"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:9f1313e84376b4a1",
+      "classification": "UNRESOLVED_SCENARIO",
+      "candidateTestCaseIds": [],
+      "candidateAssociationIds": [],
+      "assertionMatches": [],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+        "Natural-language-only requirement is not machine-comparable without structured evidence",
+        "Lexical guessing into structured conditions is forbidden",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "limitations": [
+        "Natural-language-only requirement is not machine-comparable without structured evidence",
+        "Lexical guessing into structured conditions is forbidden",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:b2493a87ad06b68a",
+      "classification": "POTENTIAL_TEST_GAP",
+      "candidateTestCaseIds": [
+        "tc:exclusive-bound"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:exclusive-bound:subj:rule-title-exclusive:ta:exclusive-reject"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:exclusive-reject",
+          "testCaseId": "tc:exclusive-bound",
+          "associationId": "tassoc:tc:exclusive-bound:subj:rule-title-exclusive:ta:exclusive-reject",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-exclusive",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [
+        "input",
+        "outcome"
+      ],
+      "reasons": [
+        "Candidate tests exist but no matching or partial assertion evidence for this scenario",
+        "A potential test gap does not mean a defect exists"
+      ],
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:d5195913a0d27de3",
+      "classification": "PARTIAL_SCENARIO_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:mock-repo"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:mock-repo:subj:rule-persist:ta:mock-repo"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:mock-repo",
+          "testCaseId": "tc:mock-repo",
+          "associationId": "tassoc:tc:mock-repo:subj:rule-persist:ta:mock-repo",
+          "matchedDimensions": [
+            "mock-boundary"
+          ],
+          "missingDimensions": [
+            "input",
+            "outcome",
+            "persistence"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-persist"
+          ],
+          "freshness": "current",
+          "layer": "mock-interaction",
+          "parameterizedRowKnown": false,
+          "mockOnly": true,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [
+        "ta:mock-repo"
+      ],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [
+        "input",
+        "outcome",
+        "persistence"
+      ],
+      "reasons": [
+        "Existing tests verify only part of the scenario"
+      ],
+      "limitations": [
+        "Persistence rule",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:da60bf4ab5535968",
+      "classification": "PARTIAL_SCENARIO_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:owner-missing-actor"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:owner-missing-actor:subj:rule-owner:ta:owner-outcome"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:owner-outcome",
+          "testCaseId": "tc:owner-missing-actor",
+          "associationId": "tassoc:tc:owner-missing-actor:subj:rule-owner:ta:owner-outcome",
+          "matchedDimensions": [
+            "outcome",
+            "http-status"
+          ],
+          "missingDimensions": [
+            "input",
+            "actor"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-owner"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [
+        "ta:owner-outcome"
+      ],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [
+        "input",
+        "actor"
+      ],
+      "reasons": [
+        "Existing tests verify only part of the scenario",
+        "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+      ],
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:ea15e8815f0b2b0f",
+      "classification": "CONFLICTING_TEST_EXPECTATION",
+      "candidateTestCaseIds": [
+        "tc:conflict-approved",
+        "tc:conflict-observed",
+        "tc:draft-ok",
+        "tc:input-only",
+        "tc:multi-dim",
+        "tc:req-match",
+        "tc:req-partial",
+        "tc:stale",
+        "tc:wrong-input"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:stale",
+        "tassoc:tc:conflict-approved:subj:req-draft:ta:conflict-approved",
+        "tassoc:tc:conflict-observed:subj:rule-draft-only:ta:conflict-observed",
+        "tassoc:tc:draft-ok:subj:rule-draft-only:ta:draft-ok",
+        "tassoc:tc:input-only:subj:rule-reject-archived:ta:input-only",
+        "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-state",
+        "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-status",
+        "tassoc:tc:req-match:subj:req-draft:ta:req-match",
+        "tassoc:tc:req-partial:subj:req-draft:ta:req-partial",
+        "tassoc:tc:wrong-input:subj:rule-reject-archived:ta:wrong-input"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:conflict-approved",
+          "testCaseId": "tc:conflict-approved",
+          "associationId": "tassoc:tc:conflict-approved:subj:req-draft:ta:conflict-approved",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": true,
+          "conflictKind": "approved-vs-test",
+          "notes": [
+            "Assertion expectation conflicts with approved structured criterion (neither auto-rewritten)"
+          ],
+          "evidenceIds": [
+            "ev:gap-conflict",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:conflict-observed",
+          "testCaseId": "tc:conflict-observed",
+          "associationId": "tassoc:tc:conflict-observed:subj:rule-draft-only:ta:conflict-observed",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-conflict",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:draft-ok",
+          "testCaseId": "tc:draft-ok",
+          "associationId": "tassoc:tc:draft-ok:subj:rule-draft-only:ta:draft-ok",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-draft",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:input-only",
+          "testCaseId": "tc:input-only",
+          "associationId": "tassoc:tc:input-only:subj:rule-reject-archived:ta:input-only",
+          "matchedDimensions": [
+            "input"
+          ],
+          "missingDimensions": [
+            "outcome"
+          ],
+          "inputSupported": true,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [
+            "Matching input without relevant outcome assertion — partial evidence"
+          ],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:multi-state",
+          "testCaseId": "tc:multi-dim",
+          "associationId": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-state",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:multi-status",
+          "testCaseId": "tc:multi-dim",
+          "associationId": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-status",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "http-status"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:req-match",
+          "testCaseId": "tc:req-match",
+          "associationId": "tassoc:tc:req-match:subj:req-draft:ta:req-match",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-req"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:req-partial",
+          "testCaseId": "tc:req-partial",
+          "associationId": "tassoc:tc:req-partial:subj:req-draft:ta:req-partial",
+          "matchedDimensions": [],
+          "missingDimensions": [
+            "input",
+            "outcome"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": false,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-req"
+          ],
+          "freshness": "current",
+          "layer": "unknown",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:stale",
+          "testCaseId": "tc:stale",
+          "associationId": "tassoc:stale",
+          "matchedDimensions": [
+            "input",
+            "outcome",
+            "http-status",
+            "state"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-stale"
+          ],
+          "freshness": "historical",
+          "originalSourceSnapshotId": "snap:historical-gap",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        },
+        {
+          "assertionId": "ta:wrong-input",
+          "testCaseId": "tc:wrong-input",
+          "associationId": "tassoc:tc:wrong-input:subj:rule-reject-archived:ta:wrong-input",
+          "matchedDimensions": [
+            "outcome",
+            "http-status",
+            "state"
+          ],
+          "missingDimensions": [
+            "input"
+          ],
+          "inputSupported": false,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [
+            "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+          ],
+          "evidenceIds": [
+            "ev:gap-archived",
+            "ev:gap-generic"
+          ],
+          "freshness": "current",
+          "layer": "api-contract",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:multi-state",
+        "ta:multi-status",
+        "ta:stale"
+      ],
+      "partialAssertionIds": [
+        "ta:input-only",
+        "ta:wrong-input"
+      ],
+      "conflictingAssertionIds": [
+        "ta:conflict-approved"
+      ],
+      "missingEvidenceDimensions": [
+        "outcome"
+      ],
+      "reasons": [
+        "Assertion expectation conflicts with approved structured criterion (neither auto-rewritten)",
+        "Other assertions also match; conflict retained without auto-correction"
+      ],
+      "limitations": [
+        "Matching a derived scenario does not claim full requirement satisfaction",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "mixed",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:eb2e2911679c984e",
+      "classification": "UNRESOLVED_SCENARIO",
+      "candidateTestCaseIds": [],
+      "candidateAssociationIds": [],
+      "assertionMatches": [],
+      "matchingAssertionIds": [],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+        "Acceptance criterion text is not machine-structured: Published state also rejected",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "limitations": [
+        "Acceptance criterion text is not machine-structured: Published state also rejected",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    },
+    {
+      "scenarioId": "gscene:f4ac67f37ed9a089",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "candidateTestCaseIds": [
+        "tc:ui-disabled"
+      ],
+      "candidateAssociationIds": [
+        "tassoc:tc:ui-disabled:subj:rule-ui-disabled:ta:ui-disabled"
+      ],
+      "assertionMatches": [
+        {
+          "assertionId": "ta:ui-disabled",
+          "testCaseId": "tc:ui-disabled",
+          "associationId": "tassoc:tc:ui-disabled:subj:rule-ui-disabled:ta:ui-disabled",
+          "matchedDimensions": [
+            "input",
+            "outcome"
+          ],
+          "missingDimensions": [],
+          "inputSupported": true,
+          "outcomeSupported": true,
+          "conflictDetected": false,
+          "notes": [],
+          "evidenceIds": [
+            "ev:gap-generic",
+            "ev:gap-ui"
+          ],
+          "freshness": "current",
+          "layer": "frontend",
+          "parameterizedRowKnown": false,
+          "mockOnly": false,
+          "structuralOnly": false
+        }
+      ],
+      "matchingAssertionIds": [
+        "ta:ui-disabled"
+      ],
+      "partialAssertionIds": [],
+      "conflictingAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "limitations": [
+        "Frontend UI restriction — not backend enforcement",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "current",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "gfind:107f8da6d95f0757",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:564c51fbd6c4737e",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length-pos-only"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:min-partial"
+      ],
+      "relevantAssertionIds": [
+        "ta:min-only-ok"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-min",
+        "ev:rule:title-min-length-pos-only"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:2b3b0ef91be32fd7",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:1df92be355f3f401",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:required-title"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:required-neg",
+        "tc:required-pos"
+      ],
+      "relevantAssertionIds": [
+        "ta:required-pos"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-required",
+        "ev:rule:required-title"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:3d3b4543253e5670",
+      "classification": "CONFLICTING_TEST_EXPECTATION",
+      "scenarioId": "gscene:1f036fd0e4de9a1c",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:conflict-approved",
+        "tc:input-only",
+        "tc:multi-dim",
+        "tc:stale",
+        "tc:wrong-input"
+      ],
+      "relevantAssertionIds": [
+        "ta:conflict-approved",
+        "ta:input-only",
+        "ta:multi-state",
+        "ta:multi-status",
+        "ta:stale",
+        "ta:wrong-input"
+      ],
+      "missingEvidenceDimensions": [
+        "outcome"
+      ],
+      "evidenceIds": [
+        "ev:gap-archived",
+        "ev:gap-conflict",
+        "ev:gap-generic",
+        "ev:gap-stale",
+        "ev:rule:reject-archived-publish"
+      ],
+      "reasons": [
+        "Assertion expectation diverges from observed implementation outcome (neither auto-rewritten)",
+        "Other assertions also match; conflict retained without auto-correction"
+      ],
+      "freshness": "mixed",
+      "originalSourceSnapshotIds": [
+        "snap:historical-gap"
+      ],
+      "layer": "backend",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:4ad7ead0c3e2a046",
+      "classification": "CONFLICTING_TEST_EXPECTATION",
+      "scenarioId": "gscene:ea15e8815f0b2b0f",
+      "scenarioOrigin": "approved-structured-acceptance",
+      "scenarioAuthority": "approved-expectation",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish",
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [
+        "req:only-draft-may-publish"
+      ],
+      "relatedRequirementRevision": 2,
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:conflict-approved",
+        "tc:conflict-observed",
+        "tc:draft-ok",
+        "tc:input-only",
+        "tc:multi-dim",
+        "tc:req-match",
+        "tc:req-partial",
+        "tc:stale",
+        "tc:wrong-input"
+      ],
+      "relevantAssertionIds": [
+        "ta:conflict-approved",
+        "ta:input-only",
+        "ta:multi-state",
+        "ta:multi-status",
+        "ta:stale",
+        "ta:wrong-input"
+      ],
+      "missingEvidenceDimensions": [
+        "outcome"
+      ],
+      "evidenceIds": [
+        "ev:gap-archived",
+        "ev:gap-conflict",
+        "ev:gap-draft",
+        "ev:gap-generic",
+        "ev:gap-req",
+        "ev:gap-stale"
+      ],
+      "reasons": [
+        "Assertion expectation conflicts with approved structured criterion (neither auto-rewritten)",
+        "Other assertions also match; conflict retained without auto-correction"
+      ],
+      "freshness": "mixed",
+      "originalSourceSnapshotIds": [
+        "snap:historical-gap"
+      ],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Matching a derived scenario does not claim full requirement satisfaction",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:53224ed12460cbb0",
+      "classification": "PARTIAL_SCENARIO_EVIDENCE",
+      "scenarioId": "gscene:d5195913a0d27de3",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:save-persists"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:mock-repo"
+      ],
+      "relevantAssertionIds": [
+        "ta:mock-repo"
+      ],
+      "missingEvidenceDimensions": [
+        "input",
+        "outcome",
+        "persistence"
+      ],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-persist",
+        "ev:rule:save-persists"
+      ],
+      "reasons": [
+        "Existing tests verify only part of the scenario"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "persistence",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Persistence rule",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:54795391de46d81c",
+      "classification": "UNRESOLVED_SCENARIO",
+      "scenarioId": "gscene:6ef335edf86537b5",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:price-min-decimal"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [],
+      "relevantAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:rule:price-min-decimal"
+      ],
+      "reasons": [
+        "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+        "Non-integer numeric domain — epsilon/increment not invented",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Non-integer numeric domain — epsilon/increment not invented",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:5eb2fe1a3de5272f",
+      "classification": "PARTIAL_SCENARIO_EVIDENCE",
+      "scenarioId": "gscene:da60bf4ab5535968",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:owner-can-edit"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:owner-missing-actor"
+      ],
+      "relevantAssertionIds": [
+        "ta:owner-outcome"
+      ],
+      "missingEvidenceDimensions": [
+        "input",
+        "actor"
+      ],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-owner",
+        "ev:rule:owner-can-edit"
+      ],
+      "reasons": [
+        "Existing tests verify only part of the scenario",
+        "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "backend",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:6059a8bbe39218ba",
+      "classification": "NO_MATCHING_TEST_EVIDENCE_IN_ANALYZED_SCOPE",
+      "scenarioId": "gscene:578c6c180ec95f82",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-non-empty"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [],
+      "relevantAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:rule:title-non-empty"
+      ],
+      "reasons": [
+        "No candidate tests associated with this scenario within analyzed scope",
+        "Absence of evidence in analyzed scope is not a global claim that no test exists"
+      ],
+      "freshness": "unknown",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:640eb3fd554fcd54",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:47d826fb7185a8e6",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:orphan-editorial-guard"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:orphan-rule"
+      ],
+      "relevantAssertionIds": [
+        "ta:orphan"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-orphan",
+        "ev:rule:orphan-editorial-guard"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "No graph membership",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:67fdae48fc6add41",
+      "classification": "POTENTIAL_TEST_GAP",
+      "scenarioId": "gscene:9e535ed7231fb982",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length-pos-only"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:min-partial"
+      ],
+      "relevantAssertionIds": [],
+      "missingEvidenceDimensions": [
+        "input",
+        "outcome"
+      ],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-min",
+        "ev:rule:title-min-length-pos-only"
+      ],
+      "reasons": [
+        "Candidate tests exist but no matching or partial assertion evidence for this scenario",
+        "A potential test gap does not mean a defect exists"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:6a25f17bfa1b8b13",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:15de6bee8f11b272",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-exclusive"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:exclusive-bound"
+      ],
+      "relevantAssertionIds": [
+        "ta:exclusive-reject"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-exclusive",
+        "ev:gap-generic",
+        "ev:rule:title-min-exclusive"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:6b3d04ddbd38ac1a",
+      "classification": "POTENTIAL_TEST_GAP",
+      "scenarioId": "gscene:b2493a87ad06b68a",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-exclusive"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:exclusive-bound"
+      ],
+      "relevantAssertionIds": [],
+      "missingEvidenceDimensions": [
+        "input",
+        "outcome"
+      ],
+      "evidenceIds": [
+        "ev:gap-exclusive",
+        "ev:gap-generic",
+        "ev:rule:title-min-exclusive"
+      ],
+      "reasons": [
+        "Candidate tests exist but no matching or partial assertion evidence for this scenario",
+        "A potential test gap does not mean a defect exists"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:72495398b3de0883",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:08461754341be2bd",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:conflict-observed",
+        "tc:draft-ok",
+        "tc:req-match"
+      ],
+      "relevantAssertionIds": [
+        "ta:conflict-observed",
+        "ta:draft-ok",
+        "ta:req-match"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-conflict",
+        "ev:gap-draft",
+        "ev:gap-generic",
+        "ev:gap-req",
+        "ev:rule:draft-only-publish"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "backend",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:822f946cc97c2f41",
+      "classification": "NO_MATCHING_TEST_EVIDENCE_IN_ANALYZED_SCOPE",
+      "scenarioId": "gscene:1d492dd91605133a",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-non-empty"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [],
+      "relevantAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:rule:title-non-empty"
+      ],
+      "reasons": [
+        "No candidate tests associated with this scenario within analyzed scope",
+        "Absence of evidence in analyzed scope is not a global claim that no test exists"
+      ],
+      "freshness": "unknown",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:88947a8f7e241123",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:f4ac67f37ed9a089",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:frontend-publish-disabled"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:ui-disabled"
+      ],
+      "relevantAssertionIds": [
+        "ta:ui-disabled"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-ui",
+        "ev:rule:frontend-publish-disabled"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "frontend",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Frontend UI restriction — not backend enforcement",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:8a11333c75538bf8",
+      "classification": "PARTIAL_SCENARIO_EVIDENCE",
+      "scenarioId": "gscene:7a0da23e6fdcb428",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:shared-validation"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create",
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:shared-rule"
+      ],
+      "relevantAssertionIds": [
+        "ta:shared"
+      ],
+      "missingEvidenceDimensions": [
+        "input"
+      ],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-shared",
+        "ev:rule:shared-validation"
+      ],
+      "reasons": [
+        "Existing tests verify only part of the scenario",
+        "Matching outcome assertion with unsupported/incorrect scenario input is not a scenario match"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:94521cc171ffc5e2",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:1632c3add2d0c647",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:compound-draft-and-owner"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:compound"
+      ],
+      "relevantAssertionIds": [
+        "ta:compound"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-compound",
+        "ev:gap-generic",
+        "ev:rule:compound-draft-and-owner"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "backend",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Compound condition preserved without exhaustive truth-table expansion",
+        "Bounded combination limit=4; Cartesian products are not generated",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:9e7dd79eecc6969d",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:58feb098161d0fa7",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:required-title"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:required-neg",
+        "tc:required-pos"
+      ],
+      "relevantAssertionIds": [
+        "ta:required-neg"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-required",
+        "ev:rule:required-title"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Empty-string rejection does not imply whitespace rejection unless source supports it",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:a9621137366d9197",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:856b852ddc5fd73b",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:min-boundary",
+        "tc:min-partial",
+        "tc:param-dynamic",
+        "tc:param-static",
+        "tc:structural-only"
+      ],
+      "relevantAssertionIds": [
+        "ta:min-ok",
+        "ta:min-only-ok",
+        "ta:param-dynamic",
+        "ta:param-static"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-min",
+        "ev:gap-structural",
+        "ev:rule:title-min-length"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:b09b98d33f8b6f28",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:805bd2b83055b986",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:min-boundary",
+        "tc:min-partial",
+        "tc:param-dynamic",
+        "tc:param-static",
+        "tc:structural-only"
+      ],
+      "relevantAssertionIds": [
+        "ta:min-reject"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-min",
+        "ev:gap-structural",
+        "ev:rule:title-min-length"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:b6703de605307f94",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:334d9b8b353644ee",
+      "scenarioOrigin": "approved-structured-acceptance",
+      "scenarioAuthority": "approved-expectation",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish",
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [
+        "req:only-draft-may-publish"
+      ],
+      "relatedRequirementRevision": 2,
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:conflict-approved",
+        "tc:conflict-observed",
+        "tc:draft-ok",
+        "tc:input-only",
+        "tc:multi-dim",
+        "tc:req-match",
+        "tc:req-partial",
+        "tc:stale",
+        "tc:wrong-input"
+      ],
+      "relevantAssertionIds": [
+        "ta:conflict-approved",
+        "ta:conflict-observed",
+        "ta:draft-ok",
+        "ta:multi-state",
+        "ta:multi-status",
+        "ta:req-match",
+        "ta:req-partial",
+        "ta:stale",
+        "ta:wrong-input"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-archived",
+        "ev:gap-conflict",
+        "ev:gap-draft",
+        "ev:gap-generic",
+        "ev:gap-req",
+        "ev:gap-stale"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "mixed",
+      "originalSourceSnapshotIds": [
+        "snap:historical-gap"
+      ],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Matching a derived scenario does not claim full requirement satisfaction",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:c62e59b3d05142ca",
+      "classification": "UNRESOLVED_SCENARIO",
+      "scenarioId": "gscene:eb2e2911679c984e",
+      "scenarioOrigin": "approved-natural-language-requirement",
+      "scenarioAuthority": "approved-expectation",
+      "relatedBusinessRuleIds": [
+        "rule:draft-only-publish",
+        "rule:reject-archived-publish"
+      ],
+      "relatedRequirementIds": [
+        "req:only-draft-may-publish"
+      ],
+      "relatedRequirementRevision": 2,
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [],
+      "relevantAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [],
+      "reasons": [
+        "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+        "Acceptance criterion text is not machine-structured: Published state also rejected",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Acceptance criterion text is not machine-structured: Published state also rejected",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:ccc7013bf813b19c",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:907bdc09487aae82",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:publish-http"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:mock-http"
+      ],
+      "relevantAssertionIds": [
+        "ta:mock-http"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-generic",
+        "ev:gap-http",
+        "ev:rule:publish-http"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "api-contract",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:df70af5d76f6575c",
+      "classification": "UNRESOLVED_SCENARIO",
+      "scenarioId": "gscene:9f1313e84376b4a1",
+      "scenarioOrigin": "approved-natural-language-requirement",
+      "scenarioAuthority": "approved-expectation",
+      "relatedBusinessRuleIds": [
+        "rule:title-min-length"
+      ],
+      "relatedRequirementIds": [
+        "req:title-quality"
+      ],
+      "relatedRequirementRevision": 1,
+      "relatedFeatureIds": [
+        "feat:content-create"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [],
+      "relevantAssertionIds": [],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [],
+      "reasons": [
+        "Scenario derivation unresolved — comparison not claimed as covered or uncovered",
+        "Natural-language-only requirement is not machine-comparable without structured evidence",
+        "Lexical guessing into structured conditions is forbidden",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ],
+      "freshness": "unknown",
+      "originalSourceSnapshotIds": [],
+      "layer": "unknown",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Natural-language-only requirement is not machine-comparable without structured evidence",
+        "Lexical guessing into structured conditions is forbidden",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    },
+    {
+      "id": "gfind:ec504b7d7eca14c1",
+      "classification": "MATCHING_STATIC_ASSERTION_EVIDENCE",
+      "scenarioId": "gscene:5454aa798c7d0028",
+      "scenarioOrigin": "observed-business-rule",
+      "scenarioAuthority": "observed-implementation",
+      "relatedBusinessRuleIds": [
+        "rule:admin-publish"
+      ],
+      "relatedRequirementIds": [],
+      "relatedFeatureIds": [
+        "feat:content-publish"
+      ],
+      "relatedApiOperations": [],
+      "candidateTestCaseIds": [
+        "tc:authz-backend"
+      ],
+      "relevantAssertionIds": [
+        "ta:authz-ok"
+      ],
+      "missingEvidenceDimensions": [],
+      "evidenceIds": [
+        "ev:gap-authz",
+        "ev:gap-generic",
+        "ev:rule:admin-publish"
+      ],
+      "reasons": [
+        "Static assertion evidence matches scenario input and outcome dimensions",
+        "Matching static assertion evidence does not mean the test passed"
+      ],
+      "freshness": "current",
+      "originalSourceSnapshotIds": [],
+      "layer": "backend",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "limitations": [
+        "Guard on one literal does not establish complementary allowed states",
+        "Derived scenario is not an approved requirement and is never auto-promoted"
+      ]
+    }
+  ],
+  "derivationDiagnostics": [],
+  "coverage": {
+    "derivedScenarioCount": 25,
+    "omittedScenarioCount": 0,
+    "truncatedDerivation": false,
+    "unsupportedCombinationCount": 0,
+    "findingsCount": 25,
+    "matchingEvidenceCount": 13,
+    "partialEvidenceCount": 3,
+    "potentialGapCount": 4,
+    "conflictingExpectationCount": 2,
+    "unresolvedScenarioCount": 3,
+    "analysisComplete": true,
+    "notes": [
+      "Truncated or unresolved scenario derivation does not imply exhaustive behavioral coverage",
+      "Matching static assertion evidence does not imply execution PASSED",
+      "Potential gaps do not imply defects or requirement dissatisfaction"
+    ]
+  },
+  "summary": {
+    "schemaVersion": "1.0.0",
+    "projectId": "fixture-test-intelligence-gaps",
+    "sourceSnapshotId": "snap:gap-eval-1",
+    "testIntelligenceSnapshotId": "snap:gap-eval-1",
+    "completeness": "partial",
+    "coverage": {
+      "derivedScenarioCount": 25,
+      "omittedScenarioCount": 0,
+      "truncatedDerivation": false,
+      "unsupportedCombinationCount": 0,
+      "findingsCount": 25,
+      "matchingEvidenceCount": 13,
+      "partialEvidenceCount": 3,
+      "potentialGapCount": 4,
+      "conflictingExpectationCount": 2,
+      "unresolvedScenarioCount": 3,
+      "analysisComplete": true,
+      "notes": [
+        "Truncated or unresolved scenario derivation does not imply exhaustive behavioral coverage",
+        "Matching static assertion evidence does not imply execution PASSED",
+        "Potential gaps do not imply defects or requirement dissatisfaction"
+      ]
+    },
+    "classificationCounts": {
+      "MATCHING_STATIC_ASSERTION_EVIDENCE": 13,
+      "PARTIAL_SCENARIO_EVIDENCE": 3,
+      "STRUCTURAL_TEST_ASSOCIATION_ONLY": 0,
+      "POTENTIAL_TEST_GAP": 2,
+      "NO_MATCHING_TEST_EVIDENCE_IN_ANALYZED_SCOPE": 2,
+      "CONFLICTING_TEST_EXPECTATION": 2,
+      "INSUFFICIENT_TEST_DISCOVERY": 0,
+      "STALE_EVIDENCE": 0,
+      "AMBIGUOUS_ASSOCIATION": 0,
+      "UNSUPPORTED_SEMANTIC_COMPARISON": 0,
+      "UNRESOLVED_SCENARIO": 3
+    },
+    "note": "Gap analysis identifies potential missing or conflicting static assertion evidence for derived scenarios. Matching static evidence does not mean tests passed. Potential gaps are not defects. Derived scenarios are not approved requirements. Requirement satisfaction remains unverified."
+  },
+  "associationsConsulted": [
+    {
+      "id": "tassoc:stale",
+      "testCaseId": "tc:stale",
+      "subjectRefId": "subj:rule-reject-archived",
+      "freshness": "historical",
+      "originalSourceSnapshotId": "snap:historical-gap"
+    },
+    {
+      "id": "tassoc:structural",
+      "testCaseId": "tc:structural-only",
+      "subjectRefId": "subj:rule-title-min",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:authz-backend:subj:rule-authz:ta:authz-ok",
+      "testCaseId": "tc:authz-backend",
+      "subjectRefId": "subj:rule-authz",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:compound:subj:rule-compound:ta:compound",
+      "testCaseId": "tc:compound",
+      "subjectRefId": "subj:rule-compound",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:conflict-approved:subj:req-draft:ta:conflict-approved",
+      "testCaseId": "tc:conflict-approved",
+      "subjectRefId": "subj:req-draft",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:conflict-approved:subj:rule-reject-archived:ta:conflict-approved",
+      "testCaseId": "tc:conflict-approved",
+      "subjectRefId": "subj:rule-reject-archived",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:conflict-observed:subj:rule-draft-only:ta:conflict-observed",
+      "testCaseId": "tc:conflict-observed",
+      "subjectRefId": "subj:rule-draft-only",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:draft-ok:subj:rule-draft-only:ta:draft-ok",
+      "testCaseId": "tc:draft-ok",
+      "subjectRefId": "subj:rule-draft-only",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:exclusive-bound:subj:rule-title-exclusive:ta:exclusive-reject",
+      "testCaseId": "tc:exclusive-bound",
+      "subjectRefId": "subj:rule-title-exclusive",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:input-only:subj:rule-reject-archived:ta:input-only",
+      "testCaseId": "tc:input-only",
+      "subjectRefId": "subj:rule-reject-archived",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-ok",
+      "testCaseId": "tc:min-boundary",
+      "subjectRefId": "subj:rule-title-min",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:min-boundary:subj:rule-title-min:ta:min-reject",
+      "testCaseId": "tc:min-boundary",
+      "subjectRefId": "subj:rule-title-min",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:min-partial:subj:rule-title-min-pos:ta:min-only-ok",
+      "testCaseId": "tc:min-partial",
+      "subjectRefId": "subj:rule-title-min-pos",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:min-partial:subj:rule-title-min:ta:min-only-ok",
+      "testCaseId": "tc:min-partial",
+      "subjectRefId": "subj:rule-title-min",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:mock-http:subj:rule-http-mock:ta:mock-http",
+      "testCaseId": "tc:mock-http",
+      "subjectRefId": "subj:rule-http-mock",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:mock-repo:subj:rule-persist:ta:mock-repo",
+      "testCaseId": "tc:mock-repo",
+      "subjectRefId": "subj:rule-persist",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-state",
+      "testCaseId": "tc:multi-dim",
+      "subjectRefId": "subj:rule-reject-archived",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:multi-dim:subj:rule-reject-archived:ta:multi-status",
+      "testCaseId": "tc:multi-dim",
+      "subjectRefId": "subj:rule-reject-archived",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:orphan-rule:subj:rule-orphan:ta:orphan",
+      "testCaseId": "tc:orphan-rule",
+      "subjectRefId": "subj:rule-orphan",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:owner-missing-actor:subj:rule-owner:ta:owner-outcome",
+      "testCaseId": "tc:owner-missing-actor",
+      "subjectRefId": "subj:rule-owner",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:param-dynamic:subj:rule-title-min:ta:param-dynamic",
+      "testCaseId": "tc:param-dynamic",
+      "subjectRefId": "subj:rule-title-min",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:param-static:subj:rule-title-min:ta:param-static",
+      "testCaseId": "tc:param-static",
+      "subjectRefId": "subj:rule-title-min",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:req-match:subj:req-draft:ta:req-match",
+      "testCaseId": "tc:req-match",
+      "subjectRefId": "subj:req-draft",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:req-match:subj:rule-draft-only:ta:req-match",
+      "testCaseId": "tc:req-match",
+      "subjectRefId": "subj:rule-draft-only",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:req-partial:subj:req-draft:ta:req-partial",
+      "testCaseId": "tc:req-partial",
+      "subjectRefId": "subj:req-draft",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:required-neg:subj:rule-required-title:ta:required-neg",
+      "testCaseId": "tc:required-neg",
+      "subjectRefId": "subj:rule-required-title",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:required-pos:subj:rule-required-title:ta:required-pos",
+      "testCaseId": "tc:required-pos",
+      "subjectRefId": "subj:rule-required-title",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:shared-rule:subj:rule-shared-b:ta:shared",
+      "testCaseId": "tc:shared-rule",
+      "subjectRefId": "subj:rule-shared-b",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:shared-rule:subj:rule-shared:ta:shared",
+      "testCaseId": "tc:shared-rule",
+      "subjectRefId": "subj:rule-shared",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:ui-disabled:subj:rule-ui-disabled:ta:ui-disabled",
+      "testCaseId": "tc:ui-disabled",
+      "subjectRefId": "subj:rule-ui-disabled",
+      "freshness": "current"
+    },
+    {
+      "id": "tassoc:tc:wrong-input:subj:rule-reject-archived:ta:wrong-input",
+      "testCaseId": "tc:wrong-input",
+      "subjectRefId": "subj:rule-reject-archived",
+      "freshness": "current"
+    }
+  ],
+  "assertionsConsulted": [
+    {
+      "id": "ta:authz-ok",
+      "testCaseId": "tc:authz-backend",
+      "category": "authorization",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:compound",
+      "testCaseId": "tc:compound",
+      "category": "state",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:conflict-approved",
+      "testCaseId": "tc:conflict-approved",
+      "category": "http-status",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:conflict-observed",
+      "testCaseId": "tc:conflict-observed",
+      "category": "http-status",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:draft-ok",
+      "testCaseId": "tc:draft-ok",
+      "category": "state",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:exclusive-reject",
+      "testCaseId": "tc:exclusive-bound",
+      "category": "equality",
+      "polarity": "negative"
+    },
+    {
+      "id": "ta:input-only",
+      "testCaseId": "tc:input-only",
+      "category": "state",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:min-ok",
+      "testCaseId": "tc:min-boundary",
+      "category": "equality",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:min-only-ok",
+      "testCaseId": "tc:min-partial",
+      "category": "equality",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:min-reject",
+      "testCaseId": "tc:min-boundary",
+      "category": "equality",
+      "polarity": "negative"
+    },
+    {
+      "id": "ta:mock-http",
+      "testCaseId": "tc:mock-http",
+      "category": "mock-interaction",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:mock-repo",
+      "testCaseId": "tc:mock-repo",
+      "category": "mock-interaction",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:multi-state",
+      "testCaseId": "tc:multi-dim",
+      "category": "state",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:multi-status",
+      "testCaseId": "tc:multi-dim",
+      "category": "http-status",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:orphan",
+      "testCaseId": "tc:orphan-rule",
+      "category": "truthiness",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:owner-outcome",
+      "testCaseId": "tc:owner-missing-actor",
+      "category": "authorization",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:param-dynamic",
+      "testCaseId": "tc:param-dynamic",
+      "category": "equality",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:param-static",
+      "testCaseId": "tc:param-static",
+      "category": "equality",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:req-match",
+      "testCaseId": "tc:req-match",
+      "category": "state",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:req-partial",
+      "testCaseId": "tc:req-partial",
+      "category": "state",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:required-neg",
+      "testCaseId": "tc:required-neg",
+      "category": "validation",
+      "polarity": "negative"
+    },
+    {
+      "id": "ta:required-pos",
+      "testCaseId": "tc:required-pos",
+      "category": "validation",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:shared",
+      "testCaseId": "tc:shared-rule",
+      "category": "validation",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:stale",
+      "testCaseId": "tc:stale",
+      "category": "http-status",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:ui-disabled",
+      "testCaseId": "tc:ui-disabled",
+      "category": "ui-behavior",
+      "polarity": "positive"
+    },
+    {
+      "id": "ta:wrong-input",
+      "testCaseId": "tc:wrong-input",
+      "category": "http-status",
+      "polarity": "positive"
+    }
+  ],
+  "testsConsulted": [
+    {
+      "id": "tc:authz-backend",
+      "name": "admin publish returns 200",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:compound",
+      "name": "draft and owner may publish",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:conflict-approved",
+      "name": "Archived publish unexpectedly succeeds",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:conflict-observed",
+      "name": "Draft publish returns 500",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:draft-ok",
+      "name": "allows publish for Draft status",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:exclusive-bound",
+      "name": "rejects length exactly 3 for exclusive min",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:input-only",
+      "name": "builds Archived payload",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:min-boundary",
+      "name": "accepts title length 3 and rejects 2",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:min-partial",
+      "name": "accepts title length 3 only",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:mock-http",
+      "name": "returns ok from mocked fetch",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:mock-repo",
+      "name": "save calls repository mock",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:multi-dim",
+      "name": "Archived publish returns 400 and state Archived",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:orphan-rule",
+      "name": "editorialOk must be true",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:owner-missing-actor",
+      "name": "edit returns forbidden",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:param-dynamic",
+      "name": "title lengths from MemberData",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:param-static",
+      "name": "title lengths each",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:req-match",
+      "name": "Draft publish returns success",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:req-partial",
+      "name": "Draft status used in setup",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:required-neg",
+      "name": "rejects empty title",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:required-pos",
+      "name": "accepts non-empty title",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:shared-rule",
+      "name": "shared validation accepts",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:stale",
+      "name": "historical archived rejection",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:structural-only",
+      "name": "invokes validateTitle helper",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:ui-disabled",
+      "name": "publish button disabled when not draft",
+      "discoveryStatus": "manually-constructed"
+    },
+    {
+      "id": "tc:wrong-input",
+      "name": "returns 400 for Published status",
+      "discoveryStatus": "manually-constructed"
+    }
+  ]
+}

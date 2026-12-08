@@ -1,0 +1,132 @@
+{
+  "trustBoundary": "Local approvedBy strings are recorded without authentication or cryptographic identity verification.",
+  "humanFeature": {
+    "id": "feat:186fe54b09f74aee",
+    "revision": 1,
+    "name": "Admin content publishing",
+    "description": "Human-defined publishing workflow for editorial admins.",
+    "domain": "editorial",
+    "actors": [
+      "Admin"
+    ],
+    "entryPoints": [
+      "POST /api/admin/content/{id}/publish"
+    ],
+    "apiOperations": [
+      "POST /api/admin/content/{id}/publish"
+    ],
+    "businessRuleIds": [],
+    "requirementIds": [],
+    "testIds": [],
+    "evidenceIds": [],
+    "confidence": "high",
+    "observationClassification": "observed",
+    "candidateStatus": "human-defined",
+    "featureKind": "feature",
+    "exclusions": [
+      "billing orders"
+    ],
+    "linkedCandidateFeatureIds": [
+      "feat:51399cef1dd9f987"
+    ],
+    "humanProvenance": {
+      "definedBy": "fixture-reviewer",
+      "definedAt": "1970-01-01T00:00:00.000Z",
+      "note": "Synthetic human-defined feature"
+    }
+  },
+  "requirement": {
+    "id": "req:publish-draft-only-v1",
+    "revision": 1,
+    "statement": "An admin must not publish content unless it is in Draft status.",
+    "acceptanceCriteria": [
+      "When status is Published, publish returns a conflict outcome.",
+      "UX copy quality is reviewer judgment (non-machine-comparable)."
+    ],
+    "status": "approved",
+    "featureIds": [
+      "feat:186fe54b09f74aee"
+    ],
+    "businessRuleIds": [],
+    "testIds": [],
+    "createdAt": "1970-01-01T00:00:00.000Z",
+    "updatedAt": "1970-01-01T00:00:00.000Z",
+    "title": "Publish only from Draft",
+    "expectedBehavior": "Conflict when already published",
+    "rejectedBehavior": "Allow publish from Published",
+    "priority": "critical",
+    "nonMachineComparableCriteriaIndexes": [
+      1
+    ],
+    "revisionHistoryIds": [
+      "req:publish-draft-only-v1@v1"
+    ],
+    "approval": {
+      "approvedBy": "fixture-reviewer",
+      "approvedAt": "2026-01-02T00:00:00.000Z",
+      "source": "human",
+      "note": "Synthetic local approval metadata — not cryptographic identity verification"
+    }
+  },
+  "associations": [
+    {
+      "id": "rel:0054ac3d79161e11",
+      "kind": "requirement-feature",
+      "requirementId": "req:publish-draft-only-v1",
+      "requirementRevision": 1,
+      "targetId": "feat:51399cef1dd9f987",
+      "origin": "human-approved",
+      "reviewStatus": "accepted",
+      "confidence": "low",
+      "suggestionReasons": [
+        "Lexical token overlap with feature name (content, publish)."
+      ],
+      "reviewedBy": "fixture-reviewer",
+      "reviewedAt": "1970-01-01T00:00:00.000Z",
+      "note": "Accepted suggested feature link",
+      "claimsRequirementSatisfaction": false
+    },
+    {
+      "id": "rel:47fcf9a525435904",
+      "kind": "requirement-rule",
+      "requirementId": "req:publish-draft-only-v1",
+      "requirementRevision": 1,
+      "targetId": "rule:023736de429e4130",
+      "origin": "suggested",
+      "reviewStatus": "rejected",
+      "confidence": "medium",
+      "note": "Rejected unrelated suggestion",
+      "claimsRequirementSatisfaction": false
+    },
+    {
+      "id": "rel:b4991144b96c2b94",
+      "kind": "requirement-rule",
+      "requirementId": "req:publish-draft-only-v1",
+      "requirementRevision": 1,
+      "targetId": "rule:bdcd9315e1f7f106",
+      "origin": "suggested",
+      "reviewStatus": "proposed",
+      "confidence": "low",
+      "suggestionReasons": [
+        "Lexical overlap with rule description (status, published)."
+      ],
+      "note": "Deterministic suggestion only; not approved; not a satisfaction claim.",
+      "claimsRequirementSatisfaction": false
+    },
+    {
+      "id": "rel:d6ef1ddb96daf43c",
+      "kind": "requirement-feature",
+      "requirementId": "req:publish-draft-only-v1",
+      "requirementRevision": 1,
+      "targetId": "feat:c545dae29fb037b3",
+      "origin": "suggested",
+      "reviewStatus": "proposed",
+      "confidence": "low",
+      "suggestionReasons": [
+        "Lexical token overlap with feature name (admin, content)."
+      ],
+      "note": "Deterministic suggestion only; not approved; not a satisfaction claim.",
+      "claimsRequirementSatisfaction": false
+    }
+  ]
+}

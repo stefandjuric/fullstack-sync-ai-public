@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "product": "fullstack-sync-ai",
+  "proposedVersion": "0.1.0-alpha.1",
+  "npmDistTag": "alpha",
+  "publicationAuthorized": true,
+  "outcome": "PARTIALLY_PUBLISHED",
+  "candidate": {
+    "npmTarball": ".local/public-release/npm/fullstack-sync-ai-0.1.0-alpha.1.tgz",
+    "npmSha256": "069442cc91d81fe44106593d73c6f7c302078744e503e63999e70b85750fa536",
+    "sourceDir": ".local/public-release/source",
+    "sourceContentManifestSha256": "0d8f1bfad5770512fcb529a92c66b3e424ed10d95fa443afeff258a2421b6459",
+    "publishedCommit": "e24308c09aa8a8bc2fe45269f33b09094f59bcef"
+  },
+  "platforms": [
+    {
+      "id": "github_public_repo",
+      "name": "GitHub public repository",
+      "status": "published",
+      "url": "https://github.com/stefandjuric/fullstack-sync-ai-public",
+      "verified": true
+    },
+    {
+      "id": "github_prerelease",
+      "name": "GitHub prerelease",
+      "status": "published",
+      "url": "https://github.com/stefandjuric/fullstack-sync-ai-public/releases/tag/v0.1.0-alpha.1",
+      "tag": "v0.1.0-alpha.1",
+      "verified": true
+    },
+    {
+      "id": "github_pages",
+      "name": "GitHub Pages",
+      "status": "unpublished",
+      "notes": "Next stage"
+    },
+    {
+      "id": "npm",
+      "name": "npm package fullstack-sync-ai@alpha",
+      "status": "unpublished",
+      "proposedUrl": "https://www.npmjs.com/package/fullstack-sync-ai",
+      "blocker": "npm authentication required (npm login)"
+    },
+    {
+      "id": "mcp_official_registry",
+      "name": "Official MCP Registry",
+      "status": "unpublished",
+      "notes": "Requires published npm package"
+    },
+    {
+      "id": "mcp_github_registry",
+      "name": "GitHub MCP Registry",
+      "status": "unpublished"
+    },
+    {
+      "id": "glama",
+      "name": "Glama",
+      "status": "unpublished"
+    },
+    {
+      "id": "pulsemcp",
+      "name": "PulseMCP",
+      "status": "unpublished"
+    },
+    {
+      "id": "mcp_so",
+      "name": "MCP.so",
+      "status": "unpublished"
+    },
+    {
+      "id": "awesome_mcp_servers",
+      "name": "Awesome MCP Servers",
+      "status": "unpublished"
+    },
+    {
+      "id": "cursor_directory",
+      "name": "Cursor Directory",
+      "status": "unpublished"
+    },
+    {
+      "id": "cursor_forum",
+      "name": "Cursor Forum",
+      "status": "unpublished"
+    },
+    {
+      "id": "hacker_news",
+      "name": "Hacker News (Show HN)",
+      "status": "unpublished"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "status": "unpublished"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "status": "unpublished"
+    },
+    {
+      "id": "dev_to",
+      "name": "DEV Community",
+      "status": "unpublished"
+    },
+    {
+      "id": "product_hunt",
+      "name": "Product Hunt",
+      "status": "unpublished"
+    }
+  ]
+}

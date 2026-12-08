@@ -1,0 +1,132 @@
+{
+  "iteration": "F10.10",
+  "schemaVersion": "1.0.0",
+  "evaluationId": "f10-10-synprivx-20261205",
+  "date": "2026-12-05",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e",
+  "snapshot": {
+    "snapshotId": "example-fixture-20261204",
+    "projectId": "proj:example-fixture-snapshot",
+    "sourceRoot": ".local/example-fixture-snapshot",
+    "openapiSha256": "acbd70244db1d4c995b94504bdc01185a6b82fabb098559faa537307f3aa36ee",
+    "graphOrigin": "retained-f8-18-cache",
+    "graphHashCompatibility": "160/160",
+    "docsOrigin": "retained-f9-9-eval-baseline",
+    "graphSchemaVersion": "1.1.0",
+    "docsSchemaVersion": "from-f9-9-baseline",
+    "tiSchemaVersion": "1.0.0",
+    "compatible": true,
+    "analyzerRunsUsed": 1,
+    "analyzerRunsAuthorized": 2,
+    "analyzerRunJustification": "Retained roslyn-analyze.json had tests:0; one roslyn-semantic discovery run required for backend test inventory. Graph reused without rebuild."
+  },
+  "scopes": [
+    {
+      "id": "R01",
+      "name": "Content creation and input shaping",
+      "sources": [
+        "apps/web/src/features/admin/contentForm.ts",
+        "apps/api/Synprivx.Api/Features/Content/CreateContent/CreateContentEndpoint.cs"
+      ],
+      "tests": [
+        "src/features/admin/contentForm.test.ts"
+      ],
+      "apis": [
+        "POST /api/admin/content"
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Content publishing and state transitions",
+      "sources": [
+        "apps/web/src/features/admin/contentForm.ts#publicationBlock",
+        "apps/api/Synprivx.Api/Features/Content/EditorialPolicy.cs",
+        "apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs"
+      ],
+      "tests": [
+        "src/features/admin/contentForm.test.ts",
+        "apps/api/Synprivx.Api.Tests/EditorialWorkflowTests.cs"
+      ],
+      "apis": [
+        "POST /api/admin/content/{id}/publish",
+        "POST /api/admin/content/{id}/submit-review"
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Authorization and ownership restrictions",
+      "sources": [
+        "apps/web/src/features/admin/editorialActions.ts",
+        "apps/api/Synprivx.Api/Common/ActorAccess.cs",
+        "apps/api/Synprivx.Api/Features/Content/EditorialPolicy.cs"
+      ],
+      "tests": [
+        "src/features/admin/editorialActions.test.ts",
+        "apps/api/Synprivx.Api.Tests/EditorialWorkflowTests.cs"
+      ],
+      "apis": [
+        "POST /api/admin/content/{id}/approve",
+        "POST /api/admin/content/{id}/unpublish"
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Content editing and update behavior",
+      "sources": [
+        "apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "apps/web/src/features/admin/ContentEditorPage.tsx"
+      ],
+      "tests": [
+        "src/features/admin/contentForm.test.ts",
+        "src/features/admin/ContentEditorPage.test.tsx"
+      ],
+      "apis": [
+        "PUT /api/admin/content/{id}"
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Search behavior",
+      "sources": [
+        "apps/api/Synprivx.Api/Features/Content/SearchContent/SearchContentEndpoint.cs",
+        "apps/web/src/features/explore/ExplorePage.tsx"
+      ],
+      "tests": [
+        "src/features/explore/ExplorePage.test.tsx",
+        "apps/api/Synprivx.Api.Tests/SearchAndAdminCatalogTests.cs"
+      ],
+      "apis": [
+        "GET /api/search"
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "Unrelated formatting helpers (negative relevance)",
+      "sources": [
+        "apps/web/src/lib/format.ts"
+      ],
+      "tests": [
+        "src/lib/format.test.ts"
+      ],
+      "apis": []
+    }
+  ],
+  "budgets": {
+    "wallTimeNote": "Evaluation wall under 4h; primary pipeline ~57s discovery+trace first pass; after remediation re-eval ~2.5s",
+    "maxWorkers": 2,
+    "analyzerRunsUsed": 1,
+    "sourceChangeScenariosUsed": 2,
+    "featureScopesUsed": 6,
+    "generationProposalsAttempted": 8,
+    "remediationPassesUsed": 2,
+    "paidAgentSessions": 0,
+    "targetApplicationExecution": 0
+  },
+  "groundTruthAuthorship": "agent-authored source-backed; not independently human-reviewed",
+  "artifactLocations": {
+    "evalWorkspace": ".local/f10-10-eval/",
+    "rawOutputs": ".local/f10-10-eval/artifacts/",
+    "mcpResponses": ".local/f10-10-eval/mcp-responses/"
+  }
+}

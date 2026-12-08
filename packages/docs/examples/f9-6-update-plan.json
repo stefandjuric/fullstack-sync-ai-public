@@ -1,0 +1,600 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "FULL_ANALYSIS_FALLBACK",
+  "modeReasons": [
+    "Source or analysis inputs changed; React and ASP.NET analyzers require full-project analysis.",
+    "Required graph relationships are unavailable."
+  ],
+  "changeSet": {
+    "schemaVersion": "1.0.0",
+    "previousSourceSnapshotId": "snap-a",
+    "currentSourceSnapshotId": "snap-b",
+    "previousInventoryContentHash": "3f12cec52d15b63f8c5909e509c29e77a07557ed136f7162fc14d8b2a3aa54db",
+    "currentInventoryContentHash": "6d68a818a9850eeb28661035b948bceb024177f434e95f64d4cd355ff6f62df1",
+    "addedFiles": [],
+    "modifiedFiles": [
+      "api/Admin/ContentApi.cs"
+    ],
+    "deletedFiles": [],
+    "renames": [],
+    "changedOpenApi": false,
+    "changedProjectConfig": false,
+    "changedAnalysisConfig": false,
+    "changedAnalyzerVersions": false,
+    "changedExtractionSettings": false,
+    "changedRequirementRevisions": false,
+    "changedFrameworkCompatibility": false,
+    "reasons": [
+      "source-content-changed"
+    ]
+  },
+  "affectedScope": {
+    "graphEntityIds": [],
+    "ruleIds": [
+      "rule:023736de429e4130",
+      "rule:2e35dad1e3c8e185",
+      "rule:3b6d438a7d6dd945",
+      "rule:42f0138d65f96726",
+      "rule:479fd47b6249d0a8",
+      "rule:63e56671da4ffd9e",
+      "rule:74ac4ba75e8d4d2f",
+      "rule:825f9bde05bdb5a0",
+      "rule:9a553034c1f55f06",
+      "rule:bdcd9315e1f7f106",
+      "rule:faf93a3cd52bd953"
+    ],
+    "featureIds": [
+      "feat:51399cef1dd9f987",
+      "feat:c545dae29fb037b3"
+    ],
+    "evidenceIds": [
+      "ev:022ad600b8ad9cfd",
+      "ev:24bb3aeca8a86634",
+      "ev:52831e6fd90d30fd",
+      "ev:5477f12e019e19eb",
+      "ev:55ae868666852ea4",
+      "ev:5bf8928f29742187",
+      "ev:5c0f4ee333def6d1",
+      "ev:6c3a2cba6961de9a",
+      "ev:767e1e51906d244c",
+      "ev:8116c611080ec786",
+      "ev:9491059be0b2338c",
+      "ev:b8e68d105f3ad066",
+      "ev:c2ac5c902e0485a3",
+      "ev:cc39a475c8bd1a6c",
+      "ev:df0b684211401794"
+    ],
+    "testIds": [],
+    "relationshipIds": [
+      "rel:012dc42f3ac058d5",
+      "rel:0fd2d69442ec9589",
+      "rel:13c9022da0b791d1",
+      "rel:1659353e920ce62e",
+      "rel:2632207da4a2f96e",
+      "rel:28ce823ecc599fee",
+      "rel:2f5928a095743493",
+      "rel:31ee03cf59ac2619",
+      "rel:39239b8860392e17",
+      "rel:417edeef933fe9ff",
+      "rel:4f76a40198acf206",
+      "rel:533910d8c44291f2",
+      "rel:58cabdde8f30a204",
+      "rel:5a01cb5d2bc17a02",
+      "rel:64082c4c15c35be6",
+      "rel:69e1850b316fb1e5",
+      "rel:885c64d9cb7a5b6e",
+      "rel:94e60ba8382f4e9c",
+      "rel:9d9ca130e9ddaae5",
+      "rel:a33d23fb97733dfa",
+      "rel:a8e9b3034f0ec00e",
+      "rel:af71edbe736a1075",
+      "rel:b01d922b9a0a92be",
+      "rel:b0cc44e309f55b4f",
+      "rel:b282e0f9f16a4ed5",
+      "rel:b4aa2fe32550179e",
+      "rel:b5b1d7e9d50b5568",
+      "rel:bffd12722b6a7191",
+      "rel:c696bdc069ad9290",
+      "rel:c763ee5c7f224274",
+      "rel:c9d33867f255cec0",
+      "rel:d56841b42014fa85",
+      "rel:dc10b3fda977a6c5",
+      "rel:f57490d6a54d1d37",
+      "rel:fb3ffce2eb6b1500"
+    ],
+    "filePaths": [
+      "api/Admin/ContentApi.cs"
+    ],
+    "invalidations": [
+      {
+        "id": "ev:022ad600b8ad9cfd",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:24bb3aeca8a86634",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:52831e6fd90d30fd",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:5477f12e019e19eb",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:55ae868666852ea4",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:5bf8928f29742187",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:5c0f4ee333def6d1",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:6c3a2cba6961de9a",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:767e1e51906d244c",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:8116c611080ec786",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:9491059be0b2338c",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:b8e68d105f3ad066",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:c2ac5c902e0485a3",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:cc39a475c8bd1a6c",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "ev:df0b684211401794",
+        "kind": "evidence",
+        "reasons": [
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rel:012dc42f3ac058d5",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:0fd2d69442ec9589",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:13c9022da0b791d1",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:1659353e920ce62e",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:2632207da4a2f96e",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:28ce823ecc599fee",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:2f5928a095743493",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:31ee03cf59ac2619",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:39239b8860392e17",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:417edeef933fe9ff",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:4f76a40198acf206",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:533910d8c44291f2",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:58cabdde8f30a204",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:5a01cb5d2bc17a02",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:64082c4c15c35be6",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:69e1850b316fb1e5",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:885c64d9cb7a5b6e",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:94e60ba8382f4e9c",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:9d9ca130e9ddaae5",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:a33d23fb97733dfa",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:a8e9b3034f0ec00e",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:af71edbe736a1075",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:b01d922b9a0a92be",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:b0cc44e309f55b4f",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:b282e0f9f16a4ed5",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:b4aa2fe32550179e",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:b5b1d7e9d50b5568",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:bffd12722b6a7191",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:c696bdc069ad9290",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:c763ee5c7f224274",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:c9d33867f255cec0",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:d56841b42014fa85",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:dc10b3fda977a6c5",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:f57490d6a54d1d37",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rel:fb3ffce2eb6b1500",
+        "kind": "relationship",
+        "reasons": [
+          "dependency-impact"
+        ]
+      },
+      {
+        "id": "rule:023736de429e4130",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:2e35dad1e3c8e185",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:3b6d438a7d6dd945",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:42f0138d65f96726",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:479fd47b6249d0a8",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:63e56671da4ffd9e",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:74ac4ba75e8d4d2f",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:825f9bde05bdb5a0",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:9a553034c1f55f06",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:bdcd9315e1f7f106",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      },
+      {
+        "id": "rule:faf93a3cd52bd953",
+        "kind": "rule",
+        "reasons": [
+          "dependency-impact",
+          "source-content-changed"
+        ]
+      }
+    ],
+    "impactBounded": false,
+    "unboundedReasons": [
+      "Required graph relationships are unavailable."
+    ]
+  },
+  "reusableRecordIds": [
+    "ev:41d9891b40c78662",
+    "ev:45b0e689b6cc4ec5",
+    "ev:60306332b6caacf9",
+    "ev:6d7b88f8b799ff84",
+    "ev:712bd64d11724361",
+    "ev:928eacd0ecb8a8f1",
+    "ev:ae5a78f25f3f9ee2",
+    "ev:cd29a9cf9f2ff54f",
+    "ev:e25465646dacd75e",
+    "ev:e38fb1c0e96ee8f3",
+    "ev:ecc36782dd9552f0",
+    "ev:f4e6bd8b7fc37805",
+    "feat:7c56a83765bf922d",
+    "feat:b74ac90e1c73d493",
+    "feat:c1b72d6fb3162171",
+    "feat:f057150f3948fb55",
+    "req:admin-publish-no-republish-v1",
+    "rule:0374396c18886291",
+    "rule:1066de54c31eb4c1",
+    "rule:b8e8d1a1dbc55094",
+    "rule:bf5bf31f5318d482",
+    "rule:e05070e81ad11bfe",
+    "rule:e164a3844c444b5c",
+    "rule:ecfb85e07ce61d91"
+  ],
+  "requiredReanalysis": true,
+  "requiredGraphRefresh": true,
+  "requiredEvidenceRefresh": true,
+  "expectedFallbackBehavior": "Run full-project analyzers, then incremental documentation merge preserving approved requirements and human decisions.",
+  "analyzerExecutionScope": "full-project",
+  "regenerationKind": "full-source-analysis-incremental-documentation-merge",
+  "dryRun": true,
+  "expectedBaseDocumentationRevision": 3,
+  "previousIdentity": {
+    "projectId": "proj:docs-feature-discovery",
+    "projectName": "docs-feature-discovery-fixture",
+    "sourceSnapshotId": "snap-a",
+    "graphSchemaVersion": "1.1.0",
+    "sourceChunkSchemaVersion": "1.0.0",
+    "analyzerVersions": {
+      "docs-extract": "f9.2",
+      "backend": "roslyn-semantic",
+      "docs-features": "f9.4"
+    }
+  },
+  "plannedCurrentSourceSnapshotId": "snap-b"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.2",
+  "generatedAt": "2026-12-08",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "package": "@fssync/intelligence",
+  "provider": { "id": "sarif", "version": "0.1.0", "schemaVersion": "1.0.0" },
+  "npmAlphaReconciliation": {
+    "f14_1_reported": "pending-interactive-login",
+    "ownerAssertion": "owner completed npm publication of fullstack-sync-ai@0.1.0-alpha.1",
+    "verifiedThisSession": {
+      "command": "npm view fullstack-sync-ai@0.1.0-alpha.1 version --json",
+      "result": "0.1.0-alpha.1",
+      "exitCode": 0
+    },
+    "note": "Registry version observed; no publish/republish performed in F14.2."
+  },
+  "baselineSection3": {
+    "fixture": "fixtures/valid-project",
+    "fixtureContentHash": "50256c6a17af6a728f073e4a2e41c5bf3902d6895317319ba341167e0797a364",
+    "fixtureFileCount": 10,
+    "mcpProductionToolCount": 19,
+    "newlyMeasured": {
+      "graphSchemaVersion": "1.1.0",
+      "graphNodeCount": 19,
+      "graphEdgeCount": 13,
+      "coldGraphMs": 1074,
+      "warmGraphMs": 594,
+      "warmContextMs": 6,
+      "warmContextSeed": "UserLoader",
+      "refreshUnchangedWallSeconds": 0.95,
+      "refreshUnchangedReportedDurationMs": 33,
+      "refreshSecondWallSeconds": 0.83,
+      "refreshSecondReportedDurationMs": 45,
+      "fssyncArtifactBytes": 19609,
+      "processRssAfterGraph": 458375168
+    },
+    "previouslyRecordedNotRemeasured": {
+      "f6_3d_graphSample": "386 nodes / 996 edges / coldBuildDurationMs 6007",
+      "source": "docs/iterations/f14-1-baseline-evaluation.json"
+    }
+  },
+  "fixtures": {
+    "synthetic": [
+      "packages/intelligence/fixtures/sarif-project/reports/multi-run.sarif",
+      "packages/intelligence/fixtures/sarif-project/reports/results-absent.sarif",
+      "packages/intelligence/fixtures/sarif-project/reports/remote-uri.sarif",
+      "packages/intelligence/fixtures/sarif-project/reports/traversal.sarif",
+      "packages/intelligence/fixtures/sarif-project/reports/partial-malformed.sarif"
+    ],
+    "authenticSanitizedProducerSarif": {
+      "available": false,
+      "limitation": "No redistribution-cleared authentic scanner SARIF was available under current licensing/execution restrictions; evaluation used hand-authored synthetic fixtures only. Synthetic fixtures are never presented as authentic scanner output."
+    }
+  },
+  "precisionRecall": {
+    "fixture": "multi-run.sarif",
+    "expectedRuleIds": ["no-unused", "security-hotspot", "style-note", "X001"],
+    "truePositives": 4,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "precision": 1,
+    "recall": 1,
+    "falseExactMergesOnAmbiguityFixture": 0,
+    "note": "Against explicit expected-multi-run.json only — not real-world validation."
+  },
+  "acceptance": {
+    "matrix": "docs/iterations/f14-2-acceptance-matrix.json",
+    "a1_a14": "14/14 PASS"
+  },
+  "verdictCandidate": "F14_2_COMPLETE"
+}

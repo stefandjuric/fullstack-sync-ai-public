@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "status": "CURRENT",
+  "available": true,
+  "freshness": "CURRENT",
+  "identity": {
+    "projectId": "proj:docs-feature-discovery",
+    "projectName": "docs-mcp-fixture",
+    "sourceSnapshotId": "docs-mcp-v1",
+    "sourceSnapshotContentHash": "3f12cec52d15b63f8c5909e509c29e77a07557ed136f7162fc14d8b2a3aa54db",
+    "documentationRevision": 3,
+    "schemaVersion": "1.0.0",
+    "graphSchemaVersion": "1.1.0",
+    "analyzerVersions": {
+      "backend": "roslyn-semantic",
+      "docs-extract": "f9.2",
+      "docs-features": "f9.4"
+    },
+    "artifactPath": "/tmp/fssync-f97-va5hQ0/.fssync/documentation/current.json"
+  },
+  "documentationRevision": 3,
+  "schemaVersion": "1.0.0",
+  "graphSchemaVersion": "1.1.0",
+  "analyzerVersions": {
+    "backend": "roslyn-semantic",
+    "docs-extract": "f9.2",
+    "docs-features": "f9.4"
+  },
+  "sourceSnapshotId": "docs-mcp-v1",
+  "sourceSnapshotContentHash": "3f12cec52d15b63f8c5909e509c29e77a07557ed136f7162fc14d8b2a3aa54db",
+  "workingTreeInventoryHash": "3f12cec52d15b63f8c5909e509c29e77a07557ed136f7162fc14d8b2a3aa54db",
+  "lastSuccessfulAnalysis": {
+    "generatedAt": "1970-01-01T00:00:00.000Z",
+    "generator": "f9.7-fixture"
+  },
+  "analysisCompleteness": "full-or-unknown",
+  "inventory": {
+    "featureCount": 7,
+    "discoveredFeatureCount": 6,
+    "humanDefinedFeatureCount": 1,
+    "businessRuleCount": 30,
+    "unassignedRuleCount": 9,
+    "requirementCount": 1,
+    "approvedRequirementCount": 1,
+    "evidenceCount": 43,
+    "staleEvidenceCount": 0,
+    "unresolvedObservationCount": 1,
+    "testCount": 0,
+    "relationshipCount": 66,
+    "associationCount": 3
+  },
+  "approvedRequirementsAvailable": true,
+  "latestDriftReport": {
+    "available": true,
+    "path": ".fssync/documentation/latest-drift.json",
+    "findingCount": 11,
+    "comparability": "comparable"
+  },
+  "requiredRefresh": false,
+  "regenerationRequired": false,
+  "freshnessNotes": [
+    "Working-tree inventory hash matches documentation sourceSnapshotContentHash."
+  ],
+  "diagnostics": [],
+  "analysisLimitations": [
+    "Declared DTO/EF/auth metadata may lack confirmed enforcement wiring.",
+    "F9.2 extraction produces observations only; nothing is auto-approved.",
+    "F9.3 feature candidates are discovered-candidate only; not human-approved feature definitions.",
+    "F9.4: file-level proximity is not proof of direct feature membership.",
+    "F9.4: span/handler ownership preferred; unresolved owners emit diagnostics.",
+    "Inferred workflow ordering is template-based and labeled as inferred when rendered.",
+    "Named authorization policies are not expanded unless definitions are analyzed.",
+    "Shared infrastructure (auth, helpers, cross-cutting DTOs) does not imply shared business features.",
+    "Static analysis does not prove runtime security, persistence success, or test passage.",
+    "Static graph relationships are not verified runtime execution sequences.",
+    "UI restrictions do not establish backend enforcement.",
+    "Unsupported dynamic relationships remain unresolved rather than forced into a feature.",
+    "Freshness is verified via content-hash inventory when sourceSnapshotContentHash is present; file existence alone is insufficient.",
+    "Read-only MCP calls never persist documentation updates."
+  ],
+  "serializedCharacters": 2901,
+  "serializedUtf8Bytes": 2901,
+  "characterBudget": 16000,
+  "wireDuplicationNote": "MCP returns the same JSON in content text and structuredContent; account for duplication when estimating wire size."
+}

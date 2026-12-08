@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "status": "ok",
+  "agentAssistedPackages": [
+    {
+      "planItemId": "plan:integration",
+      "mode": "AGENT_ASSISTED",
+      "instructionsAuthoritative": true,
+      "sourceEvidenceUntrusted": true,
+      "notExecutableGeneratedCode": true,
+      "isGeneratedExecutableTestCode": false,
+      "applied": false
+    }
+  ]
+}

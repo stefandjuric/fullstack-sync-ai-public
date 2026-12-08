@@ -1,0 +1,19 @@
+{
+  "name": "io.github.stefandjuric/fullstack-sync-ai",
+  "description": "Local static Application Intelligence for React/TypeScript + OpenAPI (19 MCP tools). Controlled execution disabled for public alpha.",
+  "repository": {
+    "url": "https://github.com/stefandjuric/fullstack-sync-ai-public",
+    "source": "github"
+  },
+  "version": "0.1.0-alpha.1",
+  "status": "draft-unpublished",
+  "packages": [
+    {
+      "registry_name": "npm",
+      "name": "fullstack-sync-ai",
+      "version": "0.1.0-alpha.1",
+      "runtime_hint": "npx",
+      "runtime_arguments": ["-y", "fullstack-sync-ai@alpha", "mcp"]
+    }
+  ]
+}

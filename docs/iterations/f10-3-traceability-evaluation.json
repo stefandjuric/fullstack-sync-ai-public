@@ -1,0 +1,106 @@
+{
+  "iteration": "F10.3",
+  "title": "Evidence-backed Test Traceability Intelligence",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "schemaVersion": "1.0.0",
+  "f10_2_checkpoint": {
+    "retainedInventory": {
+      "frontendFiles": 11,
+      "frontendCases": 17,
+      "frontendAssertions": 22,
+      "backendCases": 10,
+      "backendAssertions": 18,
+      "combinedSuites": 16,
+      "combinedCases": 27,
+      "combinedAssertions": 40
+    },
+    "formalAccuracyMetrics": {
+      "testDiscoveryPrecision": "unavailable-beyond-frozen-required-inventory",
+      "testDiscoveryRecall": "required-frontend-cases 12/12 (frozen inventory)",
+      "assertionExtractionPrecision": "unavailable-beyond-supported-frozen-patterns",
+      "assertionExtractionRecall": "unavailable-beyond-supported-frozen-patterns",
+      "frameworkIdentificationAccuracy": "unavailable-as-separate-metric",
+      "assertionOperandAccuracy": "unavailable-as-separate-metric",
+      "assertionPolarityAccuracy": "unavailable-as-separate-metric",
+      "testOwnershipAccuracy": "duplicate-name distinct ids true; helper ownership unresolved by design",
+      "evidenceReferenceAccuracy": "confirmed observations carry evidence ids in F10.2 report",
+      "note": "Carry formal stratified P/R gaps to F10.10; do not treat inventory counts as accuracy"
+    },
+    "frozenExpectationsPreserved": true,
+    "generalSyntheticTargetsMetOnFrozenInventory": true,
+    "synprivxSmoke": "skipped"
+  },
+  "report": {
+    "metrics": {
+      "directStructuralPrecision": {
+        "numerator": 7,
+        "denominator": 7,
+        "ratio": 1
+      },
+      "directStructuralRecall": {
+        "numerator": 7,
+        "denominator": 7,
+        "ratio": 1
+      },
+      "businessRulePrecision": {
+        "numerator": 4,
+        "denominator": 4,
+        "ratio": 1
+      },
+      "businessRuleSupportedRecall": {
+        "numerator": 4,
+        "denominator": 4,
+        "ratio": 1
+      },
+      "assertionOutcomePrecision": {
+        "numerator": 11,
+        "denominator": 11,
+        "ratio": 1
+      },
+      "assertionOutcomeSupportedRecall": {
+        "numerator": 10,
+        "denominator": 11,
+        "ratio": 0.9090909090909091
+      }
+    },
+    "falsePositives": [],
+    "falseNegatives": [
+      "assertion FN tassert:091e8a256e00b469"
+    ],
+    "criticalNegativeControls": {
+      "no-unused-import:imports helper without invoking": true,
+      "setup-not-sut:accepts titles": true,
+      "unassigned:unassigned smoke": true,
+      "rule-neg:disables publish": true,
+      "rule-neg:create form unrelated": true,
+      "feature-neg:accepts titles": true,
+      "feature-neg:disables publish": true,
+      "ambiguous:ambiguous formatLabel": true,
+      "no-superseded-as-current": true
+    },
+    "gates": {
+      "targetsMet": true,
+      "zeroSatisfactionClaims": true,
+      "zeroExecutionRefs": true,
+      "preservedReviewed": true,
+      "preservedRejected": true,
+      "preservedHistorical": true
+    }
+  },
+  "snapshotSummary": {
+    "suiteCount": 6,
+    "testCaseCount": 11,
+    "assertionCount": 14,
+    "associationCount": 47,
+    "unassignedTestCount": 3,
+    "ambiguousAssociationCount": 4,
+    "executionReferenceCount": 0,
+    "newlyProposedAssociationCount": 44,
+    "preservedHistoricalAssociationCount": 3
+  },
+  "synprivxSmoke": {
+    "status": "skipped",
+    "reason": "No safe bounded Synprivx test+docs+graph artifact subset wired for F10.3; synthetic analyzer-derived fixture used instead."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "iteration": "F10.9",
+  "title": "Test Intelligence MCP Integration",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e",
+  "productionToolCount": 19,
+  "newTools": [
+    "get_test_context",
+    "get_affected_tests",
+    "detect_test_gaps",
+    "plan_tests",
+    "generate_tests",
+    "get_test_quality"
+  ],
+  "f108Readiness": "PARTIAL",
+  "f108IntegrityCheckpoint": {
+    "scenarios": "48/48",
+    "isolationVerdict": "PARTIAL",
+    "pairedMutation": {
+      "operator": "BOUNDARY_GTE_TO_GT",
+      "existingOnly": "SURVIVED",
+      "withGenerated": "KILLED",
+      "compatibleBaseline": true
+    },
+    "runnerInvocationsInF108Eval": 12,
+    "mutationAttemptsInF108Eval": 2,
+    "doNotReinterpret48As48RunnerExecutions": true,
+    "trustedFixtureNotGeneralIsolation": true
+  },
+  "f107NegativeControlMapping": {
+    "reportedNamedKeys": "20/20",
+    "requestedCategories": 29,
+    "nineWithoutDedicatedKeys": [
+      {
+        "category": "unsupported complementary scenario",
+        "status": "Covered by grouped generation/gap scenarios; no dedicated aggregate key"
+      },
+      {
+        "category": "incorrect assertion polarity",
+        "status": "Covered by grouped assertion-preservation / no-assertion-weakening; no dedicated key"
+      },
+      {
+        "category": "deleting existing assertions",
+        "status": "Covered by no-assertion-weakening + requiredAssertionPreservation; no dedicated key"
+      },
+      {
+        "category": "duplicate existing test generation",
+        "status": "Covered by planning reuse / generation readiness grouping; no dedicated key"
+      },
+      {
+        "category": "dynamic params as static",
+        "status": "Covered by fixture/scenario grouping; no dedicated key"
+      },
+      {
+        "category": "UI replacing backend authz",
+        "status": "Covered by planning level-adequacy grouping; no dedicated key"
+      },
+      {
+        "category": "target dependency install",
+        "status": "Unverified as dedicated F10.7 key; enforced in F10.8/F10.9 safety boundaries"
+      },
+      {
+        "category": "target config execution",
+        "status": "Unverified as dedicated F10.7 key; enforced in F10.8/F10.9 safety boundaries"
+      },
+      {
+        "category": "essential outcome omitted by budget",
+        "status": "Partially covered by packing incompleteness markers; no dedicated F10.7 aggregate key"
+      }
+    ],
+    "deterministicGenerationPR": {
+      "numerator": 18,
+      "denominator": 18,
+      "population": "frozen detIds excluding path-rejected T33"
+    },
+    "assertionSyntaxEvidence": {
+      "numerator": 19,
+      "denominator": 19,
+      "population": "all GENERATED_PROPOSAL items including T33 path-rejected proposal",
+      "note": "T33 may be syntactically valid while rejected for unsafe path; must not inflate accepted-generation success metrics (kept in separate population from 18/18)."
+    },
+    "missingControlsNotReportedAsPassed": true
+  },
+  "report": {
+    "scenariosExercisedInFocusedTests": 25,
+    "scenariosPassed": 25,
+    "scenariosTotalFocused": 25,
+    "transportVerified": true,
+    "metrics": {
+      "toolInputValidationAccuracy": { "numerator": 4, "denominator": 4 },
+      "testContextRetrievalAccuracy": { "numerator": 4, "denominator": 4 },
+      "impactProjectionFidelity": { "numerator": 2, "denominator": 2 },
+      "gapProjectionFidelity": { "numerator": 1, "denominator": 1 },
+      "planningProjectionFidelity": { "numerator": 1, "denominator": 1 },
+      "generationProposalFidelity": { "numerator": 1, "denominator": 1 },
+      "executionReportProjectionFidelity": { "numerator": 5, "denominator": 5 },
+      "artifactCompatibilityClassification": { "numerator": 4, "denominator": 4 },
+      "freshnessClassification": { "numerator": 2, "denominator": 2 },
+      "evidenceReferenceAccuracy": { "numerator": 1, "denominator": 1 },
+      "paginationCompleteness": { "numerator": 1, "denominator": 1 },
+      "responseBudgetCompliance": { "numerator": 3, "denominator": 3 },
+      "existingMcpCompatibility": { "numerator": 1, "denominator": 1 },
+      "endToEndWorkflowSuccess": { "numerator": 1, "denominator": 1 }
+    },
+    "criticalNegativeControls": {
+      "no-target-process-execution-from-new-tools": true,
+      "no-runner-via-get_test_quality": true,
+      "no-mutation-via-mcp": true,
+      "no-implicit-execution-authorization": true,
+      "no-automatic-proposal-application": true,
+      "no-target-source-modification": true,
+      "no-fabricated-execution-results": true,
+      "no-historical-relabeled-current": true,
+      "no-trusted-fixture-as-general-isolation": true,
+      "no-xunit-success-from-trx-only": true,
+      "no-agent-package-as-executable-code": true,
+      "no-cross-project-artifact-leakage": true,
+      "no-existing-mcp-compatibility-regression": true
+    },
+    "gates": {
+      "zeroUnauthorizedExecution": true,
+      "zeroTargetFileModifications": true,
+      "zeroFabricatedExecutionResults": true,
+      "zeroApprovedRequirementMutations": true,
+      "zeroRequirementSatisfactionClaims": true,
+      "analyzerInvocationCount": 0,
+      "targetRunnerInvocationCount": 0
+    }
+  },
+  "performanceObservationExample": {
+    "note": "Volatile timings from focused Vitest MCP suite; not token/financial savings claims.",
+    "suiteWallMsApprox": 2500,
+    "analyzerInvocations": 0,
+    "targetRunnerInvocations": 0
+  },
+  "synprivxSmoke": {
+    "status": "skipped",
+    "reason": "No sufficient compatible retained Synprivx TI+execution artifact subset for passive MCP smoke; carry to F10.10."
+  },
+  "regression": {
+    "tiToolsAndNoExecute": { "files": 2, "tests": 34, "passed": 34 },
+    "foundationGenerationExecutionSample": { "files": 3, "tests": 68, "passed": 68 },
+    "buildTypecheckEslint": "pass for mcp-server + passive + TI handlers"
+  }
+}

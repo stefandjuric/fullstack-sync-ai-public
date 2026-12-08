@@ -1,0 +1,95 @@
+[
+  {
+    "itemId": "plan:create_new_test:f9cf79bffc54",
+    "action": "CREATE_NEW_TEST",
+    "generation": {
+      "readiness": "generation-ready",
+      "targetTestLevel": "UNIT",
+      "scenarioOrigin": "inferred-proposal-requiring-review",
+      "relatedRequirementIds": [],
+      "relatedBusinessRuleIds": [],
+      "sourceSymbolIds": [],
+      "preconditions": [
+        "Expected behavior sufficiently specified"
+      ],
+      "inputs": [
+        "Owner actor scenario must not merge"
+      ],
+      "expectedOutcomes": [],
+      "requiredAssertions": [],
+      "mockBoundaries": [],
+      "existingTestConventions": [],
+      "evidenceIds": [
+        "ev:gf:actor-owner"
+      ],
+      "blockingUncertainties": [],
+      "humanReviewRequired": true,
+      "characterizationOnly": false,
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    }
+  },
+  {
+    "itemId": "plan:create_new_test:866d931538a4",
+    "action": "CREATE_NEW_TEST",
+    "generation": {
+      "readiness": "generation-ready",
+      "targetTestLevel": "INTEGRATION",
+      "scenarioOrigin": "inferred-proposal-requiring-review",
+      "relatedRequirementIds": [],
+      "relatedBusinessRuleIds": [],
+      "sourceSymbolIds": [],
+      "preconditions": [
+        "Expected behavior sufficiently specified"
+      ],
+      "inputs": [
+        "Actual endpoint authorization enforcement requiring integration verification"
+      ],
+      "expectedOutcomes": [],
+      "requiredAssertions": [],
+      "mockBoundaries": [],
+      "existingTestConventions": [],
+      "evidenceIds": [
+        "ev:gf:authz-endpoint"
+      ],
+      "blockingUncertainties": [],
+      "humanReviewRequired": true,
+      "characterizationOnly": false,
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    }
+  },
+  {
+    "itemId": "plan:create_new_test:64458ccb8ab3",
+    "action": "CREATE_NEW_TEST",
+    "generation": {
+      "readiness": "generation-ready",
+      "targetTestLevel": "UNIT",
+      "scenarioOrigin": "inferred-proposal-requiring-review",
+      "relatedRequirementIds": [],
+      "relatedBusinessRuleIds": [],
+      "sourceSymbolIds": [],
+      "preconditions": [
+        "Expected behavior sufficiently specified"
+      ],
+      "inputs": [
+        "Authorization predicate suitable for a unit test"
+      ],
+      "expectedOutcomes": [],
+      "requiredAssertions": [],
+      "mockBoundaries": [],
+      "existingTestConventions": [],
+      "evidenceIds": [
+        "ev:gf:authz-pred"
+      ],
+      "blockingUncertainties": [],
+      "humanReviewRequired": true,
+      "characterizationOnly": false,
+      "normativeStatus": "not-a-requirement",
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    }
+  }
+]

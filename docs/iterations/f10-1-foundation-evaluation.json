@@ -1,0 +1,97 @@
+{
+  "iteration": "F10.1",
+  "title": "Test Intelligence Foundation",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "schemaVersion": "1.0.0",
+  "package": "@fssync/test-intelligence",
+  "architectAuthorization": {
+    "f9_9": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+    "f10_1": "authorized",
+    "f10_2_plus": "not-authorized"
+  },
+  "mcpTools": {
+    "productionCount": 13,
+    "addedInF10_1": 0,
+    "changedInF10_1": 0
+  },
+  "capabilityInventory": {
+    "graphTestNodeType": "implemented-incomplete-producers",
+    "roslynTestObservations": "implemented-partially-evaluated",
+    "frontendTestObservations": "not-implemented",
+    "docsTestReference": "implemented-verified",
+    "evidenceAndRequirements": "implemented-reused",
+    "changeImpact": "implemented-not-wrapped",
+    "testIntelligenceContracts": "implemented-f10-1",
+    "discoveryEngine": "not-implemented",
+    "assertionExtractionEngine": "not-implemented",
+    "gapDetection": "not-implemented",
+    "riskPlanning": "not-implemented",
+    "testGeneration": "not-implemented",
+    "testExecutionEngine": "not-implemented",
+    "mcpTestTools": "not-implemented"
+  },
+  "gates": {
+    "inventoryDocumented": true,
+    "adrDocumented": true,
+    "versionedContracts": true,
+    "reusesGraphAndEvidenceIds": true,
+    "reusesDocsContracts": true,
+    "testsWithoutFeatureAssociationAllowed": true,
+    "businessRulesWithoutFeatureMembershipAllowed": true,
+    "approvedRequirementsImmutable": true,
+    "observedAssertionsSeparateFromExpected": true,
+    "staticSeparateFromExecution": true,
+    "invalidRefsRejected": true,
+    "deterministicSerialization": true,
+    "fixtureTestsPassed": true,
+    "affectedPackageBuildPassed": true,
+    "typecheckPassed": true,
+    "eslintPassed": true,
+    "noExecuteExtended": true,
+    "noTargetExecution": true,
+    "noF10_2PlusImplementation": true
+  },
+  "tests": {
+    "foundation": { "passed": 17, "failed": 0 },
+    "noExecuteFile": { "passed": 7, "failed": 0, "includesNewTiCase": true },
+    "combinedFocusedRun": { "passed": 24, "failed": 0 },
+    "notes": "Manually constructed fixture records; not automatic discovery success"
+  },
+  "build": {
+    "docsPackage": "pass",
+    "testIntelligencePackage": "pass",
+    "typecheck": "pass",
+    "eslint": "pass"
+  },
+  "verificationCommands": [
+    "pnpm --filter @fssync/docs build",
+    "pnpm --filter @fssync/test-intelligence build",
+    "pnpm --filter @fssync/test-intelligence typecheck",
+    "pnpm exec eslint packages/test-intelligence",
+    "pnpm exec vitest run packages/test-intelligence/src/foundation.test.ts",
+    "pnpm exec vitest run tests/no-execute.test.ts"
+  ],
+  "forbiddenClaimsStructural": {
+    "featureFullyTested": false,
+    "requirementSatisfied": false,
+    "businessRuleCompletelyCovered": false,
+    "associatedTestPasses": false,
+    "aggregateCoveragePercent": null
+  },
+  "partialRequirementExample": {
+    "approvedRequirementId": "req:only-draft-may-publish-v1",
+    "observedAssertion": "Archived returns 400",
+    "requirementMarkedSatisfied": false,
+    "satisfactionClaim": "unverified"
+  },
+  "limitations": [
+    "No automatic test discovery",
+    "No comprehensive assertion extraction",
+    "Framework model support != analyzer support",
+    "Roslyn tests often FUNCTION+role=test rather than TEST nodes",
+    "No MCP test tools",
+    "Historical execution refs are manually constructed"
+  ],
+  "recommendedNext": "F10.2 Test Discovery and Assertion Intelligence"
+}

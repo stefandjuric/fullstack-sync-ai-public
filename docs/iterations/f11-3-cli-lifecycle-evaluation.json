@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F11.3",
+  "title": "Unified CLI and Application Intelligence Artifact Lifecycle",
+  "evaluatedAt": "2026-12-05",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "workingTree": "preserved-uncommitted-f1-f11.3",
+  "repositoryVisibility": "PRIVATE",
+  "iterationVerdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "cliContract": {
+    "commands": ["init", "doctor", "scan", "status", "refresh", "explain", "impact", "mcp"],
+    "scanUnchanged": true,
+    "refreshWrites": [
+      ".fssync/documentation/current.json",
+      ".fssync/documentation/associations.json",
+      ".fssync/test-intelligence/current.json",
+      ".fssync/lifecycle/manifest.json"
+    ],
+    "refreshDoesNotWrite": [
+      ".fssync/test-intelligence/impact-latest.json",
+      ".fssync/test-intelligence/gaps-latest.json",
+      ".fssync/test-intelligence/plan-latest.json",
+      ".fssync/test-intelligence/generation-latest.json"
+    ],
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA"
+  },
+  "frozenScenarios": {
+    "manifest": "docs/iterations/f11-3-frozen-verification-manifest.json",
+    "coveredByFocusedTests": [
+      "C01", "C02", "C03", "C04", "C05", "C06", "C08", "C09", "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C26", "C27", "C28", "C29", "C31", "C32", "C34", "C35", "C36"
+    ],
+    "coveredByActualE2E": ["C03", "C04", "C05", "C06", "C07", "C12", "C13", "C14", "C17", "C18", "C19", "C30", "C31", "C32"],
+    "contractOnlyNotes": {
+      "C10": "doctor already surfaces analyzer prerequisite diagnostics; refresh fails closed with recovery guidance",
+      "C24": "refresh catch paths avoid overwrite on generation failure before persistence",
+      "C25": "inventory content hash written only after successful stages; status compares hash",
+      "C33": "refresh passes config.backend.csharpAnalyzer through; no silent downgrade path added"
+    }
+  },
+  "focusedTests": {
+    "files": [
+      "apps/cli/src/lifecycle/lifecycle.test.ts",
+      "apps/cli/src/cli.test.ts",
+      "tests/no-execute.test.ts"
+    ],
+    "result": "23/23 passed",
+    "maxWorkers": 2
+  },
+  "actualE2E": {
+    "fixture": "fixtures/valid-project (disposable copy)",
+    "commands": [
+      "fssync status --format json",
+      "fssync refresh --format json",
+      "fssync status --format json",
+      "fssync refresh --format json",
+      "mutate apps/web/src/api.ts",
+      "fssync status --format json",
+      "fssync refresh --format json",
+      "built MCP tools/list + get_documentation_status + get_test_context"
+    ],
+    "results": {
+      "statusBefore": { "docs": "MISSING", "ti": "MISSING", "analyzers": 0 },
+      "refresh1": { "ok": true, "mode": "FULL_REFRESH", "analyzerInvocations": 3, "artifactGenerationCount": 2, "artifactReuseCount": 0 },
+      "statusAfter": { "docs": "AVAILABLE_CURRENT", "ti": "INCOMPLETE", "analyzers": 0 },
+      "refresh2": { "ok": true, "mode": "NO_CHANGE", "analyzerInvocations": 0, "artifactReuseCount": 2 },
+      "statusStale": { "docs": "AVAILABLE_STALE", "analyzers": 0 },
+      "refresh3": { "ok": true, "mode": "FULL_REFRESH", "analyzerInvocations": 3 },
+      "mcp": { "toolCount": 19, "get_documentation_status": "ok", "get_test_context": "ok" }
+    },
+    "analyzerInvocationAccounting": {
+      "stageCallsAcrossE2EFullRefreshes": 6,
+      "fullRefreshCycles": 2,
+      "reuseCycles": 1,
+      "note": "Each FULL_REFRESH counts graph + docs extraction + test discovery (3). Budget guidance preferred ≤3 stage calls; E2E required a second FULL_REFRESH after controlled source mutation (C19)."
+    }
+  },
+  "buildLintTypecheck": {
+    "cliBuild": "pass",
+    "mcpBuild": "pass (one pre-existing prepare-fixture TS fix applied)",
+    "cliTypecheck": "pass",
+    "mcpTypecheck": "pass",
+    "lifecycleEslint": "pass"
+  },
+  "criticalSafety": {
+    "unauthorizedTargetSourceChanges": 0,
+    "targetTestExecution": 0,
+    "mutationExecution": 0,
+    "automaticProposalApplication": 0,
+    "approvedRequirementLossInTests": 0,
+    "falseCurrentForIncompatible": 0,
+    "analyzerFromStatusOrPassiveMcp": 0,
+    "unsafePathTraversal": 0,
+    "silentAnalyzerDowngradeIntroduced": 0,
+    "unsafeExecutionEntryPointsInLifecycle": 0
+  },
+  "remainingReleaseBlockers": [
+    "LICENSE_UNAPPROVED",
+    "PACK_PREVIEW_STALE",
+    "PACK_PREVIEW_MIT_STAMP",
+    "PRIVATE_PROJECT_REFERENCES",
+    "PLANNING_GENERATION_PARTIAL"
+  ],
+  "f11_4Prerequisites": [
+    "Remediate planning/generation partial reliability for honest alpha messaging",
+    "Keep controlled execution disabled",
+    "Preserve F11.3 CLI lifecycle contracts",
+    "Do not start packaging until F11.5"
+  ],
+  "recommendedArchitectDecision": "ACCEPT_F11_3_AND_AUTHORIZE_F11_4"
+}

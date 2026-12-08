@@ -1,0 +1,228 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ExampleLint",
+          "version": "1.2.3",
+          "organization": "fssync-fixtures",
+          "rules": [
+            {
+              "id": "no-unused",
+              "name": "NoUnused",
+              "shortDescription": {
+                "text": "Unused symbol"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "security-hotspot",
+              "shortDescription": {
+                "text": "Hotspot"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "style-note",
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "SRCROOT": {
+          "uri": "src/"
+        }
+      },
+      "artifacts": [
+        {
+          "location": {
+            "uri": "app.ts",
+            "uriBaseId": "SRCROOT"
+          }
+        },
+        {
+          "location": {
+            "uri": "util.ts",
+            "uriBaseId": "SRCROOT"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "no-unused",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "unusedHelper is unused"
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aaa111"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.ts",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 7,
+                  "endColumn": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "no-unused",
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "unusedHelper is unused (dup)"
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aaa111"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.ts",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 7,
+                  "endColumn": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "security-hotspot",
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "token sk_test_EXAMPLEONLY00000000000000000000 found"
+          },
+          "fingerprints": {
+            "stable": "sec-1"
+          },
+          "suppressions": [
+            {
+              "kind": "inSource",
+              "status": "accepted",
+              "justification": "test fixture"
+            }
+          ],
+          "baselineState": "unchanged",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "style-note",
+          "level": "note",
+          "kind": "informational",
+          "message": {
+            "text": "prefer const"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "util.ts",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "endColumn": 2
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.ts",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "OtherTool",
+          "version": "9.0.0",
+          "rules": [
+            {
+              "id": "X001"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "X001",
+          "level": "warning",
+          "message": {
+            "text": "other finding"
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aaa111"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/util.ts"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "iteration": "F9.4",
+  "date": "2026-12-05",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "phaseA": {
+    "baseline": {
+      "note": "F9.3 reported ambiguousAssociationCount from inventory (association edges with membership=ambiguous)",
+      "uniqueInputObservations": 1115,
+      "ambiguousAssociationEdges": 11896,
+      "sharedAssociationEdges": 25,
+      "assignedRuleCount": 577,
+      "unassignedRuleCount": 538,
+      "associationEdgesWithFeatureId": 13019
+    },
+    "baselineDenominatorDefinition": "ambiguousAssociationCount = number of RuleFeatureAssociation edges with membership === \"ambiguous\" (not unique rules). F9.3 reported 11896.",
+    "causesOfBaselineAmbiguity": [
+      "File-level fallback fan-out: one rule × many features sharing a file → N ambiguous edges",
+      "Over-expanded frontend neighborhoods increasing shared memberFiles",
+      "Multiple handlers/components in one file without span ownership",
+      "Shared infrastructure incorrectly treated as membership proximity"
+    ],
+    "improved": {
+      "uniqueInputObservations": 1115,
+      "uniqueOutputObservations": 1115,
+      "inventoryReconciled": true,
+      "membershipEdgeCounts": {
+        "direct": 54,
+        "indirect": 117,
+        "shared": 462,
+        "ambiguous": 47,
+        "unassigned": 861
+      },
+      "ambiguousAssociationEdges": 47,
+      "ambiguousEdgesWithFeatureId": 1,
+      "ambiguousCollapsedFileFallbackRecords": 46,
+      "observationsWithAtLeastOneAmbiguousAssociation": 47,
+      "directAssociations": 54,
+      "indirectAssociations": 117,
+      "sharedAssociations": 462,
+      "unassignedObservations": 907,
+      "totalAssociationEdgesWithFeatureId": 634,
+      "totalAssociationRecords": 1541
+    },
+    "ambiguousEdgeReduction": {
+      "baseline": 11896,
+      "improved": 47,
+      "absoluteReduction": 11849,
+      "relativeReduction": 0.996,
+      "target": 0.8,
+      "targetMet": true
+    },
+    "tradeoff": {
+      "note": "Avoidable ambiguous fan-out collapsed; many observations move to unassigned or shared rather than forced direct membership.",
+      "baselineAssignedRules": 577,
+      "improvedAssignedRules": 207,
+      "preservedRelevantStrategy": "Exact graph node, span ownership, and symbol matches take precedence; file-level never proves direct membership."
+    },
+    "focusedSubset": {
+      "expectedBeforeEval": {
+        "createOp": "POST /api/admin/content",
+        "publishOp": "POST /api/admin/content/{id}/publish",
+        "unrelated": ["bookmarks", "feed", "collections"]
+      },
+      "create": ["POST admin content"],
+      "publish": ["POST content publish"],
+      "incorrectMerges": [],
+      "incorrectSplits": []
+    },
+    "remainingAmbiguityCauses": [
+      "Genuine equal-rank multi-owner span overlaps",
+      "Collapsed file-level fallback records (featureId null) — preserved ambiguity without fan-out",
+      "Shared helpers intentionally shared when symbol names infrastructure/helpers"
+    ]
+  },
+  "phaseB": {
+    "humanDefinedFeatures": true,
+    "requirementLifecycle": [
+      "create draft",
+      "validate draft",
+      "explicit approve",
+      "create revision",
+      "supersede",
+      "deprecate"
+    ],
+    "approvalTrustBoundary": "Local approvedBy/approvedAt strings are recorded without authentication or cryptographic identity verification.",
+    "immutableApprovedRevisions": true,
+    "rejectedAssociationsSurviveRefresh": true,
+    "staleEvidenceRepresented": true,
+    "satisfactionNeverInferred": true,
+    "examples": {
+      "authoring": "packages/docs/examples/f9-4-requirement-authoring-example.json",
+      "lifecycle": "packages/docs/examples/f9-4-requirement-lifecycle-example.json",
+      "traceabilityMd": "packages/docs/examples/f9-4-traceability-report.md",
+      "traceabilityJson": "packages/docs/examples/f9-4-traceability-report.json"
+    }
+  },
+  "synthetic": {
+    "featurePrecision": { "numerator": 5, "denominator": 5 },
+    "featureRecall": { "numerator": 5, "denominator": 5 },
+    "associationPrecision": { "numerator": 3, "denominator": 3 },
+    "associationRecall": { "numerator": 3, "denominator": 3 },
+    "negativeControls": { "passed": 6, "total": 6 },
+    "incorrectMerges": 0
+  },
+  "tests": {
+    "docsPackage": { "passed": 29, "total": 29 },
+    "noExecute": { "passed": 6, "total": 6 }
+  },
+  "wallClockMs": 42877,
+  "graphNodeCount": 849,
+  "graphEdgeCount": 1586,
+  "featureCandidates": 177,
+  "featureGroups": 10,
+  "limitations": [
+    "Assigned unique-rule count decreased vs F9.3 because file-proximity direct membership was removed.",
+    "Not a complete real-world association accuracy study.",
+    "F9.5 drift detector not implemented — relationship states prepared only.",
+    "F8.23 remains BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE."
+  ]
+}

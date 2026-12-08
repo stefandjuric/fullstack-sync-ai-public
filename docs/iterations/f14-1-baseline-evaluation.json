@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.1",
+  "title": "Architecture reconciliation baseline evaluation",
+  "generatedAt": "2026-12-08",
+  "note": "Measurements are copied from existing evaluation artifacts only. Missing values are null — not fabricated.",
+  "repository": {
+    "branch": "feature/context-budget-optimization",
+    "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+    "workingTree": "dirty-large-uncommitted-f7-f13-surface",
+    "publicAlpha": {
+      "version": "0.1.0-alpha.1",
+      "github": "published",
+      "npmAlpha": "pending-interactive-login",
+      "publishedCommit": "e24308c09aa8a8bc2fe45269f33b09094f59bcef",
+      "source": "docs/iterations/f13-4b-publication-report.md"
+    }
+  },
+  "packageDependencyGraph": {
+    "@fssync/graph": [],
+    "@fssync/openapi": [],
+    "@fssync/react-analyzer": [],
+    "@fssync/core": ["@fssync/graph", "@fssync/openapi", "@fssync/react-analyzer"],
+    "@fssync/context": ["@fssync/core", "@fssync/graph"],
+    "@fssync/retrieval": ["@fssync/context", "@fssync/core"],
+    "@fssync/docs": ["@fssync/core", "@fssync/react-analyzer"],
+    "@fssync/test-intelligence": ["@fssync/core", "@fssync/docs", "@fssync/react-analyzer"],
+    "@fssync/test-execution": ["@fssync/test-intelligence"],
+    "@fssync/eval": ["@fssync/context", "@fssync/core", "@fssync/openapi", "@fssync/retrieval"],
+    "@fssync/reporter": ["@fssync/core"],
+    "@fssync/cli": ["@fssync/core", "@fssync/docs", "@fssync/reporter", "@fssync/test-intelligence"],
+    "@fssync/mcp-server": [
+      "@fssync/context",
+      "@fssync/core",
+      "@fssync/docs",
+      "@fssync/openapi",
+      "@fssync/retrieval",
+      "@fssync/test-execution",
+      "@fssync/test-intelligence"
+    ]
+  },
+  "baselines": {
+    "reactAspNetAnalysisAccuracy": {
+      "status": "partially-documented",
+      "sources": [
+        "docs/iterations/f9-9-living-documentation-remediation.md",
+        "docs/iterations/f10-10-real-world-evaluation.json",
+        "fixtures/valid-project",
+        "fixtures/broken-project"
+      ],
+      "recorded": {
+        "f9_9_supportedPrivateExtractionSample": "19/19",
+        "f9_9_synthetic": "12/12",
+        "f10_overallVerdict": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+        "validProjectMustHaveZeroFindings": true,
+        "brokenProjectRuleIdsPinnedInTests": true
+      },
+      "missing": [
+        "Single aggregated precision/recall number for all analyzer rules on a frozen corpus in one JSON field"
+      ]
+    },
+    "graphIntegrity": {
+      "status": "recorded-sample",
+      "source": "docs/iterations/f6-3d-5d-compact-context-eval.json",
+      "recorded": {
+        "schemaVersion": "1.1.0",
+        "coldBuildDurationMs": 6007,
+        "nodeCount": 386,
+        "edgeCount": 996,
+        "diagnosticCount": 92,
+        "symbolSpansCount": 261
+      },
+      "notes": "Historical Synprivx/SavedPage-era snapshot sample; not remeasured in F14.1."
+    },
+    "contextRetrievalMetrics": {
+      "status": "recorded-sample",
+      "sources": [
+        "docs/iterations/f6-2-budget-retention-baseline.md",
+        "docs/iterations/f8-20-context-packing-evaluation.json"
+      ],
+      "recorded": {
+        "f6_2_savedPageUncappedCharacters": 119772,
+        "f6_2_walkNodeCount": 59,
+        "f8_20_packRuns": 195,
+        "f8_20_matchedTokenRuns": 975,
+        "f8_20_integrityViolations": 0,
+        "f8_20_budgetViolations": 0,
+        "f8_20_example_2k_token_pack_meanO200k": 1903.4,
+        "f8_20_example_2k_token_characterBudgetUsed": 6923
+      },
+      "missing": [
+        "Fresh warm-query latency distribution on current HEAD",
+        "Unified IR table regenerated for F14.1"
+      ]
+    },
+    "refreshDuration": {
+      "status": "not-remeasured",
+      "recorded": null,
+      "missing": ["CLI refresh wall-clock on fixtures/valid-project at F14.1 HEAD"]
+    },
+    "warmQueryLatency": {
+      "status": "not-remeasured",
+      "recorded": null,
+      "sourcesMentioningLatency": [
+        "docs/iterations/f6-6b-controlled-mcp-benchmark.json",
+        "packages/eval metrics support latency"
+      ],
+      "missing": ["Aggregated warm MCP get_task_context latency for current 19-tool server"]
+    },
+    "responseCharacterTokenEstimates": {
+      "status": "recorded-sample",
+      "recorded": {
+        "f8_22_wireDuplicationNote": "content and structuredContent duplicate envelope on wire",
+        "f8_22_sampleContentUtf8Bytes": 1972
+      }
+    },
+    "artifactSize": {
+      "status": "recorded-sample",
+      "source": "docs/iterations/f13-4b-publication-evaluation.json",
+      "recorded": {
+        "npmTarballBytes": 694018,
+        "npmEntries": 435,
+        "sourceFileCount": 651
+      },
+      "missing": [".fssync documentation/TI artifact byte sizes for valid-project refresh"]
+    },
+    "peakMemory": {
+      "status": "unavailable",
+      "recorded": null,
+      "missing": ["Peak RSS for scan/refresh/MCP warm path"]
+    }
+  },
+  "evaluationProtocolsDefined": [
+    "precision-and-recall",
+    "evidence-correctness",
+    "false-entity-merges",
+    "abstention-quality",
+    "incremental-equivalence",
+    "stale-artifact-rejection",
+    "cross-provider-correlation",
+    "context-relevance",
+    "end-to-end-agent-task-correctness",
+    "total-token-and-runtime",
+    "human-developer-onboarding-tasks"
+  ],
+  "syntheticVsRealWorld": {
+    "synthetic": ["fixtures/valid-project", "fixtures/broken-project", "package unit fixtures"],
+    "realWorldHistorical": ["Synprivx/private evaluation baselines in docs/iterations f6–f11"],
+    "rule": "Do not mix synthetic fixture scores with private real-world scores without labeling"
+  }
+}

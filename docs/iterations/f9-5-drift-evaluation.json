@@ -1,0 +1,191 @@
+{
+  "iteration": "F9.5",
+  "date": "2026-12-05",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "f8_23": "BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE",
+  "integrityCheckpoint": {
+    "reusedArtifacts": [
+      "docs/iterations/f9-3-feature-discovery-evaluation.json",
+      "docs/iterations/f9-4-traceability-evaluation.json"
+    ],
+    "inventoryGap": {
+      "reportedAssignedPlusUnassigned": 1114,
+      "inventoryRuleCount": 1115,
+      "gap": 1,
+      "explanation": "One observation had only ambiguous-with-featureId membership and was excluded from both assigned and unassigned buckets in F9.4 reporting.",
+      "f94AmbiguousEdgesWithFeatureId": 1,
+      "currentPartition": {
+        "assignedRuleCount": 207,
+        "ambiguousOnlyRuleCount": 1,
+        "unassignedRuleCount": 907,
+        "partitionSum": 1115,
+        "outputRuleCount": 1115,
+        "reconciled": true
+      },
+      "partitionFormula": "assigned + ambiguousOnly + unassigned === outputRuleCount (mutually exclusive)",
+      "artifactArithmeticConsistentWithAmbiguousOnly": true
+    },
+    "assignedRuleDelta": {
+      "f93Assigned": 577,
+      "f94AssignedReported": 207,
+      "currentAssigned": 207,
+      "lostAssignedCountApprox": 370,
+      "note": "Aggregate only — F9.3 did not persist per-rule assignment lists. Lost assigned status largely reflects removal of file-proximity “direct” membership, not deleted observations."
+    },
+    "createPublishAudit": {
+      "createFeatures": [
+        "POST admin content"
+      ],
+      "publishFeatures": [
+        "POST content publish"
+      ],
+      "createRuleCount": 5,
+      "publishRuleCount": 8,
+      "overlappingRuleCount": 0,
+      "incorrectCreatePublishMerge": false,
+      "sharedAssociationsOnCreatePublish": 0,
+      "businessOrientedSample": [
+        {
+          "id": "rule:77f0e3dc7a455ddd",
+          "category": "authorization",
+          "relevance": "authorization-ownership",
+          "description": "Route auth metadata on Handle: RequireAuthorization",
+          "featureIds": [
+            "feat:ab470f2f876c5248"
+          ]
+        },
+        {
+          "id": "rule:ae54eb1cc7070be6",
+          "category": "authorization",
+          "relevance": "authorization-ownership",
+          "description": "Backend early-return: actor is null || (!actor.IsAdmin && !actor.IsAuthor)",
+          "featureIds": [
+            "feat:ab470f2f876c5248"
+          ]
+        },
+        {
+          "id": "rule:e164a3844c444b5c",
+          "category": "authorization",
+          "relevance": "authorization-ownership",
+          "description": "Authorization metadata Authorize on backend:endpoint:aspnet-core:apps/api/Synprivx.Api/Features/Content/CreateContent/Creat",
+          "featureIds": [
+            "feat:ab470f2f876c5248"
+          ]
+        },
+        {
+          "id": "rule:16fdb782145b6247",
+          "category": "validation",
+          "relevance": "declarative-constraint",
+          "description": "DTO field StatusPayload.publishedAt marked required (declared).",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        },
+        {
+          "id": "rule:1fceadd926ef38f5",
+          "category": "validation",
+          "relevance": "declarative-constraint",
+          "description": "DTO field ExampleContentDetail.publishedAt marked required (declared).",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        },
+        {
+          "id": "rule:2efa6c08da3ecbe6",
+          "category": "validation",
+          "relevance": "declarative-constraint",
+          "description": "DTO field DashboardResponse.publishedCount marked required (declared).",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        },
+        {
+          "id": "rule:a59bf1ffbf967cd7",
+          "category": "state-transition",
+          "relevance": "state-transition",
+          "description": "Backend early-return: content.Status is not (ContentStatuses.Draft or ContentStatuses.InReview)",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        },
+        {
+          "id": "rule:bd18c2c875790b86",
+          "category": "validation",
+          "relevance": "declarative-constraint",
+          "description": "DTO field FeedItemResponse.publishedAt marked required (declared).",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        },
+        {
+          "id": "rule:cce5254625d4f181",
+          "category": "validation",
+          "relevance": "declarative-constraint",
+          "description": "DTO field ContentDetailResponse.publishedAt marked required (declared).",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        },
+        {
+          "id": "rule:eaf7b0e86e52a254",
+          "category": "validation",
+          "relevance": "declarative-constraint",
+          "description": "DTO field AdminContentItem.publishedAt marked required (declared).",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        },
+        {
+          "id": "rule:ec4a0dcf61207bc9",
+          "category": "validation",
+          "relevance": "declarative-constraint",
+          "description": "DTO field AdminPayload.publishedAt marked required (declared).",
+          "featureIds": [
+            "feat:70dedfc0e2b116fa"
+          ]
+        }
+      ],
+      "verdict": "Create/publish feature boundaries remain separate; ambiguity reduction did not merge create into publish. Many previously file-proximity-assigned helpers correctly moved to shared/unassigned rather than false direct ownership."
+    },
+    "remainingTraceabilityLimitations": [
+      "Unassigned count remains high (precise ownership refuses file-fan-out).",
+      "Shared helpers are intentionally not unique feature members.",
+      "No complete real-world association accuracy study.",
+      "Ambiguous-with-featureId remains rare but must stay in the partition sum."
+    ]
+  },
+  "driftEngine": {
+    "identicalSnapshotFindings": 0,
+    "identicalComparability": "comparable",
+    "authDrop": {
+      "comparability": "comparable",
+      "findingCount": 26,
+      "removedRuleFindings": 26,
+      "mutatesApprovedRequirements": false,
+      "coverage": {
+        "baselineRuleCount": 1115,
+        "candidateRuleCount": 1089,
+        "matchedRuleCount": 1089,
+        "addedRuleCount": 0,
+        "removedRuleCount": 26,
+        "changedRuleCount": 0,
+        "unresolvedMatchCount": 0,
+        "requirementCountCompared": 0,
+        "featureCountCompared": 187
+      }
+    }
+  },
+  "tests": {
+    "docsPackagePlusNoExecute": { "passed": 43, "total": 43 },
+    "note": "Includes F9.5 drift tests and inventory partition regression; no-execute suite included."
+  },
+  "wallClockMs": 39996,
+  "graphNodeCount": 849,
+  "graphEdgeCount": 1586,
+  "limitations": [
+    "Condition comparator is bounded; opaque/custom expressions often unresolved.",
+    "Drift never auto-edits approved requirements or claims satisfaction.",
+    "F8.23 remains BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE.",
+    "Production retrieval defaults unchanged; no new MCP tools."
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "specVersion": "1.0.0",
+  "campaignOrigin": "f6-6f-adaptive-context-20261128",
+  "targetCampaignId": "f6-6g-adaptive-live-eval",
+  "status": "PRE_REGISTERED_OFFLINE_SPEC_ONLY",
+  "liveSessionsExecutedInF66f": 0,
+  "approvedModel": "grok-4.7-high",
+  "limits": {
+    "maxWallClockSeconds": 21600,
+    "maxTotalSessions": 36,
+    "maxConcurrentAgents": 1,
+    "targetMeasuredTokenBudget": 15000000,
+    "analysisTaskTimeoutSeconds": 300,
+    "implementationTaskTimeoutSeconds": 420,
+    "mcpRecommendedUtf8Bytes": 24000,
+    "mcpHardCapUtf8Bytes": 36000,
+    "cursorCliSpillThresholdBytes": 40000
+  },
+  "arms": [
+    {
+      "armId": "A_native",
+      "label": "Native Cursor Baseline",
+      "mcpToolsExposed": 0,
+      "retrievalMode": null,
+      "contextRepresentation": "native-only",
+      "skillPath": null
+    },
+    {
+      "armId": "B_prod_mcp",
+      "label": "Production Compact MCP",
+      "mcpToolsExposed": 7,
+      "retrievalMode": "compact",
+      "contextRepresentation": "compact-snippets",
+      "skillPath": "docs/skills/synprivx-fullstack-sync-ai/SKILL.md"
+    },
+    {
+      "armId": "D_adaptive_gf_cf",
+      "label": "Experimental Adaptive + Graph-First Hybrid + Complete-File",
+      "mcpToolsExposed": 7,
+      "retrievalMode": "hybrid-graph-first",
+      "retrievalVersion": "0.3.0-experimental-graph-first",
+      "contextRepresentation": "complete-file-coalesced",
+      "completeFileVersion": "0.1.0-experimental-complete-file",
+      "skillPath": "tools/agent-telemetry/f6_6c_pilot/skill_arm_d_adaptive.md",
+      "optInOnly": true
+    }
+  ],
+  "tier1FrozenTarget": {
+    "repository": "synprivx-frozen-snapshot",
+    "sourceCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "openapiSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "openapiBytes": 72702,
+    "openapiOperations": 37,
+    "frontendFileCount": 48,
+    "tasks": [
+      {
+        "taskId": "T1_categories_contract",
+        "kind": "analysis",
+        "heldOut": true,
+        "expectedAdaptiveRoute": "SELECTIVE_MCP",
+        "timeoutSeconds": 300,
+        "executionOrder": ["A_native", "B_prod_mcp", "D_adaptive_gf_cf"]
+      },
+      {
+        "taskId": "T2_idea_pluralization",
+        "kind": "implementation",
+        "heldOut": true,
+        "expectedAdaptiveRoute": "SKIP_MCP",
+        "timeoutSeconds": 420,
+        "executionOrder": ["D_adaptive_gf_cf", "B_prod_mcp", "A_native"]
+      },
+      {
+        "taskId": "T3_theme_store",
+        "kind": "negative-control-analysis",
+        "heldOut": true,
+        "expectedAdaptiveRoute": "SKIP_MCP",
+        "timeoutSeconds": 300,
+        "executionOrder": ["B_prod_mcp", "D_adaptive_gf_cf", "A_native"]
+      },
+      {
+        "taskId": "T4_homepage_discovery",
+        "kind": "analysis",
+        "heldOut": true,
+        "expectedAdaptiveRoute": "SELECTIVE_MCP",
+        "timeoutSeconds": 300,
+        "executionOrder": ["A_native", "D_adaptive_gf_cf", "B_prod_mcp"]
+      },
+      {
+        "taskId": "T5_admin_delete_auth",
+        "kind": "analysis",
+        "heldOut": true,
+        "expectedAdaptiveRoute": "SELECTIVE_MCP",
+        "timeoutSeconds": 300,
+        "executionOrder": ["D_adaptive_gf_cf", "A_native", "B_prod_mcp"]
+      },
+      {
+        "taskId": "T6_auth_cache_isolation",
+        "kind": "calibration-analysis",
+        "heldOut": false,
+        "expectedAdaptiveRoute": "SELECTIVE_MCP",
+        "timeoutSeconds": 300,
+        "executionOrder": ["B_prod_mcp", "A_native", "D_adaptive_gf_cf"]
+      }
+    ]
+  },
+  "tier2ScaleTargetRequirement": {
+    "minFrontendFiles": 500,
+    "requiresOpenApi3": true,
+    "plannedTaskCount": 4,
+    "requiredTaskTypes": [
+      "cross-cutting-openapi-breaking-change",
+      "multi-hop-refactor-with-hidden-acceptance-tests",
+      "active-vs-dead-endpoint-audit",
+      "negative-control-localized-edit"
+    ]
+  },
+  "promotionGates": {
+    "G1_correctnessNonRegression": {
+      "mustMatchOrExceedProdAndNative": true,
+      "maxAcceptanceRegressions": 0,
+      "maxFabricatedEndpoints": 0
+    },
+    "G2_zeroPayloadSpills": {
+      "maxResponsesAtOrAbove40000Bytes": 0
+    },
+    "G3_reReadReduction": {
+      "maxCompleteFileNativeReReadRate": 0.15,
+      "maxFreshnessViolations": 0
+    },
+    "G4_tokenAndLatencyDiscipline": {
+      "maxNativeOverheadRatioOnSkipTasks": 1.1,
+      "minTokenReductionVsF66cArmCOnCrossLayerTasks": 0.25
+    },
+    "G5_offlineRegressionIntegrity": {
+      "minMicroSnapshotRecallAt24k": 0.95,
+      "minAnalyzableCompleteCoverageAt24k": 0.75,
+      "requiredRepeatDeterminism": 1.0,
+      "maxRepoTestFailures": 0
+    }
+  }
+}

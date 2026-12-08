@@ -1,9 +1,16 @@
-import { redactText } from '@fssync/core';
-
-const ABSOLUTE_PATH =
-  /(?:\/(?:home|Users|tmp|var|opt|private|root)\/[^\s"'<>\\]+|[A-Za-z]:[\\/][^\s"'<>]+)/g;
+import { redactSourceLines, redactSourcePath, redactSourceText } from '@fssync/core';
 
 /** Redacts secrets and absolute machine paths in text copied onto the envelope. */
 export function redactContextText(value: string): string {
-  return redactText(value).replace(ABSOLUTE_PATH, '[redacted-path]');
+  return redactSourceText(value);
 }
+
+/**
+ * Redacts absolute machine paths and sensitive filenames (e.g. `.env`, `*.pem`, `credentials.json`)
+ * in file paths emitted onto a compact envelope while keeping normal project-relative paths intact.
+ */
+export function redactContextPath(filePath: string): string {
+  return redactSourcePath(filePath);
+}
+
+export { redactSourceLines };

@@ -6,6 +6,7 @@ import {
   type NodeType,
   type ProjectGraphSnapshot,
 } from '@fssync/core';
+import { assembleCompactEnvelope } from './compact.js';
 import {
   buildDiagnosticIndex,
   materializeIndexedDiagnostics,
@@ -19,6 +20,7 @@ import {
   CONTEXT_NOTE,
   CONTEXT_VERSION,
   RANKING_POLICY,
+  type CompactTaskContextEnvelope,
   type ContextAnalysisOmission,
   type ContextDiagnostic,
   type ContextNode,
@@ -27,6 +29,7 @@ import {
   type TaskContextEnvelope,
   type TaskContextOptions,
   type TaskContextRequest,
+  type TaskContextResult,
   type TaskOperationContract,
 } from './types.js';
 import { validateRequest, type NormalizedRequest } from './validate.js';
@@ -117,12 +120,30 @@ interface PreparedContext {
 
 export function assembleTaskContext(
   snapshot: ProjectGraphSnapshot,
+  request: TaskContextRequest & { format: 'compact' },
+  options?: TaskContextOptions,
+): CompactTaskContextEnvelope;
+export function assembleTaskContext(
+  snapshot: ProjectGraphSnapshot,
+  request: TaskContextRequest & { format?: 'v2' },
+  options?: TaskContextOptions,
+): TaskContextEnvelope;
+export function assembleTaskContext(
+  snapshot: ProjectGraphSnapshot,
+  request: TaskContextRequest,
+  options?: TaskContextOptions,
+): TaskContextResult;
+export function assembleTaskContext(
+  snapshot: ProjectGraphSnapshot,
   request: TaskContextRequest,
   options: TaskContextOptions = {},
-): TaskContextEnvelope {
+): TaskContextResult {
   const normalized = validateRequest(request, options.maxSerializedChars);
   const lookup = lookupSeeds(snapshot, normalized.seeds);
   const retrieval = retrieveContext(snapshot, lookup.expandNodeIds, normalized);
+  if (normalized.format === 'compact') {
+    return assembleCompactEnvelope(snapshot, normalized, lookup, retrieval, options);
+  }
   const prepared = prepareContext(snapshot, normalized, lookup, retrieval, options);
   return fit(prepared);
 }

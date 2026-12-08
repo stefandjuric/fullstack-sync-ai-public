@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "status": "ok",
+  "resultOrigin": "computed-in-memory",
+  "safety": {
+    "proposalsApplied": false,
+    "externalLlmInvoked": false,
+    "compilationPerformed": false,
+    "runtimeExecutionPerformed": false
+  },
+  "deterministicProposals": [
+    {
+      "planItemId": "plan:example",
+      "status": "GENERATED_PROPOSAL",
+      "mode": "DETERMINISTIC",
+      "reviewRequired": true,
+      "applied": false,
+      "executable": false,
+      "satisfactionClaim": "unverified",
+      "proposedChanges": [
+        {
+          "path": "tests/example.boundary.test.ts",
+          "operation": "CREATE_FILE_PROPOSAL",
+          "contentComplete": true,
+          "applied": false
+        }
+      ]
+    }
+  ]
+}

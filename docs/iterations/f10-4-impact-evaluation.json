@@ -1,0 +1,89 @@
+{
+  "iteration": "F10.4",
+  "title": "Evidence-backed Test Impact Analysis",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "schemaVersion": "1.0.0",
+  "impactContractSchemaVersion": "1.0.0",
+  "f10_3_integrity_checkpoint": {
+    "historicalProvenance": {
+      "assessment": "safe-containing-snapshot-rewrite",
+      "rewrittenField": "TestAssociationRecord.sourceSnapshotId",
+      "meaning": "Containing Test Intelligence snapshot identity for referential integrity",
+      "preservedStructuredField": "TestAssociationRecord.originalSourceSnapshotId (F10.4 additive)",
+      "preservedFreeText": "analysisLimitations note with original sourceSnapshotId",
+      "evidenceIdsRewritten": false,
+      "evidenceRecordsRelabeledAsCurrent": false,
+      "freshnessSubstitutesForProvenance": false,
+      "narrowFixApplied": true
+    },
+    "assertionOutcomeScoring": {
+      "precisionPopulation": "associations with relationshipType asserts-observed-outcome OR behavioralEvidenceKind assertion-outcome-supported; TP if assertionId ownership valid",
+      "recallPopulation": "assertions whose test has subjectRefIds and category !== unsupported; TP if any association carries that assertionId",
+      "precision": { "numerator": 11, "denominator": 11, "ratio": 1 },
+      "supportedRecall": { "numerator": 10, "denominator": 11, "ratio": 0.9090909090909091 },
+      "missedAssertionId": "tassert:091e8a256e00b469",
+      "missedTest": "ambiguous formatLabel B",
+      "rootCause": "Ambiguous multi-candidate structural resolution creates AMBIGUOUS associations but does not add candidates to directSubjects; associateAssertions therefore emits no assertionId-owned link. Precision and recall use different populations.",
+      "criticalForImpact": false,
+      "disposition": "carry-to-F10.10"
+    }
+  },
+  "report": {
+    "metrics": {
+      "directImpactedTestPrecision": { "numerator": 11, "denominator": 11, "ratio": 1 },
+      "directImpactedTestRecall": { "numerator": 11, "denominator": 11, "ratio": 1 },
+      "indirectImpactedTestPrecision": { "numerator": 1, "denominator": 1, "ratio": 1 },
+      "indirectImpactedTestRecall": { "numerator": 1, "denominator": 1, "ratio": 1 }
+    },
+    "falsePositives": [],
+    "falseNegatives": [],
+    "scenariosPassed": 26,
+    "scenariosTotal": 26,
+    "criticalNegativeControls": {
+      "import-only-not-confirmed-as-direct": true,
+      "unrelated-same-file-not-direct": true,
+      "shared-infra-not-feature-merge": true,
+      "mocked-frontend-not-backend-verification": true,
+      "historical-not-relabeled-current": true,
+      "incomplete-not-confirmed-deletion": true,
+      "empty-impact-not-safe-skip-when-incomplete": true,
+      "cross-project-rejected": true,
+      "requirement-association-not-satisfaction": true,
+      "affected-test-not-failed-execution": true,
+      "removed-test-not-executable": true,
+      "formatting-only-not-behavioral": true
+    },
+    "gates": {
+      "targetsMet": true,
+      "zeroFabricatedExecution": true,
+      "zeroSatisfactionClaims": true,
+      "zeroCrossProject": true,
+      "zeroCriticalFalseSafety": true,
+      "zeroMcpToolChanges": true,
+      "noRequirementMutation": true
+    }
+  },
+  "performanceObservationExample": {
+    "changeId": "chg:I01",
+    "changeNormalizationMs": 1,
+    "graphImpactMs": 1,
+    "traceabilityLookupMs": 3,
+    "documentationLookupMs": 0,
+    "reportAssemblyMs": 1,
+    "totalAnalysisMs": 6,
+    "candidateTests": 3,
+    "selectedTests": 3,
+    "note": "Volatile timings; not part of semantic report identity. Not a CI or token-savings claim."
+  },
+  "synprivxSmoke": {
+    "status": "skipped",
+    "reason": "No safe bounded compatible Synprivx graph+docs+test artifact subset wired for F10.4; synthetic analyzer-derived fixture used. Carry real-world evaluation to F10.10."
+  },
+  "regression": {
+    "command": "pnpm exec vitest run packages/test-intelligence packages/react-analyzer/src/frontend-test-observations.test.ts tests/no-execute.test.ts --pool=forks --maxWorkers=3",
+    "files": 6,
+    "tests": 55,
+    "passed": 55
+  }
+}

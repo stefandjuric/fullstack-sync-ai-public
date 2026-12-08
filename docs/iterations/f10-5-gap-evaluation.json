@@ -1,0 +1,145 @@
+{
+  "iteration": "F10.5",
+  "title": "Evidence-backed Test Gap Detection",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "schemaVersion": "1.0.0",
+  "gapContractSchemaVersion": "1.0.0",
+  "f10_4_integrity_checkpoint": {
+    "i04ExpectationCorrection": {
+      "originalFrozenExpectation": "expectClassificationAny: ['DIRECTLY_AFFECTED','INDIRECTLY_AFFECTED','POTENTIALLY_AFFECTED','UNRESOLVED_IMPACT']",
+      "correctedFrozenExpectation": "expectClassificationAny: [..., 'NO_IMPACT_IDENTIFIED']",
+      "reason": "Implementation began emitting explicit NO_IMPACT_IDENTIFIED when a changed subject had no associations; the allowed classification set was widened to accept that report representation.",
+      "originalResult": "Would fail if only NO_IMPACT_IDENTIFIED was emitted (classification outside allowed set)",
+      "correctedResult": "PASS — NO_IMPACT_IDENTIFIED accepted for backend subjects without FE associations",
+      "semanticGroundTruthChanged": false,
+      "reportRepresentationOnly": true,
+      "source": "Recovered from F10.4 agent transcript StrReplace on frozen-impact-expectations.ts; retained evaluation JSON did not store a separate original/corrected pair."
+    },
+    "indirectImpactDenominator": {
+      "precision": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "recall": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "note": "Single positive frozen case — do not claim general indirect impact accuracy. Carry broader evaluation to F10.10."
+    },
+    "historicalProvenance": {
+      "originalSourceSnapshotIdPreserved": true,
+      "evidenceIdsRewritten": false,
+      "criticalProvenanceDefectForF10_5": false
+    }
+  },
+  "report": {
+    "metrics": {
+      "scenarioDerivationPrecision": {
+        "numerator": 12,
+        "denominator": 12,
+        "ratio": 1
+      },
+      "scenarioDerivationRecall": {
+        "numerator": 12,
+        "denominator": 12,
+        "ratio": 1
+      },
+      "matchingAssertionEvidencePrecision": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1
+      },
+      "matchingAssertionEvidenceRecall": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1
+      },
+      "potentialGapDetectionPrecision": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1
+      },
+      "potentialGapDetectionRecall": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1
+      },
+      "partialEvidenceClassificationAccuracy": {
+        "numerator": 8,
+        "denominator": 8,
+        "ratio": 1
+      },
+      "conflictClassificationAccuracy": {
+        "numerator": 12,
+        "denominator": 12,
+        "ratio": 1
+      },
+      "unsupportedUnresolvedClassificationAccuracy": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1
+      },
+      "evidenceReferenceAccuracy": {
+        "numerator": 85,
+        "denominator": 85,
+        "ratio": 1
+      }
+    },
+    "falsePositives": [],
+    "falseNegatives": [],
+    "duplicateScenarios": 0,
+    "duplicateFindings": 58,
+    "scenariosPassed": 36,
+    "scenariosTotal": 36,
+    "criticalNegativeControls": {
+      "observed-implementation-not-promoted-to-approved": true,
+      "no-unsupported-complementary-invention": true,
+      "test-name-not-sufficient-evidence": true,
+      "structural-association-not-complete-evidence": true,
+      "wrong-input-outcome-not-full-match": true,
+      "ui-not-backend-enforcement": true,
+      "mock-not-persistence": true,
+      "mocked-response-not-backend-execution": true,
+      "dynamic-params-not-fully-known": true,
+      "incomplete-discovery-not-confirmed-missing": true,
+      "historical-not-relabeled-current": true,
+      "nl-requirement-not-machine-verifiable": true,
+      "matched-scenario-not-full-satisfaction": true,
+      "truncated-derivation-not-exhaustive": true,
+      "cross-project-rejected": true,
+      "static-assertion-not-passed-execution": true,
+      "conflict-not-auto-rewritten": true,
+      "approved-requirement-not-mutated": true
+    },
+    "gates": {
+      "targetsMet": true,
+      "zeroFabricatedExecution": true,
+      "zeroSatisfactionClaims": true,
+      "zeroApprovedRequirementMutations": true,
+      "zeroCriticalFalseVerification": true
+    }
+  },
+  "performanceObservationExample": {
+    "scenarioDerivationMs": 19,
+    "candidateLookupMs": 4,
+    "assertionComparisonMs": 4,
+    "reportAssemblyMs": 0,
+    "totalAnalysisMs": 23,
+    "derivedScenarios": 2,
+    "candidateTests": 2,
+    "assertionComparisons": 4,
+    "serializedReportBytes": 10765,
+    "note": "Volatile timings; not part of semantic report identity. Not a CI or token-savings claim."
+  },
+  "synprivxSmoke": {
+    "status": "skipped",
+    "reason": "No safe bounded compatible Synprivx documentation+test+traceability artifact subset wired for F10.5; isolated manual gap fixture used. Carry real-world evaluation to F10.10."
+  },
+  "regression": {
+    "command": "pnpm exec vitest run packages/test-intelligence packages/react-analyzer/src/frontend-test-observations.test.ts tests/no-execute.test.ts --pool=forks --maxWorkers=3",
+    "files": 7,
+    "tests": 94,
+    "passed": 94
+  }
+}

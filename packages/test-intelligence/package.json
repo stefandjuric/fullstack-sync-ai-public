@@ -1,0 +1,30 @@
+{
+  "name": "@fssync/test-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Test Intelligence: contracts, static discovery/assertion normalization (F10.2), evidence-backed traceability (F10.3), evidence-backed test impact analysis (F10.4), evidence-backed test gap detection (F10.5), evidence-backed risk-based test planning (F10.6), evidence-backed hybrid test generation (F10.7), validation, persistence. No test execution engines.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fssync/core": "workspace:*",
+    "@fssync/docs": "workspace:*",
+    "@fssync/react-analyzer": "workspace:*",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0"
+}

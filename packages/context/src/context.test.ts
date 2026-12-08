@@ -510,7 +510,7 @@ describe('task context', () => {
 
   it('redacts a secret and an absolute path in the description', () => {
     const secret = 'fssync_syn_secret_descriptionsecret';
-    const sentinel = '/home/devuser/secret-machine/task';
+    const sentinel = '/home/alice/secret-machine/task';
     const result = assemble(graph(), {
       description: `Bearer ${secret} in ${sentinel}`,
       symbols: ['ExplorePage'],

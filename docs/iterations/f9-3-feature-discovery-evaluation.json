@@ -1,0 +1,170 @@
+{
+  "iteration": "F9.3",
+  "date": "2026-12-05",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "snapshot": {
+    "id": "example-fixture-20261204",
+    "path": ".local/example-fixture-snapshot",
+    "note": "Frozen disposable snapshot; Synprivx not modified or executed"
+  },
+  "expectedAnchorsBeforeEval": {
+    "create": {
+      "operations": [
+        "POST /api/admin/content"
+      ],
+      "frontendHints": [
+        "ContentEditor",
+        "CreateContent",
+        "admin/content"
+      ]
+    },
+    "publish": {
+      "operations": [
+        "POST /api/admin/content/{id}/publish"
+      ],
+      "frontendHints": [
+        "publish",
+        "ContentEditor",
+        "admin/content"
+      ]
+    },
+    "unrelated": {
+      "operations": [
+        "GET /api/example/bookmarks",
+        "POST /api/example/bookmarks",
+        "GET /api/feed"
+      ],
+      "frontendHints": [
+        "SavedPage",
+        "Bookmark",
+        "HomePage",
+        "feed"
+      ],
+      "note": "Boundary control — must not merge into content create/publish via shared auth"
+    }
+  },
+  "wallClockMs": 38662,
+  "graphNodeCount": 849,
+  "graphEdgeCount": 1586,
+  "discovered": {
+    "featureCandidates": 179,
+    "featureGroups": 10,
+    "anchors": 249
+  },
+  "inventory": {
+    "inputRuleCount": 1115,
+    "outputRuleCount": 1115,
+    "assignedRuleCount": 577,
+    "unassignedRuleCount": 538,
+    "sharedAssociationCount": 25,
+    "ambiguousAssociationCount": 11896,
+    "associationCount": 13019,
+    "missingRuleIds": [],
+    "extraRuleIds": [],
+    "reconciled": true
+  },
+  "observationCategories": {
+    "authorization": 26,
+    "other": 21,
+    "ownership": 1,
+    "persistence-constraint": 15,
+    "state-transition": 27,
+    "validation": 965,
+    "workflow-prerequisite": 60
+  },
+  "relevanceDistribution": {
+    "technical-implementation-guard": 110,
+    "declarative-constraint": 540,
+    "error-handling": 277,
+    "workflow-prerequisite": 34,
+    "authorization-ownership": 26,
+    "technical-interaction-restriction": 31,
+    "state-transition": 27,
+    "persistence-observation": 13,
+    "input-validation": 57
+  },
+  "businessOrientedCount": 87,
+  "technicalObservationCount": 1028,
+  "focused": {
+    "createFeatureCount": 1,
+    "createFeatures": [
+      "POST admin content"
+    ],
+    "publishFeatureCount": 1,
+    "publishFeatures": [
+      "POST content publish"
+    ],
+    "unrelatedFeatureCount": 22,
+    "unrelatedFeatures": [
+      "POST collections cards",
+      "GET api bookmarks",
+      "GET me collections",
+      "POST api bookmarks",
+      "POST collections content",
+      "Frontend: savedValues",
+      "POST api card-bookmarks",
+      "GET feed for-you",
+      "GET api feed",
+      "DELETE collections cards",
+      "GET api card-bookmarks",
+      "DELETE api card-bookmarks",
+      "Frontend: IdeaBookmarkCard",
+      "DELETE collections content",
+      "DELETE me collections",
+      "POST me collections",
+      "GET me collections",
+      "DELETE api bookmarks",
+      "Frontend: HomePage",
+      "PUT me collections"
+    ],
+    "incorrectMerges": [],
+    "incorrectSplits": []
+  },
+  "sizes": {
+    "fullArtifactJsonBytes": 17909062,
+    "compactJsonBytes": 4989,
+    "summaryMarkdownBytes": 9718,
+    "detailedMarkdownBytes": 11460
+  },
+  "synthetic": {
+    "fixture": "fixtures/docs-feature-discovery-fixture",
+    "wallClockMs": 10658,
+    "featurePrecision": { "numerator": 5, "denominator": 5 },
+    "featureRecall": { "numerator": 5, "denominator": 5 },
+    "associationPrecision": { "numerator": 3, "denominator": 3 },
+    "associationRecall": { "numerator": 3, "denominator": 3 },
+    "incorrectMerges": 0,
+    "incorrectSplits": 0,
+    "negativeControlsPassed": 6,
+    "negativeControls": 6,
+    "inventoryReconciled": true,
+    "inputRuleCount": 30,
+    "outputRuleCount": 30,
+    "deterministic": true,
+    "gates": {
+      "precisionOk": true,
+      "recallOk": true,
+      "negativesOk": true,
+      "noIncorrectMerges": true,
+      "deterministicOk": true
+    }
+  },
+  "tests": {
+    "docsPackage": { "passed": 23, "total": 23 },
+    "noExecute": { "passed": 6, "total": 6 }
+  },
+  "syntheticGates": {
+    "note": "Embedded under synthetic; focused vitest packages/docs feature-discovery tests"
+  },
+  "limitations": [
+    "Bounded evaluation only — not complete real-world feature discovery accuracy.",
+    "Shared file/controller membership may associate sibling content workflows to overlapping rules.",
+    "Reduction in summary displayed rules is not extraction precision.",
+    "F8.23 remains BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE."
+  ],
+  "outputs": {
+    "compact": "packages/docs/examples/f9-3-synprivx-feature-discovery.json",
+    "summaryMd": "packages/docs/examples/f9-3-synprivx-publish-summary.md",
+    "detailedMd": "packages/docs/examples/f9-3-synprivx-publish-detailed.md"
+  }
+}

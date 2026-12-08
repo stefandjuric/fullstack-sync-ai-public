@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "fixture-test-intelligence-generation",
+  "sourceSnapshotId": "snap:gen-eval-1",
+  "testIntelligenceSnapshotId": "snap:gen-eval-1",
+  "documentationSnapshotId": "docs:gen-eval-1",
+  "planIdentity": {
+    "projectId": "fixture-test-intelligence-generation",
+    "sourceSnapshotId": "snap:gen-eval-1",
+    "testIntelligenceSnapshotId": "snap:gen-eval-1"
+  },
+  "generatorVersion": "f10.7.0-eval",
+  "compatibility": {
+    "state": "incomplete",
+    "notes": [
+      "Test Intelligence inventory is empty."
+    ],
+    "blockers": [],
+    "testIntelligence": "incomplete",
+    "plan": "compatible",
+    "documentation": "compatible"
+  },
+  "completeness": "incomplete",
+  "note": "Hybrid test generation produces reviewable proposals or agent packages from revalidated F10.6 generation-ready handoffs. Deterministic proposals are not compiled or executed. Agent packages are not generated executable tests. Plans do not authorize target-project modifications. Requirement satisfaction remains unverified.",
+  "frameworkCapabilities": [
+    {
+      "frameworkId": "vitest",
+      "discovered": true,
+      "staticallyUnderstood": true,
+      "deterministicGeneration": "supported",
+      "agentAssistedGeneration": "supported",
+      "existingTestExtension": "partial",
+      "parameterizedCaseExtension": "partial",
+      "staticSyntaxValidation": "supported",
+      "semanticCompilationVerification": "unavailable",
+      "runtimeExecution": "not-performed",
+      "supportedDeterministicPatterns": [
+        "pure-function-invocation",
+        "literal-boolean",
+        "literal-string",
+        "literal-number",
+        "null-undefined",
+        "toBe",
+        "toEqual",
+        "toStrictEqual",
+        "toThrow-sync",
+        "resolves",
+        "rejects",
+        "static-test-each-row",
+        "additive-assertion-extension"
+      ],
+      "notes": [
+        "Primary deterministic TypeScript adapter.",
+        "Dynamic each tables unsupported for deterministic parameter extension."
+      ]
+    },
+    {
+      "frameworkId": "jest",
+      "discovered": true,
+      "staticallyUnderstood": true,
+      "deterministicGeneration": "partial",
+      "agentAssistedGeneration": "supported",
+      "existingTestExtension": "partial",
+      "parameterizedCaseExtension": "partial",
+      "staticSyntaxValidation": "supported",
+      "semanticCompilationVerification": "unavailable",
+      "runtimeExecution": "not-performed",
+      "supportedDeterministicPatterns": [
+        "pure-function-invocation",
+        "literal-boolean",
+        "literal-string",
+        "literal-number",
+        "toBe",
+        "toEqual",
+        "toThrow-sync",
+        "resolves",
+        "rejects",
+        "static-test-each-row"
+      ],
+      "notes": [
+        "Reuses Vitest-compatible assertion patterns when framework identity is jest.",
+        "RTL-heavy patterns route to agent-assisted."
+      ]
+    },
+    {
+      "frameworkId": "react-testing-library",
+      "discovered": true,
+      "staticallyUnderstood": true,
+      "deterministicGeneration": "unsupported",
+      "agentAssistedGeneration": "partial",
+      "existingTestExtension": "unsupported",
+      "parameterizedCaseExtension": "unsupported",
+      "staticSyntaxValidation": "partial",
+      "semanticCompilationVerification": "unavailable",
+      "runtimeExecution": "not-performed",
+      "supportedDeterministicPatterns": [],
+      "notes": [
+        "Project-specific render helpers usually required — agent-assisted only.",
+        "Does not replace backend authorization or persistence verification."
+      ]
+    },
+    {
+      "frameworkId": "xunit",
+      "discovered": true,
+      "staticallyUnderstood": true,
+      "deterministicGeneration": "supported",
+      "agentAssistedGeneration": "supported",
+      "existingTestExtension": "partial",
+      "parameterizedCaseExtension": "partial",
+      "staticSyntaxValidation": "supported",
+      "semanticCompilationVerification": "unavailable",
+      "runtimeExecution": "not-performed",
+      "supportedDeterministicPatterns": [
+        "pure-method-invocation",
+        "literal-boolean",
+        "literal-string",
+        "literal-number",
+        "null-expectation",
+        "assert-equal",
+        "assert-throws",
+        "async-await-assert",
+        "inline-data-row",
+        "additive-assertion-extension"
+      ],
+      "notes": [
+        "Primary deterministic C# adapter.",
+        "No fabricated DI/constructor/service registration.",
+        "HTTP/middleware/DB integration routes to agent-assisted or blocked."
+      ]
+    },
+    {
+      "frameworkId": "nunit",
+      "discovered": true,
+      "staticallyUnderstood": true,
+      "deterministicGeneration": "unsupported",
+      "agentAssistedGeneration": "partial",
+      "existingTestExtension": "unsupported",
+      "parameterizedCaseExtension": "unsupported",
+      "staticSyntaxValidation": "partial",
+      "semanticCompilationVerification": "unavailable",
+      "runtimeExecution": "not-performed",
+      "supportedDeterministicPatterns": [],
+      "notes": [
+        "Initial F10.7 support is agent-assisted only."
+      ]
+    },
+    {
+      "frameworkId": "mstest",
+      "discovered": true,
+      "staticallyUnderstood": true,
+      "deterministicGeneration": "unsupported",
+      "agentAssistedGeneration": "partial",
+      "existingTestExtension": "unsupported",
+      "parameterizedCaseExtension": "unsupported",
+      "staticSyntaxValidation": "partial",
+      "semanticCompilationVerification": "unavailable",
+      "runtimeExecution": "not-performed",
+      "supportedDeterministicPatterns": [],
+      "notes": [
+        "Initial F10.7 support is agent-assisted only."
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "gen:plan:t26",
+      "planItemId": "plan:t26",
+      "planningAction": "CREATE_NEW_TEST",
+      "handoffSnapshot": {
+        "relatedRequirementIds": [],
+        "relatedBusinessRuleIds": [],
+        "sourceSymbolIds": [],
+        "preconditions": [],
+        "inputs": [],
+        "expectedOutcomes": [
+          "A"
+        ],
+        "requiredAssertions": [
+          "A"
+        ],
+        "mockBoundaries": [],
+        "existingTestConventions": [],
+        "evidenceIds": [],
+        "blockingUncertainties": [
+          "Unresolved expectation conflict"
+        ],
+        "humanReviewRequired": false,
+        "characterizationOnly": false,
+        "normativeStatus": "not-a-requirement",
+        "satisfactionClaim": "unverified",
+        "executionStatusClaim": null,
+        "readiness": "generation-ready",
+        "targetTestLevel": "UNIT",
+        "scenarioOrigin": "approved-requirement-verification",
+        "framework": "vitest"
+      },
+      "readinessRevalidated": true,
+      "evidence": {
+        "evidenceIds": [
+          "ev:plan:t26"
+        ],
+        "scenarioIds": [
+          "sc:plan:t26"
+        ],
+        "requirementIds": [],
+        "sourceSymbolIds": [],
+        "originalSourceSnapshotIds": [],
+        "freshness": "current"
+      },
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null,
+      "approvedRequirementMutated": false,
+      "targetApplicationModified": false,
+      "generatedTestExecuted": false,
+      "externalAiInvoked": false,
+      "mode": "NONE",
+      "status": "BLOCKED",
+      "readinessAccepted": false,
+      "capabilityNotes": [
+        "Blocking uncertainties present — cannot accept generation-ready claim",
+        "Unresolved expectation conflict"
+      ],
+      "diagnostics": [
+        {
+          "code": "BLOCKED",
+          "severity": "error",
+          "message": "Blocking uncertainties present — cannot accept generation-ready claim",
+          "category": "schema"
+        },
+        {
+          "code": "BLOCKED",
+          "severity": "error",
+          "message": "Unresolved expectation conflict",
+          "category": "schema"
+        }
+      ],
+      "reviewRequirements": [
+        "Unresolved expectation conflict"
+      ],
+      "limitations": [
+        "Blocking uncertainties present — cannot accept generation-ready claim",
+        "Unresolved expectation conflict"
+      ]
+    }
+  ],
+  "coverage": {
+    "planItemsConsidered": 1,
+    "deterministicProposalCount": 0,
+    "agentAssistedPackageCount": 0,
+    "blockedCount": 1,
+    "unsupportedCount": 0,
+    "staleOrIncompatibleCount": 0,
+    "notApplicableCount": 0,
+    "staticValidationFailedCount": 0,
+    "analysisComplete": true,
+    "notes": []
+  },
+  "summary": {
+    "schemaVersion": "1.0.0",
+    "projectId": "fixture-test-intelligence-generation",
+    "sourceSnapshotId": "snap:gen-eval-1",
+    "testIntelligenceSnapshotId": "snap:gen-eval-1",
+    "planIdentity": "fixture-test-intelligence-generation:snap:gen-eval-1",
+    "completeness": "incomplete",
+    "coverage": {
+      "planItemsConsidered": 1,
+      "deterministicProposalCount": 0,
+      "agentAssistedPackageCount": 0,
+      "blockedCount": 1,
+      "unsupportedCount": 0,
+      "staleOrIncompatibleCount": 0,
+      "notApplicableCount": 0,
+      "staticValidationFailedCount": 0,
+      "analysisComplete": true,
+      "notes": []
+    },
+    "modeCounts": {
+      "DETERMINISTIC": 0,
+      "AGENT_ASSISTED": 0,
+      "NONE": 1
+    },
+    "statusCounts": {
+      "GENERATED_PROPOSAL": 0,
+      "AGENT_CONTEXT_READY": 0,
+      "BLOCKED": 1,
+      "UNSUPPORTED": 0,
+      "STALE_INPUT": 0,
+      "INCOMPATIBLE_INPUT": 0,
+      "NOT_APPLICABLE": 0,
+      "STATIC_VALIDATION_FAILED": 0
+    },
+    "note": "Hybrid test generation produces reviewable proposals or agent packages from revalidated F10.6 generation-ready handoffs. Deterministic proposals are not compiled or executed. Agent packages are not generated executable tests. Plans do not authorize target-project modifications. Requirement satisfaction remains unverified."
+  },
+  "diagnostics": [
+    {
+      "code": "COMPAT_NOTE",
+      "severity": "info",
+      "message": "Test Intelligence inventory is empty.",
+      "category": "schema",
+      "relatedProposalId": "compat-0"
+    }
+  ],
+  "confidence": "low",
+  "executionMetrics": {
+    "inputValidationMs": 0,
+    "capabilityAssessmentMs": 0,
+    "deterministicGenerationMs": 0,
+    "staticValidationMs": 0,
+    "agentContextAssemblyMs": 0,
+    "totalGenerationMs": 0,
+    "generatedProposalCount": 0,
+    "agentAssistedPackageCount": 0,
+    "blockedItemCount": 1,
+    "serializedResultBytes": 7735,
+    "agentContextCharacters": 0,
+    "agentContextUtf8Bytes": 0,
+    "omittedEvidenceCount": 0
+  }
+}

@@ -287,8 +287,24 @@ function normalizeSchema(
     );
     return mergeAllOf(members, refName);
   }
-  if (Array.isArray(value.oneOf) || Array.isArray(value.anyOf)) {
-    return { kind: 'unknown', nullable: value.nullable === true, refName };
+  const union = Array.isArray(value.oneOf) ? value.oneOf : Array.isArray(value.anyOf) ? value.anyOf : undefined;
+  if (union) {
+    // OpenAPI 3.1 represents a nullable object as oneOf: [{ type: 'null' }, { $ref }].
+    // A single non-null member is that schema. Multiple non-null members stay unknown.
+    let nullable = value.nullable === true;
+    const nonNull = [];
+    for (const member of union) {
+      if (isRecord(member) && member.type === 'null') {
+        nullable = true;
+        continue;
+      }
+      nonNull.push(member);
+    }
+    if (nonNull.length === 1) {
+      const schema = normalizeSchema(nonNull[0], document, stack, depth + 1);
+      return { ...schema, nullable: schema.nullable || nullable, refName: schema.refName ?? refName };
+    }
+    return { kind: 'unknown', nullable, refName };
   }
 
   const { types, nullable } = readTypes(value);
@@ -310,6 +326,11 @@ function normalizeSchema(
   const schema: ContractSchema = { kind, nullable, refName };
   if (enumValues) schema.enum = enumValues;
   if (typeof value.format === 'string') schema.format = value.format;
+  if (typeof value.minLength === 'number') schema.minLength = value.minLength;
+  if (typeof value.maxLength === 'number') schema.maxLength = value.maxLength;
+  if (typeof value.minimum === 'number') schema.minimum = value.minimum;
+  if (typeof value.maximum === 'number') schema.maximum = value.maximum;
+  if (typeof value.pattern === 'string') schema.pattern = value.pattern;
 
   if (kind === 'array') {
     schema.items =

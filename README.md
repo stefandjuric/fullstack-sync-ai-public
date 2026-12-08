@@ -1,203 +1,194 @@
 # FullStack Sync AI
 
-FullStack Sync AI (`fssync`) finds mismatches between a React/TypeScript frontend and an OpenAPI 3.x contract. The first version is a local, deterministic, read-only scanner. It does not modify the project it scans, execute that project's code, call an AI service, or require a database.
+**Give your AI coding agent a deeper understanding of your application.**
 
-The first real-world target is Synprivx, a React + ASP.NET Core application. This repository is the scanner, not Synprivx itself.
+FullStack Sync AI is a local-first Application Knowledge Infrastructure for developers and AI coding agents. It builds source-backed knowledge about frontend components, backend endpoints, API contracts, architecture, dependencies, business rules, requirements, tests, change impact, and potential test gaps — then exposes that knowledge through a CLI and an MCP server your coding agent can query.
 
-## Requirements
+> **Status:** Local developer preview `0.1.0-preview.1`. Not published to npm. Public `v0.1.0-alpha` remains **NOT_READY_FOR_PUBLICATION**. License: **Apache-2.0** (owner Decision A). Package remains `private: true` until publication is separately authorized.
 
-- Node.js 22 or newer (Node.js 24 LTS is the development target)
-- pnpm 12
+It is **not** a replacement for coding agents, static analyzers, test runners, or observability systems. Analysis is static and incomplete by design: prefer a missed finding over a guessed one.
 
-TypeScript is pinned to 5.9, the current stable release that the ESLint tooling in this repo accepts.
+## 1. Product overview
 
-## Install and build
+FullStack Sync AI runs on your machine. It reads configured TypeScript/React sources, a local OpenAPI 3.x JSON contract, and optionally NestJS or ASP.NET Core backend sources. It does not execute scanned application code, start your services, call an AI provider, or upload telemetry.
+
+Typical workflow:
+
+1. Install the local preview package.
+2. `fssync init` → `fssync doctor`.
+3. `fssync scan` for contract findings.
+4. `fssync refresh` to generate Living Documentation and Test Intelligence under `.fssync/`.
+5. Connect an MCP client and ask grounded questions about the application.
+
+## 2. Why structured application knowledge matters
+
+Coding agents work from chat context and whatever files they open. Structured, evidence-backed application knowledge helps them:
+
+- Locate the right components, endpoints, and contracts faster.
+- Distinguish observed behavior from approved requirements.
+- Inspect static change impact without claiming runtime safety.
+- Explore existing tests and evidence-backed potential gaps.
+
+The tool stores a description of a task as metadata; production retrieval uses explicit seeds and graph walks, not free-form guessing.
+
+## 3. Supported capabilities
+
+| Capability | Status |
+| --- | --- |
+| OpenAPI contract scan (`scan`) | ENABLED_BY_DEFAULT |
+| Dependency graph + change impact | ENABLED_BY_DEFAULT |
+| Living Documentation + Test Intelligence (`refresh`) | ENABLED_BY_DEFAULT |
+| MCP read-only tools (19 production) | ENABLED_BY_DEFAULT |
+| NestJS static backend analysis | AVAILABLE_WITH_EXPLICIT_CONFIGURATION |
+| ASP.NET Core Roslyn analysis | AVAILABLE_WITH_EXPLICIT_CONFIGURATION (source-build) |
+| ASP.NET Core static subset | AVAILABLE_WITH_EXPLICIT_CONFIGURATION (`auto` fallback) |
+| Experimental hybrid / adaptive context modes | EXPERIMENTAL (opt-in tool args) |
+| Experimental test planning / generation | EXPERIMENTAL |
+| Passive execution-report inspection | AVAILABLE (persisted reports only) |
+| Controlled target test execution | DISABLED_FOR_PUBLIC_ALPHA |
+
+See [docs/capability-matrix.md](docs/capability-matrix.md) for the full matrix and limitations.
+
+## 4. Quickstart
+
+**Prerequisites (supported configuration):** Node.js `>=22`, npm (or pnpm/yarn for install).  
+**Verified environment (F11.6):** Linux x86_64, Node.js 24.14.1 host and Node 22 Alpine Docker install smoke. Windows and macOS are not claimed as verified.
 
 ```bash
-pnpm install
-pnpm build
-pnpm test
+# 1. Install the local preview tarball (package is not published)
+npm install --ignore-scripts --no-fund --no-audit \
+  /path/to/fullstack-sync-ai-0.1.0-preview.1.tgz
+
+# 2. Verify
+./node_modules/.bin/fssync --version   # 0.1.0-preview.1
+
+# 3. Initialize and check a project
+./node_modules/.bin/fssync init --project /path/to/your-app
+./node_modules/.bin/fssync doctor --project /path/to/your-app
+
+# 4. Contract scan + Application Intelligence refresh
+./node_modules/.bin/fssync scan --project /path/to/your-app
+./node_modules/.bin/fssync refresh --project /path/to/your-app
+./node_modules/.bin/fssync status --project /path/to/your-app
+
+# 5. Start MCP (stdio)
+./node_modules/.bin/fssync-mcp
 ```
 
-Run the CLI from the built bundle:
+Verified internal candidate checksum (F13.2b) is recorded in [docs/quickstart.md](docs/quickstart.md) and [docs/iterations/f13-2b-owner-decision-form.md](docs/iterations/f13-2b-owner-decision-form.md) (not inlined here so the preview tarball checksum stays stable).
 
-```bash
-node apps/cli/dist/main.js --help
-# or, after pnpm install && pnpm build:
-pnpm fssync --help
-```
+Full walkthrough: [docs/quickstart.md](docs/quickstart.md). Synthetic demo: [docs/demonstration-fixture.md](docs/demonstration-fixture.md) (`fixtures/valid-project`).
 
-## Scan a project
+> **Pending publication:** Public `npm install fullstack-sync-ai` examples are not authorized. `npm view fullstack-sync-ai` returned HTTP 404 as of 2026-12-06 (unpublished). That check does not reserve the name or grant publication rights.
 
-Create `fssync.config.json` in the project you want to scan:
+### Roslyn (ASP.NET Core)
 
-```bash
-node apps/cli/dist/main.js init --project /path/to/your-app
-```
+The Roslyn analyzer is **not** bundled in the npm tarball. Build `tools/csharp-analyzer` with .NET SDK ≥ 8 and set `FSSYNC_CSHARP_ANALYZER` to the Release DLL, or use `backend.csharpAnalyzer=auto` (explicit static-subset fallback labeling). `csharpAnalyzer=roslyn` never silently downgrades when the DLL is missing.
 
-A new config looks like this:
+## 5. CLI overview
+
+| Command | Purpose |
+| --- | --- |
+| `fssync init` | Discover layout; write or preview `fssync.config.json` |
+| `fssync doctor` | Check Node, config, OpenAPI, backend analyzer, MCP readiness |
+| `fssync scan` | Contract-only OpenAPI comparison (does not write `.fssync/` intelligence) |
+| `fssync status` | Artifact availability and freshness (**zero analyzers**) |
+| `fssync refresh` | Generate/refresh Living Documentation + Test Intelligence under `.fssync/` |
+| `fssync explain` | Explain rule IDs / topics (`supported`, `exit-codes`, `modes`) |
+| `fssync impact` | Static dependents of a graph node or API operation |
+| `fssync mcp` | Start the local MCP stdio server (19 production tools) |
+
+`scan` ≠ `refresh` ≠ `status`. Contract findings come from `scan`. MCP documentation and Test Intelligence tools need a prior `refresh`. Unchanged sources can yield `NO_CHANGE` refresh with zero analyzer invocations. Source edits require an explicit refresh.
+
+Full reference: [docs/cli-reference.md](docs/cli-reference.md).
+
+## 6. MCP integration
+
+Default production discovery registers **19** read-only tools:
+
+- **Scanner / graph (7):** `scan_project`, `get_findings`, `get_contract_operation`, `get_scan_summary`, `get_dependency_graph`, `get_change_impact`, `get_task_context`
+- **Living Documentation (6):** `list_features`, `get_feature_context`, `get_business_rules`, `get_requirements`, `detect_documentation_drift`, `get_documentation_status`
+- **Test Intelligence (6):** `get_test_context`, `get_affected_tests`, `detect_test_gaps`, `plan_tests`, `generate_tests`, `get_test_quality`
+
+Planning and generation are **EXPERIMENTAL**. Controlled execution is **not** exposed. `get_test_quality` is passive over persisted reports only.
+
+Project-scoped Cursor example (installed package):
 
 ```json
 {
-  "frontend": {
-    "root": "./apps/web",
-    "tsconfig": "./apps/web/tsconfig.json"
-  },
-  "backend": {
-    "openapi": "./openapi.json"
-  },
-  "output": {
-    "format": "console",
-    "path": "./fssync-report.json"
+  "mcpServers": {
+    "fullstack-sync-ai": {
+      "command": "fssync-mcp",
+      "args": []
+    }
   }
 }
 ```
 
-Paths are resolved from `--project` (the current directory when the flag is omitted). The config file is JSON only. The scanner does not import TypeScript or JavaScript config modules.
+Copy from [`.cursor/mcp.example.json`](.cursor/mcp.example.json). Do not edit global editor settings automatically. Details: [docs/mcp-integration.md](docs/mcp-integration.md), [docs/integrations/cursor-and-codex.md](docs/integrations/cursor-and-codex.md).
 
-```bash
-node apps/cli/dist/main.js scan --project /path/to/your-app
-node apps/cli/dist/main.js scan --project /path/to/your-app --format json
-node apps/cli/dist/main.js scan --project /path/to/your-app --format markdown
-```
+## 7. Practical examples
 
-`--format` overrides `output.format`. Stdout receives the selected format. When `output.path` or `--output` is set, a file is written as well. A console scan whose path ends in `.json` writes a JSON artifact, which matches the sample config.
+Reproducible workflows on synthetic fixtures:
 
-Exit codes:
+- Understand architecture and dependencies
+- Trace React → OpenAPI → backend endpoints
+- Inspect business-rule observations vs approved requirements
+- Analyze static change impact
+- Explore tests, potential gaps, experimental plans and proposals
+- Refresh after source changes
 
-| Code | Meaning                                             |
-| ---- | --------------------------------------------------- |
-| 0    | Help, init, or a scan with no error findings        |
-| 1    | Scan finished and reported at least one error       |
-| 2    | Bad usage, config, OpenAPI document, or I/O failure |
+See [docs/use-cases.md](docs/use-cases.md) and [docs/developer-onboarding.md](docs/developer-onboarding.md).
 
-Warnings, including `UNRESOLVED_CALL`, do not by themselves change the exit code to 1.
+## 8. Supported technologies
 
-## MCP server
+| Layer | Support | Notes |
+| --- | --- | --- |
+| React + TypeScript (`.ts` / `.tsx`) | Supported | `fetch`, axios, wrappers, components/hooks, Zustand |
+| TanStack Query | Supported | Queries, mutations, keys, invalidation warnings |
+| OpenAPI 3.x JSON | Supported | Local file; local `#/` `$ref` only |
+| NestJS (TypeScript) | Supported | Controllers, DTOs, guards, modules (static) |
+| ASP.NET Core | Partial | Static subset always; Roslyn with .NET SDK ≥ 8 + built analyzer |
+| Vue / Angular / Svelte / React Native / `.js` | Not supported | Reported by discovery / doctor |
 
-`fssync-mcp` exposes the same scanner to a local MCP client over stdin and stdout. It does not write a report, modify the project, or call an AI provider. The client that connects, including Cursor, can still send findings to its own model provider.
+## 9. Current limitations
 
-```bash
-pnpm build
-node apps/mcp-server/dist/main.js
-```
+- Static analysis only — dynamic URLs, reflection, and unsupported clients become `UNRESOLVED_CALL` or are skipped.
+- Business-rule observations are not approved requirements.
+- Static test discovery is not execution evidence; potential gaps are not confirmed missing coverage.
+- Impact reachability is not a runtime or breakage prediction; `NO_IMPACT_IDENTIFIED` is not “safe to change”.
+- Experimental planning/generation must not be treated as compiled or executed.
+- Controlled target execution: `DISABLED_FOR_PUBLIC_ALPHA`.
+- Scan report `--output` paths must stay under `--project` (absolute/traversal escapes rejected; see CLI reference).
+- Verified on Linux x86_64 only for clean-environment install.
 
-Copy `.cursor/mcp.example.json` to `.cursor/mcp.json` and replace the placeholder with the absolute path of `apps/mcp-server/dist/main.js`. The real file is gitignored. Cursor must be reloaded before it sees a new MCP file. Tool list, trust limits, and that reload step are in [docs/mcp-integration.md](docs/mcp-integration.md).
+## 10. Architecture overview
 
-The checked-in fixtures can be scanned directly:
+Monorepo packages analyze OpenAPI, React, NestJS/ASP.NET, build an in-memory dependency graph, assemble bounded task context, persist Living Documentation and Test Intelligence, and expose CLI + MCP adapters. Packages do not call AI providers. See [docs/architecture.md](docs/architecture.md) and [docs/architecture/](docs/architecture/).
 
-```bash
-node apps/cli/dist/main.js scan --project fixtures/valid-project --format console --output /tmp/fssync-valid.json
-node apps/cli/dist/main.js scan --project fixtures/broken-project --format markdown --output /tmp/fssync-broken.md
-```
+## 11. Privacy and security
 
-The valid fixture prints:
+Analysis stays local. Artifacts are written under the project’s `.fssync/` directory. When you connect an MCP client (Cursor, Codex, or another host), **tool outputs may leave the machine** via that client’s model provider. Do not pass `.env` or secret files as `configPath`. See [SECURITY.md](SECURITY.md).
 
-```text
-FullStack Sync AI
+## 12. Contributing
 
-Files scanned: 4
-Calls detected: 6
-Calls matched: 6
-Calls unresolved: 0
-Errors: 0
-Warnings: 0
-Info: 0
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Synthetic fixtures and regression tests are the expected contribution path for analyzer rules.
 
-No findings.
-```
+## 13. Roadmap
 
-A broken call is reported with the evidence the rule used. This is the actual `HTTP_METHOD_MISMATCH` finding from `fixtures/broken-project`:
+Release readiness and blockers: [docs/roadmap/open-source-release-roadmap.md](docs/roadmap/open-source-release-roadmap.md). Product vision (non-normative): [docs/roadmap/application-intelligence-vision.md](docs/roadmap/application-intelligence-vision.md). Draft launch copy lives under `docs/launch/` and remains unpublished.
 
-```text
-ERROR HTTP_METHOD_MISMATCH
-  apps/web/src/wrong-method.ts:4:9
-  DELETE is not documented for /api/content/{slug}.
-  Expected: GET | POST /api/content/{slug}
-  Observed: DELETE /api/content/{slug}
-  Confidence: medium
-  Evidence: HTTP method taken from axios.delete(); URL pattern /api/content/{slug}
-  Next: Use a documented HTTP method, or add this method to the OpenAPI operation.
-```
+## 14. License status
 
-## What the scanner checks
+Owner Decision A selected **Apache License 2.0**. See [LICENSE](LICENSE), [NOTICE](NOTICE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Preview packages stamp `license: "Apache-2.0"` and keep `private: true`. Public `v0.1.0-alpha` remains **NOT_READY_FOR_PUBLICATION** until remaining owner decisions in [docs/owner-release-decision-checklist.md](docs/owner-release-decision-checklist.md) / [docs/iterations/f13-2b-owner-decision-form.md](docs/iterations/f13-2b-owner-decision-form.md) are completed.
 
-Detected calls:
+## Further documentation
 
-- `fetch()` and `window.fetch` / `globalThis.fetch`
-- `axios.get/post/put/patch/delete/head/options/request` and `axios({ ... })`
-- `axios.create({ baseURL })` when `baseURL` is a static string
-- A local function or object method whose body passes a parameter straight through to one of those calls
-
-URL forms that can be checked:
-
-- String literals
-- Template literals. `${name}` and property access on a widened `string` are one path parameter. A finite string-literal union or `as const` object expands into separate routes, up to 32 alternatives
-- `const` string constants, including imports from other scanned files
-- String concatenation of those forms
-
-Path matching treats `/api/content/${slug}` as `/api/content/{slug}`. A concrete segment such as `/api/content/hello` also matches `{slug}`.
-
-Rules:
-
-| Rule                             | Severity         | When it is reported                                                                         |
-| -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------- |
-| `ENDPOINT_NOT_FOUND`             | error            | A fully static path matches no OpenAPI path                                                 |
-| `HTTP_METHOD_MISMATCH`           | error            | The path matches, the method does not                                                       |
-| `MISSING_REQUIRED_REQUEST_FIELD` | error            | A closed object literal, or a missing body, omits a required field                          |
-| `UNKNOWN_REQUEST_FIELD`          | error            | The payload has a field that is not in the schema and `additionalProperties` is `false`     |
-| `INVALID_ENUM_VALUE`             | error or warning | A literal is outside the enum. A wider union that still contains a valid value is a warning |
-| `REQUEST_FIELD_TYPE_MISMATCH`    | error or warning | A request field's type is incompatible with the schema. Nullability is a warning            |
-| `NESTED_REQUEST_FIELD_MISMATCH`  | error or warning | A nested request property is incompatible                                                   |
-| `REQUEST_ARRAY_ITEM_MISMATCH`    | error or warning | An array item type is incompatible                                                          |
-| `RESPONSE_TYPE_MISMATCH`         | error or warning | A statically visible response type disagrees with the 2xx schema                            |
-| `UNRESOLVED_CALL`                | warning          | The URL or method is too dynamic to check without guessing                                  |
-
-Every finding includes the rule id, severity, description, file, line, column, expected contract, observed usage, confidence, evidence, and a next step.
-
-## Known limitations
-
-These are unsupported. The scanner reports `UNRESOLVED_CALL` or skips the call. It does not guess.
-
-- Computed URLs built by function calls, `new`, or tagged templates. A conditional is expanded only when every branch is a finite static string or HTTP method. A widened `string`, including a non-string `const` or `let`, stays one `{name}` slot
-- Dynamic `baseURL` values
-- HTTP clients other than `fetch` and `axios` (no `ky`, `got`, Angular `HttpClient`, or hand-rolled clients unless they are a simple pass-through to `fetch` or `axios`)
-- Class methods and wrappers defined outside the frontend root
-- OpenAPI YAML, OpenAPI 2.0, and any `$ref` that is not a local `#/` JSON pointer
-- Remote documents and `server` base paths. Frontend paths are matched against `paths` keys after stripping an absolute origin
-- A request or response node whose TypeScript type is `any` or `unknown` is incomplete coverage, not a mismatch
-- `additionalProperties` left unspecified. The OpenAPI default allows extra properties, so unknown fields are reported only when the schema sets `additionalProperties: false`
-- Partial response types. If the TypeScript type cannot be read, no type-mismatch finding is emitted, and the call is not described as type-compatible
-- TypeScript `enum` declarations. String-literal unions are compared; `enum` types are not fully expanded
-- Query and header parameters are not checked for presence. Header values are never copied into the report
-- `.js` and `.jsx` files are not scanned
-
-Ignored by default, even if an include pattern is broad: `node_modules`, `dist`, `build`, `coverage`, `.next`, `out`, `generated`, `fixtures`, `__fixtures__`, dot directories, `*.test.ts(x)`, `*.spec.ts(x)`, and `*.d.ts`.
-
-## Layout
-
-```text
-apps/cli                  fssync command
-apps/mcp-server           fssync-mcp stdio adapter
-packages/openapi          OpenAPI 3.x JSON parser
-packages/react-analyzer   ts-morph API-call extraction
-packages/core             config, comparison, scan orchestration
-packages/reporter         console, JSON, and Markdown
-fixtures/valid-project    calls that match the contract
-fixtures/broken-project   one deliberate failure per rule
-```
-
-See [docs/architecture.md](docs/architecture.md), [docs/roadmap.md](docs/roadmap.md), [docs/mcp-integration.md](docs/mcp-integration.md), and [docs/report-schema.json](docs/report-schema.json).
-
-## Safety
-
-Scanned repositories are untrusted input.
-
-- Source files are parsed and type-checked. They are not emitted, imported, or evaluated.
-- npm scripts in the scanned project are not run.
-- Shell commands found in source are not run.
-- `.env` files and remote URLs are not read.
-- Authorization headers and sensitive query values (`token`, `secret`, `password`, `api_key`, and similar names) are omitted from reports.
-- The report is not written inside the frontend root, and it will not overwrite the config or the OpenAPI file.
-
-A license has not been selected yet. Do not publish this repository as open source until one is added.
+| Doc | Purpose |
+| --- | --- |
+| [docs/quickstart.md](docs/quickstart.md) | Verified installation and first useful result |
+| [docs/cli-reference.md](docs/cli-reference.md) | All eight CLI commands |
+| [docs/mcp-integration.md](docs/mcp-integration.md) | MCP tools, trust model, budgets |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Recovery guidance |
+| [docs/capability-matrix.md](docs/capability-matrix.md) | Capability and limitation matrix |
+| [docs/demonstration-fixture.md](docs/demonstration-fixture.md) | `fixtures/valid-project` demo |

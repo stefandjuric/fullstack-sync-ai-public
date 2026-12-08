@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F11.6",
+  "date": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "f11_6Verdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "classifications": {
+    "installation": "INSTALLATION_VERIFIED",
+    "cli": "CLI_VERIFIED",
+    "mcpTransport": "MCP_TRANSPORT_VERIFIED",
+    "roslyn": "ROSLYN_VERIFIED",
+    "sourceBuild": "SOURCE_BUILD_VERIFIED",
+    "cleanEnvironment": "CLEAN_ENVIRONMENT_PARTIAL",
+    "cleanEnvironmentNote": "Docker node:22 verified independent npm install + CLI help/version. Full onboarding/MCP/Roslyn used a disposable host filesystem outside the development repo with isolated npm cache and empty NODE_PATH. Roslyn used host .NET SDK 8 + disposable analyzer build (not a containerized .NET environment). Linux x86_64 only.",
+    "publication": "NOT_READY_FOR_PUBLICATION"
+  },
+  "environment": {
+    "os": "Linux",
+    "kernel": "7.0.0-44-generic",
+    "arch": "x86_64",
+    "nodeHost": "v24.14.1",
+    "npmHost": "11.11.0",
+    "nodeDocker": "v22 (node:22-alpine)",
+    "dotnetSdk": "8.0.407",
+    "dotnetRuntimes": [
+      "Microsoft.NETCore.App 8.0.14",
+      "Microsoft.AspNetCore.App 8.0.14"
+    ],
+    "docker": "29.1.3",
+    "verifyRoot": "/home/devuser/f11-6-clean-verify",
+    "isolationControls": [
+      "disposable directory outside development repository",
+      "isolated npm cache",
+      "NODE_PATH unset",
+      "npm --ignore-scripts",
+      "Docker volume mount of tarball only for install smoke",
+      "Roslyn built from copied sources under verifyRoot/roslyn-build (not development bin)"
+    ],
+    "networkAccess": "npm registry for declared package dependencies; NuGet for Roslyn restore; no publication; no AI services"
+  },
+  "packagingArtifact": {
+    "path": ".local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz",
+    "sha256": "90eeea7bc7df2b8273ec13c5184ce431b8a3052bde6b64691bab69c2fe8104e4",
+    "sizeBytes": 692432,
+    "fileCount": 431,
+    "private": true,
+    "license": "UNLICENSED",
+    "published": false,
+    "regeneratedInF11_6": false
+  },
+  "installation": {
+    "hostCommand": "npm install --ignore-scripts --no-fund --no-audit --cache <isolated> <tarball>",
+    "hostExit": 0,
+    "hostDurationMs": 2987,
+    "hostInstallSize": "60M",
+    "dockerExit": 0,
+    "dockerDurationS": 3,
+    "dependencyTree": [
+      "@modelcontextprotocol/server@2.4.0",
+      "ts-morph@28.0.0",
+      "typescript@5.9.3",
+      "zod@4.6.7"
+    ],
+    "workspaceProtocol": false,
+    "privateRegistry": false,
+    "lifecycleScripts": "disabled via --ignore-scripts; package scripts empty",
+    "priorF11_5OfflineClaim": "BLOCKED_DEPENDENCY \u2014 not reused as success"
+  },
+  "onboarding": {
+    "fixture": "fixtures/valid-project (disposable copy)",
+    "aspnetFixture": "fixtures/react-aspnet-preview (disposable copy)",
+    "installMs": 2987,
+    "initMs": 647,
+    "doctorMs": 677,
+    "scanMs": 1158,
+    "refresh1Ms": 1769,
+    "timeToFirstUsefulIncludingInstallMs": 7913,
+    "timeToFirstUsefulFromInstallCompleteMs": 4926,
+    "manualSteps": [
+      "Copy or create project",
+      "npm install local tarball",
+      "fssync init (if needed)",
+      "fssync doctor",
+      "fssync scan",
+      "fssync refresh"
+    ],
+    "fullAnalyzerInvocationsUsed": 3,
+    "fullAnalyzerInvocationBudget": 3
+  },
+  "roslyn": {
+    "bundledInNpmTarball": false,
+    "path": "source-build prerequisite + FSSYNC_CSHARP_ANALYZER",
+    "disposableBuildExit": 0,
+    "doctorWithDll": "ok (5 routes, 2 DI registrations)",
+    "doctorMissingDllCsharpAnalyzerRoslyn": "error exit 2; explicit binary-not-found; no silent downgrade",
+    "refreshWithDll": "FULL_REFRESH ok"
+  },
+  "mcp": {
+    "entry": "fssync-mcp / dist/mcp/main.js",
+    "framing": "newline-delimited JSON-RPC (not Content-Length)",
+    "protocolVersion": "2025-11-25",
+    "toolCount": 19,
+    "toolsInvoked": 19,
+    "stdoutCorruption": false,
+    "stderrDuringHappyPath": "",
+    "passiveMissingArtifactDiagnostics": true,
+    "staleArtifactDiagnostics": true
+  },
+  "lifecycle": {
+    "staleAfterSourceEdit": true,
+    "refreshRestoredCurrent": true,
+    "preservedApprovedRequirements": 1,
+    "preservedReviewedAssociations": 1,
+    "preservedHumanFeatures": 1
+  },
+  "sanitization": {
+    "exportCopiedFiles": 615,
+    "exportVerifyOk": true,
+    "exportStatus": "NOT_READY_FOR_PUBLICATION",
+    "contentManifestSha256": "b35f18ac2b396f4bbd8c5b5d9e78194ad198c0f0f6d91cef8f88e9c16cbe8f40",
+    "adrPrivateNameRewords": true,
+    "excludedFromPublicAllowlist": [
+      "docs/iterations/f11-1-open-source-release-readiness-audit.md",
+      "docs/skills/**"
+    ],
+    "remainingPrivateMarkerLocations": [
+      "export detector/policy/tests (intentional)",
+      "some historical F11.2/F11.4/F11.5 narratives",
+      "packages/retrieval seed-discovery test strings",
+      "pack-preview forbidden-path regex"
+    ],
+    "heuristicFindings": "No broad suppression; prior 54 synthetic classifications retained for owner acknowledgement",
+    "confirmedSecrets": 0,
+    "note": "Final export verify ok; evaluation JSON on disk may be one self-hash tick ahead of staged candidate until next export. Staged candidate still contains F11.6 deliverables and verify=ok."
+  },
+  "sourceBuild": {
+    "status": "SOURCE_BUILD_VERIFIED",
+    "commandInstall": "pnpm install --frozen-lockfile --ignore-scripts --store-dir <isolated>",
+    "commandBuild": "pnpm build",
+    "installExit": 0,
+    "buildExit": 0,
+    "buildDurationS": 18,
+    "devRepoSymlinks": 0
+  },
+  "remainingPublicationBlockers": [
+    "LICENSE_UNAPPROVED",
+    "RESIDUAL_HISTORICAL_PRIVATE_NAME_MENTIONS",
+    "HEURISTIC_REVIEW_ACKNOWLEDGEMENT",
+    "PACKAGE_NAME_AVAILABILITY_UNVERIFIED"
+  ],
+  "ownerApprovalsRequired": [
+    "License selection and approval (Apache-2.0 candidate)",
+    "Acknowledge heuristic findings \u2260 proof of absence of secrets",
+    "Accept residual historical private-name rewrite as F12 scope",
+    "Authorize F12 public documentation campaign",
+    "Decide whether Roslyn DLL redistribution is desired vs source-build prerequisite"
+  ],
+  "f12Prerequisites": [
+    "Owner license decision",
+    "Complete public-doc private-marker rewrite/exclude campaign",
+    "Owner heuristic acknowledgement checklist sign-off",
+    "Optional: harden absolute --output/--config path policy if required for public alpha",
+    "Optional: package name availability check when publication is authorized",
+    "Do not begin F13 without F12 acceptance"
+  ],
+  "recommendedArchitectDecision": "ACCEPT_F11_6_CLEAN_ENVIRONMENT_VERIFICATION_AND_AUTHORIZE_F12",
+  "discrepanciesFromPriorReport": [
+    "Release-export candidate file count was 617 at session start vs F11.5 recorded 614 (uncommitted tree drift); after F11.6 re-export: 611 copied files",
+    "F11.5 offline npm install remained BLOCKED_DEPENDENCY; F11.6 online registry install succeeded and supersedes that blocker for installation verification only"
+  ]
+}

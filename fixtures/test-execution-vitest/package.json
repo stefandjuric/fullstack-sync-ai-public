@@ -1,0 +1,6 @@
+{
+  "name": "test-execution-vitest-fixture",
+  "private": true,
+  "type": "module",
+  "description": "Trusted synthetic Vitest fixture for F10.8. Dependencies are provided by the monorepo runner; do not network-install."
+}

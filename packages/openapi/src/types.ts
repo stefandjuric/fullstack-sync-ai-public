@@ -36,6 +36,11 @@ export interface ContractSchema {
   refName?: string;
   format?: string;
   circular?: boolean;
+  minLength?: number;
+  maxLength?: number;
+  minimum?: number;
+  maximum?: number;
+  pattern?: string;
 }
 
 export interface ContractParameter {

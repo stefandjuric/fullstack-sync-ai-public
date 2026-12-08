@@ -10,7 +10,9 @@ import {
 import { TaskContextError } from './errors.js';
 import { redactContextText } from './redact.js';
 import {
+  CONTEXT_FORMATS,
   TASK_DIRECTIONS,
+  type ContextFormat,
   type OperationSeed,
   type SymbolSeed,
   type TaskContextRequest,
@@ -36,6 +38,8 @@ export interface NormalizedSeed {
 }
 
 export interface NormalizedRequest {
+  format: ContextFormat;
+  includeSnippets: boolean;
   description: string | null;
   direction: TaskDirection;
   relation: ImpactRelation;
@@ -53,6 +57,8 @@ export function validateRequest(
   if (!request || typeof request !== 'object') {
     throw new TaskContextError('Task context request must be an object.');
   }
+  const format = requireFormat(request.format);
+  const includeSnippets = requireIncludeSnippets(request.includeSnippets, format);
   const direction = requireDirection(request.direction);
   const relation = requireRelation(request.relation);
   const edgeType = requireEdgeType(request.edgeType);
@@ -65,6 +71,8 @@ export function validateRequest(
     throw new TaskContextError('At least one node, symbol, file, or operation seed is required.');
   }
   return {
+    format,
+    includeSnippets,
     description,
     direction,
     relation,
@@ -198,6 +206,26 @@ function requireFile(file: string): string {
     throw new TaskContextError('A file seed must be a project-relative path.');
   }
   return file;
+}
+
+function requireFormat(format: ContextFormat | undefined): ContextFormat {
+  if (format === undefined) return 'v2';
+  if ((CONTEXT_FORMATS as readonly string[]).includes(format)) return format;
+  throw new TaskContextError('format must be v2 or compact.');
+}
+
+function requireIncludeSnippets(
+  includeSnippets: boolean | undefined,
+  format: ContextFormat,
+): boolean {
+  if (includeSnippets === undefined) return false;
+  if (typeof includeSnippets !== 'boolean') {
+    throw new TaskContextError('includeSnippets must be a boolean.');
+  }
+  if (includeSnippets && format !== 'compact') {
+    throw new TaskContextError('includeSnippets is only supported when format is "compact".');
+  }
+  return includeSnippets;
 }
 
 function requireDirection(direction: TaskContextRequest['direction']): TaskDirection {

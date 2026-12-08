@@ -1,0 +1,283 @@
+{
+  "iteration": "F9.8",
+  "artifactVersion": "f9-8-evaluation-manifest-v1",
+  "frozenAt": "2026-12-05T10:36:00.000Z",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "overallVerdict": "PARTIAL_REMEDIATION_REQUIRED",
+  "campaignKind": "evaluation-and-release-readiness",
+  "architectDecision": {
+    "f97": "provisionally accepted at reported implementation level",
+    "f10": "do-not-begin",
+    "f823": "BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE",
+    "preserveBenchmarkArtifacts": true,
+    "preserveProductionRetrievalDefaults": true,
+    "embeddings": "disabled",
+    "paidAiSessions": "forbidden"
+  },
+  "resourceLimits": {
+    "maxAdditionalFullProjectSynprivxAnalyzerExecutions": 3,
+    "budgetAllocation": {
+      "baselineIfNeeded": 1,
+      "controlledSourceVariants": 2
+    },
+    "syntheticFixtureAnalysis": "permitted",
+    "reuseExistingReportsAndFixtures": true,
+    "repeatSuccessfulHistoricalEvalsOnlyIf": [
+      "artifact-compatibility-cannot-be-established",
+      "previously-reported-result-cannot-be-reproduced",
+      "focused-regression-requires-verification"
+    ]
+  },
+  "sharedBaseline": {
+    "snapshotId": "example-fixture-20261204",
+    "snapshotPath": ".local/example-fixture-snapshot",
+    "projectId": "proj:example-fixture-snapshot",
+    "gitCommit": "2e4516c153ba0db90d12053589e4719d07e0e156",
+    "openapiSha256": "acbd70244db1d4c995b94504bdc01185a6b82fabb098559faa537307f3aa36ee",
+    "identityFileSha256": "3d6d78f91f8f8955b590837f5c5c1286875ad31f1f500be2441aeeca8efb330f",
+    "configSha256": "d235efbf1676e1561f27132409ca0ed5f5b2532680dc908b080ae5dcbe1dfa4e",
+    "documentationSchemaVersion": "1.0.0",
+    "graphSchemaVersion": "1.1.0",
+    "fullDocumentationArtifactCachedAtManifestFreeze": false,
+    "note": "Compact F9.3 example exists; full inventory requires one reusable baseline discovery under .local/f9-8-eval/baseline/"
+  },
+  "artifactProvenance": {
+    "f91": {
+      "report": "docs/iterations/f9-1-documentation-foundation.md",
+      "status": "COMPLETE (accepted)",
+      "schema": "1.0.0",
+      "evaluated": false,
+      "implemented": true,
+      "tested": true
+    },
+    "f92": {
+      "report": "docs/iterations/f9-2-business-rule-intelligence.md",
+      "evaluation": "docs/iterations/f9-2-business-rule-evaluation.json",
+      "evaluationSha256": "cceb5517e0c57f96a7733215180b4ac687cf8f03353c92473c6d81cb6305d86d",
+      "fixture": "fixtures/docs-business-rules-fixture",
+      "expectedSha256": "23ece561c45506cd1701bea88944fd0980a2e192005b25c2d716e4c5df281bcb",
+      "synprivxSmoke": "packages/docs/examples/f9-2-synprivx-smoke.json",
+      "status": "COMPLETE — provisionally accepted",
+      "syntheticEvaluated": true,
+      "realWorldEvaluated": "bounded-smoke-only"
+    },
+    "f93": {
+      "report": "docs/iterations/f9-3-cross-layer-feature-intelligence.md",
+      "evaluation": "docs/iterations/f9-3-feature-discovery-evaluation.json",
+      "evaluationSha256": "33fcbe2eb45d68cc1a6bd9a5952180827b548135fdc72c70ee4dc0616f285a3a",
+      "compactArtifact": "packages/docs/examples/f9-3-synprivx-feature-discovery.json",
+      "compactArtifactSha256": "fd609096f737ae255a922b9732c81a220030154c59c6d70c54fff43dbb4ab195",
+      "status": "COMPLETE — provisionally accepted",
+      "inventoryAtF93": {
+        "uniqueObservations": 1115,
+        "assigned": 577,
+        "unassigned": 538,
+        "ambiguousAssociationEdges": 11896
+      }
+    },
+    "f94": {
+      "report": "docs/iterations/f9-4-approved-requirements-and-traceability.md",
+      "evaluation": "docs/iterations/f9-4-traceability-evaluation.json",
+      "evaluationSha256": "0cf9bc7e1253733d176a6fbd73c0dd7f67da1b0d585229c851f368598cd887f3",
+      "status": "COMPLETE — provisionally accepted",
+      "inventoryAtF94": {
+        "uniqueObservations": 1115,
+        "assigned": 207,
+        "ambiguousOnly": 1,
+        "unassigned": 907,
+        "ambiguousAssociationEdges": 47,
+        "partitionSum": 1115
+      }
+    },
+    "f95": {
+      "report": "docs/iterations/f9-5-evidence-backed-drift-detection.md",
+      "evaluation": "docs/iterations/f9-5-drift-evaluation.json",
+      "evaluationSha256": "032182b260077cae95e7a0dc49003e7cd06e6ed40250d54c207eae7ef57442d7",
+      "status": "COMPLETE — provisionally accepted",
+      "scenariosImplemented": ["A", "B", "C", "D"],
+      "scenariosUnverified": ["E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R"],
+      "precisionRecall": "unavailable"
+    },
+    "f96": {
+      "report": "docs/iterations/f9-6-incremental-documentation-updates.md",
+      "evaluation": "docs/iterations/f9-6-incremental-update-evaluation.json",
+      "evaluationSha256": "a893b689467ea5423fc2f670b9a55682c216cf59d1aeae6a90bc0552623e3d7b",
+      "expectedMutations": "fixtures/docs-incremental-mutations/expected-mutations.json",
+      "expectedMutationsSha256": "11239aaa79e7bc3e03d43f6d49f13334519ae53509956d5148ed1d5cf9ee37e4",
+      "status": "COMPLETE — provisionally accepted",
+      "evaluatedMutations": ["M01", "M04", "M05", "M13"],
+      "remainingMutations": ["M02", "M03", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M14", "M15", "M16"],
+      "analyzerLevelIncremental": false,
+      "synprivxIncrementalSmoke": false
+    },
+    "f97": {
+      "report": "docs/iterations/f9-7-mcp-documentation-integration.md",
+      "evaluation": "docs/iterations/f9-7-mcp-documentation-evaluation.json",
+      "evaluationSha256": "958a1f452e3d9db7cee5caecae37d9876d7d05fc38096cc7b2c14158f726f3be",
+      "status": "COMPLETE — provisionally accepted",
+      "productionToolCount": 13,
+      "documentationTools": 6,
+      "synprivxMcpSmoke": false,
+      "getTaskContextEnrichment": false,
+      "syntheticLatencyMsApprox": "4-8",
+      "analyzerInvocationsDuringReadOnly": 0
+    }
+  },
+  "explicitlyRetainedGaps": [
+    "F9.5 precision and recall unavailable",
+    "F9.5 scenarios E–R unverified",
+    "F9.6 remaining mutation scenarios",
+    "Limited full-regeneration equivalence evidence",
+    "F9.4/F9.5 unassigned rule inventory",
+    "F9.7 missing real-world MCP evaluation",
+    "Deferred get_task_context enrichment",
+    "F8.23 external quota blocker"
+  ],
+  "phaseExpectationsFrozenBeforeNewOutput": {
+    "phaseB": {
+      "sampleSizeApprox": "30-50 source-backed observations and expected rules",
+      "synprivxFocus": ["admin content creation", "admin content publishing", "authentication or unrelated workflow"],
+      "includeNegativeExamples": true,
+      "metrics": [
+        "extractionPrecision",
+        "supportedExtractionRecall",
+        "categoryAccuracy",
+        "conditionAccuracy",
+        "outcomeAccuracy",
+        "evidenceReferenceAccuracy",
+        "businessRelevanceClassificationAccuracy",
+        "duplicateObservations",
+        "unsupportedUnresolvedPatterns"
+      ],
+      "recallMustNotBeCalculatedSolelyFromExtractedObservations": true,
+      "doNotExtrapolateSampleToEntireApp": true
+    },
+    "phaseC": {
+      "baselineInventoryToVerify": {
+        "uniqueObservations": 1115,
+        "assigned": 207,
+        "ambiguousOnly": 1,
+        "unassigned": 907,
+        "ambiguousAssociationEdges": 47,
+        "businessOrientedF93": 87,
+        "technicalF93": 1028
+      },
+      "objective": "meaningful association accuracy, not maximum assignment percentage",
+      "doNotForceAssignmentsToImproveCoverage": true
+    },
+    "phaseD": {
+      "retainScenarios": ["A", "B", "C", "D"],
+      "evaluateScenarios": ["E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R"],
+      "targets": {
+        "supportedSyntheticPrecision": 0.9,
+        "supportedSyntheticRecall": 0.85
+      },
+      "criticalNegativeControls": [
+        "No false confirmed contradictions",
+        "No false rule-removal findings from incomplete analysis",
+        "No false security guarantees",
+        "No automatic requirement satisfaction claims",
+        "No approved requirement mutations"
+      ],
+      "doNotAdjustExpectationsAfterObservingResults": true
+    },
+    "phaseE": {
+      "confirm": ["M01", "M04", "M05", "M13"],
+      "evaluateRemaining": ["M02", "M03", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M14", "M15", "M16"],
+      "analyzerLevelLimitationMustRemainExplicit": true
+    },
+    "phaseF": {
+      "maxControlledMutations": 2,
+      "disposableCopyOnly": true,
+      "doNotApproveRealSynprivxRequirements": true,
+      "doNotExecuteSynprivx": true
+    },
+    "phaseG": {
+      "expectedProductionToolCount": 13,
+      "budgets": [8000, 16000, 32000],
+      "tasks": ["T1", "T2", "T3"],
+      "offlineUsabilityOnly": true,
+      "doNotClaimAiTokenSavings": true
+    },
+    "phaseH": {
+      "verdicts": [
+        "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+        "PARTIAL_REMEDIATION_REQUIRED",
+        "NOT_READY"
+      ],
+      "subsystemStatuses": ["PASS", "PARTIAL", "FAIL", "UNSUPPORTED", "NOT_EVALUATED"]
+    }
+  },
+  "phaseDExpectedOutcomesFrozen": {
+    "E": {
+      "name": "Strengthened numeric validation boundary",
+      "expected": "supported directional strengthened finding when bounds machine-comparable",
+      "unsupportedIf": "opaque custom expression without numeric bound parse"
+    },
+    "F": {
+      "name": "Weakened numeric validation boundary",
+      "expected": "supported directional weakened finding when bounds machine-comparable"
+    },
+    "G": {
+      "name": "Changed explicit state transition",
+      "expected": "changed-state-transition or changed-condition finding; requirements unchanged"
+    },
+    "H": {
+      "name": "Removed authorization metadata",
+      "expected": "removed-observed-business-rule / missing-evidence; no requirement mutation"
+    },
+    "I": {
+      "name": "Changed named authorization policy with unresolved semantics",
+      "expected": "unresolved or changed-not-directionally-comparable; NOT confirmed semantic security guarantee"
+    },
+    "J": {
+      "name": "Newly introduced rule",
+      "expected": "new-observed-business-rule finding"
+    },
+    "K": {
+      "name": "Removed rule in a comparable complete analysis",
+      "expected": "removed-observed-business-rule when analysis completeness comparable"
+    },
+    "L": {
+      "name": "Missing observation caused by incomplete analysis",
+      "expected": "incompatible or unresolved; removedRuleCount must not claim semantic removal"
+    },
+    "M": {
+      "name": "Equivalent supported boolean expression",
+      "expected": "equivalent / no semantic drift finding"
+    },
+    "N": {
+      "name": "Formatting-only or source-line change",
+      "expected": "no semantic drift when supported semantics equivalent"
+    },
+    "O": {
+      "name": "Ambiguous rule identity",
+      "expected": "unresolved match; no silent merge"
+    },
+    "P": {
+      "name": "Non-machine-comparable natural-language requirement",
+      "expected": "potential-divergence or unresolved requirement impact; never satisfaction claim"
+    },
+    "Q": {
+      "name": "Changed calculation or outcome",
+      "expected": "changed-outcome finding when outcomes differ"
+    },
+    "R": {
+      "name": "Unchanged control fixture",
+      "expected": "zero semantic findings; comparability comparable"
+    }
+  },
+  "workingDirectory": ".local/f9-8-eval",
+  "phases": {
+    "A": "complete",
+    "B": "complete",
+    "C": "complete",
+    "D": "complete",
+    "E": "complete",
+    "F": "complete",
+    "G": "complete",
+    "H": "complete"
+  },
+  "fullDocumentationArtifactCachedAt": ".local/f9-8-eval/baseline/current.json",
+  "analyzerBudgetUsed": 3
+}

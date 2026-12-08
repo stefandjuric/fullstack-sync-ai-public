@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.2",
+  "source": "docs/specifications/f14-2-implementation-specification.md §6 (original A1–A14; not reconstructed)",
+  "evaluatedAt": "2026-12-08",
+  "criteria": [
+    {
+      "id": "A1",
+      "criterion": "Valid SARIF fixture imports ≥1 fixture with ≥3 findings; snapshot validates",
+      "result": "PASS",
+      "evidence": "packages/intelligence/src/sarif.test.ts A1; multi-run.sarif"
+    },
+    {
+      "id": "A2",
+      "criterion": "Fingerprint dedupe collapses duplicates",
+      "result": "PASS",
+      "evidence": "A2 test; duplicate no-unused partialFingerprints → 1 finding"
+    },
+    {
+      "id": "A3",
+      "criterion": "Path escape rejected",
+      "result": "PASS",
+      "evidence": "A3 traversal.sarif"
+    },
+    {
+      "id": "A4",
+      "criterion": "Remote URI rejected; no fetch",
+      "result": "PASS",
+      "evidence": "A4 remote-uri.sarif; fetch counter 0"
+    },
+    {
+      "id": "A5",
+      "criterion": "Size cap → failed; no partial corrupt write",
+      "result": "PASS",
+      "evidence": "A5 maxBytesPerFile=100"
+    },
+    {
+      "id": "A6",
+      "criterion": "Malformed run → partial with diagnostics",
+      "result": "PASS",
+      "evidence": "A6 partial-malformed.sarif"
+    },
+    {
+      "id": "A7",
+      "criterion": "Results absent ≠ secure/clean",
+      "result": "PASS",
+      "evidence": "A7 RESULTS_ABSENT diagnostic + projection note"
+    },
+    {
+      "id": "A8",
+      "criterion": "Correlation exact + ambiguous + unresolved",
+      "result": "PASS",
+      "evidence": "A8 overlapping symbols + empty inventory"
+    },
+    {
+      "id": "A9",
+      "criterion": "Suppression preserved",
+      "result": "PASS",
+      "evidence": "A9 security-hotspot suppressions"
+    },
+    {
+      "id": "A10",
+      "criterion": "No execute; no child_process on import",
+      "result": "PASS",
+      "evidence": "A10 + tests/no-execute.test.ts SARIF case"
+    },
+    {
+      "id": "A11",
+      "criterion": "Failed persist leaves previous valid artifact",
+      "result": "PASS",
+      "evidence": "A11 abortSarifPersistAfterTempWrite"
+    },
+    {
+      "id": "A12",
+      "criterion": "Graph untouched (no nodes/edges added)",
+      "result": "PASS",
+      "evidence": "A12 snapshot has no graph fields; correlate read-only"
+    },
+    {
+      "id": "A13",
+      "criterion": "pnpm typecheck + targeted tests pass",
+      "result": "PASS",
+      "evidence": "@fssync/intelligence typecheck/build; vitest packages/intelligence 25 passed"
+    },
+    {
+      "id": "A14",
+      "criterion": "AGENTS.md provider boundary documented",
+      "result": "PASS",
+      "evidence": "AGENTS.md Application Intelligence v3 + @fssync/intelligence package boundary"
+    }
+  ],
+  "summary": {
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0
+  }
+}

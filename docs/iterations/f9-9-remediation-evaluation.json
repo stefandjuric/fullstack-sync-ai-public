@@ -1,0 +1,130 @@
+{
+  "iteration": "F9.9",
+  "artifactVersion": "f9-9-remediation-evaluation-v1",
+  "generatedAt": "2026-12-05T11:28:00.000Z",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "overallVerdict": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+  "f10": "do-not-begin-without-architect-acceptance",
+  "f823": "BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE",
+  "analyzerExecutions": {
+    "thisIteration": 1,
+    "maxAllowed": 2,
+    "f98Historical": 3,
+    "note": "One post-remediation Synprivx baseline; second mutation slot unused."
+  },
+  "preservedF98": {
+    "extractionRecall": { "numerator": 12, "denominator": 19 },
+    "syntheticRecall": { "numerator": 12, "denominator": 12 },
+    "driftScenarioPassProxy": { "numerator": 14, "denominator": 14, "metricKind": "scenario-pass-counts-not-finding-level" },
+    "incrementalMutations": { "numerator": 16, "denominator": 16 },
+    "mcpTasks": { "numerator": 3, "denominator": 3 }
+  },
+  "integrityCheckpoint": {
+    "path": ".local/f9-9-eval/integrity/checkpoint.json",
+    "scenarioO": {
+      "originalScoringCondition": "pass if unresolved finding OR unresolvedMatchCount >= 0 (always true)",
+      "correctedScoringCondition": "ambiguousPairs >= 2 AND unresolved finding present",
+      "originalResultBeforeCorrection": { "actual": "silent-or-other", "pass": true },
+      "correctedResult": { "actual": "unresolved-match", "pass": true, "ambiguousPairs": 2 },
+      "ambiguousIdentityRemainsUnresolved": true,
+      "implementationChangeRequired": false
+    },
+    "authDropRelationshipIntegrity": {
+      "classification": "evaluation-harness-fixture-construction-defect",
+      "productionDefect": false
+    },
+    "driftFindingLevelPrecisionRecall": "unavailable"
+  },
+  "phaseA": {
+    "path": ".local/f9-9-eval/phase-a/missed-rules-rca.json",
+    "missesDocumented": 7
+  },
+  "phaseB": {
+    "path": ".local/f9-9-eval/phase-b/phase-b-evaluation.json",
+    "preRemediationRecall": { "numerator": 12, "denominator": 19 },
+    "postRemediationRecall": { "numerator": 19, "denominator": 19 },
+    "extractionPrecision": { "numerator": 19, "denominator": 19 },
+    "newlyRecovered": [
+      "src-create-missing-category",
+      "src-publish-require-auth",
+      "src-fe-zod-title-length",
+      "src-fe-zod-summary-length",
+      "src-fe-source-url-http",
+      "src-fe-admin-actions-gate",
+      "src-auth-login-email-zod"
+    ],
+    "stillMissed": [],
+    "syntheticPreserved": true,
+    "negativeControls": { "passed": 4, "total": 4 },
+    "generalizationFixture": "fixtures/docs-f9-9-extraction-fixture",
+    "newFalsePositives": []
+  },
+  "phaseC": {
+    "path": ".local/f9-9-eval/phase-c/phase-c-evaluation.json",
+    "discrepancyNote": "F9.8 summary said IsAdmin→technical; detailed rows were Cards.Count and CanTouch.",
+    "rows": [
+      {
+        "id": "src-submit-requires-cards",
+        "originalRelevance": "technical-implementation-guard",
+        "correctedRelevance": "workflow-prerequisite",
+        "correctedOk": true
+      },
+      {
+        "id": "src-ownership-can-touch",
+        "originalRelevance": "error-handling",
+        "correctedRelevance": "authorization-ownership",
+        "correctedOk": true
+      }
+    ],
+    "remainingErrors": [],
+    "newFalsePositives": []
+  },
+  "phaseD": {
+    "path": ".local/f9-9-eval/phase-d/phase-d-evaluation.json",
+    "originalUnassignedBusinessOriented": 36,
+    "counts": {
+      "legitimatelyShared": 2,
+      "missingGraphRelationship": 34,
+      "reassigned": 0,
+      "incorrectCreatePublishDirectMerges": 0
+    },
+    "associationLift": {
+      "assigned": { "before": 207, "after": 401 },
+      "sharedAssociations": { "before": 462, "after": 533 }
+    },
+    "completeInventoryReconciliation": true
+  },
+  "phaseE": {
+    "path": ".local/f9-9-eval/phase-e/phase-e-evaluation.json",
+    "productionTools": 13,
+    "budgets": [
+      { "characterBudget": 8000, "returned": 15, "omitted": 207, "located": true, "budgetViolation": false },
+      { "characterBudget": 16000, "returned": 45, "omitted": 147, "located": true, "budgetViolation": false },
+      { "characterBudget": 32000, "returned": 50, "omitted": 137, "located": true, "budgetViolation": false }
+    ]
+  },
+  "tests": {
+    "docsPackagePlusMcpDocsPlusNoExecute": { "passed": 65, "total": 65 },
+    "buildTypecheckEslint": "passed"
+  },
+  "readiness": {
+    "controlledDeveloperPilot": true,
+    "generalProductionReadiness": false
+  },
+  "f10DependencyAssessment": {
+    "criticalBlockers": [],
+    "noncriticalLimitations": [
+      "Frontend page graph membership gaps leave many editor-page observations unassigned without file fan-out",
+      "Finding-level drift P/R still unavailable",
+      "Analyzer-level incremental still unsupported (R5)",
+      "F8.23 external quota blocker"
+    ],
+    "futureAnalyzerImprovements": [
+      "Link frontend page modules into API-feature member sets via call-graph edges",
+      "Optional merge of site-distinct auth observations into multi-evidence rules"
+    ],
+    "futureMcpUsabilityImprovements": [
+      "Optional summary vs detailed list_features projection flag (contract-compatible)"
+    ]
+  }
+}

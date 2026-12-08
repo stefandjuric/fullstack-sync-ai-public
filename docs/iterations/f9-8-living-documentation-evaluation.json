@@ -1,0 +1,182 @@
+{
+  "iteration": "F9.8",
+  "artifactVersion": "f9-8-living-documentation-evaluation-v1",
+  "date": "2026-12-05",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "campaignKind": "evaluation-and-release-readiness",
+  "f8_23": "BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE",
+  "f10": "do-not-begin-implementation",
+  "f10MayConsumeModelWithoutCriticalRemediation": true,
+  "overallVerdict": "PARTIAL_REMEDIATION_REQUIRED",
+  "architectInputs": {
+    "f97ProvisionallyAccepted": true,
+    "preserveBenchmarkArtifacts": true,
+    "preserveProductionRetrievalDefaults": true,
+    "embeddings": "disabled",
+    "paidAiSessions": "none",
+    "analyzerBudgetMax": 3,
+    "analyzerBudgetUsed": 3
+  },
+  "sharedBaseline": {
+    "snapshotId": "example-fixture-20261204",
+    "path": ".local/example-fixture-snapshot",
+    "cachedArtifact": ".local/f9-8-eval/baseline/current.json",
+    "wallClockMs": 46692,
+    "inventory": {
+      "uniqueObservations": 1115,
+      "assigned": 207,
+      "ambiguousOnly": 1,
+      "unassigned": 907,
+      "ambiguousAssociationEdges": 47,
+      "reconciled": true
+    }
+  },
+  "phases": {
+    "A": {
+      "status": "COMPLETE",
+      "manifest": "docs/iterations/f9-8-evaluation-manifest.json",
+      "acceptanceMatrix": "docs/iterations/f9-8-acceptance-matrix.json"
+    },
+    "B": {
+      "status": "COMPLETE",
+      "artifact": ".local/f9-8-eval/phase-b/phase-b-evaluation.json",
+      "synthetic": {
+        "supportedPrecision": { "numerator": 12, "denominator": 12 },
+        "supportedRecall": { "numerator": 12, "denominator": 12 },
+        "categoryAccuracy": { "numerator": 11, "denominator": 12 },
+        "negativeControls": { "passed": 3, "total": 3 }
+      },
+      "synprivxSample": {
+        "supportedExtractionRecall": { "numerator": 12, "denominator": 19 },
+        "categoryAccuracy": { "numerator": 8, "denominator": 12 },
+        "businessRelevanceAccuracy": { "numerator": 10, "denominator": 12 },
+        "evidenceReferenceAccuracy": { "numerator": 12, "denominator": 12 },
+        "negativeControls": { "passed": 4, "total": 4 },
+        "businessOrientedIncorrectlyTechnical": 2,
+        "doNotExtrapolate": true
+      }
+    },
+    "C": {
+      "status": "COMPLETE",
+      "artifact": ".local/f9-8-eval/phase-c/phase-c-evaluation.json",
+      "identityVerified": true,
+      "createPublishOverlap": 0,
+      "focusedAssociationPrecision": { "numerator": 4, "denominator": 4 },
+      "unassignedBusinessOriented": 125,
+      "unassignedBusinessClasses": {
+        "relevant-business-rule-missing-feature-association": 36,
+        "correctly-unassigned-technical-observation": 8,
+        "genuine-unresolved-ownership": 81
+      },
+      "technicalSampleCorrectlyUnassigned": { "numerator": 40, "denominator": 40 }
+    },
+    "D": {
+      "status": "COMPLETE",
+      "artifact": ".local/f9-8-eval/phase-d/phase-d-evaluation.json",
+      "retainedAD": ["A", "B", "C", "D"],
+      "scenariosER": { "passed": 14, "total": 14 },
+      "targets": { "precision": 0.9, "recall": 0.85, "met": true },
+      "criticalNegativeControls": {
+        "noFalseConfirmedContradictions": true,
+        "noFalseRemovalsFromIncompleteAnalysis": true,
+        "noRequirementMutations": true,
+        "noSatisfactionClaims": true
+      }
+    },
+    "E": {
+      "status": "COMPLETE",
+      "artifact": ".local/f9-8-eval/phase-e/phase-e-evaluation.json",
+      "mutations": { "passed": 16, "total": 16 },
+      "analyzerLevelIncremental": false
+    },
+    "F": {
+      "status": "COMPLETE",
+      "artifact": ".local/f9-8-eval/phase-f/phase-f-evaluation.json",
+      "mutations": { "passed": 2, "total": 2 },
+      "frozenSnapshotUntouched": true,
+      "syntheticRequirementsOnly": true
+    },
+    "G": {
+      "status": "COMPLETE",
+      "artifact": ".local/f9-8-eval/phase-g/phase-g-evaluation.json",
+      "productionToolCount": 13,
+      "tasks": { "passed": 3, "total": 3 },
+      "analyzerInvocationsDuringReadOnly": 0,
+      "budgets": [8000, 16000, 32000],
+      "note": "Unfiltered list_features under 16k omits many candidates; apiOperation filters retrieve create/publish."
+    },
+    "H": {
+      "status": "COMPLETE",
+      "tests": {
+        "docsPackage": { "passed": 48, "total": 48 },
+        "mcpDocsPlusServerPlusNoExecute": { "passed": 34, "total": 34 },
+        "note": "Docs suite requires bounded concurrency (maxWorkers=1) to avoid fixture-discovery timeouts under load."
+      },
+      "build": "pass",
+      "typecheck": "pass",
+      "eslint": "pass"
+    }
+  },
+  "subsystemVerdicts": {
+    "documentation-foundation": "PASS",
+    "business-rule-extraction": "PARTIAL",
+    "feature-discovery": "PARTIAL",
+    "requirement-lifecycle": "PASS",
+    "traceability": "PARTIAL",
+    "drift-detection": "PASS",
+    "incremental-documentation-updates": "PASS",
+    "mcp-integration": "PASS",
+    "safety": "PASS",
+    "performance": "PARTIAL"
+  },
+  "explicitlyRetainedLimitations": [
+    "Bounded Synprivx extraction recall 12/19 — do not extrapolate",
+    "36 unassigned business-oriented observations missing feature associations",
+    "81 genuine unresolved ownership cases among unassigned business observations",
+    "Analyzer-level incremental execution unsupported (full-project on source change)",
+    "MCP unfiltered feature listing hits budget omissions on large inventories",
+    "get_task_context documentation enrichment deferred",
+    "F8.23 BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE",
+    "No claim of universal framework or commercial readiness"
+  ],
+  "prioritizedRemediation": [
+    {
+      "priority": 1,
+      "id": "R1",
+      "title": "Improve frontend Zod/schema observation extraction on real projects",
+      "why": "Phase B Synprivx sample missed multiple ContentEditorPage validation rules that exist in source"
+    },
+    {
+      "priority": 2,
+      "id": "R2",
+      "title": "Reduce missing associations for business-oriented EditorialPolicy/create/publish observations",
+      "why": "Phase C classified 36 unassigned business observations as relevant-missing-feature-association"
+    },
+    {
+      "priority": 3,
+      "id": "R3",
+      "title": "Fix business-vs-technical relevance misclassification (sampled 2 cases)",
+      "why": "Authorization-like IsAdmin guards classified as error-handling in sample"
+    },
+    {
+      "priority": 4,
+      "id": "R4",
+      "title": "Document/guidance for MCP apiOperation filters under character budgets",
+      "why": "Create/publish were omitted from unfiltered 16k list_features pages"
+    },
+    {
+      "priority": 5,
+      "id": "R5",
+      "title": "Optional later: analyzer-level incremental execution",
+      "why": "Explicit architecture limitation; documentation merge already incremental"
+    }
+  ],
+  "examples": {
+    "createPublishFeatures": "packages/docs/examples/f9-8-synprivx-create-publish-features.json",
+    "mut1Drift": "packages/docs/examples/f9-8-synprivx-mut1-drift.md",
+    "mut2Drift": "packages/docs/examples/f9-8-synprivx-mut2-drift.md",
+    "mcpStatus": "packages/docs/examples/f9-8-mcp-get-documentation-status-synprivx.json",
+    "mcpListRequest": "packages/docs/examples/f9-8-mcp-list-features-synprivx-request.json"
+  },
+  "workingDirectory": ".local/f9-8-eval"
+}

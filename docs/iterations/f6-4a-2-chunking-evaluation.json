@@ -1,0 +1,2211 @@
+{
+  "iteration": "F6.4a.2",
+  "title": "AST Chunking Evaluation and Hardening",
+  "generatedAt": "2026-11-26T00:24:24.849Z",
+  "dataset": {
+    "id": "synprivx-f6-3d-v2",
+    "tasksCount": 7,
+    "totalEvidenceRequirements": 26
+  },
+  "subjectRepo": {
+    "name": "synprivx",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "readOnly": true
+  },
+  "note": "Metrics below evaluate AST chunk availability, completeness, integrity, and extraction latency only. Chunk availability does not measure future lexical, embedding, or hybrid retrieval ranking quality.",
+  "before": {
+    "summary": {
+      "totalChunks": 321,
+      "filesAnalyzed": 48,
+      "filesMaterialized": 45,
+      "filesSkipped": 0,
+      "byKind": {
+        "function": 86,
+        "variable": 38,
+        "component": 73,
+        "jsx-action-block": 38,
+        "jsx-section": 20,
+        "validation-schema": 6,
+        "query-config": 17,
+        "mutation-config": 17,
+        "effect": 7,
+        "control-flow": 11,
+        "callback": 3,
+        "hook": 5
+      },
+      "byCompleteness": {
+        "complete": 299,
+        "decomposed-header": 19,
+        "truncated-oversized": 3
+      },
+      "oversizedChunks": 22,
+      "redactedChunks": 0
+    },
+    "issues": [],
+    "coverage": {
+      "materializedFiles": 45,
+      "totalFileLines": 5508,
+      "totalUniqueLines": 4716,
+      "uniqueCoveragePct": 85.62,
+      "totalDuplicateLines": 0,
+      "duplicateLineRatio": 0
+    },
+    "distributions": {
+      "lines": {
+        "min": 1,
+        "p50": 9,
+        "p90": 36,
+        "max": 60,
+        "mean": 14.7
+      },
+      "chars": {
+        "min": 20,
+        "p50": 338,
+        "p90": 1545,
+        "max": 2397,
+        "total": 182433
+      },
+      "tokensO200k": {
+        "min": 7,
+        "p50": 89,
+        "p90": 385,
+        "max": 652,
+        "total": 47700
+      },
+      "tokensCl100k": {
+        "min": 6,
+        "p50": 90,
+        "p90": 387,
+        "max": 640,
+        "total": 47527
+      }
+    },
+    "graphLinkage": {
+      "chunksWithAnyGraphNode": 202,
+      "chunksWithSymbolNode": 201,
+      "chunksWithApiCall": 38,
+      "chunksWithApiOperation": 38,
+      "pctWithAnyGraphNode": 62.93
+    },
+    "truncatedChunks": [
+      {
+        "id": "chunk:apps/web/src/features/admin/StudioPage.tsx:jsx-action-block:StudioPage.{draft ? ...}:107:7-161:15",
+        "file": "apps/web/src/features/admin/StudioPage.tsx",
+        "kind": "jsx-action-block",
+        "symbolName": "{draft ? ...}",
+        "span": {
+          "startLine": 107,
+          "startColumn": 7,
+          "endLine": 156,
+          "endColumn": 13
+        },
+        "originalSpan": {
+          "startLine": 107,
+          "startColumn": 7,
+          "endLine": 161,
+          "endColumn": 15
+        }
+      },
+      {
+        "id": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:jsx-action-block:SavedPage.{view === \"content\" ? ...}:107:7-175:8",
+        "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "kind": "jsx-action-block",
+        "symbolName": "{view === \"content\" ? ...}",
+        "span": {
+          "startLine": 107,
+          "startColumn": 7,
+          "endLine": 159,
+          "endColumn": 56
+        },
+        "originalSpan": {
+          "startLine": 107,
+          "startColumn": 7,
+          "endLine": 175,
+          "endColumn": 8
+        }
+      },
+      {
+        "id": "chunk:apps/web/src/features/explore/ExplorePage.tsx:jsx-action-block:ExplorePage.{shortQuery ? ...}:306:7-370:8",
+        "file": "apps/web/src/features/explore/ExplorePage.tsx",
+        "kind": "jsx-action-block",
+        "symbolName": "{shortQuery ? ...}",
+        "span": {
+          "startLine": 306,
+          "startColumn": 7,
+          "endLine": 365,
+          "endColumn": 36
+        },
+        "originalSpan": {
+          "startLine": 306,
+          "startColumn": 7,
+          "endLine": 370,
+          "endColumn": 8
+        }
+      }
+    ],
+    "aggregateEvidence": {
+      "totalRequirements": 26,
+      "analyzable": {
+        "total": 25,
+        "complete": 25,
+        "partial": 0,
+        "missing": 0
+      },
+      "outOfScope": {
+        "total": 1,
+        "byScope": {
+          "outside-frontend-scope": 1
+        }
+      }
+    },
+    "tasks": [
+      {
+        "taskId": "explore-search-pagination",
+        "title": "Explore search and pagination",
+        "totalRequirements": 4,
+        "analyzableCounts": {
+          "total": 4,
+          "complete": 4,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-explore-debounce",
+            "title": "300ms search debounce timer",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/explore/ExplorePage.tsx",
+                "startLine": 67,
+                "endLine": 83,
+                "spanLines": 17,
+                "coveredSpanLines": 17,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/explore/ExplorePage.tsx:67-83[effect:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-explore-two-char-rule",
+            "title": "Minimum 2-character search gating",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/explore/ExplorePage.tsx",
+                "startLine": 113,
+                "endLine": 116,
+                "spanLines": 4,
+                "coveredSpanLines": 4,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/explore/ExplorePage.tsx:113-116[variable:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-explore-kategorija-param",
+            "title": "URL kategorija param mapping and kind parser",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/explore/ExplorePage.tsx",
+                "startLine": 46,
+                "endLine": 48,
+                "spanLines": 3,
+                "coveredSpanLines": 3,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/explore/ExplorePage.tsx:43-57[component:decomposed-header]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-explore-public-api-wrappers",
+            "title": "getFeed and searchContent query-string serialization",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/api/publicContent.ts",
+                "startLine": 30,
+                "endLine": 42,
+                "spanLines": 13,
+                "coveredSpanLines": 13,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/api/publicContent.ts:30-42[function:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/api/publicContent.ts",
+                "startLine": 44,
+                "endLine": 55,
+                "spanLines": 12,
+                "coveredSpanLines": 12,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/api/publicContent.ts:44-55[function:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "saved-bookmark-removal",
+        "title": "Saved bookmark removal",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-saved-inactive-tab-gating",
+            "title": "Inactive SavedPage library tab query gating",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 39,
+                "endLine": 54,
+                "spanLines": 16,
+                "coveredSpanLines": 16,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:39-46[query-config:complete]",
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:47-54[query-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-saved-run-removal-orchestration",
+            "title": "runRemoval optimistic removal, rollback, and guard cleanup",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 273,
+                "endLine": 302,
+                "spanLines": 30,
+                "coveredSpanLines": 30,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 4,
+                "foundFragmentsCount": 4,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:273-302[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-saved-take-restore-helpers",
+            "title": "takePagedItem and restorePagedItem paged cache mutations",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 48,
+                "endLine": 73,
+                "spanLines": 26,
+                "coveredSpanLines": 26,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:48-73[function:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 84,
+                "endLine": 103,
+                "spanLines": 20,
+                "coveredSpanLines": 20,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:84-103[function:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "concurrent-mutation-rollback",
+        "title": "Concurrent mutation rollback",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-rollback-claim-guard",
+            "title": "Per-token concurrent removal guard",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 33,
+                "endLine": 37,
+                "spanLines": 5,
+                "coveredSpanLines": 5,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:33-37[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-rollback-restore-isolated",
+            "title": "Isolated rollback preserving concurrent deletes",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 84,
+                "endLine": 103,
+                "spanLines": 20,
+                "coveredSpanLines": 20,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:84-103[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-rollback-captured-userid",
+            "title": "Mutation captures input.userId for cache key and invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 56,
+                "endLine": 72,
+                "spanLines": 17,
+                "coveredSpanLines": 17,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:56-72[mutation-config:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "auth-cache-isolation",
+        "title": "Authentication and cache isolation",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-auth-store-transitions",
+            "title": "Zustand auth store login and status transitions",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/stores/auth.ts",
+                "startLine": 17,
+                "endLine": 51,
+                "spanLines": 35,
+                "coveredSpanLines": 35,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/stores/auth.ts:17-51[hook:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-auth-require-guard",
+            "title": "RequireAuth waits for auth ready and redirects unauthenticated users",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/components/Guards.tsx",
+                "startLine": 9,
+                "endLine": 18,
+                "spanLines": 10,
+                "coveredSpanLines": 10,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/components/Guards.tsx:9-18[component:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-auth-userid-cache-keys",
+            "title": "User-scoped TanStack query keys and auth-ready query gating",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 36,
+                "endLine": 42,
+                "spanLines": 7,
+                "coveredSpanLines": 7,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:27-38[component:decomposed-header]",
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:39-46[query-config:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/features/content/ContentPage.tsx",
+                "startLine": 50,
+                "endLine": 56,
+                "spanLines": 7,
+                "coveredSpanLines": 7,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/content/ContentPage.tsx:44-52[component:decomposed-header]",
+                  "apps/web/src/features/content/ContentPage.tsx:53-57[query-config:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "reader-bookmark-sync",
+        "title": "Reader and bookmark synchronization",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-reader-detail-api",
+            "title": "getContent and getIdea detail fetch wrappers",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/api/publicContent.ts",
+                "startLine": 57,
+                "endLine": 63,
+                "spanLines": 7,
+                "coveredSpanLines": 6,
+                "spanCoveragePct": 85.71,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/api/publicContent.ts:57-59[function:complete]",
+                  "apps/web/src/api/publicContent.ts:61-63[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-reader-content-sync",
+            "title": "ContentPage optimistic card-bookmark mutation and cache invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/content/ContentPage.tsx",
+                "startLine": 103,
+                "endLine": 131,
+                "spanLines": 29,
+                "coveredSpanLines": 29,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/content/ContentPage.tsx:103-132[mutation-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-reader-idea-sync",
+            "title": "IdeaPage optimistic card-bookmark mutation and cache invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/content/IdeaPage.tsx",
+                "startLine": 39,
+                "endLine": 63,
+                "spanLines": 25,
+                "coveredSpanLines": 25,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/content/IdeaPage.tsx:39-64[mutation-config:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "api-contract-changes",
+        "title": "API contract changes",
+        "totalRequirements": 4,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 1,
+          "scopes": [
+            "outside-frontend-scope"
+          ]
+        },
+        "requirements": [
+          {
+            "id": "ev-contract-bookmark-button",
+            "title": "BookmarkButton DELETE /api/example/bookmarks/{contentId} callsite and invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/components/BookmarkButton.tsx",
+                "startLine": 30,
+                "endLine": 40,
+                "spanLines": 11,
+                "coveredSpanLines": 11,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/components/BookmarkButton.tsx:18-63[component:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-contract-content-helper",
+            "title": "ContentPage removeContentBookmark API wrapper",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/content/ContentPage.tsx",
+                "startLine": 26,
+                "endLine": 28,
+                "spanLines": 3,
+                "coveredSpanLines": 3,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/content/ContentPage.tsx:26-28[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-contract-saved-delete",
+            "title": "SavedPage DELETE /api/example/bookmarks/{contentId} mutation callsite",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 56,
+                "endLine": 71,
+                "spanLines": 16,
+                "coveredSpanLines": 16,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:56-72[mutation-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-contract-backend-handler",
+            "title": "ASP.NET BookmarkEndpoints DELETE handler (backend outside frontend analyzer scope)",
+            "scope": "outside-frontend-scope",
+            "status": "missing",
+            "totalReqFrags": 0,
+            "totalFoundFrags": 0,
+            "spans": []
+          }
+        ]
+      },
+      {
+        "taskId": "content-editor-editorial-flow",
+        "title": "Content editor editorial flow and persistence",
+        "totalRequirements": 6,
+        "analyzableCounts": {
+          "total": 6,
+          "complete": 6,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-editor-persist-mutation",
+            "title": "persist() book-clearing confirmation, replaceCards flag, and POST/PUT dispatch",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 222,
+                "endLine": 241,
+                "spanLines": 20,
+                "coveredSpanLines": 20,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 4,
+                "foundFragmentsCount": 4,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:222-241[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-form-payload",
+            "title": "toContentInput() and toSourceLinkInput() request serialization rules",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/contentForm.ts",
+                "startLine": 67,
+                "endLine": 113,
+                "spanLines": 47,
+                "coveredSpanLines": 47,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/contentForm.ts:67-114[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-publication-block",
+            "title": "publicationBlock() IDEA single-card and BOOK_SUMMARY metadata enforcement",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/contentForm.ts",
+                "startLine": 41,
+                "endLine": 45,
+                "spanLines": 5,
+                "coveredSpanLines": 5,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/contentForm.ts:41-45[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-role-actions",
+            "title": "editorialActions() role and status permissions matrix",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/editorialActions.ts",
+                "startLine": 14,
+                "endLine": 35,
+                "spanLines": 22,
+                "coveredSpanLines": 22,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 4,
+                "foundFragmentsCount": 4,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/editorialActions.ts:14-35[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-dynamic-transitions",
+            "title": "Dynamic editorial transition endpoint (/api/admin/content/${id}/${action.path})",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 312,
+                "endLine": 321,
+                "spanLines": 10,
+                "coveredSpanLines": 10,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:312-321[mutation-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-form-generation-guard",
+            "title": "Stale server response and form-generation guard",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 167,
+                "endLine": 174,
+                "spanLines": 8,
+                "coveredSpanLines": 8,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:167-174[function:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 196,
+                "endLine": 206,
+                "spanLines": 11,
+                "coveredSpanLines": 10,
+                "spanCoveragePct": 90.91,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:196-199[function:complete]",
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:201-206[function:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "summary": {
+      "totalChunks": 333,
+      "filesAnalyzed": 48,
+      "filesMaterialized": 45,
+      "filesSkipped": 0,
+      "byKind": {
+        "function": 86,
+        "variable": 38,
+        "component": 73,
+        "jsx-action-block": 40,
+        "jsx-section": 27,
+        "validation-schema": 6,
+        "query-config": 17,
+        "mutation-config": 17,
+        "effect": 7,
+        "control-flow": 14,
+        "callback": 3,
+        "hook": 5
+      },
+      "byCompleteness": {
+        "complete": 311,
+        "decomposed-header": 22,
+        "truncated-oversized": 0
+      },
+      "oversizedChunks": 22,
+      "redactedChunks": 0
+    },
+    "issueStatusCounts": {
+      "stale": 0,
+      "missing": 0,
+      "rejected-path": 0,
+      "rejected-sensitive": 0,
+      "rejected-binary": 0,
+      "rejected-size-limit": 0,
+      "unavailable": 0
+    },
+    "issues": [],
+    "integrity": {
+      "exactSpanMismatches": 0,
+      "danglingParentRefs": 0,
+      "danglingChildRefs": 0
+    },
+    "coverage": {
+      "materializedFiles": 45,
+      "totalFileLines": 5508,
+      "totalUniqueLines": 4735,
+      "uniqueCoveragePct": 85.97,
+      "totalDuplicateLines": 0,
+      "duplicateLineRatio": 0
+    },
+    "distributions": {
+      "lines": {
+        "min": 1,
+        "p50": 9,
+        "p90": 34,
+        "max": 57,
+        "mean": 14.2
+      },
+      "chars": {
+        "min": 10,
+        "p50": 336,
+        "p90": 1528,
+        "max": 2349,
+        "mean": 548.1,
+        "total": 182519
+      },
+      "tokensO200k": {
+        "min": 4,
+        "p50": 89,
+        "p90": 362,
+        "max": 650,
+        "mean": 143.1,
+        "total": 47658
+      },
+      "tokensCl100k": {
+        "min": 4,
+        "p50": 90,
+        "p90": 361,
+        "max": 638,
+        "mean": 142.6,
+        "total": 47490
+      }
+    },
+    "graphLinkage": {
+      "chunksWithAnyGraphNode": 202,
+      "chunksWithSymbolNode": 201,
+      "chunksWithApiCall": 38,
+      "chunksWithApiOperation": 38,
+      "pctWithAnyGraphNode": 60.66
+    },
+    "truncatedChunks": [],
+    "aggregateEvidence": {
+      "totalRequirements": 26,
+      "analyzable": {
+        "total": 25,
+        "complete": 25,
+        "partial": 0,
+        "missing": 0
+      },
+      "outOfScope": {
+        "total": 1,
+        "byScope": {
+          "outside-frontend-scope": 1
+        }
+      }
+    },
+    "tasks": [
+      {
+        "taskId": "explore-search-pagination",
+        "title": "Explore search and pagination",
+        "totalRequirements": 4,
+        "analyzableCounts": {
+          "total": 4,
+          "complete": 4,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-explore-debounce",
+            "title": "300ms search debounce timer",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/explore/ExplorePage.tsx",
+                "startLine": 67,
+                "endLine": 83,
+                "spanLines": 17,
+                "coveredSpanLines": 17,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/explore/ExplorePage.tsx:67:3-83:33[effect:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-explore-two-char-rule",
+            "title": "Minimum 2-character search gating",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/explore/ExplorePage.tsx",
+                "startLine": 113,
+                "endLine": 116,
+                "spanLines": 4,
+                "coveredSpanLines": 4,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/explore/ExplorePage.tsx:113:3-116:42[variable:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-explore-kategorija-param",
+            "title": "URL kategorija param mapping and kind parser",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/explore/ExplorePage.tsx",
+                "startLine": 46,
+                "endLine": 48,
+                "spanLines": 3,
+                "coveredSpanLines": 3,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/explore/ExplorePage.tsx:43:1-57:1[component:decomposed-header]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-explore-public-api-wrappers",
+            "title": "getFeed and searchContent query-string serialization",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/api/publicContent.ts",
+                "startLine": 30,
+                "endLine": 42,
+                "spanLines": 13,
+                "coveredSpanLines": 13,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/api/publicContent.ts:30:1-42:1[function:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/api/publicContent.ts",
+                "startLine": 44,
+                "endLine": 55,
+                "spanLines": 12,
+                "coveredSpanLines": 12,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/api/publicContent.ts:44:1-55:1[function:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "saved-bookmark-removal",
+        "title": "Saved bookmark removal",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-saved-inactive-tab-gating",
+            "title": "Inactive SavedPage library tab query gating",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 39,
+                "endLine": 54,
+                "spanLines": 16,
+                "coveredSpanLines": 16,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:39:3-46:5[query-config:complete]",
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:47:3-54:5[query-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-saved-run-removal-orchestration",
+            "title": "runRemoval optimistic removal, rollback, and guard cleanup",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 273,
+                "endLine": 302,
+                "spanLines": 30,
+                "coveredSpanLines": 30,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 4,
+                "foundFragmentsCount": 4,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:273:1-302:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-saved-take-restore-helpers",
+            "title": "takePagedItem and restorePagedItem paged cache mutations",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 48,
+                "endLine": 73,
+                "spanLines": 26,
+                "coveredSpanLines": 26,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:48:1-73:1[function:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 84,
+                "endLine": 103,
+                "spanLines": 20,
+                "coveredSpanLines": 20,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:84:1-103:1[function:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "concurrent-mutation-rollback",
+        "title": "Concurrent mutation rollback",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-rollback-claim-guard",
+            "title": "Per-token concurrent removal guard",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 33,
+                "endLine": 37,
+                "spanLines": 5,
+                "coveredSpanLines": 5,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:33:1-37:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-rollback-restore-isolated",
+            "title": "Isolated rollback preserving concurrent deletes",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+                "startLine": 84,
+                "endLine": 103,
+                "spanLines": 20,
+                "coveredSpanLines": 20,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/savedLibrary.ts:84:1-103:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-rollback-captured-userid",
+            "title": "Mutation captures input.userId for cache key and invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 56,
+                "endLine": 72,
+                "spanLines": 17,
+                "coveredSpanLines": 17,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:56:3-72:5[mutation-config:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "auth-cache-isolation",
+        "title": "Authentication and cache isolation",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-auth-store-transitions",
+            "title": "Zustand auth store login and status transitions",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/stores/auth.ts",
+                "startLine": 17,
+                "endLine": 51,
+                "spanLines": 35,
+                "coveredSpanLines": 35,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/stores/auth.ts:17:1-51:4[hook:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-auth-require-guard",
+            "title": "RequireAuth waits for auth ready and redirects unauthenticated users",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/components/Guards.tsx",
+                "startLine": 9,
+                "endLine": 18,
+                "spanLines": 10,
+                "coveredSpanLines": 10,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/components/Guards.tsx:9:1-18:1[component:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-auth-userid-cache-keys",
+            "title": "User-scoped TanStack query keys and auth-ready query gating",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 36,
+                "endLine": 42,
+                "spanLines": 7,
+                "coveredSpanLines": 7,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:27:1-38:1[component:decomposed-header]",
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:39:3-46:5[query-config:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/features/content/ContentPage.tsx",
+                "startLine": 50,
+                "endLine": 56,
+                "spanLines": 7,
+                "coveredSpanLines": 7,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/content/ContentPage.tsx:44:1-52:1[component:decomposed-header]",
+                  "apps/web/src/features/content/ContentPage.tsx:53:3-57:5[query-config:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "reader-bookmark-sync",
+        "title": "Reader and bookmark synchronization",
+        "totalRequirements": 3,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-reader-detail-api",
+            "title": "getContent and getIdea detail fetch wrappers",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/api/publicContent.ts",
+                "startLine": 57,
+                "endLine": 63,
+                "spanLines": 7,
+                "coveredSpanLines": 6,
+                "spanCoveragePct": 85.71,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/api/publicContent.ts:57:1-59:1[function:complete]",
+                  "apps/web/src/api/publicContent.ts:61:1-63:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-reader-content-sync",
+            "title": "ContentPage optimistic card-bookmark mutation and cache invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/content/ContentPage.tsx",
+                "startLine": 103,
+                "endLine": 131,
+                "spanLines": 29,
+                "coveredSpanLines": 29,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/content/ContentPage.tsx:103:3-132:5[mutation-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-reader-idea-sync",
+            "title": "IdeaPage optimistic card-bookmark mutation and cache invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/content/IdeaPage.tsx",
+                "startLine": 39,
+                "endLine": 63,
+                "spanLines": 25,
+                "coveredSpanLines": 25,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/content/IdeaPage.tsx:39:3-64:5[mutation-config:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "taskId": "api-contract-changes",
+        "title": "API contract changes",
+        "totalRequirements": 4,
+        "analyzableCounts": {
+          "total": 3,
+          "complete": 3,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 1,
+          "scopes": [
+            "outside-frontend-scope"
+          ]
+        },
+        "requirements": [
+          {
+            "id": "ev-contract-bookmark-button",
+            "title": "BookmarkButton DELETE /api/example/bookmarks/{contentId} callsite and invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/components/BookmarkButton.tsx",
+                "startLine": 30,
+                "endLine": 40,
+                "spanLines": 11,
+                "coveredSpanLines": 11,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/components/BookmarkButton.tsx:18:1-63:1[component:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-contract-content-helper",
+            "title": "ContentPage removeContentBookmark API wrapper",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/content/ContentPage.tsx",
+                "startLine": 26,
+                "endLine": 28,
+                "spanLines": 3,
+                "coveredSpanLines": 3,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/content/ContentPage.tsx:26:1-28:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-contract-saved-delete",
+            "title": "SavedPage DELETE /api/example/bookmarks/{contentId} mutation callsite",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+                "startLine": 56,
+                "endLine": 71,
+                "spanLines": 16,
+                "coveredSpanLines": 16,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/bookmarks/SavedPage.tsx:56:3-72:5[mutation-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-contract-backend-handler",
+            "title": "ASP.NET BookmarkEndpoints DELETE handler (backend outside frontend analyzer scope)",
+            "scope": "outside-frontend-scope",
+            "status": "missing",
+            "totalReqFrags": 0,
+            "totalFoundFrags": 0,
+            "spans": []
+          }
+        ]
+      },
+      {
+        "taskId": "content-editor-editorial-flow",
+        "title": "Content editor editorial flow and persistence",
+        "totalRequirements": 6,
+        "analyzableCounts": {
+          "total": 6,
+          "complete": 6,
+          "partial": 0,
+          "missing": 0
+        },
+        "outOfScopeCounts": {
+          "total": 0,
+          "scopes": []
+        },
+        "requirements": [
+          {
+            "id": "ev-editor-persist-mutation",
+            "title": "persist() book-clearing confirmation, replaceCards flag, and POST/PUT dispatch",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 222,
+                "endLine": 241,
+                "spanLines": 20,
+                "coveredSpanLines": 20,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 4,
+                "foundFragmentsCount": 4,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:222:3-241:3[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-form-payload",
+            "title": "toContentInput() and toSourceLinkInput() request serialization rules",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/contentForm.ts",
+                "startLine": 67,
+                "endLine": 113,
+                "spanLines": 47,
+                "coveredSpanLines": 47,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/contentForm.ts:67:1-114:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-publication-block",
+            "title": "publicationBlock() IDEA single-card and BOOK_SUMMARY metadata enforcement",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 3,
+            "totalFoundFrags": 3,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/contentForm.ts",
+                "startLine": 41,
+                "endLine": 45,
+                "spanLines": 5,
+                "coveredSpanLines": 5,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 3,
+                "foundFragmentsCount": 3,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/contentForm.ts:41:1-45:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-role-actions",
+            "title": "editorialActions() role and status permissions matrix",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/editorialActions.ts",
+                "startLine": 14,
+                "endLine": 35,
+                "spanLines": 22,
+                "coveredSpanLines": 22,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 4,
+                "foundFragmentsCount": 4,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/editorialActions.ts:14:1-35:1[function:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-dynamic-transitions",
+            "title": "Dynamic editorial transition endpoint (/api/admin/content/${id}/${action.path})",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 2,
+            "totalFoundFrags": 2,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 312,
+                "endLine": 321,
+                "spanLines": 10,
+                "coveredSpanLines": 10,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:312:3-321:5[mutation-config:complete]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ev-editor-form-generation-guard",
+            "title": "Stale server response and form-generation guard",
+            "scope": "analyzable",
+            "status": "complete",
+            "totalReqFrags": 4,
+            "totalFoundFrags": 4,
+            "spans": [
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 167,
+                "endLine": 174,
+                "spanLines": 8,
+                "coveredSpanLines": 8,
+                "spanCoveragePct": 100,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 1,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:167:3-174:3[function:complete]"
+                ]
+              },
+              {
+                "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+                "startLine": 196,
+                "endLine": 206,
+                "spanLines": 11,
+                "coveredSpanLines": 10,
+                "spanCoveragePct": 90.91,
+                "requiredFragmentsCount": 2,
+                "foundFragmentsCount": 2,
+                "missingFragments": [],
+                "matchingChunkCount": 2,
+                "matchingChunks": [
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:196:3-199:3[function:complete]",
+                  "apps/web/src/features/admin/ContentEditorPage.tsx:201:3-206:3[function:complete]"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "jsxHardeningSpotlight": {
+    "contentEditorFieldset": [
+      {
+        "id": "chunk:apps/web/src/features/admin/ContentEditorPage.tsx:jsx-section:ContentEditorPage.<fieldset>:355:7-355:94",
+        "kind": "jsx-section",
+        "span": {
+          "startLine": 355,
+          "startColumn": 7,
+          "endLine": 355,
+          "endColumn": 94
+        },
+        "completeness": "complete",
+        "text": "<fieldset disabled={!actions.canEdit || busy} className=\"space-y-5 disabled:opacity-70\">"
+      }
+    ],
+    "studioPageTernary": [
+      {
+        "id": "chunk:apps/web/src/features/admin/StudioPage.tsx:control-flow:StudioPage.{draft ? ...}:107:7-107:16",
+        "kind": "control-flow",
+        "symbolName": "{draft ? ...}",
+        "span": {
+          "startLine": 107,
+          "startColumn": 7,
+          "endLine": 107,
+          "endColumn": 16
+        },
+        "completeness": "decomposed-header",
+        "parentChunkId": "chunk:apps/web/src/features/admin/StudioPage.tsx:component:StudioPage:12:1-19:59",
+        "childCount": 4
+      },
+      {
+        "id": "chunk:apps/web/src/features/admin/StudioPage.tsx:jsx-section:StudioPage.<p>:109:11-109:89",
+        "kind": "jsx-section",
+        "symbolName": "<p>",
+        "span": {
+          "startLine": 109,
+          "startColumn": 11,
+          "endLine": 109,
+          "endColumn": 89
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/admin/StudioPage.tsx:control-flow:StudioPage.{draft ? ...}:107:7-107:16",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/admin/StudioPage.tsx:jsx-action-block:StudioPage.jsx-action-block:<Field>:110:11-127:18",
+        "kind": "jsx-action-block",
+        "symbolName": "jsx-action-block:<Field>",
+        "span": {
+          "startLine": 110,
+          "startColumn": 11,
+          "endLine": 127,
+          "endColumn": 18
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/admin/StudioPage.tsx:control-flow:StudioPage.{draft ? ...}:107:7-107:16",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/admin/StudioPage.tsx:jsx-section:StudioPage.{draft.sourceUrl ? ...}:128:11-134:12",
+        "kind": "jsx-section",
+        "symbolName": "{draft.sourceUrl ? ...}",
+        "span": {
+          "startLine": 128,
+          "startColumn": 11,
+          "endLine": 134,
+          "endColumn": 12
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/admin/StudioPage.tsx:control-flow:StudioPage.{draft ? ...}:107:7-107:16",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/admin/StudioPage.tsx:jsx-action-block:StudioPage.{.map(...)}..<Button>:135:11-159:19",
+        "kind": "jsx-action-block",
+        "symbolName": "{.map(...)}..<Button>",
+        "span": {
+          "startLine": 135,
+          "startColumn": 11,
+          "endLine": 159,
+          "endColumn": 19
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/admin/StudioPage.tsx:control-flow:StudioPage.{draft ? ...}:107:7-107:16",
+        "childCount": 0
+      }
+    ],
+    "savedPageTernary": [
+      {
+        "id": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:control-flow:SavedPage.{view === \"\" ? ...}:107:7-107:29",
+        "kind": "control-flow",
+        "symbolName": "{view === \"\" ? ...}",
+        "span": {
+          "startLine": 107,
+          "startColumn": 7,
+          "endLine": 107,
+          "endColumn": 29
+        },
+        "completeness": "decomposed-header",
+        "parentChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:component:SavedPage:27:1-38:1",
+        "childCount": 2
+      },
+      {
+        "id": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:jsx-action-block:SavedPage.<Library>:108:9-144:18",
+        "kind": "jsx-action-block",
+        "symbolName": "<Library>",
+        "span": {
+          "startLine": 108,
+          "startColumn": 9,
+          "endLine": 144,
+          "endColumn": 18
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:control-flow:SavedPage.{view === \"\" ? ...}:107:7-107:29",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:jsx-section:SavedPage.<Library>:146:9-174:18",
+        "kind": "jsx-section",
+        "symbolName": "<Library>",
+        "span": {
+          "startLine": 146,
+          "startColumn": 9,
+          "endLine": 174,
+          "endColumn": 18
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:control-flow:SavedPage.{view === \"\" ? ...}:107:7-107:29",
+        "childCount": 0
+      }
+    ],
+    "explorePageTernary": [
+      {
+        "id": "chunk:apps/web/src/features/explore/ExplorePage.tsx:control-flow:ExplorePage.{shortQuery ? ...}:306:7-306:28",
+        "kind": "control-flow",
+        "symbolName": "{shortQuery ? ...}",
+        "span": {
+          "startLine": 306,
+          "startColumn": 7,
+          "endLine": 306,
+          "endColumn": 28
+        },
+        "completeness": "decomposed-header",
+        "parentChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:component:ExplorePage:43:1-57:1",
+        "childCount": 5
+      },
+      {
+        "id": "chunk:apps/web/src/features/explore/ExplorePage.tsx:jsx-section:ExplorePage.{browsing && featured.isLoading ? ...}:308:11-308:89",
+        "kind": "jsx-section",
+        "symbolName": "{browsing && featured.isLoading ? ...}",
+        "span": {
+          "startLine": 308,
+          "startColumn": 11,
+          "endLine": 308,
+          "endColumn": 89
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:control-flow:ExplorePage.{shortQuery ? ...}:306:7-306:28",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/explore/ExplorePage.tsx:jsx-action-block:ExplorePage.{browsing && featured.isError ? ...}:309:11-319:19",
+        "kind": "jsx-action-block",
+        "symbolName": "{browsing && featured.isError ? ...}",
+        "span": {
+          "startLine": 309,
+          "startColumn": 11,
+          "endLine": 319,
+          "endColumn": 19
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:control-flow:ExplorePage.{shortQuery ? ...}:306:7-306:28",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/explore/ExplorePage.tsx:jsx-section:ExplorePage.{featuredItem ? ...}..{browsing && kind === \"\" ? ...}:320:11-329:96",
+        "kind": "jsx-section",
+        "symbolName": "{featuredItem ? ...}..{browsing && kind === \"\" ? ...}",
+        "span": {
+          "startLine": 320,
+          "startColumn": 11,
+          "endLine": 329,
+          "endColumn": 96
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:control-flow:ExplorePage.{shortQuery ? ...}:306:7-306:28",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/explore/ExplorePage.tsx:jsx-action-block:ExplorePage.{browsing && kind === \"\" ? ...}:330:11-340:19",
+        "kind": "jsx-action-block",
+        "symbolName": "{browsing && kind === \"\" ? ...}",
+        "span": {
+          "startLine": 330,
+          "startColumn": 11,
+          "endLine": 340,
+          "endColumn": 19
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:control-flow:ExplorePage.{shortQuery ? ...}:306:7-306:28",
+        "childCount": 0
+      },
+      {
+        "id": "chunk:apps/web/src/features/explore/ExplorePage.tsx:jsx-section:ExplorePage.{railItems.length > 0 ? ...}..<Results>:341:11-368:12",
+        "kind": "jsx-section",
+        "symbolName": "{railItems.length > 0 ? ...}..<Results>",
+        "span": {
+          "startLine": 341,
+          "startColumn": 11,
+          "endLine": 368,
+          "endColumn": 12
+        },
+        "completeness": "complete",
+        "parentChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:control-flow:ExplorePage.{shortQuery ? ...}:306:7-306:28",
+        "childCount": 0
+      }
+    ]
+  },
+  "performance": {
+    "warmupRuns": 2,
+    "measuredRuns": 7,
+    "interleaved": true,
+    "chunkCount": 333,
+    "filesAnalyzed": 48,
+    "filesMaterialized": 45,
+    "totalTokensO200k": 47658,
+    "totalTokensCl100k": 47490,
+    "tokenizerMetadata": {
+      "o200k_base": {
+        "packageName": "gpt-tokenizer",
+        "packageVersion": "4.1.2",
+        "encoding": "o200k_base",
+        "scope": "serialized-payload-only",
+        "note": "Exact local BPE token count of the serialized JSON payload via gpt-tokenizer@4.1.2 (o200k_base). Payload tokens are distinct from Cursor or provider-billed end-to-end token usage."
+      },
+      "cl100k_base": {
+        "packageName": "gpt-tokenizer",
+        "packageVersion": "4.1.2",
+        "encoding": "cl100k_base",
+        "scope": "serialized-payload-only",
+        "note": "Exact local BPE token count of the serialized JSON payload via gpt-tokenizer@4.1.2 (cl100k_base). Payload tokens are distinct from Cursor or provider-billed end-to-end token usage."
+      }
+    },
+    "modes": {
+      "analyzeStructureWithoutChunks": {
+        "runs": 7,
+        "minMs": 2773.18,
+        "medianMs": 2994.2,
+        "meanMs": 2976.41,
+        "p95Ms": 3115.41,
+        "maxMs": 3115.41,
+        "samplesMs": [
+          2994.2,
+          2773.18,
+          2915.83,
+          3115.41,
+          3069.88,
+          3000.02,
+          2966.33
+        ]
+      },
+      "analyzeStructureWithChunks": {
+        "runs": 7,
+        "minMs": 2661.18,
+        "medianMs": 3170.14,
+        "meanMs": 3064.05,
+        "p95Ms": 3346.89,
+        "maxMs": 3346.89,
+        "samplesMs": [
+          2794.6,
+          2661.18,
+          3031.7,
+          3197.1,
+          3170.14,
+          3346.89,
+          3246.73
+        ]
+      },
+      "extractProjectSourceChunksFull": {
+        "runs": 7,
+        "minMs": 3022.86,
+        "medianMs": 3456.26,
+        "meanMs": 3374.14,
+        "p95Ms": 3679.67,
+        "maxMs": 3679.67,
+        "samplesMs": [
+          3022.86,
+          3209.76,
+          3456.26,
+          3474.51,
+          3645.05,
+          3679.67,
+          3130.86
+        ]
+      }
+    }
+  }
+}

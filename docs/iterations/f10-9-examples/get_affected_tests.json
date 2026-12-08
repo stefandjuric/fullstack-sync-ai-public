@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status": "ok",
+  "resultOrigin": "loaded-artifact",
+  "safety": { "targetExecutionAuthorized": false },
+  "findings": [
+    {
+      "classification": "DIRECTLY_AFFECTED",
+      "testCaseId": "tc:run-existing",
+      "reasonCodes": ["changed-subject-directly-associated"],
+      "satisfactionClaim": "unverified",
+      "executionStatusClaim": null
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "NO_FALSE_SAFETY",
+      "message": "No identified impact does not prove that no tests are necessary."
+    }
+  ]
+}

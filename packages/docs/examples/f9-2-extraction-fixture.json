@@ -1,0 +1,1302 @@
+{
+  "execution": {
+    "generator": "@fssync/docs/extractBusinessRulesToDocumentation"
+  },
+  "snapshot": {
+    "analysisLimitations": [
+      "F9.2 extraction produces observations only; nothing is auto-approved.",
+      "UI restrictions do not establish backend enforcement.",
+      "Declared DTO/EF/auth metadata may lack confirmed enforcement wiring.",
+      "Named authorization policies are not expanded unless definitions are analyzed.",
+      "Static analysis does not prove runtime security, persistence success, or test passage."
+    ],
+    "businessRules": [
+      {
+        "analysisLimitations": [
+          "Conditional render is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "custom",
+          "raw": "isAdmin"
+        },
+        "confidence": "medium",
+        "description": "Conditional JSX render gates UI on an expression.",
+        "evidenceIds": [
+          "ev:e41a3d3d22679b33"
+        ],
+        "featureIds": [],
+        "id": "rule:074facd485162958",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Read-only UI is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "other",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!canPublish",
+          "subject": "canPublish"
+        },
+        "confidence": "medium",
+        "description": "UI marks a field read-only based on a conditional expression.",
+        "evidenceIds": [
+          "ev:765f940242b4d3b1"
+        ],
+        "featureIds": [],
+        "id": "rule:0e14c4923380e946",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "equals",
+          "raw": "request.Quantity <= 0",
+          "subject": "request.Quantity",
+          "value": "0"
+        },
+        "confidence": "high",
+        "description": "Backend early-return: request.Quantity <= 0",
+        "evidenceIds": [
+          "ev:7f460e415049d06e"
+        ],
+        "featureIds": [],
+        "id": "rule:1066de54c31eb4c1",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "UI restriction is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "other",
+        "condition": {
+          "kind": "custom",
+          "raw": "disabled"
+        },
+        "confidence": "medium",
+        "description": "UI disables an action based on a conditional expression.",
+        "evidenceIds": [
+          "ev:75278aa7ed2a0d8f"
+        ],
+        "featureIds": [],
+        "id": "rule:1652d127238ee15b",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!canPublish",
+          "subject": "canPublish"
+        },
+        "confidence": "high",
+        "description": "Early return guards workflow continuation.",
+        "evidenceIds": [
+          "ev:9094ae8947203f76"
+        ],
+        "featureIds": [],
+        "id": "rule:269eafdd42421292",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Comments are untrusted and do not establish implementation behavior.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "unresolved",
+        "condition": {
+          "kind": "custom",
+          "raw": "business rule: owners always bypass checks (comment claim — not executable)"
+        },
+        "confidence": "unknown",
+        "description": "Source comment claims a business rule without executable evidence.",
+        "evidenceIds": [
+          "ev:c9db546358c0ab1d"
+        ],
+        "featureIds": [],
+        "id": "rule:2e0c43cd6ea13f1a",
+        "observationClassification": "unresolved",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "not-equals",
+          "raw": "entity.OwnerId != User.Identity?.Name",
+          "subject": "entity.OwnerId",
+          "value": "User.Identity?.Name"
+        },
+        "confidence": "high",
+        "description": "Backend conditional-authorization: entity.OwnerId != User.Identity?.Name",
+        "evidenceIds": [
+          "ev:b074b5a00f580cad"
+        ],
+        "featureIds": [],
+        "id": "rule:2e35dad1e3c8e185",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "none-static-observation-only",
+          "Static authorization metadata is not proof of effective runtime security.",
+          "Named policy definition was not available to the analyzer."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "custom",
+          "raw": "policies=CanDeleteContent"
+        },
+        "confidence": "medium",
+        "description": "Authorization metadata references named policy without inlined definition.",
+        "evidenceIds": [
+          "ev:2911138d07960d2d"
+        ],
+        "featureIds": [],
+        "id": "rule:2e8fcecfc9ac8d24",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Schema declaration does not prove runtime parse/enforce unless call sites are linked.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "z.string().min(1)"
+        },
+        "confidence": "high",
+        "description": "Zod schema declares a field constraint.",
+        "evidenceIds": [
+          "ev:4cea7ccf8e69abbf"
+        ],
+        "featureIds": [],
+        "id": "rule:32005104c0c30357",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "actor": "Admin",
+        "analysisLimitations": [
+          "none-static-observation-only",
+          "Static authorization metadata is not proof of effective runtime security."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "custom",
+          "raw": "roles=Admin"
+        },
+        "confidence": "high",
+        "description": "Authorization metadata Authorize on PublishController.",
+        "evidenceIds": [
+          "ev:00fc6bbfd4549d06"
+        ],
+        "featureIds": [],
+        "id": "rule:42f0138d65f96726",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Schema declaration does not prove runtime parse/enforce unless call sites are linked.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "z.object({\n  title: z.string().min(1).max(120),\n  quantity: z.number().min(1).max(100),\n})"
+        },
+        "confidence": "high",
+        "description": "Zod schema declares a field constraint.",
+        "evidenceIds": [
+          "ev:98cf38f7e6f18558"
+        ],
+        "featureIds": [],
+        "id": "rule:63cfac3521f66494",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "required=true"
+        },
+        "confidence": "medium",
+        "description": "DTO field ContentEntity.status marked required (declared).",
+        "evidenceIds": [
+          "ev:4a5a7699709e37f5"
+        ],
+        "featureIds": [],
+        "id": "rule:74ac4ba75e8d4d2f",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Schema declaration does not prove runtime parse/enforce unless call sites are linked.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "z.string().min(1).max(120)"
+        },
+        "confidence": "high",
+        "description": "Zod schema declares a field constraint.",
+        "evidenceIds": [
+          "ev:87c8d8f549fac71d"
+        ],
+        "featureIds": [],
+        "id": "rule:7b3846f59fcc64a3",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Schema declaration does not prove runtime parse/enforce unless call sites are linked.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "z.number().min(1).max(100)"
+        },
+        "confidence": "high",
+        "description": "Zod schema declares a field constraint.",
+        "evidenceIds": [
+          "ev:17c6d65d9fd579ee"
+        ],
+        "featureIds": [],
+        "id": "rule:7c8eacd67c3300db",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "UI restriction is not proof of backend enforcement.",
+          "Loading/submission guards are interaction restrictions, not business invariants.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "custom",
+          "raw": "loading"
+        },
+        "confidence": "high",
+        "description": "UI disables an action while a loading/submission flag is true.",
+        "evidenceIds": [
+          "ev:a0398608e02e08e0"
+        ],
+        "featureIds": [],
+        "id": "rule:9a0497d57f0a15eb",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Schema declaration does not prove runtime parse/enforce unless call sites are linked.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "z.number().min(1)"
+        },
+        "confidence": "high",
+        "description": "Zod schema declares a field constraint.",
+        "evidenceIds": [
+          "ev:b550eadc272db575"
+        ],
+        "featureIds": [],
+        "id": "rule:a65e3b9b04d4c6b9",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "state-transition",
+        "condition": {
+          "kind": "equals",
+          "raw": "entity.Status == ContentStatus.Published",
+          "subject": "entity.Status",
+          "value": "ContentStatus.Published"
+        },
+        "confidence": "high",
+        "description": "Backend early-return: entity.Status == ContentStatus.Published",
+        "evidenceIds": [
+          "ev:5f02bafc4f0e5255"
+        ],
+        "featureIds": [],
+        "id": "rule:bdcd9315e1f7f106",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "Required"
+        },
+        "confidence": "medium",
+        "description": "DTO field PublishRequest.title marked required (declared).",
+        "evidenceIds": [
+          "ev:935dd9f3e1021431"
+        ],
+        "featureIds": [],
+        "id": "rule:c5880dc600cddd79",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!title.trim()",
+          "subject": "title.trim()"
+        },
+        "confidence": "high",
+        "description": "Early return rejects empty/whitespace input.",
+        "evidenceIds": [
+          "ev:91240cd709432953"
+        ],
+        "featureIds": [],
+        "id": "rule:c89073f5ac2c3074",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "Range:1:100"
+        },
+        "confidence": "medium",
+        "description": "DTO field PublishRequest.quantity marked required (declared).",
+        "evidenceIds": [
+          "ev:e22d79737ae19fb8"
+        ],
+        "featureIds": [],
+        "id": "rule:d56d5e67b136e2a3",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!title.trim()",
+          "subject": "title.trim()"
+        },
+        "confidence": "high",
+        "description": "Early return rejects empty/whitespace input.",
+        "evidenceIds": [
+          "ev:627d90ed5a178cce"
+        ],
+        "featureIds": [],
+        "id": "rule:e3c2af1bc800c6d1",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Hidden UI is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "other",
+        "condition": {
+          "kind": "custom",
+          "raw": "hidden"
+        },
+        "confidence": "medium",
+        "description": "UI hides an element based on a conditional expression.",
+        "evidenceIds": [
+          "ev:309bfe1d01745fc9"
+        ],
+        "featureIds": [],
+        "id": "rule:efd29ec2c9c50a57",
+        "observationClassification": "observed",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "falsy",
+          "raw": "string.IsNullOrWhiteSpace(request.Title)",
+          "subject": "string.IsNullOrWhiteSpace(request.Title)"
+        },
+        "confidence": "high",
+        "description": "Backend early-return: string.IsNullOrWhiteSpace(request.Title)",
+        "evidenceIds": [
+          "ev:e2ea8065fa00a871"
+        ],
+        "featureIds": [],
+        "id": "rule:faf93a3cd52bd953",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "revision": 1
+      }
+    ],
+    "createdAt": "1970-01-01T00:00:00.000Z",
+    "diagnostics": [],
+    "documentationRevision": 2,
+    "evidence": [
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:00fc6bbfd4549d06",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 38,
+          "endLine": 14,
+          "startColumn": 21,
+          "startLine": 14
+        },
+        "symbolName": "PublishController",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "6c8e104576c9be536af9627cc79bdfd03c57389150de5e97bb59a48ac8cd500c",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:17c6d65d9fd579ee",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "z.number().min(1).max(100)",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 39,
+          "endLine": 9,
+          "startColumn": 13,
+          "startLine": 9
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "fede46881cc7a21feaab189bf42f73e21fa34c9003cd396e67d61abd6fd0684b",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:2911138d07960d2d",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[] policies=[CanDeleteContent]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 32,
+          "endLine": 37,
+          "startColumn": 26,
+          "startLine": 37
+        },
+        "symbolName": "IActionResult PublishController.Delete(string id)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "b06d7c5c70e830434132012ef37f8fcf41fe47652b355bcc47717043dc26b9e6",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:309bfe1d01745fc9",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "hidden={hidden}",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 46,
+          "endLine": 36,
+          "startColumn": 31,
+          "startLine": 36
+        },
+        "symbolName": "PublishForm",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "c0196b665b72ef697422d2869e4e66edf936768b52d39e929b4624ea0f1a20bc",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:4a5a7699709e37f5",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "ContentEntity.status required=true validation=[]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 21,
+          "endLine": 40,
+          "startColumn": 21,
+          "startLine": 40
+        },
+        "symbolName": "ContentEntity.status",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "05cd5a9eb8e22eef6a8bedd6e5c25b175b49a4495f8166df41781d9d923ee00c",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:4cea7ccf8e69abbf",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "z.string().min(1)",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 27,
+          "endLine": 8,
+          "startColumn": 10,
+          "startLine": 8
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "a54d6576282bf9d3fd9487d8f11c00b1c4ceb04b2a3473e725a6289724d75bfe",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:5f02bafc4f0e5255",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (entity.Status == ContentStatus.Published)",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 50,
+          "endLine": 29,
+          "startColumn": 9,
+          "startLine": 28
+        },
+        "symbolName": "IActionResult PublishController.Publish(string id, PublishRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "105de3b94b83efe39898c56e42a111af18da95670389c188991710ab1d3d0207",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:627d90ed5a178cce",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!title.trim()) {\n    return null;\n  }",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 4,
+          "endLine": 27,
+          "startColumn": 3,
+          "startLine": 25
+        },
+        "symbolName": "PublishForm",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "7f7496a9ae2c97dd923a4f2d6437a303bb7a272f65ee014649461656db42d04a",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:75278aa7ed2a0d8f",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "disabled={disabled}",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 48,
+          "endLine": 32,
+          "startColumn": 29,
+          "startLine": 32
+        },
+        "symbolName": "PublishForm",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "c2a3742b8b59c566850787a10303ec39ee146074009a0610f732416450fc251a",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:765f940242b4d3b1",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "readOnly={!canPublish}",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 50,
+          "endLine": 31,
+          "startColumn": 28,
+          "startLine": 31
+        },
+        "symbolName": "PublishForm",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:77fbc8fc8e45d4ff",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 32,
+          "endLine": 37,
+          "startColumn": 26,
+          "startLine": 37
+        },
+        "symbolName": "backend:endpoint:aspnet-core:api/PublishApi.cs:PublishController.Delete:DELETE",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "c3a25b323de9a4e64264c9b2fb0a3db334a336bada44a93942517ffa70b4e6ca",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:7f460e415049d06e",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (request.Quantity <= 0)",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 43,
+          "endLine": 23,
+          "startColumn": 9,
+          "startLine": 22
+        },
+        "symbolName": "IActionResult PublishController.Publish(string id, PublishRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "a45e49a45bfefabe19ae290d1ace8f00d2cd4332538c519418d54c90635f9798",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:87c8d8f549fac71d",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "z.string().min(1).max(120)",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 36,
+          "endLine": 8,
+          "startColumn": 10,
+          "startLine": 8
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "70eab26e04065ffcd3ee0c0af1894da295156cf04d11bb7beaabb271fb2e2ada",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:9094ae8947203f76",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!canPublish) return false;",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 33,
+          "endLine": 48,
+          "startColumn": 3,
+          "startLine": 48
+        },
+        "symbolName": "submitIfReady",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "7134f8db38c31cb264a11eda5a2948a7ffc750543f4a5fcc4335e41a863f2329",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:91240cd709432953",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!title.trim()) return false;",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 35,
+          "endLine": 49,
+          "startColumn": 3,
+          "startLine": 49
+        },
+        "symbolName": "submitIfReady",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "a94553c79fade895148aaa5864a2db7c66aaabebd745e291767091638ec8044f",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:935dd9f3e1021431",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "PublishRequest.title required=true validation=[Required]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 7,
+          "startColumn": 15,
+          "startLine": 7
+        },
+        "symbolName": "PublishRequest.title",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "340a8461029e303e6c5c5f49668f3080a299f5da3d076a93e52fb5f9179848b0",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:98cf38f7e6f18558",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "z.object({\n  title: z.string().min(1).max(120),\n  quantity: z.number().min(1).max(100),\n})",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 3,
+          "endLine": 10,
+          "startColumn": 30,
+          "startLine": 7
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "57d998783b2168b37c5741b66898be3b94545c44a8ee350eefa83ffa9a30e381",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:a0398608e02e08e0",
+        "kind": "file-span",
+        "note": "Presentational/loading interaction restriction",
+        "redacted": false,
+        "redactedExcerpt": "disabled={loading}",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 47,
+          "endLine": 40,
+          "startColumn": 29,
+          "startLine": 40
+        },
+        "symbolName": "PublishForm",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:ab47553ea3d52c1a",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 33,
+          "endLine": 17,
+          "startColumn": 26,
+          "startLine": 17
+        },
+        "symbolName": "backend:endpoint:aspnet-core:api/PublishApi.cs:PublishController.Publish:POST",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "f63eb45166e620fe8d3bacb6b6f874af82b235f93ffb860854063f8710db77aa",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:b074b5a00f580cad",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (entity.OwnerId != User.Identity?.Name)",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 29,
+          "endLine": 26,
+          "startColumn": 9,
+          "startLine": 25
+        },
+        "symbolName": "IActionResult PublishController.Publish(string id, PublishRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "10be575d8742c09ff11d03cceef6df64c1c019a145958caaf55ec22ddd7acdd2",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:b550eadc272db575",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "z.number().min(1)",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 30,
+          "endLine": 9,
+          "startColumn": 13,
+          "startLine": 9
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "fede46881cc7a21feaab189bf42f73e21fa34c9003cd396e67d61abd6fd0684b",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:baf79485ed0ccb7e",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[] policies=[CanDeleteContent]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 32,
+          "endLine": 37,
+          "startColumn": 26,
+          "startLine": 37
+        },
+        "symbolName": "backend:endpoint:aspnet-core:api/PublishApi.cs:PublishController.Delete:DELETE",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "unknown",
+        "contentHash": "2dc48b0cbe0aeb7d420ab8cc754fa8a9a005dbb75c1e2c27884b5171cba3f694",
+        "directness": "unresolved",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:c9db546358c0ab1d",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "// business rule: owners always bypass checks (comment claim — not executable)",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 81,
+          "endLine": 21,
+          "startColumn": 3,
+          "startLine": 21
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "b2156ae49a75f4052bfe47905c92c952cb0e5e3723a8ca829b8904237912d633",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:e22d79737ae19fb8",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "PublishRequest.quantity required=true validation=[Range:1:100]",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 7,
+          "startColumn": 15,
+          "startLine": 7
+        },
+        "symbolName": "PublishRequest.quantity",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "141a51fc7348c509bf1178a907c2e1854d119f6352d064c851aac0fad0ee0c33",
+        "directness": "direct",
+        "file": "api/PublishApi.cs",
+        "freshness": "current",
+        "id": "ev:e2ea8065fa00a871",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (string.IsNullOrWhiteSpace(request.Title))",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 40,
+          "endLine": 20,
+          "startColumn": 9,
+          "startLine": 19
+        },
+        "symbolName": "IActionResult PublishController.Publish(string id, PublishRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "040b8d96b4f5492a63fddfcdfe3184772d549b5b968673d812f43cc5d38a413a",
+        "directness": "direct",
+        "file": "src/PublishForm.tsx",
+        "freshness": "current",
+        "id": "ev:e41a3d3d22679b33",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "isAdmin && (\n        <button type=\"button\" hidden={hidden}>\n          Force\n        </button>\n      )",
+        "sourceFileHash": "63310575b3ca6f11adea47a3157d8e19dc61d69fbc2b869f1392c432c5c86358",
+        "sourceSnapshotId": "docs-business-rules-v1",
+        "span": {
+          "endColumn": 8,
+          "endLine": 39,
+          "startColumn": 8,
+          "startLine": 35
+        },
+        "symbolName": "PublishForm",
+        "untrustedSourceData": true
+      }
+    ],
+    "features": [],
+    "identity": {
+      "analyzerVersions": {
+        "backend": "roslyn-semantic",
+        "docs-extract": "f9.2"
+      },
+      "graphSchemaVersion": "1.1.0",
+      "projectId": "proj:docs-business-rules",
+      "projectName": "docs-business-rules-fixture",
+      "sourceChunkSchemaVersion": "1.0.0",
+      "sourceSnapshotId": "docs-business-rules-v1"
+    },
+    "relationships": [
+      {
+        "confidence": "high",
+        "fromId": "rule:faf93a3cd52bd953",
+        "id": "rel:0688ab85630d370c",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:e2ea8065fa00a871"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:10d53fb3a18618af",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:ab47553ea3d52c1a"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:2e8fcecfc9ac8d24",
+        "id": "rel:10e553e02c751f71",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:2911138d07960d2d"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:269eafdd42421292",
+        "id": "rel:1e5cf2fae24b109a",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:9094ae8947203f76"
+      },
+      {
+        "confidence": "unknown",
+        "fromId": "rule:2e0c43cd6ea13f1a",
+        "id": "rel:213646a09ba1a6ec",
+        "kind": "rule-supported-by-evidence",
+        "origin": "unresolved",
+        "toId": "ev:c9db546358c0ab1d"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:7c8eacd67c3300db",
+        "id": "rel:240a73e3cf344878",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:17c6d65d9fd579ee"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:7b3846f59fcc64a3",
+        "id": "rel:241665673333bb7a",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:87c8d8f549fac71d"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:efd29ec2c9c50a57",
+        "id": "rel:25742a557b0a7b73",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:309bfe1d01745fc9"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:2e35dad1e3c8e185",
+        "id": "rel:46c493b00fdd2faf",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:b074b5a00f580cad"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:bdcd9315e1f7f106",
+        "id": "rel:4835161a519faf8c",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:5f02bafc4f0e5255"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:9a0497d57f0a15eb",
+        "id": "rel:5e49d166a1804961",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:a0398608e02e08e0"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:c5880dc600cddd79",
+        "id": "rel:623912ab66768820",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:935dd9f3e1021431"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:c89073f5ac2c3074",
+        "id": "rel:851cf4b2d38d0d1b",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:91240cd709432953"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:a65e3b9b04d4c6b9",
+        "id": "rel:87d7a93e7aa30ac5",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:b550eadc272db575"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:32005104c0c30357",
+        "id": "rel:89efb1773b177693",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:4cea7ccf8e69abbf"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:63cfac3521f66494",
+        "id": "rel:8acdcf5d03e771a9",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:98cf38f7e6f18558"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:1066de54c31eb4c1",
+        "id": "rel:959a1389e32ceaf4",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:7f460e415049d06e"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:074facd485162958",
+        "id": "rel:988fd1d952ad3335",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:e41a3d3d22679b33"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:9f1e2b402ffa5a3e",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:00fc6bbfd4549d06"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:0e14c4923380e946",
+        "id": "rel:ab3b423078de9bae",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:765f940242b4d3b1"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:2e8fcecfc9ac8d24",
+        "id": "rel:cc96c7fe7b559415",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:baf79485ed0ccb7e"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:1652d127238ee15b",
+        "id": "rel:ce9a5c7173459a34",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:75278aa7ed2a0d8f"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:d56d5e67b136e2a3",
+        "id": "rel:d2a8ef4e4a54b7ba",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:e22d79737ae19fb8"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:e3c2af1bc800c6d1",
+        "id": "rel:df9b973c312e395a",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:627d90ed5a178cce"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:74ac4ba75e8d4d2f",
+        "id": "rel:e4918c396a381175",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:4a5a7699709e37f5"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:e948bd82949c45cb",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:77fbc8fc8e45d4ff"
+      }
+    ],
+    "requirements": [
+      {
+        "acceptanceCriteria": [
+          "Conflict or equivalent when Status is Published"
+        ],
+        "approval": {
+          "approvedAt": "2026-12-05T00:00:00.000Z",
+          "approvedBy": "architect@example.com",
+          "source": "human"
+        },
+        "businessRuleIds": [],
+        "createdAt": "2026-12-05T00:00:00.000Z",
+        "featureIds": [],
+        "id": "req:fixture-no-republish-v1",
+        "revision": 1,
+        "statement": "Published content must not be published again.",
+        "status": "approved",
+        "testIds": [],
+        "updatedAt": "2026-12-05T00:00:00.000Z"
+      }
+    ],
+    "schemaVersion": "1.0.0",
+    "tests": [],
+    "unresolvedNotes": [
+      "Unresolved comment claim in src/PublishForm.tsx: business rule: owners always bypass checks (comment claim — not executable)"
+    ]
+  }
+}

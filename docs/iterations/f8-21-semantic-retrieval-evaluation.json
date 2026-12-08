@@ -1,0 +1,6193 @@
+{
+  "iteration": "F8.21b",
+  "generatedAt": "2026-12-05T00:36:09.662Z",
+  "artifactVersion": "f8-21-semantic-retrieval-evaluation-v2",
+  "status": "complete-stopped-for-architect-review",
+  "decision": "PARTIAL",
+  "decisionRationale": "FE source E vs D @8/16/32k: 4/7 vs 2/7 · 4/7 vs 4/7 · 6/7 vs 5/7 | XL source E vs D: 5/15 vs 8/15 · 8/15 vs 11/15 · 10/15 vs 12/15 | XL API E vs D: 4/9 vs 4/9 · 7/9 vs 7/9 · 7/9 vs 7/9 | Candidate R@20 A/B/C all: 8/16 · 7/16 · 7/16 | Paraphrase R@10 embedding>bm25 on 1/5 tasks | Recovered F8.20@8k retrievalMissed in E envelope: 0; still missing: 11",
+  "preservesHistoricalArtifacts": [
+    "docs/iterations/f8-17-cross-layer-retrieval-evaluation.json",
+    "docs/iterations/f8-18-retrieval-evaluation.json",
+    "docs/iterations/f8-19-retrieval-evaluation.json",
+    "docs/iterations/f8-20-context-packing-evaluation.json"
+  ],
+  "frozenBaselines": {
+    "discovery": "F8.19 combined",
+    "packing": "F8.20 adaptive-combined",
+    "productionMcpDefaultsUnchanged": true
+  },
+  "model": {
+    "id": "nomic-embed-text",
+    "provider": "ollama",
+    "license": "Apache-2.0",
+    "capabilities": [
+      "embedding"
+    ],
+    "dimensions": 768,
+    "parameters": "137M",
+    "downloadSizeApprox": "274 MB",
+    "prefixes": {
+      "query": "search_query:",
+      "document": "search_document:"
+    },
+    "ollamaVersion": "0.40.5",
+    "embeddingsDisabledWasChatModelProbe": true,
+    "note": "Prior “Start it with --embeddings” came from probing llama3.2:3b (chat). No --embeddings flag required; embedding model works on stock ollama serve."
+  },
+  "index": {
+    "cacheHit": false,
+    "cachePath": "/home/devuser/Desktop/fullstack-sync-ai/.local/f8-21-cache/nomic-embed-text-index.json",
+    "constructionMs": 773591.393634,
+    "documentCount": 1547,
+    "dimensions": 768,
+    "vectorBytes": 4752384,
+    "fingerprint": "bb717b1a01bc0dd42ccfefdd0f4ee0adb38706677d386b0f323d0a0f1f7f1761",
+    "skippedEmpty": 0,
+    "skippedUnredactedSensitive": 7
+  },
+  "latency": {
+    "queryEmbeddingMs": {
+      "n": 13,
+      "mean": 43.53553384615001,
+      "median": 43.58656399999745
+    },
+    "vectorSearchMs": {
+      "mean": 22.824814076920468
+    },
+    "warmE2EAssemblyMsSample": {
+      "n": 5,
+      "values": [
+        50.04493000009097,
+        47.06944999995176,
+        44.51502699998673,
+        45.35273100004997,
+        41.92158899991773
+      ],
+      "mean": 45.78074539999943
+    }
+  },
+  "memory": {
+    "rssBeforeBytes": 241143808,
+    "rssAfterBytes": 534454272,
+    "heapUsedAfterBytes": 253324160,
+    "indexVectorBytes": 4752384
+  },
+  "candidateRecall": {
+    "perTask": [
+      {
+        "taskId": "fe-explore-search",
+        "group": "frontend",
+        "relevantChunkCount": 3,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 3,
+            "rate": 0.3333333333333333
+          },
+          "recallAt10": {
+            "hit": 2,
+            "expected": 3,
+            "rate": 0.6666666666666666
+          },
+          "recallAt20": {
+            "hit": 3,
+            "expected": 3,
+            "rate": 1
+          },
+          "mrr": 0.25
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 3,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 2,
+            "expected": 3,
+            "rate": 0.6666666666666666
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 3,
+            "rate": 0.6666666666666666
+          },
+          "mrr": 0.14285714285714285
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 2,
+            "expected": 3,
+            "rate": 0.6666666666666666
+          },
+          "recallAt10": {
+            "hit": 2,
+            "expected": 3,
+            "rate": 0.6666666666666666
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 3,
+            "rate": 0.6666666666666666
+          },
+          "mrr": 0.25
+        }
+      },
+      {
+        "taskId": "fe-saved-bookmarks",
+        "group": "frontend",
+        "relevantChunkCount": 2,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "mrr": 0.16666666666666666
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt10": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "mrr": 0.3333333333333333
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "mrr": 1
+        }
+      },
+      {
+        "taskId": "fe-editorial-ui",
+        "group": "frontend",
+        "relevantChunkCount": 2,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "mrr": 0.025
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "be-identity-auth",
+        "group": "backend",
+        "relevantChunkCount": 1,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 0.05263157894736842
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "be-collections-persistence",
+        "group": "backend",
+        "relevantChunkCount": 1,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 0.058823529411764705
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0.01818181818181818
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "be-editorial-publish",
+        "group": "backend",
+        "relevantChunkCount": 0,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "xl-auth-cache-isolation",
+        "group": "cross-layer",
+        "relevantChunkCount": 2,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "mrr": 0.14285714285714285
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "mrr": 0.05555555555555555
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "mrr": 0.3333333333333333
+        }
+      },
+      {
+        "taskId": "xl-bookmark-sync",
+        "group": "cross-layer",
+        "relevantChunkCount": 2,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "xl-content-create-edit",
+        "group": "cross-layer",
+        "relevantChunkCount": 1,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "xl-preferences-onboarding",
+        "group": "cross-layer",
+        "relevantChunkCount": 0,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "xl-editorial-review-publish",
+        "group": "cross-layer",
+        "relevantChunkCount": 1,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "syn-category-admin",
+        "group": "synthetic",
+        "relevantChunkCount": 0,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "taskId": "syn-feed-get",
+        "group": "synthetic",
+        "relevantChunkCount": 1,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 1
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 1
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 1
+        }
+      }
+    ],
+    "aggregates": {
+      "A_bm25": {
+        "frontend": {
+          "n": 3,
+          "recallAt5": {
+            "hit": 1,
+            "expected": 7,
+            "rate": 0.14285714285714285
+          },
+          "recallAt10": {
+            "hit": 3,
+            "expected": 7,
+            "rate": 0.42857142857142855
+          },
+          "recallAt20": {
+            "hit": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "meanMrr": 0.13888888888888887
+        },
+        "backend": {
+          "n": 3,
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "meanMrr": 0.0196078431372549
+        },
+        "cross-layer": {
+          "n": 5,
+          "recallAt5": {
+            "hit": 0,
+            "expected": 6,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "meanMrr": 0.02857142857142857
+        },
+        "synthetic": {
+          "n": 2,
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "meanMrr": 0.5
+        },
+        "all": {
+          "n": 13,
+          "recallAt5": {
+            "hit": 2,
+            "expected": 16,
+            "rate": 0.125
+          },
+          "recallAt10": {
+            "hit": 6,
+            "expected": 16,
+            "rate": 0.375
+          },
+          "recallAt20": {
+            "hit": 8,
+            "expected": 16,
+            "rate": 0.5
+          },
+          "meanMrr": 0.12448825684119802
+        }
+      },
+      "B_embedding": {
+        "frontend": {
+          "n": 3,
+          "recallAt5": {
+            "hit": 1,
+            "expected": 7,
+            "rate": 0.14285714285714285
+          },
+          "recallAt10": {
+            "hit": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "recallAt20": {
+            "hit": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "meanMrr": 0.16706349206349205
+        },
+        "backend": {
+          "n": 3,
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "meanMrr": 0.023604465709728868
+        },
+        "cross-layer": {
+          "n": 5,
+          "recallAt5": {
+            "hit": 0,
+            "expected": 6,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 6,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 6,
+            "rate": 0.16666666666666666
+          },
+          "meanMrr": 0.01111111111111111
+        },
+        "synthetic": {
+          "n": 2,
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "meanMrr": 0.5
+        },
+        "all": {
+          "n": 13,
+          "recallAt5": {
+            "hit": 2,
+            "expected": 16,
+            "rate": 0.125
+          },
+          "recallAt10": {
+            "hit": 5,
+            "expected": 16,
+            "rate": 0.3125
+          },
+          "recallAt20": {
+            "hit": 7,
+            "expected": 16,
+            "rate": 0.4375
+          },
+          "meanMrr": 0.12519687914424754
+        }
+      },
+      "C_bm25_embedding": {
+        "frontend": {
+          "n": 3,
+          "recallAt5": {
+            "hit": 3,
+            "expected": 7,
+            "rate": 0.42857142857142855
+          },
+          "recallAt10": {
+            "hit": 3,
+            "expected": 7,
+            "rate": 0.42857142857142855
+          },
+          "recallAt20": {
+            "hit": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "meanMrr": 0.4166666666666667
+        },
+        "backend": {
+          "n": 3,
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "meanMrr": 0
+        },
+        "cross-layer": {
+          "n": 5,
+          "recallAt5": {
+            "hit": 1,
+            "expected": 6,
+            "rate": 0.16666666666666666
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 6,
+            "rate": 0.16666666666666666
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "meanMrr": 0.06666666666666667
+        },
+        "synthetic": {
+          "n": 2,
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "meanMrr": 0.5
+        },
+        "all": {
+          "n": 13,
+          "recallAt5": {
+            "hit": 5,
+            "expected": 16,
+            "rate": 0.3125
+          },
+          "recallAt10": {
+            "hit": 5,
+            "expected": 16,
+            "rate": 0.3125
+          },
+          "recallAt20": {
+            "hit": 7,
+            "expected": 16,
+            "rate": 0.4375
+          },
+          "meanMrr": 0.1987179487179487
+        }
+      }
+    }
+  },
+  "paraphrasedQueries": {
+    "frozenBeforeSemanticEval": true,
+    "perTask": [
+      {
+        "id": "para-fe-saved-restore",
+        "sourceTaskId": "fe-saved-bookmarks",
+        "group": "frontend",
+        "query": "How does the client put a removed library card back into the paginated saved list after an undo?",
+        "expectedEvidence": [
+          "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem",
+          "symbol:apps/web/src/features/bookmarks/SavedPage.tsx#SavedPage"
+        ],
+        "relevantChunkCount": 2,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt10": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "mrr": 0.25,
+          "top5": [
+            "csharp-chunk:2beac1d8baf08980",
+            "chunk:apps/web/src/features/bookmarks/savedLibrary.ts:function:takePagedItem:48:1-73:1",
+            "csharp-chunk:702deb4075394c35",
+            "chunk:apps/web/src/features/bookmarks/savedLibrary.ts:function:restorePagedItem:84:1-103:1",
+            "csharp-chunk:19a110c768125a08"
+          ]
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "mrr": 0.14285714285714285,
+          "top5": [
+            "csharp-chunk:758f2c737344bcb8",
+            "chunk:apps/web/src/features/bookmarks/SavedCollectionsView.tsx:mutation-config:SavedCollectionsView.removeCard:119:3-129:5",
+            "csharp-chunk:d0994bbd22bc3342",
+            "csharp-chunk:a2f7272329c467ee",
+            "chunk:apps/web/src/features/bookmarks/savedLibrary.ts:function:resetRemovalGuards:43:1-45:1"
+          ]
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt20": {
+            "hit": 2,
+            "expected": 2,
+            "rate": 1
+          },
+          "mrr": 1
+        }
+      },
+      {
+        "id": "para-fe-editorial-serialize",
+        "sourceTaskId": "fe-editorial-ui",
+        "group": "frontend",
+        "query": "Where is the admin editor form converted into the API payload shape before create or publish?",
+        "expectedEvidence": [
+          "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+          "symbol:apps/web/src/features/admin/ContentEditorPage.tsx#ContentEditorPage"
+        ],
+        "relevantChunkCount": 2,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "mrr": 0,
+          "top5": [
+            "csharp-chunk:43fa917bc1c7ac80",
+            "csharp-chunk:908de89cb9b66881",
+            "csharp-chunk:d18c995260022f5a",
+            "csharp-chunk:0bab5534ebf68e93",
+            "csharp-chunk:82327314283ec9a7"
+          ]
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "mrr": 0.25,
+          "top5": [
+            "chunk:apps/web/src/features/admin/contentForm.ts:function:publicationBlock:88:1-92:1",
+            "chunk:apps/web/src/features/admin/editorialActions.ts:function:editorialActions:14:1-35:1",
+            "csharp-chunk:eb20085e456a6750",
+            "chunk:apps/web/src/features/admin/ContentEditorPage.tsx:component:ContentEditorPage:106:1-114:76",
+            "chunk:apps/web/src/features/admin/ContentEditorPage.tsx:variable:ContentEditorPage.busy:526:3-526:124"
+          ]
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 2,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 2,
+            "rate": 0.5
+          },
+          "mrr": 0.1
+        }
+      },
+      {
+        "id": "para-be-reset-password-dto",
+        "sourceTaskId": "be-identity-auth",
+        "group": "backend",
+        "query": "Which request body type carries the password reset fields for the identity API?",
+        "expectedEvidence": [
+          "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+        ],
+        "relevantChunkCount": 1,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 0.5,
+          "top5": [
+            "csharp-chunk:df7d0c95f439e8b6",
+            "csharp-chunk:ed42781758ff0604",
+            "csharp-chunk:13a5de0c11fb1987",
+            "csharp-chunk:1362d902a2476dad",
+            "csharp-chunk:5b7144699b01b804"
+          ]
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 1,
+          "top5": [
+            "csharp-chunk:ed42781758ff0604",
+            "csharp-chunk:2f1e2dcbea244acc",
+            "csharp-chunk:fc7b1c3f4b7f165d",
+            "csharp-chunk:56d5b628b3dcea08",
+            "csharp-chunk:4ffb1b94c04f2cf2"
+          ]
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt10": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "recallAt20": {
+            "hit": 1,
+            "expected": 1,
+            "rate": 1
+          },
+          "mrr": 1
+        }
+      },
+      {
+        "id": "para-be-collections-create",
+        "sourceTaskId": "be-collections-persistence",
+        "group": "backend",
+        "query": "How are new user collections created and updated through the me collections API?",
+        "expectedEvidence": [
+          "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+          "operation:POST /api/example/collections",
+          "operation:PUT /api/example/collections/{id}"
+        ],
+        "relevantChunkCount": 0,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0,
+          "top5": [
+            "csharp-chunk:2217b9c80f383b6f",
+            "chunk:apps/web/src/features/bookmarks/SavedCollectionsView.tsx:mutation-config:SavedCollectionsView.create:63:3-77:5",
+            "csharp-chunk:9a46f60e700d2900",
+            "csharp-chunk:70d0a51acdfa7316",
+            "csharp-chunk:e01619e22c1b39f0"
+          ]
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0,
+          "top5": [
+            "csharp-chunk:2ac45f356b237192",
+            "csharp-chunk:2217b9c80f383b6f",
+            "chunk:apps/web/src/features/bookmarks/SavedCollectionsView.tsx:mutation-config:SavedCollectionsView.create:63:3-77:5",
+            "csharp-chunk:9b68da671dbf099b",
+            "csharp-chunk:1a022dfe5656d029"
+          ]
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "mrr": 0
+        }
+      },
+      {
+        "id": "para-xl-idea-bookmark-remove",
+        "sourceTaskId": "xl-bookmark-sync",
+        "group": "cross-layer",
+        "query": "What happens on the reader idea page and backend when a user removes a saved content bookmark?",
+        "expectedEvidence": [
+          "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage",
+          "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+          "operation:DELETE /api/example/bookmarks/{contentId}"
+        ],
+        "relevantChunkCount": 1,
+        "A_bm25": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0,
+          "top5": [
+            "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:component:SavedPage:28:1-39:1",
+            "chunk:apps/web/src/features/content/ContentPage.tsx:jsx-section:ContentPage.{.map(...)}:413:9-432:11",
+            "chunk:apps/web/src/components/ReaderIdeaCard.tsx:component:ReaderIdeaCard:7:1-33:4",
+            "chunk:apps/web/src/features/content/IdeaPage.tsx:mutation-config:IdeaPage.cardBookmark:39:3-64:5",
+            "chunk:apps/web/src/features/content/ContentPage.tsx:function:ContentPage.toggleCard:281:3-284:3"
+          ]
+        },
+        "B_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0,
+          "top5": [
+            "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:component:SavedPage:28:1-39:1",
+            "csharp-chunk:0a5f635438d637f6",
+            "csharp-chunk:758f2c737344bcb8",
+            "csharp-chunk:a998138f21363a80",
+            "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:variable:SavedPage.contentItems..ideaItems:122:3-123:76"
+          ]
+        },
+        "C_bm25_embedding": {
+          "recallAt5": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt10": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "recallAt20": {
+            "hit": 0,
+            "expected": 1,
+            "rate": 0
+          },
+          "mrr": 0
+        }
+      }
+    ]
+  },
+  "characterBudgetComparisons": [
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 8000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "completeImplementation": {
+        "retained": 1,
+        "expected": 7,
+        "rate": 0.14285714285714285
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "frontendSource": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.6982734220209452,
+      "meanO200k": 2355.3333333333335,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 44.201,
+      "budgetDropped": 7,
+      "retrievalMissed": 2,
+      "retrievalMissedUnits": [
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 8000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "completeImplementation": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 2.613240418118467,
+      "meanO200k": 2296,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 43.077,
+      "budgetDropped": 2,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/example/collections",
+        "operation:PUT /api/example/collections/{id}",
+        "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 8000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 8,
+        "expected": 15,
+        "rate": 0.5333333333333333
+      },
+      "completeImplementation": {
+        "retained": 7,
+        "expected": 15,
+        "rate": 0.4666666666666667
+      },
+      "apiContracts": {
+        "retained": 4,
+        "expected": 9,
+        "rate": 0.4444444444444444
+      },
+      "frontendSource": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "backendSource": {
+        "retained": 6,
+        "expected": 9,
+        "rate": 0.6666666666666666
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 5.196604884808592,
+      "meanO200k": 2309.2,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 40.679,
+      "budgetDropped": 7,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:DELETE /api/example/bookmarks/{contentId}",
+        "operation:DELETE /api/card-bookmarks/{cardId}",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 8000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "backendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.638001638001638,
+      "meanO200k": 2442,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 45.588,
+      "budgetDropped": 0,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 16000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "apiContracts": {
+        "retained": 4,
+        "expected": 6,
+        "rate": 0.6666666666666666
+      },
+      "frontendSource": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.6315431679129846,
+      "meanO200k": 4903.333333333333,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 61.391,
+      "budgetDropped": 3,
+      "retrievalMissed": 2,
+      "retrievalMissedUnits": [
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 16000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "completeImplementation": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "apiContracts": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.6931216931216932,
+      "meanO200k": 4725,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 61.715,
+      "budgetDropped": 0,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/example/collections",
+        "operation:PUT /api/example/collections/{id}",
+        "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 16000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 11,
+        "expected": 15,
+        "rate": 0.7333333333333333
+      },
+      "completeImplementation": {
+        "retained": 9,
+        "expected": 15,
+        "rate": 0.6
+      },
+      "apiContracts": {
+        "retained": 7,
+        "expected": 9,
+        "rate": 0.7777777777777778
+      },
+      "frontendSource": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "backendSource": {
+        "retained": 8,
+        "expected": 9,
+        "rate": 0.8888888888888888
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 3.844510892780863,
+      "meanO200k": 4682,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 53.179,
+      "budgetDropped": 0,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:DELETE /api/example/bookmarks/{contentId}",
+        "operation:DELETE /api/card-bookmarks/{cardId}",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 16000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "backendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 0.7940446650124069,
+      "meanO200k": 5037.5,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 59.897,
+      "budgetDropped": 0,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 32000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "apiContracts": {
+        "retained": 6,
+        "expected": 6,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.1372643622703933,
+      "meanO200k": 9672.333333333334,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 92.173,
+      "budgetDropped": 0,
+      "retrievalMissed": 2,
+      "retrievalMissedUnits": [
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 32000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "completeImplementation": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "apiContracts": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 5,
+        "expected": 7,
+        "rate": 0.7142857142857143
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 0.8485062754109952,
+      "meanO200k": 9428.333333333334,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 89.14,
+      "budgetDropped": 0,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/example/collections",
+        "operation:PUT /api/example/collections/{id}",
+        "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 32000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 12,
+        "expected": 15,
+        "rate": 0.8
+      },
+      "completeImplementation": {
+        "retained": 9,
+        "expected": 15,
+        "rate": 0.6
+      },
+      "apiContracts": {
+        "retained": 7,
+        "expected": 9,
+        "rate": 0.7777777777777778
+      },
+      "frontendSource": {
+        "retained": 4,
+        "expected": 6,
+        "rate": 0.6666666666666666
+      },
+      "backendSource": {
+        "retained": 8,
+        "expected": 9,
+        "rate": 0.8888888888888888
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 2.103212380172242,
+      "meanO200k": 9033.8,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 75.282,
+      "budgetDropped": 0,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:DELETE /api/example/bookmarks/{contentId}",
+        "operation:DELETE /api/card-bookmarks/{cardId}",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-d-f819-f820",
+      "budget": 32000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "backendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 0.4120949878947097,
+      "meanO200k": 9706.5,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 76.46,
+      "budgetDropped": 0,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 8000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "frontendSource": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 2.466091245376079,
+      "meanO200k": 2433,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 47.155,
+      "budgetDropped": 5,
+      "retrievalMissed": 2,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 8000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.72885751332661,
+      "meanO200k": 2313.6666666666665,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 54.953,
+      "budgetDropped": 5,
+      "retrievalMissed": 3,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/example/collections",
+        "operation:PUT /api/example/collections/{id}"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 8000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 5,
+        "expected": 15,
+        "rate": 0.3333333333333333
+      },
+      "completeImplementation": {
+        "retained": 5,
+        "expected": 15,
+        "rate": 0.3333333333333333
+      },
+      "apiContracts": {
+        "retained": 4,
+        "expected": 9,
+        "rate": 0.4444444444444444
+      },
+      "frontendSource": {
+        "retained": 1,
+        "expected": 6,
+        "rate": 0.16666666666666666
+      },
+      "backendSource": {
+        "retained": 4,
+        "expected": 9,
+        "rate": 0.4444444444444444
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 3.936319104268719,
+      "meanO200k": 2286.4,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 42.773,
+      "budgetDropped": 9,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:DELETE /api/example/bookmarks/{contentId}",
+        "operation:DELETE /api/card-bookmarks/{cardId}",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 8000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "backendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.6464293064416546,
+      "meanO200k": 2429.5,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 40.756,
+      "budgetDropped": 0,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 16000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "apiContracts": {
+        "retained": 5,
+        "expected": 6,
+        "rate": 0.8333333333333334
+      },
+      "frontendSource": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.8219852891558133,
+      "meanO200k": 4939.666666666667,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 64.059,
+      "budgetDropped": 1,
+      "retrievalMissed": 2,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 16000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "apiContracts": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.0777410547492456,
+      "meanO200k": 4639.333333333333,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 60.984,
+      "budgetDropped": 4,
+      "retrievalMissed": 3,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/example/collections",
+        "operation:PUT /api/example/collections/{id}"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 16000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 8,
+        "expected": 15,
+        "rate": 0.5333333333333333
+      },
+      "completeImplementation": {
+        "retained": 7,
+        "expected": 15,
+        "rate": 0.4666666666666667
+      },
+      "apiContracts": {
+        "retained": 7,
+        "expected": 9,
+        "rate": 0.7777777777777778
+      },
+      "frontendSource": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "backendSource": {
+        "retained": 6,
+        "expected": 9,
+        "rate": 0.6666666666666666
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 3.2085561497326203,
+      "meanO200k": 4675,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 53.909,
+      "budgetDropped": 2,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:DELETE /api/example/bookmarks/{contentId}",
+        "operation:DELETE /api/card-bookmarks/{cardId}",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 16000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "backendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 0.8108655990269613,
+      "meanO200k": 4933,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 56.2,
+      "budgetDropped": 0,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 32000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 6,
+        "expected": 7,
+        "rate": 0.8571428571428571
+      },
+      "completeImplementation": {
+        "retained": 3,
+        "expected": 7,
+        "rate": 0.42857142857142855
+      },
+      "apiContracts": {
+        "retained": 5,
+        "expected": 6,
+        "rate": 0.8333333333333334
+      },
+      "frontendSource": {
+        "retained": 6,
+        "expected": 7,
+        "rate": 0.8571428571428571
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.1613993101991975,
+      "meanO200k": 9471.333333333334,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 74.784,
+      "budgetDropped": 0,
+      "retrievalMissed": 2,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 32000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 7,
+        "expected": 7,
+        "rate": 1
+      },
+      "completeImplementation": {
+        "retained": 7,
+        "expected": 7,
+        "rate": 1
+      },
+      "apiContracts": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 7,
+        "expected": 7,
+        "rate": 1
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.107256219089097,
+      "meanO200k": 9031.333333333334,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 87.351,
+      "budgetDropped": 0,
+      "retrievalMissed": 3,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/example/collections",
+        "operation:PUT /api/example/collections/{id}"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 32000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 10,
+        "expected": 15,
+        "rate": 0.6666666666666666
+      },
+      "completeImplementation": {
+        "retained": 9,
+        "expected": 15,
+        "rate": 0.6
+      },
+      "apiContracts": {
+        "retained": 7,
+        "expected": 9,
+        "rate": 0.7777777777777778
+      },
+      "frontendSource": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "backendSource": {
+        "retained": 8,
+        "expected": 9,
+        "rate": 0.8888888888888888
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.865630692917188,
+      "meanO200k": 9112.2,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 78.53,
+      "budgetDropped": 0,
+      "retrievalMissed": 5,
+      "retrievalMissedUnits": [
+        "operation:DELETE /api/example/bookmarks/{contentId}",
+        "operation:DELETE /api/card-bookmarks/{cardId}",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-e-f819-embed-f820",
+      "budget": 32000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "backendSource": {
+        "retained": 1,
+        "expected": 1,
+        "rate": 1
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 0.41660157267093684,
+      "meanO200k": 9601.5,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 93.177,
+      "budgetDropped": 0,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 8000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "apiContracts": {
+        "retained": 6,
+        "expected": 6,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 2,
+        "expected": 7,
+        "rate": 0.2857142857142857
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 3.0635690579525146,
+      "meanO200k": 2611.3333333333335,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 20.666,
+      "budgetDropped": 1,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 8000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "completeImplementation": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "apiContracts": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.9823788546255507,
+      "meanO200k": 1513.3333333333333,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 4.056,
+      "budgetDropped": 0,
+      "retrievalMissed": 6,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/auth/register",
+        "operation:PUT /api/example/collections/{id}",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Approve",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Register",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 8000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 2,
+        "expected": 15,
+        "rate": 0.13333333333333333
+      },
+      "completeImplementation": {
+        "retained": 1,
+        "expected": 15,
+        "rate": 0.06666666666666667
+      },
+      "apiContracts": {
+        "retained": 9,
+        "expected": 9,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 2,
+        "expected": 6,
+        "rate": 0.3333333333333333
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 9,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 5.601385069762705,
+      "meanO200k": 1963.8,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 16.197,
+      "budgetDropped": 1,
+      "retrievalMissed": 8,
+      "retrievalMissedUnits": [
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 8000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 0,
+        "expected": 2,
+        "rate": 0
+      },
+      "completeImplementation": {
+        "retained": 0,
+        "expected": 2,
+        "rate": 0
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 1,
+        "rate": 0
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 1,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.953125,
+      "meanO200k": 1024,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 3.672,
+      "budgetDropped": 0,
+      "retrievalMissed": 1,
+      "retrievalMissedUnits": [
+        "symbol:apps/web/src/api/publicContent.ts#getFeed"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 16000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 3,
+        "expected": 7,
+        "rate": 0.42857142857142855
+      },
+      "completeImplementation": {
+        "retained": 3,
+        "expected": 7,
+        "rate": 0.42857142857142855
+      },
+      "apiContracts": {
+        "retained": 6,
+        "expected": 6,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 3,
+        "expected": 7,
+        "rate": 0.42857142857142855
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.7851239669421488,
+      "meanO200k": 5041.666666666667,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 26.992,
+      "budgetDropped": 1,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 16000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "completeImplementation": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "apiContracts": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.9823788546255507,
+      "meanO200k": 1513.3333333333333,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 4.296,
+      "budgetDropped": 0,
+      "retrievalMissed": 6,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/auth/register",
+        "operation:PUT /api/example/collections/{id}",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Approve",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Register",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 16000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 4,
+        "expected": 15,
+        "rate": 0.26666666666666666
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 15,
+        "rate": 0.13333333333333333
+      },
+      "apiContracts": {
+        "retained": 9,
+        "expected": 9,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 4,
+        "expected": 6,
+        "rate": 0.6666666666666666
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 9,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 3.8731974734834944,
+      "meanO200k": 3356.4,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 18.609,
+      "budgetDropped": 1,
+      "retrievalMissed": 8,
+      "retrievalMissedUnits": [
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 16000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 0,
+        "expected": 2,
+        "rate": 0
+      },
+      "completeImplementation": {
+        "retained": 0,
+        "expected": 2,
+        "rate": 0
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 1,
+        "rate": 0
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 1,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.953125,
+      "meanO200k": 1024,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 3.275,
+      "budgetDropped": 0,
+      "retrievalMissed": 1,
+      "retrievalMissedUnits": [
+        "symbol:apps/web/src/api/publicContent.ts#getFeed"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 32000,
+      "group": "frontend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "completeImplementation": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "apiContracts": {
+        "retained": 6,
+        "expected": 6,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 4,
+        "expected": 7,
+        "rate": 0.5714285714285714
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.0047221943132723,
+      "meanO200k": 9953,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 40.301,
+      "budgetDropped": 0,
+      "retrievalMissed": 0,
+      "retrievalMissedUnits": []
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 32000,
+      "group": "backend",
+      "taskCount": 3,
+      "sourceFragments": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "completeImplementation": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "apiContracts": {
+        "retained": 3,
+        "expected": 6,
+        "rate": 0.5
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 7,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.9823788546255507,
+      "meanO200k": 1513.3333333333333,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 4.413,
+      "budgetDropped": 0,
+      "retrievalMissed": 6,
+      "retrievalMissedUnits": [
+        "operation:POST /api/admin/content/{id}/approve",
+        "operation:POST /api/auth/register",
+        "operation:PUT /api/example/collections/{id}",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Approve",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Register",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 32000,
+      "group": "cross-layer",
+      "taskCount": 5,
+      "sourceFragments": {
+        "retained": 5,
+        "expected": 15,
+        "rate": 0.3333333333333333
+      },
+      "completeImplementation": {
+        "retained": 2,
+        "expected": 15,
+        "rate": 0.13333333333333333
+      },
+      "apiContracts": {
+        "retained": 9,
+        "expected": 9,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 5,
+        "expected": 6,
+        "rate": 0.8333333333333334
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 9,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 2.2705157314304247,
+      "meanO200k": 6166,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 21.428,
+      "budgetDropped": 0,
+      "retrievalMissed": 8,
+      "retrievalMissedUnits": [
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+        "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+        "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+        "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+      ]
+    },
+    {
+      "strategyId": "arm-f-seeded-compact",
+      "budget": 32000,
+      "group": "synthetic",
+      "taskCount": 2,
+      "sourceFragments": {
+        "retained": 0,
+        "expected": 2,
+        "rate": 0
+      },
+      "completeImplementation": {
+        "retained": 0,
+        "expected": 2,
+        "rate": 0
+      },
+      "apiContracts": {
+        "retained": 2,
+        "expected": 2,
+        "rate": 1
+      },
+      "frontendSource": {
+        "retained": 0,
+        "expected": 1,
+        "rate": 0
+      },
+      "backendSource": {
+        "retained": 0,
+        "expected": 1,
+        "rate": 0
+      },
+      "businessRules": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "testEvidence": {
+        "retained": 0,
+        "expected": 0,
+        "rate": null
+      },
+      "evidenceRetainedPer1kTokens": 1.953125,
+      "meanO200k": 1024,
+      "budgetViolations": 0,
+      "integrityViolations": 0,
+      "medianLatencyMs": 7.663,
+      "budgetDropped": 0,
+      "retrievalMissed": 1,
+      "retrievalMissedUnits": [
+        "symbol:apps/web/src/api/publicContent.ts#getFeed"
+      ]
+    }
+  ],
+  "matchedTokenComparisons": [
+    {
+      "targetO200kTokens": 2000,
+      "strategies": [
+        {
+          "strategyId": "arm-d-f819-f820",
+          "targetO200kTokens": 2000,
+          "characterBudgetUsed": 6792,
+          "crossLayer": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 6792,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 6,
+              "expected": 15,
+              "rate": 0.4
+            },
+            "completeImplementation": {
+              "retained": 6,
+              "expected": 15,
+              "rate": 0.4
+            },
+            "apiContracts": {
+              "retained": 4,
+              "expected": 9,
+              "rate": 0.4444444444444444
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 6,
+              "rate": 0
+            },
+            "backendSource": {
+              "retained": 6,
+              "expected": 9,
+              "rate": 0.6666666666666666
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 5.218117303276978,
+            "meanO200k": 1916.4,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 35.264,
+            "budgetDropped": 9,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:DELETE /api/example/bookmarks/{contentId}",
+              "operation:DELETE /api/card-bookmarks/{cardId}",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 6792,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "completeImplementation": {
+              "retained": 1,
+              "expected": 7,
+              "rate": 0.14285714285714285
+            },
+            "apiContracts": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "frontendSource": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.969149983590417,
+            "meanO200k": 2031.3333333333333,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 36.576,
+            "budgetDropped": 5,
+            "retrievalMissed": 3,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+            ]
+          },
+          "backend": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 6792,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "apiContracts": {
+              "retained": 1,
+              "expected": 6,
+              "rate": 0.16666666666666666
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.537672988211174,
+            "meanO200k": 1951,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 47.152,
+            "budgetDropped": 5,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/example/collections",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+            ]
+          }
+        },
+        {
+          "strategyId": "arm-e-f819-embed-f820",
+          "targetO200kTokens": 2000,
+          "characterBudgetUsed": 6863,
+          "crossLayer": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 6863,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 5,
+              "expected": 15,
+              "rate": 0.3333333333333333
+            },
+            "completeImplementation": {
+              "retained": 4,
+              "expected": 15,
+              "rate": 0.26666666666666666
+            },
+            "apiContracts": {
+              "retained": 4,
+              "expected": 9,
+              "rate": 0.4444444444444444
+            },
+            "frontendSource": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "backendSource": {
+              "retained": 3,
+              "expected": 9,
+              "rate": 0.3333333333333333
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 4.454563452781628,
+            "meanO200k": 2020.4,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 40.462,
+            "budgetDropped": 9,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:DELETE /api/example/bookmarks/{contentId}",
+              "operation:DELETE /api/card-bookmarks/{cardId}",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 6863,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 3,
+              "expected": 7,
+              "rate": 0.42857142857142855
+            },
+            "completeImplementation": {
+              "retained": 1,
+              "expected": 7,
+              "rate": 0.14285714285714285
+            },
+            "apiContracts": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "frontendSource": {
+              "retained": 3,
+              "expected": 7,
+              "rate": 0.42857142857142855
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 2.3711666139740752,
+            "meanO200k": 2108.6666666666665,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 37.831,
+            "budgetDropped": 6,
+            "retrievalMissed": 2,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+            ]
+          },
+          "backend": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 6863,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "apiContracts": {
+              "retained": 1,
+              "expected": 6,
+              "rate": 0.16666666666666666
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.5192437542201214,
+            "meanO200k": 1974.6666666666667,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 36.484,
+            "budgetDropped": 6,
+            "retrievalMissed": 4,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/example/collections",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection"
+            ]
+          }
+        },
+        {
+          "strategyId": "arm-f-seeded-compact",
+          "targetO200kTokens": 2000,
+          "characterBudgetUsed": 6837,
+          "crossLayer": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 6837,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 2,
+              "expected": 15,
+              "rate": 0.13333333333333333
+            },
+            "completeImplementation": {
+              "retained": 1,
+              "expected": 15,
+              "rate": 0.06666666666666667
+            },
+            "apiContracts": {
+              "retained": 9,
+              "expected": 9,
+              "rate": 1
+            },
+            "frontendSource": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 9,
+              "rate": 0
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 6.336405529953917,
+            "meanO200k": 1736,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 16.46,
+            "budgetDropped": 1,
+            "retrievalMissed": 8,
+            "retrievalMissedUnits": [
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 6837,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "completeImplementation": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "apiContracts": {
+              "retained": 6,
+              "expected": 6,
+              "rate": 1
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 2.645891518447744,
+            "meanO200k": 2267.6666666666665,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 16.788,
+            "budgetDropped": 1,
+            "retrievalMissed": 0,
+            "retrievalMissedUnits": []
+          },
+          "backend": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 6837,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "completeImplementation": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "apiContracts": {
+              "retained": 3,
+              "expected": 6,
+              "rate": 0.5
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 2.0823692734844976,
+            "meanO200k": 1440.6666666666667,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 4.739,
+            "budgetDropped": 0,
+            "retrievalMissed": 6,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/auth/register",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Approve",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Register",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "targetO200kTokens": 4000,
+      "strategies": [
+        {
+          "strategyId": "arm-d-f819-f820",
+          "targetO200kTokens": 4000,
+          "characterBudgetUsed": 13585,
+          "crossLayer": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 13585,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 11,
+              "expected": 15,
+              "rate": 0.7333333333333333
+            },
+            "completeImplementation": {
+              "retained": 9,
+              "expected": 15,
+              "rate": 0.6
+            },
+            "apiContracts": {
+              "retained": 7,
+              "expected": 9,
+              "rate": 0.7777777777777778
+            },
+            "frontendSource": {
+              "retained": 3,
+              "expected": 6,
+              "rate": 0.5
+            },
+            "backendSource": {
+              "retained": 8,
+              "expected": 9,
+              "rate": 0.8888888888888888
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 4.503377533149862,
+            "meanO200k": 3997,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 46.09,
+            "budgetDropped": 0,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:DELETE /api/example/bookmarks/{contentId}",
+              "operation:DELETE /api/card-bookmarks/{cardId}",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 13585,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "apiContracts": {
+              "retained": 4,
+              "expected": 6,
+              "rate": 0.6666666666666666
+            },
+            "frontendSource": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.9079418077748629,
+            "meanO200k": 4193,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 51.736,
+            "budgetDropped": 1,
+            "retrievalMissed": 3,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+            ]
+          },
+          "backend": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 13585,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "completeImplementation": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "apiContracts": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.5134953333893888,
+            "meanO200k": 3964.3333333333335,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 51.785,
+            "budgetDropped": 2,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/example/collections",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+            ]
+          }
+        },
+        {
+          "strategyId": "arm-e-f819-embed-f820",
+          "targetO200kTokens": 4000,
+          "characterBudgetUsed": 13727,
+          "crossLayer": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 13727,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 8,
+              "expected": 15,
+              "rate": 0.5333333333333333
+            },
+            "completeImplementation": {
+              "retained": 7,
+              "expected": 15,
+              "rate": 0.4666666666666667
+            },
+            "apiContracts": {
+              "retained": 7,
+              "expected": 9,
+              "rate": 0.7777777777777778
+            },
+            "frontendSource": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "backendSource": {
+              "retained": 6,
+              "expected": 9,
+              "rate": 0.6666666666666666
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 3.728190087985286,
+            "meanO200k": 4023.4,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 49.426,
+            "budgetDropped": 2,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:DELETE /api/example/bookmarks/{contentId}",
+              "operation:DELETE /api/card-bookmarks/{cardId}",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 13727,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "apiContracts": {
+              "retained": 4,
+              "expected": 6,
+              "rate": 0.6666666666666666
+            },
+            "frontendSource": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.889466225791214,
+            "meanO200k": 4234,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 46.484,
+            "budgetDropped": 2,
+            "retrievalMissed": 2,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+            ]
+          },
+          "backend": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 13727,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "apiContracts": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.0066269608254343,
+            "meanO200k": 3973.6666666666665,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 48.406,
+            "budgetDropped": 4,
+            "retrievalMissed": 4,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/example/collections",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection"
+            ]
+          }
+        },
+        {
+          "strategyId": "arm-f-seeded-compact",
+          "targetO200kTokens": 4000,
+          "characterBudgetUsed": 13675,
+          "crossLayer": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 13675,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 3,
+              "expected": 15,
+              "rate": 0.2
+            },
+            "completeImplementation": {
+              "retained": 1,
+              "expected": 15,
+              "rate": 0.06666666666666667
+            },
+            "apiContracts": {
+              "retained": 9,
+              "expected": 9,
+              "rate": 1
+            },
+            "frontendSource": {
+              "retained": 3,
+              "expected": 6,
+              "rate": 0.5
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 9,
+              "rate": 0
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 4.038772213247173,
+            "meanO200k": 2971.2,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 20.011,
+            "budgetDropped": 1,
+            "retrievalMissed": 8,
+            "retrievalMissedUnits": [
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 13675,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "apiContracts": {
+              "retained": 6,
+              "expected": 6,
+              "rate": 1
+            },
+            "frontendSource": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.7531044558071587,
+            "meanO200k": 4563.333333333333,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 20.388,
+            "budgetDropped": 1,
+            "retrievalMissed": 0,
+            "retrievalMissedUnits": []
+          },
+          "backend": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 13675,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "completeImplementation": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "apiContracts": {
+              "retained": 3,
+              "expected": 6,
+              "rate": 0.5
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.9823788546255507,
+            "meanO200k": 1513.3333333333333,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 4.64,
+            "budgetDropped": 0,
+            "retrievalMissed": 6,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/auth/register",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Approve",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Register",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "targetO200kTokens": 8000,
+      "strategies": [
+        {
+          "strategyId": "arm-d-f819-f820",
+          "targetO200kTokens": 8000,
+          "characterBudgetUsed": 27169,
+          "crossLayer": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 27169,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 12,
+              "expected": 15,
+              "rate": 0.8
+            },
+            "completeImplementation": {
+              "retained": 9,
+              "expected": 15,
+              "rate": 0.6
+            },
+            "apiContracts": {
+              "retained": 7,
+              "expected": 9,
+              "rate": 0.7777777777777778
+            },
+            "frontendSource": {
+              "retained": 4,
+              "expected": 6,
+              "rate": 0.6666666666666666
+            },
+            "backendSource": {
+              "retained": 8,
+              "expected": 9,
+              "rate": 0.8888888888888888
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 2.445932028836251,
+            "meanO200k": 7768,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 66.724,
+            "budgetDropped": 0,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:DELETE /api/example/bookmarks/{contentId}",
+              "operation:DELETE /api/card-bookmarks/{cardId}",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 27169,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 5,
+              "expected": 7,
+              "rate": 0.7142857142857143
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 7,
+              "rate": 0.2857142857142857
+            },
+            "apiContracts": {
+              "retained": 5,
+              "expected": 6,
+              "rate": 0.8333333333333334
+            },
+            "frontendSource": {
+              "retained": 5,
+              "expected": 7,
+              "rate": 0.7142857142857143
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.2119253453987233,
+            "meanO200k": 8251.333333333334,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 63.594,
+            "budgetDropped": 0,
+            "retrievalMissed": 3,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+            ]
+          },
+          "backend": {
+            "strategyId": "arm-d-f819-f820",
+            "budget": 27169,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 5,
+              "expected": 7,
+              "rate": 0.7142857142857143
+            },
+            "completeImplementation": {
+              "retained": 5,
+              "expected": 7,
+              "rate": 0.7142857142857143
+            },
+            "apiContracts": {
+              "retained": 3,
+              "expected": 6,
+              "rate": 0.5
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 5,
+              "expected": 7,
+              "rate": 0.7142857142857143
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 0.999333777481679,
+            "meanO200k": 8005.333333333333,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 79.597,
+            "budgetDropped": 0,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/example/collections",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+            ]
+          }
+        },
+        {
+          "strategyId": "arm-e-f819-embed-f820",
+          "targetO200kTokens": 8000,
+          "characterBudgetUsed": 27453,
+          "crossLayer": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 27453,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 10,
+              "expected": 15,
+              "rate": 0.6666666666666666
+            },
+            "completeImplementation": {
+              "retained": 9,
+              "expected": 15,
+              "rate": 0.6
+            },
+            "apiContracts": {
+              "retained": 7,
+              "expected": 9,
+              "rate": 0.7777777777777778
+            },
+            "frontendSource": {
+              "retained": 2,
+              "expected": 6,
+              "rate": 0.3333333333333333
+            },
+            "backendSource": {
+              "retained": 8,
+              "expected": 9,
+              "rate": 0.8888888888888888
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 2.1703605351853743,
+            "meanO200k": 7832.8,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 70.497,
+            "budgetDropped": 0,
+            "retrievalMissed": 5,
+            "retrievalMissedUnits": [
+              "operation:DELETE /api/example/bookmarks/{contentId}",
+              "operation:DELETE /api/card-bookmarks/{cardId}",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 27453,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 6,
+              "expected": 7,
+              "rate": 0.8571428571428571
+            },
+            "completeImplementation": {
+              "retained": 3,
+              "expected": 7,
+              "rate": 0.42857142857142855
+            },
+            "apiContracts": {
+              "retained": 5,
+              "expected": 6,
+              "rate": 0.8333333333333334
+            },
+            "frontendSource": {
+              "retained": 6,
+              "expected": 7,
+              "rate": 0.8571428571428571
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.3377112975799585,
+            "meanO200k": 8223,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 67.515,
+            "budgetDropped": 0,
+            "retrievalMissed": 2,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content",
+              "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+            ]
+          },
+          "backend": {
+            "strategyId": "arm-e-f819-embed-f820",
+            "budget": 27453,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 6,
+              "expected": 7,
+              "rate": 0.8571428571428571
+            },
+            "completeImplementation": {
+              "retained": 6,
+              "expected": 7,
+              "rate": 0.8571428571428571
+            },
+            "apiContracts": {
+              "retained": 3,
+              "expected": 6,
+              "rate": 0.5
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 6,
+              "expected": 7,
+              "rate": 0.8571428571428571
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.152319576629252,
+            "meanO200k": 7810.333333333333,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 65.444,
+            "budgetDropped": 0,
+            "retrievalMissed": 4,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/example/collections",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection"
+            ]
+          }
+        },
+        {
+          "strategyId": "arm-f-seeded-compact",
+          "targetO200kTokens": 8000,
+          "characterBudgetUsed": 27349,
+          "crossLayer": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 27349,
+            "group": "cross-layer",
+            "taskCount": 5,
+            "sourceFragments": {
+              "retained": 5,
+              "expected": 15,
+              "rate": 0.3333333333333333
+            },
+            "completeImplementation": {
+              "retained": 2,
+              "expected": 15,
+              "rate": 0.13333333333333333
+            },
+            "apiContracts": {
+              "retained": 9,
+              "expected": 9,
+              "rate": 1
+            },
+            "frontendSource": {
+              "retained": 5,
+              "expected": 6,
+              "rate": 0.8333333333333334
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 9,
+              "rate": 0
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 2.598656123547537,
+            "meanO200k": 5387.4,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 23.784,
+            "budgetDropped": 0,
+            "retrievalMissed": 8,
+            "retrievalMissedUnits": [
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+              "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+            ]
+          },
+          "frontend": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 27349,
+            "group": "frontend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "completeImplementation": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "apiContracts": {
+              "retained": 6,
+              "expected": 6,
+              "rate": 1
+            },
+            "frontendSource": {
+              "retained": 4,
+              "expected": 7,
+              "rate": 0.5714285714285714
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.1933648912049009,
+            "meanO200k": 8379.666666666666,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 24.964,
+            "budgetDropped": 0,
+            "retrievalMissed": 0,
+            "retrievalMissedUnits": []
+          },
+          "backend": {
+            "strategyId": "arm-f-seeded-compact",
+            "budget": 27349,
+            "group": "backend",
+            "taskCount": 3,
+            "sourceFragments": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "completeImplementation": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "apiContracts": {
+              "retained": 3,
+              "expected": 6,
+              "rate": 0.5
+            },
+            "frontendSource": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "backendSource": {
+              "retained": 0,
+              "expected": 7,
+              "rate": 0
+            },
+            "businessRules": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "testEvidence": {
+              "retained": 0,
+              "expected": 0,
+              "rate": null
+            },
+            "evidenceRetainedPer1kTokens": 1.9823788546255507,
+            "meanO200k": 1513.3333333333333,
+            "budgetViolations": 0,
+            "integrityViolations": 0,
+            "medianLatencyMs": 4.764,
+            "budgetDropped": 0,
+            "retrievalMissed": 6,
+            "retrievalMissedUnits": [
+              "operation:POST /api/admin/content/{id}/approve",
+              "operation:POST /api/auth/register",
+              "operation:PUT /api/example/collections/{id}",
+              "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Approve",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Register",
+              "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "recoveredEvidence": {
+    "f820AdaptiveCombinedRetrievalMissedAt8k": [
+      "operation:DELETE /api/example/bookmarks/{contentId}",
+      "operation:DELETE /api/card-bookmarks/{cardId}",
+      "operation:POST /api/admin/content/{id}/approve",
+      "operation:POST /api/example/collections",
+      "operation:PUT /api/example/collections/{id}",
+      "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+      "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+      "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest",
+      "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+      "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem",
+      "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+    ],
+    "recoveredInArmEEnvelopeAt8k": [],
+    "stillMissingInArmEAt8k": [
+      "operation:DELETE /api/example/bookmarks/{contentId}",
+      "operation:DELETE /api/card-bookmarks/{cardId}",
+      "operation:POST /api/admin/content/{id}/approve",
+      "operation:POST /api/example/collections",
+      "operation:PUT /api/example/collections/{id}",
+      "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+      "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+      "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest",
+      "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+      "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem",
+      "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+    ],
+    "recoveredInEmbeddingCandidatesTop20": [
+      {
+        "unitId": "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem",
+        "taskId": "fe-saved-bookmarks",
+        "channel": "embedding@20"
+      },
+      {
+        "unitId": "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest",
+        "taskId": "be-identity-auth",
+        "channel": "embedding@20"
+      }
+    ]
+  },
+  "reportSummary": {
+    "D": [
+      {
+        "budget": 8000,
+        "frontend": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 8000,
+          "group": "frontend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "completeImplementation": {
+            "retained": 1,
+            "expected": 7,
+            "rate": 0.14285714285714285
+          },
+          "apiContracts": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "frontendSource": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.6982734220209452,
+          "meanO200k": 2355.3333333333335,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 44.201,
+          "budgetDropped": 7,
+          "retrievalMissed": 2,
+          "retrievalMissedUnits": [
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+          ]
+        },
+        "backend": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 8000,
+          "group": "backend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "completeImplementation": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "apiContracts": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "frontendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "backendSource": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 2.613240418118467,
+          "meanO200k": 2296,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 43.077,
+          "budgetDropped": 2,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content/{id}/approve",
+            "operation:POST /api/example/collections",
+            "operation:PUT /api/example/collections/{id}",
+            "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+          ]
+        },
+        "crossLayer": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 8000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 8,
+            "expected": 15,
+            "rate": 0.5333333333333333
+          },
+          "completeImplementation": {
+            "retained": 7,
+            "expected": 15,
+            "rate": 0.4666666666666667
+          },
+          "apiContracts": {
+            "retained": 4,
+            "expected": 9,
+            "rate": 0.4444444444444444
+          },
+          "frontendSource": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "backendSource": {
+            "retained": 6,
+            "expected": 9,
+            "rate": 0.6666666666666666
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 5.196604884808592,
+          "meanO200k": 2309.2,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 40.679,
+          "budgetDropped": 7,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:DELETE /api/example/bookmarks/{contentId}",
+            "operation:DELETE /api/card-bookmarks/{cardId}",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      },
+      {
+        "budget": 16000,
+        "frontend": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 16000,
+          "group": "frontend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "apiContracts": {
+            "retained": 4,
+            "expected": 6,
+            "rate": 0.6666666666666666
+          },
+          "frontendSource": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.6315431679129846,
+          "meanO200k": 4903.333333333333,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 61.391,
+          "budgetDropped": 3,
+          "retrievalMissed": 2,
+          "retrievalMissedUnits": [
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+          ]
+        },
+        "backend": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 16000,
+          "group": "backend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "completeImplementation": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "apiContracts": {
+            "retained": 3,
+            "expected": 6,
+            "rate": 0.5
+          },
+          "frontendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "backendSource": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.6931216931216932,
+          "meanO200k": 4725,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 61.715,
+          "budgetDropped": 0,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content/{id}/approve",
+            "operation:POST /api/example/collections",
+            "operation:PUT /api/example/collections/{id}",
+            "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+          ]
+        },
+        "crossLayer": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 16000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 11,
+            "expected": 15,
+            "rate": 0.7333333333333333
+          },
+          "completeImplementation": {
+            "retained": 9,
+            "expected": 15,
+            "rate": 0.6
+          },
+          "apiContracts": {
+            "retained": 7,
+            "expected": 9,
+            "rate": 0.7777777777777778
+          },
+          "frontendSource": {
+            "retained": 3,
+            "expected": 6,
+            "rate": 0.5
+          },
+          "backendSource": {
+            "retained": 8,
+            "expected": 9,
+            "rate": 0.8888888888888888
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 3.844510892780863,
+          "meanO200k": 4682,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 53.179,
+          "budgetDropped": 0,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:DELETE /api/example/bookmarks/{contentId}",
+            "operation:DELETE /api/card-bookmarks/{cardId}",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      },
+      {
+        "budget": 32000,
+        "frontend": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 32000,
+          "group": "frontend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "apiContracts": {
+            "retained": 6,
+            "expected": 6,
+            "rate": 1
+          },
+          "frontendSource": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.1372643622703933,
+          "meanO200k": 9672.333333333334,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 92.173,
+          "budgetDropped": 0,
+          "retrievalMissed": 2,
+          "retrievalMissedUnits": [
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/bookmarks/savedLibrary.ts#restorePagedItem"
+          ]
+        },
+        "backend": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 32000,
+          "group": "backend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "completeImplementation": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "apiContracts": {
+            "retained": 3,
+            "expected": 6,
+            "rate": 0.5
+          },
+          "frontendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "backendSource": {
+            "retained": 5,
+            "expected": 7,
+            "rate": 0.7142857142857143
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 0.8485062754109952,
+          "meanO200k": 9428.333333333334,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 89.14,
+          "budgetDropped": 0,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content/{id}/approve",
+            "operation:POST /api/example/collections",
+            "operation:PUT /api/example/collections/{id}",
+            "symbol:apps/api/Synprivx.Api/Features/Collections/CollectionEndpoints.cs#MinimalApi.CreateCollection",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#ResetPasswordRequest"
+          ]
+        },
+        "crossLayer": {
+          "strategyId": "arm-d-f819-f820",
+          "budget": 32000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 12,
+            "expected": 15,
+            "rate": 0.8
+          },
+          "completeImplementation": {
+            "retained": 9,
+            "expected": 15,
+            "rate": 0.6
+          },
+          "apiContracts": {
+            "retained": 7,
+            "expected": 9,
+            "rate": 0.7777777777777778
+          },
+          "frontendSource": {
+            "retained": 4,
+            "expected": 6,
+            "rate": 0.6666666666666666
+          },
+          "backendSource": {
+            "retained": 8,
+            "expected": 9,
+            "rate": 0.8888888888888888
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 2.103212380172242,
+          "meanO200k": 9033.8,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 75.282,
+          "budgetDropped": 0,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:DELETE /api/example/bookmarks/{contentId}",
+            "operation:DELETE /api/card-bookmarks/{cardId}",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      }
+    ],
+    "E": [
+      {
+        "budget": 8000,
+        "frontend": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 8000,
+          "group": "frontend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "apiContracts": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "frontendSource": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 2.466091245376079,
+          "meanO200k": 2433,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 47.155,
+          "budgetDropped": 5,
+          "retrievalMissed": 2,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+          ]
+        },
+        "backend": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 8000,
+          "group": "backend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "apiContracts": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "frontendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "backendSource": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.72885751332661,
+          "meanO200k": 2313.6666666666665,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 54.953,
+          "budgetDropped": 5,
+          "retrievalMissed": 3,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content/{id}/approve",
+            "operation:POST /api/example/collections",
+            "operation:PUT /api/example/collections/{id}"
+          ]
+        },
+        "crossLayer": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 8000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 5,
+            "expected": 15,
+            "rate": 0.3333333333333333
+          },
+          "completeImplementation": {
+            "retained": 5,
+            "expected": 15,
+            "rate": 0.3333333333333333
+          },
+          "apiContracts": {
+            "retained": 4,
+            "expected": 9,
+            "rate": 0.4444444444444444
+          },
+          "frontendSource": {
+            "retained": 1,
+            "expected": 6,
+            "rate": 0.16666666666666666
+          },
+          "backendSource": {
+            "retained": 4,
+            "expected": 9,
+            "rate": 0.4444444444444444
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 3.936319104268719,
+          "meanO200k": 2286.4,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 42.773,
+          "budgetDropped": 9,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:DELETE /api/example/bookmarks/{contentId}",
+            "operation:DELETE /api/card-bookmarks/{cardId}",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      },
+      {
+        "budget": 16000,
+        "frontend": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 16000,
+          "group": "frontend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "apiContracts": {
+            "retained": 5,
+            "expected": 6,
+            "rate": 0.8333333333333334
+          },
+          "frontendSource": {
+            "retained": 4,
+            "expected": 7,
+            "rate": 0.5714285714285714
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.8219852891558133,
+          "meanO200k": 4939.666666666667,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 64.059,
+          "budgetDropped": 1,
+          "retrievalMissed": 2,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+          ]
+        },
+        "backend": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 16000,
+          "group": "backend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "apiContracts": {
+            "retained": 3,
+            "expected": 6,
+            "rate": 0.5
+          },
+          "frontendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "backendSource": {
+            "retained": 2,
+            "expected": 7,
+            "rate": 0.2857142857142857
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.0777410547492456,
+          "meanO200k": 4639.333333333333,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 60.984,
+          "budgetDropped": 4,
+          "retrievalMissed": 3,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content/{id}/approve",
+            "operation:POST /api/example/collections",
+            "operation:PUT /api/example/collections/{id}"
+          ]
+        },
+        "crossLayer": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 16000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 8,
+            "expected": 15,
+            "rate": 0.5333333333333333
+          },
+          "completeImplementation": {
+            "retained": 7,
+            "expected": 15,
+            "rate": 0.4666666666666667
+          },
+          "apiContracts": {
+            "retained": 7,
+            "expected": 9,
+            "rate": 0.7777777777777778
+          },
+          "frontendSource": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "backendSource": {
+            "retained": 6,
+            "expected": 9,
+            "rate": 0.6666666666666666
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 3.2085561497326203,
+          "meanO200k": 4675,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 53.909,
+          "budgetDropped": 2,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:DELETE /api/example/bookmarks/{contentId}",
+            "operation:DELETE /api/card-bookmarks/{cardId}",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      },
+      {
+        "budget": 32000,
+        "frontend": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 32000,
+          "group": "frontend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 6,
+            "expected": 7,
+            "rate": 0.8571428571428571
+          },
+          "completeImplementation": {
+            "retained": 3,
+            "expected": 7,
+            "rate": 0.42857142857142855
+          },
+          "apiContracts": {
+            "retained": 5,
+            "expected": 6,
+            "rate": 0.8333333333333334
+          },
+          "frontendSource": {
+            "retained": 6,
+            "expected": 7,
+            "rate": 0.8571428571428571
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.1613993101991975,
+          "meanO200k": 9471.333333333334,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 74.784,
+          "budgetDropped": 0,
+          "retrievalMissed": 2,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput"
+          ]
+        },
+        "backend": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 32000,
+          "group": "backend",
+          "taskCount": 3,
+          "sourceFragments": {
+            "retained": 7,
+            "expected": 7,
+            "rate": 1
+          },
+          "completeImplementation": {
+            "retained": 7,
+            "expected": 7,
+            "rate": 1
+          },
+          "apiContracts": {
+            "retained": 3,
+            "expected": 6,
+            "rate": 0.5
+          },
+          "frontendSource": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "backendSource": {
+            "retained": 7,
+            "expected": 7,
+            "rate": 1
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.107256219089097,
+          "meanO200k": 9031.333333333334,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 87.351,
+          "budgetDropped": 0,
+          "retrievalMissed": 3,
+          "retrievalMissedUnits": [
+            "operation:POST /api/admin/content/{id}/approve",
+            "operation:POST /api/example/collections",
+            "operation:PUT /api/example/collections/{id}"
+          ]
+        },
+        "crossLayer": {
+          "strategyId": "arm-e-f819-embed-f820",
+          "budget": 32000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 10,
+            "expected": 15,
+            "rate": 0.6666666666666666
+          },
+          "completeImplementation": {
+            "retained": 9,
+            "expected": 15,
+            "rate": 0.6
+          },
+          "apiContracts": {
+            "retained": 7,
+            "expected": 9,
+            "rate": 0.7777777777777778
+          },
+          "frontendSource": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "backendSource": {
+            "retained": 8,
+            "expected": 9,
+            "rate": 0.8888888888888888
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 1.865630692917188,
+          "meanO200k": 9112.2,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 78.53,
+          "budgetDropped": 0,
+          "retrievalMissed": 5,
+          "retrievalMissedUnits": [
+            "operation:DELETE /api/example/bookmarks/{contentId}",
+            "operation:DELETE /api/card-bookmarks/{cardId}",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/web/src/features/admin/contentForm.ts#toContentInput",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      }
+    ],
+    "F": [
+      {
+        "budget": 8000,
+        "crossLayer": {
+          "strategyId": "arm-f-seeded-compact",
+          "budget": 8000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 2,
+            "expected": 15,
+            "rate": 0.13333333333333333
+          },
+          "completeImplementation": {
+            "retained": 1,
+            "expected": 15,
+            "rate": 0.06666666666666667
+          },
+          "apiContracts": {
+            "retained": 9,
+            "expected": 9,
+            "rate": 1
+          },
+          "frontendSource": {
+            "retained": 2,
+            "expected": 6,
+            "rate": 0.3333333333333333
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 9,
+            "rate": 0
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 5.601385069762705,
+          "meanO200k": 1963.8,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 16.197,
+          "budgetDropped": 1,
+          "retrievalMissed": 8,
+          "retrievalMissedUnits": [
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+            "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      },
+      {
+        "budget": 16000,
+        "crossLayer": {
+          "strategyId": "arm-f-seeded-compact",
+          "budget": 16000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 4,
+            "expected": 15,
+            "rate": 0.26666666666666666
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 15,
+            "rate": 0.13333333333333333
+          },
+          "apiContracts": {
+            "retained": 9,
+            "expected": 9,
+            "rate": 1
+          },
+          "frontendSource": {
+            "retained": 4,
+            "expected": 6,
+            "rate": 0.6666666666666666
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 9,
+            "rate": 0
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 3.8731974734834944,
+          "meanO200k": 3356.4,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 18.609,
+          "budgetDropped": 1,
+          "retrievalMissed": 8,
+          "retrievalMissedUnits": [
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+            "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      },
+      {
+        "budget": 32000,
+        "crossLayer": {
+          "strategyId": "arm-f-seeded-compact",
+          "budget": 32000,
+          "group": "cross-layer",
+          "taskCount": 5,
+          "sourceFragments": {
+            "retained": 5,
+            "expected": 15,
+            "rate": 0.3333333333333333
+          },
+          "completeImplementation": {
+            "retained": 2,
+            "expected": 15,
+            "rate": 0.13333333333333333
+          },
+          "apiContracts": {
+            "retained": 9,
+            "expected": 9,
+            "rate": 1
+          },
+          "frontendSource": {
+            "retained": 5,
+            "expected": 6,
+            "rate": 0.8333333333333334
+          },
+          "backendSource": {
+            "retained": 0,
+            "expected": 9,
+            "rate": 0
+          },
+          "businessRules": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "testEvidence": {
+            "retained": 0,
+            "expected": 0,
+            "rate": null
+          },
+          "evidenceRetainedPer1kTokens": 2.2705157314304247,
+          "meanO200k": 6166,
+          "budgetViolations": 0,
+          "integrityViolations": 0,
+          "medianLatencyMs": 21.428,
+          "budgetDropped": 0,
+          "retrievalMissed": 8,
+          "retrievalMissedUnits": [
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/BookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/api/Synprivx.Api/Features/Bookmarks/CardBookmarkEndpoints.cs#MinimalApi.Remove",
+            "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.ReturnToDraft",
+            "symbol:apps/api/Synprivx.Api/Features/Content/PublishContent/PublishContentEndpoint.cs#MinimalApi.Submit",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/IdentityEndpoints.cs#MinimalApi.Login",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.GetPreferences",
+            "symbol:apps/api/Synprivx.Api/Features/Identity/PreferencesEndpoints.cs#MinimalApi.UpdateInterests",
+            "symbol:apps/web/src/features/content/IdeaPage.tsx#IdeaPage"
+          ]
+        }
+      }
+    ]
+  },
+  "integrity": {
+    "budgetViolations": 0,
+    "integrityViolations": 0
+  },
+  "productionRecommendation": "Keep embeddings experimental/opt-in only for NL/paraphrase discovery probes. Do not change production MCP defaults. Revisit after API-neighborhood work.",
+  "notes": [
+    "Actual nomic-embed-text inference used; FakeEmbeddingProvider not used for metrics.",
+    "Arm D re-measured for equivalent comparison with E (same harness).",
+    "No production MCP default changes."
+  ]
+}

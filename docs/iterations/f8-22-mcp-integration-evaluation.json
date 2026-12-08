@@ -1,0 +1,270 @@
+{
+  "iteration": "F8.22",
+  "generatedAt": "2026-12-05T00:55:44.215Z",
+  "artifactVersion": "f8-22-mcp-integration-evaluation-v1",
+  "status": "complete-stopped-for-architect-review",
+  "profiles": {
+    "production": "unchanged default (v2 / compact)",
+    "experimental-hybrid": "legacy F6.5c rank-first (preserved)",
+    "experimental-hybrid-combined": "F8.19 combined seed discovery + F8.20 adaptive-combined packing; embeddings disabled"
+  },
+  "stableTools": [
+    "get_change_impact",
+    "get_contract_operation",
+    "get_dependency_graph",
+    "get_findings",
+    "get_scan_summary",
+    "get_task_context",
+    "scan_project"
+  ],
+  "smoke": [
+    {
+      "scenarioId": "fe-seeded",
+      "group": "frontend",
+      "budget": 8000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": true,
+      "serializedCharacters": 1971,
+      "utf8Bytes": 1971,
+      "chunkCount": 2,
+      "operationCount": 1,
+      "latencyMs": 244.94157999999993,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "xl-query-only",
+      "group": "cross-layer",
+      "budget": 8000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": false,
+      "serializedCharacters": 4886,
+      "utf8Bytes": 4886,
+      "chunkCount": 8,
+      "operationCount": 3,
+      "latencyMs": 9.747135000000071,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "be-operation-seed",
+      "group": "backend",
+      "budget": 8000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": true,
+      "serializedCharacters": 1959,
+      "utf8Bytes": 1959,
+      "chunkCount": 2,
+      "operationCount": 1,
+      "latencyMs": 3.7599259999999504,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "fe-seeded",
+      "group": "frontend",
+      "budget": 16000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": true,
+      "serializedCharacters": 1972,
+      "utf8Bytes": 1972,
+      "chunkCount": 2,
+      "operationCount": 1,
+      "latencyMs": 3.139856000000009,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "xl-query-only",
+      "group": "cross-layer",
+      "budget": 16000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": false,
+      "serializedCharacters": 4887,
+      "utf8Bytes": 4887,
+      "chunkCount": 8,
+      "operationCount": 3,
+      "latencyMs": 5.502019000000018,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "be-operation-seed",
+      "group": "backend",
+      "budget": 16000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": true,
+      "serializedCharacters": 1960,
+      "utf8Bytes": 1960,
+      "chunkCount": 2,
+      "operationCount": 1,
+      "latencyMs": 3.261908000000176,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "fe-seeded",
+      "group": "frontend",
+      "budget": 32000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": true,
+      "serializedCharacters": 1972,
+      "utf8Bytes": 1972,
+      "chunkCount": 2,
+      "operationCount": 1,
+      "latencyMs": 2.9541090000000167,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "xl-query-only",
+      "group": "cross-layer",
+      "budget": 32000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": false,
+      "serializedCharacters": 4887,
+      "utf8Bytes": 4887,
+      "chunkCount": 8,
+      "operationCount": 3,
+      "latencyMs": 4.8264939999999115,
+      "budgetOk": true
+    },
+    {
+      "scenarioId": "be-operation-seed",
+      "group": "backend",
+      "budget": 32000,
+      "isError": false,
+      "packing": "adaptive-combined",
+      "rrf": [
+        60,
+        1,
+        1
+      ],
+      "seeded": true,
+      "serializedCharacters": 1960,
+      "utf8Bytes": 1960,
+      "chunkCount": 2,
+      "operationCount": 1,
+      "latencyMs": 3.257035999999971,
+      "budgetOk": true
+    }
+  ],
+  "wireDuplication": {
+    "note": "MCP runTool returns the same JSON envelope in content[0].text and structuredContent. Clients that consume both see ~2× payload bytes on the wire framing, though each field is one copy of the envelope.",
+    "contentUtf16Chars": 1972,
+    "contentUtf8Bytes": 1972,
+    "structuredUtf16Chars": 1972,
+    "structuredUtf8Bytes": 1972,
+    "payloadsEqual": true,
+    "safeToRemoveWithoutClientBreakage": false
+  },
+  "cache": {
+    "coldMs": 1138.179932,
+    "warmRepeatMs": 8.553622999999789,
+    "warmRelatedMs": 7.8616729999998824,
+    "deterministicRepeat": true,
+    "packing": "adaptive-combined",
+    "note": "Warm repeats reuse cached graph + hybrid BM25/chunk index in-process; freshness checks still run. No Roslyn restart or embedding inference."
+  },
+  "embeddingsDisabled": {
+    "profile": "experimental-hybrid-combined",
+    "embeddingWeightForcedZero": true,
+    "ollamaRequired": false,
+    "observedPacking": "adaptive-combined"
+  },
+  "integrity": {
+    "budgetViolations": 0,
+    "integrityViolations": 0,
+    "errors": []
+  },
+  "readiness": {
+    "recommendation": "READY_FOR_LIVE_BENCHMARK",
+    "productionDefaultChanged": false,
+    "embeddingsEnabled": false
+  },
+  "sevenToolSmoke": {
+    "scan_project": {
+      "isError": false,
+      "latencyMs": 455.323042,
+      "utf16Chars": 824,
+      "utf8Bytes": 824
+    },
+    "get_scan_summary": {
+      "isError": false,
+      "latencyMs": 1.1046910000000025,
+      "utf16Chars": 414,
+      "utf8Bytes": 414
+    },
+    "get_findings": {
+      "isError": false,
+      "latencyMs": 1.1504930000000968,
+      "utf16Chars": 169,
+      "utf8Bytes": 169
+    },
+    "get_contract_operation": {
+      "isError": false,
+      "latencyMs": 1.463852000000088,
+      "utf16Chars": 664,
+      "utf8Bytes": 664
+    },
+    "get_dependency_graph": {
+      "isError": false,
+      "latencyMs": 466.90774799999986,
+      "utf16Chars": 9182,
+      "utf8Bytes": 9182
+    },
+    "get_change_impact": {
+      "isError": false,
+      "latencyMs": 3.447632999999996,
+      "utf16Chars": 1850,
+      "utf8Bytes": 1850
+    },
+    "get_task_context_production": {
+      "isError": false,
+      "latencyMs": 9.432762000000139,
+      "utf16Chars": 1423,
+      "utf8Bytes": 1423
+    }
+  }
+}

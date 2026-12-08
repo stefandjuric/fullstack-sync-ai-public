@@ -1,0 +1,3182 @@
+{
+  "iteration": "F8.17b",
+  "decision": "Conditional: hybrid retrieval is not production-ready as default for cross-layer implementation tasks.",
+  "artifactInputs": {
+    "evaluationMd": "docs/iterations/f8-17-cross-layer-retrieval-evaluation.md",
+    "evaluationJson": "docs/iterations/f8-17-cross-layer-retrieval-evaluation.json",
+    "remediationBacklog": "docs/iterations/f8-17-retrieval-remediation-backlog.md",
+    "benchmarkManifest": "docs/iterations/f8-17-cross-layer-benchmark-manifest.json"
+  },
+  "integrity": {
+    "datasetId": "synprivx-f8-17-cross-layer-v1",
+    "taskCountObserved": 11,
+    "taskIds": [
+      "be-collections-persistence",
+      "be-editorial-publish",
+      "be-identity-auth",
+      "fe-editorial-ui",
+      "fe-explore-search",
+      "fe-saved-bookmarks",
+      "xl-auth-cache-isolation",
+      "xl-bookmark-sync",
+      "xl-content-create-edit",
+      "xl-editorial-review-publish",
+      "xl-preferences-onboarding"
+    ],
+    "compositionObserved": {
+      "frontendOnly": 3,
+      "backendOnly": 3,
+      "crossLayer": 5,
+      "total": 11
+    },
+    "manifestCompositionClaim": {
+      "frontendOnly": 3,
+      "backendOnly": 3,
+      "crossLayer": 6,
+      "total": 12
+    },
+    "compositionMismatch": true,
+    "snapshotCommit": "2e4516c153ba0db90d12053589e4719d07e0e156",
+    "openApiSha256": "e6bc6b95f14134e8f46f0bf297f9d6b322cf081d8f0d2f6ec8d21258dc4db810",
+    "openApiOperationCount": 33,
+    "frozenGroundTruthBeforeEval": true,
+    "seedFreeHiddenGroundTruthHintsFound": false
+  },
+  "comparisonRows": [
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 8000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23691,
+      "utf8Bytes": 23703,
+      "o200kTokens": 6482,
+      "cl100kTokens": 6402,
+      "medianLatencyMs": 18.044,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 8000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 9365,
+      "utf8Bytes": 9365,
+      "o200kTokens": 2697,
+      "cl100kTokens": 2675,
+      "medianLatencyMs": 3.02,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 8000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 16073,
+      "utf8Bytes": 16080,
+      "o200kTokens": 4540,
+      "cl100kTokens": 4486,
+      "medianLatencyMs": 4.308,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 8000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23170,
+      "utf8Bytes": 23182,
+      "o200kTokens": 6368,
+      "cl100kTokens": 6325,
+      "medianLatencyMs": 5.077,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 8000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 2,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23897,
+      "utf8Bytes": 23903,
+      "o200kTokens": 7592,
+      "cl100kTokens": 7504,
+      "medianLatencyMs": 20.671,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 8000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 6,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23488,
+      "utf8Bytes": 23502,
+      "o200kTokens": 7200,
+      "cl100kTokens": 7166,
+      "medianLatencyMs": 25.586,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 16000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 47913,
+      "utf8Bytes": 47937,
+      "o200kTokens": 13122,
+      "cl100kTokens": 12876,
+      "medianLatencyMs": 19.772,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 16000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 9368,
+      "utf8Bytes": 9368,
+      "o200kTokens": 2697,
+      "cl100kTokens": 2675,
+      "medianLatencyMs": 3.027,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 16000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 16076,
+      "utf8Bytes": 16083,
+      "o200kTokens": 4540,
+      "cl100kTokens": 4486,
+      "medianLatencyMs": 5.294,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 16000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 27923,
+      "utf8Bytes": 27936,
+      "o200kTokens": 7828,
+      "cl100kTokens": 7761,
+      "medianLatencyMs": 5.061,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 16000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 2,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 47827,
+      "utf8Bytes": 47860,
+      "o200kTokens": 14933,
+      "cl100kTokens": 14800,
+      "medianLatencyMs": 29.245,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 16000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 1,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 47880,
+      "utf8Bytes": 47906,
+      "o200kTokens": 14507,
+      "cl100kTokens": 14362,
+      "medianLatencyMs": 44.411,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 32000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 95506,
+      "utf8Bytes": 95570,
+      "o200kTokens": 25722,
+      "cl100kTokens": 25232,
+      "medianLatencyMs": 42.018,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 32000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 9368,
+      "utf8Bytes": 9368,
+      "o200kTokens": 2697,
+      "cl100kTokens": 2675,
+      "medianLatencyMs": 3.031,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 32000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 16076,
+      "utf8Bytes": 16083,
+      "o200kTokens": 4540,
+      "cl100kTokens": 4486,
+      "medianLatencyMs": 4.091,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 32000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 27923,
+      "utf8Bytes": 27936,
+      "o200kTokens": 7828,
+      "cl100kTokens": 7761,
+      "medianLatencyMs": 4.919,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 32000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 4,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 95907,
+      "utf8Bytes": 95969,
+      "o200kTokens": 29303,
+      "cl100kTokens": 28926,
+      "medianLatencyMs": 62.717,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 32000,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 6,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 94591,
+      "utf8Bytes": 94647,
+      "o200kTokens": 28797,
+      "cl100kTokens": 28453,
+      "medianLatencyMs": 55.912,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 262144,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 785185,
+      "utf8Bytes": 785796,
+      "o200kTokens": 212954,
+      "cl100kTokens": 209415,
+      "medianLatencyMs": 484.103,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 262144,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 9371,
+      "utf8Bytes": 9371,
+      "o200kTokens": 2697,
+      "cl100kTokens": 2675,
+      "medianLatencyMs": 3.153,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 262144,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 16079,
+      "utf8Bytes": 16086,
+      "o200kTokens": 4540,
+      "cl100kTokens": 4486,
+      "medianLatencyMs": 3.81,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 262144,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 27926,
+      "utf8Bytes": 27939,
+      "o200kTokens": 7828,
+      "cl100kTokens": 7761,
+      "medianLatencyMs": 5.495,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 262144,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 10,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 323650,
+      "utf8Bytes": 323852,
+      "o200kTokens": 97432,
+      "cl100kTokens": 96052,
+      "medianLatencyMs": 43.532,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 262144,
+      "category": "backend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 10,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "backendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "apiOperationRetention": {
+        "retained": 3,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 324616,
+      "utf8Bytes": 324799,
+      "o200kTokens": 97215,
+      "cl100kTokens": 95753,
+      "medianLatencyMs": 43.505,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 8000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 39672,
+      "utf8Bytes": 39681,
+      "o200kTokens": 10784,
+      "cl100kTokens": 10616,
+      "medianLatencyMs": 22.564,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.0
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 8000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 15,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 30441,
+      "utf8Bytes": 30441,
+      "o200kTokens": 9586,
+      "cl100kTokens": 9405,
+      "medianLatencyMs": 10.188,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.6
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 8000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 15,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 31388,
+      "utf8Bytes": 31391,
+      "o200kTokens": 9819,
+      "cl100kTokens": 9642,
+      "medianLatencyMs": 15.34,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.6
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 8000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 15,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 7,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 34498,
+      "utf8Bytes": 34499,
+      "o200kTokens": 10577,
+      "cl100kTokens": 10404,
+      "medianLatencyMs": 10.181,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.6
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 8000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 4,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 3,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 1,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 39556,
+      "utf8Bytes": 39562,
+      "o200kTokens": 12182,
+      "cl100kTokens": 11995,
+      "medianLatencyMs": 24.661,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.16
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 8000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 15,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 3,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 3,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 39877,
+      "utf8Bytes": 39884,
+      "o200kTokens": 12689,
+      "cl100kTokens": 12530,
+      "medianLatencyMs": 27.536,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.6
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 16000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 79309,
+      "utf8Bytes": 79343,
+      "o200kTokens": 21331,
+      "cl100kTokens": 20983,
+      "medianLatencyMs": 38.071,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.0
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 16000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 48834,
+      "utf8Bytes": 48834,
+      "o200kTokens": 15106,
+      "cl100kTokens": 14802,
+      "medianLatencyMs": 4.078,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 16000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 15,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 55008,
+      "utf8Bytes": 55035,
+      "o200kTokens": 16782,
+      "cl100kTokens": 16514,
+      "medianLatencyMs": 18.866,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.6
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 16000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 59042,
+      "utf8Bytes": 59048,
+      "o200kTokens": 18576,
+      "cl100kTokens": 18235,
+      "medianLatencyMs": 11.055,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 16000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 3,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 3,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 1,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 79905,
+      "utf8Bytes": 79927,
+      "o200kTokens": 24342,
+      "cl100kTokens": 23956,
+      "medianLatencyMs": 30.439,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.28
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 16000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 18,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 3,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 6,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 79909,
+      "utf8Bytes": 79926,
+      "o200kTokens": 24862,
+      "cl100kTokens": 24519,
+      "medianLatencyMs": 35.278,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.72
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 32000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 159326,
+      "utf8Bytes": 159392,
+      "o200kTokens": 42803,
+      "cl100kTokens": 42111,
+      "medianLatencyMs": 64.011,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.0
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 32000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 55154,
+      "utf8Bytes": 55154,
+      "o200kTokens": 17009,
+      "cl100kTokens": 16704,
+      "medianLatencyMs": 4.204,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 32000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 104166,
+      "utf8Bytes": 104225,
+      "o200kTokens": 30830,
+      "cl100kTokens": 30297,
+      "medianLatencyMs": 24.131,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 32000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 107143,
+      "utf8Bytes": 107167,
+      "o200kTokens": 33563,
+      "cl100kTokens": 32960,
+      "medianLatencyMs": 20.106,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 32000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 12,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 7,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 1,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 159551,
+      "utf8Bytes": 159611,
+      "o200kTokens": 47673,
+      "cl100kTokens": 46947,
+      "medianLatencyMs": 65.538,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.48
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 32000,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 19,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 3,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 7,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 159876,
+      "utf8Bytes": 159942,
+      "o200kTokens": 47645,
+      "cl100kTokens": 46960,
+      "medianLatencyMs": 56.326,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.76
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 262144,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 1308942,
+      "utf8Bytes": 1309994,
+      "o200kTokens": 355846,
+      "cl100kTokens": 350220,
+      "medianLatencyMs": 1132.498,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.0
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 262144,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 55159,
+      "utf8Bytes": 55159,
+      "o200kTokens": 17009,
+      "cl100kTokens": 16704,
+      "medianLatencyMs": 4.244,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 262144,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 180669,
+      "utf8Bytes": 180770,
+      "o200kTokens": 52346,
+      "cl100kTokens": 51482,
+      "medianLatencyMs": 10.536,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 262144,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 16,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 2,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 249913,
+      "utf8Bytes": 250017,
+      "o200kTokens": 77406,
+      "cl100kTokens": 76382,
+      "medianLatencyMs": 23.266,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.64
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 262144,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 17,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 4,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 701262,
+      "utf8Bytes": 701656,
+      "o200kTokens": 202475,
+      "cl100kTokens": 199458,
+      "medianLatencyMs": 46.995,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.68
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 262144,
+      "category": "cross-layer",
+      "taskCount": 5,
+      "requiredFragmentRecall": {
+        "retained": 23,
+        "required": 25
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "apiOperationRetention": {
+        "retained": 9,
+        "required": 9
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 693710,
+      "utf8Bytes": 694106,
+      "o200kTokens": 204152,
+      "cl100kTokens": 201070,
+      "medianLatencyMs": 54.05,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null,
+      "recall": 0.92
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 8000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23479,
+      "utf8Bytes": 23497,
+      "o200kTokens": 6873,
+      "cl100kTokens": 6819,
+      "medianLatencyMs": 61.671,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 8000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 12,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23821,
+      "utf8Bytes": 23821,
+      "o200kTokens": 8398,
+      "cl100kTokens": 8139,
+      "medianLatencyMs": 13.236,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 8000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 12,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23241,
+      "utf8Bytes": 23241,
+      "o200kTokens": 7834,
+      "cl100kTokens": 7605,
+      "medianLatencyMs": 20.137,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 8000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 6,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23910,
+      "utf8Bytes": 23910,
+      "o200kTokens": 8470,
+      "cl100kTokens": 8300,
+      "medianLatencyMs": 22.367,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 8000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 8,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 4,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 4,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23944,
+      "utf8Bytes": 23946,
+      "o200kTokens": 8048,
+      "cl100kTokens": 7953,
+      "medianLatencyMs": 38.117,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 8000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 7,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 3,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 4,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 23956,
+      "utf8Bytes": 23960,
+      "o200kTokens": 8019,
+      "cl100kTokens": 7900,
+      "medianLatencyMs": 29.537,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 16000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 47710,
+      "utf8Bytes": 47730,
+      "o200kTokens": 13666,
+      "cl100kTokens": 13465,
+      "medianLatencyMs": 44.573,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 16000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 42027,
+      "utf8Bytes": 42027,
+      "o200kTokens": 14311,
+      "cl100kTokens": 13917,
+      "medianLatencyMs": 7.766,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 16000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 12,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 44979,
+      "utf8Bytes": 44981,
+      "o200kTokens": 15125,
+      "cl100kTokens": 14767,
+      "medianLatencyMs": 26.894,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 16000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 47908,
+      "utf8Bytes": 47910,
+      "o200kTokens": 16198,
+      "cl100kTokens": 15852,
+      "medianLatencyMs": 24.251,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 16000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 9,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 4,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 47907,
+      "utf8Bytes": 47919,
+      "o200kTokens": 16178,
+      "cl100kTokens": 15945,
+      "medianLatencyMs": 44.113,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 16000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 11,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 47925,
+      "utf8Bytes": 47939,
+      "o200kTokens": 16282,
+      "cl100kTokens": 16059,
+      "medianLatencyMs": 40.145,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 32000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 95790,
+      "utf8Bytes": 95849,
+      "o200kTokens": 27275,
+      "cl100kTokens": 26904,
+      "medianLatencyMs": 50.023,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 32000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 43123,
+      "utf8Bytes": 43123,
+      "o200kTokens": 14664,
+      "cl100kTokens": 14269,
+      "medianLatencyMs": 6.092,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 32000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 95612,
+      "utf8Bytes": 95651,
+      "o200kTokens": 29859,
+      "cl100kTokens": 29300,
+      "medianLatencyMs": 32.147,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 32000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 95946,
+      "utf8Bytes": 95971,
+      "o200kTokens": 31626,
+      "cl100kTokens": 31116,
+      "medianLatencyMs": 28.242,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 32000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 9,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 5,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 4,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 95924,
+      "utf8Bytes": 95970,
+      "o200kTokens": 30696,
+      "cl100kTokens": 30268,
+      "medianLatencyMs": 62.598,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 32000,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 12,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 95891,
+      "utf8Bytes": 95969,
+      "o200kTokens": 31983,
+      "cl100kTokens": 31648,
+      "medianLatencyMs": 70.317,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "bm25-lexical",
+      "budget": 262144,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 0,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 0,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 0,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 784950,
+      "utf8Bytes": 785546,
+      "o200kTokens": 219854,
+      "cl100kTokens": 216339,
+      "medianLatencyMs": 2145.092,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-metadata",
+      "budget": 262144,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 43126,
+      "utf8Bytes": 43126,
+      "o200kTokens": 14664,
+      "cl100kTokens": 14269,
+      "medianLatencyMs": 6.37,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "compact-snippets",
+      "budget": 262144,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 158223,
+      "utf8Bytes": 158275,
+      "o200kTokens": 48773,
+      "cl100kTokens": 47762,
+      "medianLatencyMs": 13.915,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "experimental-graph-chunks",
+      "budget": 262144,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 298383,
+      "utf8Bytes": 298538,
+      "o200kTokens": 95910,
+      "cl100kTokens": 94653,
+      "medianLatencyMs": 156.758,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seed-free",
+      "budget": 262144,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 12,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 6,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 352964,
+      "utf8Bytes": 353165,
+      "o200kTokens": 109131,
+      "cl100kTokens": 107620,
+      "medianLatencyMs": 54.532,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    },
+    {
+      "strategyId": "hybrid-seeded",
+      "budget": 262144,
+      "category": "frontend-only",
+      "taskCount": 3,
+      "requiredFragmentRecall": {
+        "retained": 13,
+        "required": 13
+      },
+      "frontendRetention": {
+        "retained": 7,
+        "required": 7
+      },
+      "backendRetention": {
+        "retained": 0,
+        "required": 0
+      },
+      "apiOperationRetention": {
+        "retained": 6,
+        "required": 6
+      },
+      "businessRuleRetention": null,
+      "existingTestEvidenceRetention": null,
+      "crossLayerDependencyPathRetention": null,
+      "relevantDiagnostics": {
+        "retained": 0,
+        "required": 0
+      },
+      "irrelevantSource": 0,
+      "overlappingSource": null,
+      "serializedCharacters": 347153,
+      "utf8Bytes": 347316,
+      "o200kTokens": 110147,
+      "cl100kTokens": 108455,
+      "medianLatencyMs": 47.511,
+      "p95LatencyMs": null,
+      "integrityViolations": 0,
+      "budgetViolations": 0,
+      "completePartialMissingEvidence": null
+    }
+  ],
+  "matchedTokenComparison": [
+    {
+      "budget": 8000,
+      "strategyId": "compact-metadata",
+      "o200kTokens": 9586,
+      "retainedRelevant": 15,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 1.5647819737116628,
+      "recall": 0.6
+    },
+    {
+      "budget": 8000,
+      "strategyId": "hybrid-seed-free",
+      "o200kTokens": 12182,
+      "retainedRelevant": 4,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.3283533081595797,
+      "recall": 0.16
+    },
+    {
+      "budget": 8000,
+      "strategyId": "hybrid-seeded",
+      "o200kTokens": 12689,
+      "retainedRelevant": 15,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 1.1821262510836157,
+      "recall": 0.6
+    },
+    {
+      "budget": 16000,
+      "strategyId": "compact-metadata",
+      "o200kTokens": 15106,
+      "retainedRelevant": 16,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 1.0591817820733482,
+      "recall": 0.64
+    },
+    {
+      "budget": 16000,
+      "strategyId": "hybrid-seed-free",
+      "o200kTokens": 24342,
+      "retainedRelevant": 7,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.28756881110837235,
+      "recall": 0.28
+    },
+    {
+      "budget": 16000,
+      "strategyId": "hybrid-seeded",
+      "o200kTokens": 24862,
+      "retainedRelevant": 18,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.7239964604617489,
+      "recall": 0.72
+    },
+    {
+      "budget": 32000,
+      "strategyId": "compact-metadata",
+      "o200kTokens": 17009,
+      "retainedRelevant": 16,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.940678464342407,
+      "recall": 0.64
+    },
+    {
+      "budget": 32000,
+      "strategyId": "hybrid-seeded",
+      "o200kTokens": 47645,
+      "retainedRelevant": 19,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.3987826634484206,
+      "recall": 0.76
+    },
+    {
+      "budget": 32000,
+      "strategyId": "hybrid-seed-free",
+      "o200kTokens": 47673,
+      "retainedRelevant": 12,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.251714807123529,
+      "recall": 0.48
+    },
+    {
+      "budget": 262144,
+      "strategyId": "compact-metadata",
+      "o200kTokens": 17009,
+      "retainedRelevant": 16,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.940678464342407,
+      "recall": 0.64
+    },
+    {
+      "budget": 262144,
+      "strategyId": "hybrid-seed-free",
+      "o200kTokens": 202475,
+      "retainedRelevant": 17,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.08396098283738734,
+      "recall": 0.68
+    },
+    {
+      "budget": 262144,
+      "strategyId": "hybrid-seeded",
+      "o200kTokens": 204152,
+      "retainedRelevant": 23,
+      "requiredRelevant": 25,
+      "retainedPer1kTokens": 0.11266115443395118,
+      "recall": 0.92
+    }
+  ],
+  "mcpAccessibility": {
+    "stableTools": [
+      "scan_project",
+      "get_findings",
+      "get_contract_operation",
+      "get_dependency_graph",
+      "get_change_impact",
+      "get_task_context",
+      "get_scan_summary"
+    ],
+    "stableToolCountVerifiedByBuiltStdioTest": 7,
+    "defaultTaskContextMode": "production",
+    "hybridSeededAccessible": true,
+    "hybridSeedFreeAccessible": true,
+    "seedFreeEvidence": "experimental-hybrid query-only request returns retrieval.seeded=false",
+    "csharpChunksPresentInTaskContext": true,
+    "experimentalRetrievalDefault": false,
+    "experimentalRetrievalEvaluationOnly": false,
+    "graphCacheReusedAcrossRequests": true,
+    "hybridIndexReusedAcrossRequests": "partially-observed (production repeat deterministic except timing; hybrid index internals not externally exposed)"
+  },
+  "performance": {
+    "coldGraphAnalysisDurationMs": 16643,
+    "warmGraphCached": true,
+    "warmProductionContextAssemblyDurationMs": 71,
+    "warmProductionContextCached": true,
+    "repeatedProductionContextDeterministicIgnoringTiming": {
+      "equal": true,
+      "hash1": "05bd85d7c09256e90796b8fe04c271e42b1a085626d52c1996e2e18100273cdc",
+      "hash2": "b2715d26d46eb44edbbd5661d59be543c27c4976454d278a9c72c73e262d9973"
+    },
+    "roslynColdDurationMs": null,
+    "roslynProcessRestartCount": null,
+    "peakMemory": null
+  },
+  "representativeContextSizes": {
+    "productionCompactSnippets16k": {
+      "chars": 14707,
+      "utf8Bytes": 14707,
+      "o200kTokens": 4487,
+      "cl100kTokens": 4421
+    },
+    "experimentalHybridSeeded16k": {
+      "chars": 16003,
+      "utf8Bytes": 16003,
+      "o200kTokens": 5002,
+      "cl100kTokens": 4883
+    },
+    "experimentalHybridSeedFree16k": {
+      "chars": 16029,
+      "utf8Bytes": 16029,
+      "o200kTokens": 4846,
+      "cl100kTokens": 4761
+    }
+  },
+  "noExecuteSuite": {
+    "executedNow": true,
+    "command": "pnpm vitest run tests/no-execute.test.ts",
+    "passedTests": "6/6"
+  },
+  "priorities": [
+    {
+      "rank": 1,
+      "id": "B",
+      "title": "Seed discovery improvement",
+      "benefit": "Highest quality gain at tight budgets; closes seeded vs seed-free cross-layer gap.",
+      "complexity": "medium",
+      "evidence": "cross-layer recall at 16k: hybrid-seeded 18/25 vs hybrid-seed-free 7/25"
+    },
+    {
+      "rank": 2,
+      "id": "A",
+      "title": "Hybrid context packing optimization",
+      "benefit": "Improve retained evidence per token without sacrificing cross-layer recall.",
+      "complexity": "medium",
+      "evidence": "at 16k cross-layer, compact-metadata yields 1.059 retained units/1k tokens vs hybrid-seeded 0.724 despite lower recall"
+    },
+    {
+      "rank": 3,
+      "id": "D",
+      "title": "Roslyn and retrieval caching",
+      "benefit": "Large latency reduction for repeated MCP workflows.",
+      "complexity": "medium",
+      "evidence": "cold graph analysis 16643 ms; warm graph requests return cached=true; warm production assembly 71 ms"
+    },
+    {
+      "rank": 4,
+      "id": "F",
+      "title": "Production MCP hybrid integration",
+      "benefit": "Enable higher cross-layer recall path after quality/packing readiness gates.",
+      "complexity": "medium-high",
+      "evidence": "hybrid-seeded uncapped cross-layer 23/25 recall, but token efficiency and seed-free robustness not ready"
+    },
+    {
+      "rank": 5,
+      "id": "C",
+      "title": "Cross-layer graph remediation",
+      "benefit": "Incremental retention uplift in backend-heavy cross-layer paths.",
+      "complexity": "high",
+      "evidence": "cross-layer backend retention at 16k for best strategy 6/9; backend-only API retention remains 3/6 at uncapped for non-hybrid baselines"
+    },
+    {
+      "rank": 6,
+      "id": "E",
+      "title": "Embedding retrieval",
+      "benefit": "Unproven in this repository; defer until deterministic gaps are closed.",
+      "complexity": "high",
+      "evidence": "no embedding strategy evaluated in F8.17 artifacts"
+    }
+  ],
+  "unavailableMetrics": [
+    "complete/partial/missing evidence breakdown",
+    "business-rule retention",
+    "existing test evidence retention",
+    "cross-layer dependency-path retention",
+    "overlapping source",
+    "p95 latency (report stores null for per-run latency p95)",
+    "cold Roslyn-only duration",
+    "Roslyn restart count",
+    "peak memory"
+  ]
+}

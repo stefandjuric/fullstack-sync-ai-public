@@ -1,0 +1,137 @@
+{
+  "iteration": "F8.16",
+  "snapshotId": "example-fixture-20261204",
+  "sourceCommit": "2e4516c153ba0db90d12053589e4719d07e0e156",
+  "groundTruth": {
+    "datasetId": "synprivx-f816-endpoint-dto-v1",
+    "frozenFrom": "docs/iterations/example-fixture-ground-truth.json",
+    "method": "Source Map*/MapGroup literals in .local/example-fixture-snapshot were listed before the post-fix score. The pre-fix Roslyn run was used only to cross-check those 69 call sites. The one path correction, GET /api/admin/users, was taken from AuthorEndpoints.MapGet(\"/\") on group /admin/users under /api, not from the fixed analyzer.",
+    "applicationEndpoints": 69,
+    "openapiOperations": 33,
+    "manualWorkflowEndpoints": 16
+  },
+  "preFixReported": {
+    "source": "docs/iterations/dotnet-intelligence-evaluation.json",
+    "detectedEndpoints": 69,
+    "openapiOperations": 33,
+    "matchedOperations": "32/33",
+    "openapiPrecision": "32/69",
+    "manualWorkflowRecall": "16/16"
+  },
+  "preFixUnmatchedDetectedEndpoints": {
+    "count": 37,
+    "validApplicationEndpointsMissingFromOpenApi": 36,
+    "infrastructureOrFrameworkEndpoints": 0,
+    "duplicateDetections": 0,
+    "incorrectRouteComposition": [
+      "GET /api/admin/users/"
+    ],
+    "falsePositives": 0,
+    "unresolved": 0,
+    "validApplicationEndpoints": [
+      "DELETE /api/card-bookmarks/{cardId}",
+      "DELETE /api/example/collections/{id}",
+      "DELETE /api/example/collections/{id}/cards/{cardId}",
+      "DELETE /api/example/collections/{id}/content/{contentId}",
+      "GET /api/auth/password-reset-status",
+      "GET /api/auth/registration-status",
+      "GET /api/card-bookmarks",
+      "GET /api/feed/for-you",
+      "GET /api/ideas/{cardId}",
+      "GET /api/example/collections",
+      "GET /api/example/collections/{id}",
+      "GET /api/me/history",
+      "GET /api/me/learning-stats",
+      "GET /api/example/preferences",
+      "GET /api/me/progress/{contentId}",
+      "GET /api/media/{id}",
+      "GET /og/ideas/{cardId}",
+      "GET /og/sadrzaj/{slug}",
+      "GET /robots.txt",
+      "GET /sitemap.xml",
+      "POST /api/admin/imports/drafts",
+      "POST /api/admin/imports/drafts/dry-run",
+      "POST /api/admin/media",
+      "POST /api/example/change-password",
+      "POST /api/auth/forgot-password",
+      "POST /api/auth/reset-password",
+      "POST /api/card-bookmarks/{cardId}",
+      "POST /api/example/collections",
+      "POST /api/example/collections/{id}/cards/{cardId}",
+      "POST /api/example/collections/{id}/content/{contentId}",
+      "POST /api/me/progress/{contentId}/complete",
+      "PUT /api/admin/media/{id}",
+      "PUT /api/example/collections/{id}",
+      "PUT /api/me/learning-goal",
+      "PUT /api/example/preferences/interests",
+      "PUT /api/me/progress/{contentId}"
+    ]
+  },
+  "missingOpenApiOperation": {
+    "method": "GET",
+    "path": "/api/admin/users",
+    "operationId": "ListUsers",
+    "cause": "users.MapGet(\"/\") was composed as /api/admin/users/ instead of the group path /api/admin/users."
+  },
+  "postFix": {
+    "analyzer": "roslyn-semantic",
+    "features": ["endpoints", "dtos"],
+    "endpointExtraction": {
+      "truePositives": 69,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": "69/69",
+      "recall": "69/69",
+      "denominator": "69 source Map* endpoints"
+    },
+    "openApiContractAlignment": {
+      "truePositives": 33,
+      "falsePositives": 36,
+      "falseNegatives": 0,
+      "precision": "33/69",
+      "recall": "33/33",
+      "note": "The 36 OpenAPI false positives are real application routes absent from the exported document. They are not extraction false positives."
+    },
+    "manualWorkflowRecall": {
+      "truePositives": 16,
+      "falseNegatives": 0,
+      "recall": "16/16",
+      "note": "The 16-endpoint sample is not a negative set. Endpoints outside the sample are not workflow false positives."
+    },
+    "dtoFieldRelationships": {
+      "truePositives": 495,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "unresolved": 109,
+      "precision": "495/495",
+      "recall": "495/495",
+      "confirmedMismatchFindings": 0,
+      "unresolvedExcludedFromPrecisionAndRecall": true,
+      "note": "Relationships are JSON fields on request and success-response schemas of the 33 matched operations, including nested objects and generic list elements. The 109 unresolved rows are C# properties with no schema property while additionalProperties is not false, or nested types left unresolved. They are not counted as mismatches."
+    }
+  },
+  "defectsFixed": [
+    "Empty route template MapGet(\"/\") no longer keeps a trailing slash.",
+    "Minimal API method groups and lambdas record request DTOs, including handlers whose delegate conversion fails because a parameter type is unresolved.",
+    "Produces<T> and WithValidation<T> supply response and request contracts, including IReadOnlyList<T> as an array wrapper.",
+    "Duplicate simple DTO names bind by full type name. A nested test type no longer shadows the application DTO.",
+    "Positional records: parameters without defaults are required, including nullable references; parameters with defaults are optional. Non-nullable strings are no longer excluded.",
+    "JSON names use JsonPropertyName when present and camelCase as the ASP.NET default otherwise. A non-camel JsonObject naming policy stays unresolved.",
+    "Guid, DateTime, DateTimeOffset, and collection types receive JSON kinds. Simple FluentValidation length and email rules are copied onto fields.",
+    "Inherited record properties are included.",
+    "OpenAPI integer|string schemas match C# numbers. oneOf null plus one object schema is a nullable object."
+  ],
+  "qualityGates": {
+    "dotnetTestRelease": "5/5 passed",
+    "vitest": "packages/openapi/src/parse.test.ts and packages/core/src/frameworks/frameworks.test.ts plus roslyn-bridge.test.ts passed in the focused runs",
+    "pnpmTypecheck": "passed",
+    "pnpmLint": "passed",
+    "pnpmBuild": "passed",
+    "notExecuted": [
+      "Full pnpm test suite",
+      "tests/no-execute.test.ts",
+      "Static-subset versus Roslyn head-to-head on Synprivx",
+      "Retrieval budget matrix"
+    ]
+  }
+}

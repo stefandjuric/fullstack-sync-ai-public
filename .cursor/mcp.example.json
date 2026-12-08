@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "fullstack-sync-ai": {
-      "command": "node",
-      "args": ["<absolute-path-to-this-repo>/apps/mcp-server/dist/main.js"]
+      "command": "fssync-mcp",
+      "args": []
     }
   }
 }

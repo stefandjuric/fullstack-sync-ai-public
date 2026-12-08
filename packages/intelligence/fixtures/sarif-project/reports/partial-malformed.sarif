@@ -1,0 +1,40 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Good",
+          "version": "1",
+          "rules": [
+            {
+              "id": "G1"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "G1",
+          "level": "warning",
+          "message": {
+            "text": "ok"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/app.ts"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "not-an-object"
+  ]
+}

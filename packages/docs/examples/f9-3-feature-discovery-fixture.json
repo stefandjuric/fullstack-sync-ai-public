@@ -1,0 +1,2893 @@
+{
+  "execution": {
+    "generator": "@fssync/docs/discoverFeaturesToDocumentation"
+  },
+  "snapshot": {
+    "analysisLimitations": [
+      "Declared DTO/EF/auth metadata may lack confirmed enforcement wiring.",
+      "F9.2 extraction produces observations only; nothing is auto-approved.",
+      "F9.3 feature candidates are discovered-candidate only; not human-approved feature definitions.",
+      "Inferred workflow ordering is template-based and labeled as inferred when rendered.",
+      "Named authorization policies are not expanded unless definitions are analyzed.",
+      "Shared infrastructure (auth, helpers, cross-cutting DTOs) does not imply shared business features.",
+      "Static analysis does not prove runtime security, persistence success, or test passage.",
+      "Static graph relationships are not verified runtime execution sequences.",
+      "UI restrictions do not establish backend enforcement.",
+      "Unsupported dynamic relationships remain unresolved rather than forced into a feature."
+    ],
+    "businessRules": [
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "required=true"
+        },
+        "confidence": "medium",
+        "description": "DTO field CreateContentRequest.body marked required (declared).",
+        "evidenceIds": [
+          "ev:cd88fef71ed3d3e3"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:023736de429e4130",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "falsy",
+          "raw": "string.IsNullOrWhiteSpace(request.Sku)",
+          "subject": "string.IsNullOrWhiteSpace(request.Sku)"
+        },
+        "confidence": "high",
+        "description": "Backend early-return: string.IsNullOrWhiteSpace(request.Sku)",
+        "evidenceIds": [
+          "ev:39a622448c009008"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:0374396c18886291",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "relevance": "error-handling",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "equals",
+          "raw": "request.Quantity <= 0",
+          "subject": "request.Quantity",
+          "value": "0"
+        },
+        "confidence": "high",
+        "description": "Backend early-return: request.Quantity <= 0",
+        "evidenceIds": [
+          "ev:85389982ddda12de"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:1066de54c31eb4c1",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "relevance": "error-handling",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Comments are untrusted and do not establish implementation behavior.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "unresolved",
+        "condition": {
+          "kind": "custom",
+          "raw": "business rule: publishers always bypass ownership (comment claim — unsupported)"
+        },
+        "confidence": "unknown",
+        "description": "Source comment claims a business rule without executable evidence.",
+        "evidenceIds": [
+          "ev:d3688c31340ded3a"
+        ],
+        "featureIds": [],
+        "id": "rule:141ddb2e9fbcc60e",
+        "observationClassification": "unresolved",
+        "relevance": "unresolved-observation",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "UI restriction is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "other",
+        "condition": {
+          "kind": "custom",
+          "raw": "disabled"
+        },
+        "confidence": "medium",
+        "description": "UI disables an action based on a conditional expression.",
+        "evidenceIds": [
+          "ev:b512ab8c61ba4d76"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987"
+        ],
+        "id": "rule:1652d127238ee15b",
+        "observationClassification": "observed",
+        "relevance": "technical-implementation-guard",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!canPublish",
+          "subject": "canPublish"
+        },
+        "confidence": "high",
+        "description": "Early return guards workflow continuation.",
+        "evidenceIds": [
+          "ev:79877aa3479692d7"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987"
+        ],
+        "id": "rule:179ed2a6b600bee5",
+        "observationClassification": "observed",
+        "relevance": "workflow-prerequisite",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!isNonEmpty(sku)",
+          "subject": "isNonEmpty(sku)"
+        },
+        "confidence": "high",
+        "description": "Early return guards workflow continuation.",
+        "evidenceIds": [
+          "ev:bbddb48838ee9600"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:1c7042b21fe549aa",
+        "observationClassification": "observed",
+        "relevance": "workflow-prerequisite",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!isNonEmpty(title)",
+          "subject": "isNonEmpty(title)"
+        },
+        "confidence": "high",
+        "description": "Early return guards workflow continuation.",
+        "evidenceIds": [
+          "ev:1cb997994e28199d"
+        ],
+        "featureIds": [
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:286da73cf0142979",
+        "observationClassification": "observed",
+        "relevance": "workflow-prerequisite",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "not-equals",
+          "raw": "entity.OwnerId != User.Identity?.Name",
+          "subject": "entity.OwnerId",
+          "value": "User.Identity?.Name"
+        },
+        "confidence": "high",
+        "description": "Backend conditional-authorization: entity.OwnerId != User.Identity?.Name",
+        "evidenceIds": [
+          "ev:fa89d920ece038d8"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:2e35dad1e3c8e185",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "relevance": "authorization-ownership",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "required=true"
+        },
+        "confidence": "medium",
+        "description": "DTO field CreateContentRequest.meta marked required (declared).",
+        "evidenceIds": [
+          "ev:a61ff4786057cb01"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:3b6d438a7d6dd945",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "actor": "Admin",
+        "analysisLimitations": [
+          "none-static-observation-only",
+          "Static authorization metadata is not proof of effective runtime security."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "custom",
+          "raw": "roles=Admin"
+        },
+        "confidence": "high",
+        "description": "Authorization metadata Authorize on ContentController.",
+        "evidenceIds": [
+          "ev:ee1a3aa8f2da3526"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:42f0138d65f96726",
+        "observationClassification": "observed",
+        "relevance": "authorization-ownership",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!isAdmin",
+          "subject": "isAdmin"
+        },
+        "confidence": "high",
+        "description": "Early return guards workflow continuation.",
+        "evidenceIds": [
+          "ev:a46e63a90b8ea696"
+        ],
+        "featureIds": [
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:43d7a0b07dbc9216",
+        "observationClassification": "observed",
+        "relevance": "workflow-prerequisite",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "required=true"
+        },
+        "confidence": "medium",
+        "description": "DTO field PublishContentRequest.meta marked required (declared).",
+        "evidenceIds": [
+          "ev:f35bc76397068e8b"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:479fd47b6249d0a8",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!canCreate",
+          "subject": "canCreate"
+        },
+        "confidence": "high",
+        "description": "Early return guards workflow continuation.",
+        "evidenceIds": [
+          "ev:7204a114aab0079c"
+        ],
+        "featureIds": [
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:5e0596d6d136fb52",
+        "observationClassification": "observed",
+        "relevance": "workflow-prerequisite",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!_auth.IsAuthenticated(User.Identity?.Name)",
+          "subject": "_auth.IsAuthenticated(User.Identity?.Name)"
+        },
+        "confidence": "high",
+        "description": "Backend conditional-authorization: !_auth.IsAuthenticated(User.Identity?.Name)",
+        "evidenceIds": [
+          "ev:96c963a113e5f81c"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:63e56671da4ffd9e",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "relevance": "authorization-ownership",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "required=true"
+        },
+        "confidence": "medium",
+        "description": "DTO field ContentEntity.status marked required (declared).",
+        "evidenceIds": [
+          "ev:0f67dc292c0250f3"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:74ac4ba75e8d4d2f",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "Required"
+        },
+        "confidence": "medium",
+        "description": "DTO field PublishContentRequest.title marked required (declared).",
+        "evidenceIds": [
+          "ev:b3ceaa071da369ee"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:825f9bde05bdb5a0",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "UI restriction is not proof of backend enforcement.",
+          "Loading/submission guards are interaction restrictions, not business invariants.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "custom",
+          "raw": "loading"
+        },
+        "confidence": "high",
+        "description": "UI disables an action while a loading/submission flag is true.",
+        "evidenceIds": [
+          "ev:292f26efb7dc8019"
+        ],
+        "featureIds": [
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:9a0497d57f0a15eb",
+        "observationClassification": "observed",
+        "relevance": "technical-interaction-restriction",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "Required"
+        },
+        "confidence": "medium",
+        "description": "DTO field CreateContentRequest.title marked required (declared).",
+        "evidenceIds": [
+          "ev:5f8e7fbb233bdfe5"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:9a553034c1f55f06",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "workflow-prerequisite",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!canOrder",
+          "subject": "canOrder"
+        },
+        "confidence": "high",
+        "description": "Early return guards workflow continuation.",
+        "evidenceIds": [
+          "ev:76c9f8f38d031a57"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:abd7104079bef818",
+        "observationClassification": "observed",
+        "relevance": "workflow-prerequisite",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!draft.trim()",
+          "subject": "draft.trim()"
+        },
+        "confidence": "high",
+        "description": "Early return rejects empty/whitespace input.",
+        "evidenceIds": [
+          "ev:6813492cedfe6dfb"
+        ],
+        "featureIds": [
+          "feat:c1b72d6fb3162171"
+        ],
+        "id": "rule:ae95d8cc16ba0766",
+        "observationClassification": "observed",
+        "relevance": "input-validation",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "Required"
+        },
+        "confidence": "medium",
+        "description": "DTO field NoteDto.note marked required (declared).",
+        "evidenceIds": [
+          "ev:4d42f74b9de00fbd"
+        ],
+        "featureIds": [],
+        "id": "rule:b8e8d1a1dbc55094",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "state-transition",
+        "condition": {
+          "kind": "equals",
+          "raw": "entity.Status == ContentStatus.Published",
+          "subject": "entity.Status",
+          "value": "ContentStatus.Published"
+        },
+        "confidence": "high",
+        "description": "Backend early-return: entity.Status == ContentStatus.Published",
+        "evidenceIds": [
+          "ev:b628ba1836ef7574"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:bdcd9315e1f7f106",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "relevance": "state-transition",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "Required"
+        },
+        "confidence": "medium",
+        "description": "DTO field CreateOrderRequest.sku marked required (declared).",
+        "evidenceIds": [
+          "ev:5d9b05047d0ae2b7"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:bf5bf31f5318d482",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "required=true"
+        },
+        "confidence": "medium",
+        "description": "DTO field CreateOrderRequest.meta marked required (declared).",
+        "evidenceIds": [
+          "ev:cfc55bd721729644"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:e05070e81ad11bfe",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "none-static-observation-only",
+          "Static authorization metadata is not proof of effective runtime security."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "authorization",
+        "condition": {
+          "kind": "custom",
+          "raw": "Authorize"
+        },
+        "confidence": "high",
+        "description": "Authorization metadata Authorize on OrdersController.",
+        "evidenceIds": [
+          "ev:982123613f211803"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:e164a3844c444b5c",
+        "observationClassification": "observed",
+        "relevance": "authorization-ownership",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Client-side guard is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "falsy",
+          "raw": "!title.trim()",
+          "subject": "title.trim()"
+        },
+        "confidence": "high",
+        "description": "Early return rejects empty/whitespace input.",
+        "evidenceIds": [
+          "ev:ab08748536a67453"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987"
+        ],
+        "id": "rule:e3c2af1bc800c6d1",
+        "observationClassification": "observed",
+        "relevance": "input-validation",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Declared DTO/DataAnnotation constraint; request-pipeline enforcement not confirmed.",
+          "Declared validation/auth metadata without confirmed enforcement wiring."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "custom",
+          "raw": "Range:1:100"
+        },
+        "confidence": "medium",
+        "description": "DTO field CreateOrderRequest.quantity marked required (declared).",
+        "evidenceIds": [
+          "ev:342eb9b45786abcf"
+        ],
+        "featureIds": [
+          "feat:b74ac90e1c73d493"
+        ],
+        "id": "rule:ecfb85e07ce61d91",
+        "observationClassification": "observed",
+        "relevance": "declarative-constraint",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Hidden UI is not proof of backend enforcement.",
+          "Frontend observation; does not establish backend enforcement."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "other",
+        "condition": {
+          "kind": "custom",
+          "raw": "hidden"
+        },
+        "confidence": "medium",
+        "description": "UI hides an element based on a conditional expression.",
+        "evidenceIds": [
+          "ev:9d3898e1cb0d8859"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987"
+        ],
+        "id": "rule:efd29ec2c9c50a57",
+        "observationClassification": "observed",
+        "relevance": "technical-implementation-guard",
+        "revision": 1
+      },
+      {
+        "analysisLimitations": [
+          "Static control-flow observation; does not prove all alternate paths.",
+          "Does not prove runtime exception propagation or HTTP mapping."
+        ],
+        "approvalStatus": "not-applicable",
+        "category": "validation",
+        "condition": {
+          "kind": "falsy",
+          "raw": "string.IsNullOrWhiteSpace(request.Title)",
+          "subject": "string.IsNullOrWhiteSpace(request.Title)"
+        },
+        "confidence": "high",
+        "description": "Backend early-return: string.IsNullOrWhiteSpace(request.Title)",
+        "evidenceIds": [
+          "ev:2d79f83d9322747b"
+        ],
+        "featureIds": [
+          "feat:51399cef1dd9f987",
+          "feat:c545dae29fb037b3"
+        ],
+        "id": "rule:faf93a3cd52bd953",
+        "observationClassification": "observed",
+        "rejectionOutcome": "early-return",
+        "relevance": "error-handling",
+        "revision": 1
+      }
+    ],
+    "createdAt": "1970-01-01T00:00:00.000Z",
+    "diagnostics": [],
+    "documentationRevision": 3,
+    "evidence": [
+      {
+        "confidence": "medium",
+        "contentHash": "c0196b665b72ef697422d2869e4e66edf936768b52d39e929b4624ea0f1a20bc",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:0f67dc292c0250f3",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "ContentEntity.status required=true validation=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 21,
+          "endLine": 17,
+          "startColumn": 21,
+          "startLine": 17
+        },
+        "symbolName": "ContentEntity.status",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "7f7496a9ae2c97dd923a4f2d6437a303bb7a272f65ee014649461656db42d04a",
+        "directness": "direct",
+        "file": "src/features/billing/OrdersPage.tsx",
+        "freshness": "current",
+        "id": "ev:13229555dc99e3e7",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "disabled={disabled}",
+        "sourceFileHash": "c8ec76b03caac607abf58b948dda38e3dbfbd364c7d5f9dbfa895c5ad9ded4d2",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 48,
+          "endLine": 25,
+          "startColumn": 29,
+          "startLine": 25
+        },
+        "symbolName": "OrdersPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "1411be88be2aaa54b6d685aafeed700a26f0c7a44825ab27f8306c2e8ad5daf0",
+        "directness": "direct",
+        "file": "src/features/admin/CreateContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:1cb997994e28199d",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!isNonEmpty(title)) return;",
+        "sourceFileHash": "e3ced56d3bed628dde07cab5748bfa8db45d806970dfad985e19cdc07bf79c2a",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 36,
+          "endLine": 15,
+          "startColumn": 5,
+          "startLine": 15
+        },
+        "symbolName": "handleCreate",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "23fe4cc64236aa4efe22c8bacb25ac34cc01ae319e1b34799e0344892ebe52cc",
+        "directness": "direct",
+        "file": "api/Admin/ReportsApi.cs",
+        "freshness": "current",
+        "id": "ev:2628546dacf82879",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!_auth.IsAuthenticated(User.Identity?.Name))",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 35,
+          "endLine": 21,
+          "startColumn": 9,
+          "startLine": 20
+        },
+        "symbolName": "IActionResult ReportsController.Export()",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "57d998783b2168b37c5741b66898be3b94545c44a8ee350eefa83ffa9a30e381",
+        "directness": "direct",
+        "file": "src/features/admin/CreateContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:292f26efb7dc8019",
+        "kind": "file-span",
+        "note": "Presentational/loading interaction restriction",
+        "redacted": false,
+        "redactedExcerpt": "disabled={loading}",
+        "sourceFileHash": "e3ced56d3bed628dde07cab5748bfa8db45d806970dfad985e19cdc07bf79c2a",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 47,
+          "endLine": 31,
+          "startColumn": 29,
+          "startLine": 31
+        },
+        "symbolName": "CreateContentPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "141a51fc7348c509bf1178a907c2e1854d119f6352d064c851aac0fad0ee0c33",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:2d79f83d9322747b",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (string.IsNullOrWhiteSpace(request.Title))",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 40,
+          "endLine": 45,
+          "startColumn": 9,
+          "startLine": 44
+        },
+        "symbolName": "IActionResult ContentController.Create(CreateContentRequest request)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "3299a0798cef64200b1f4b303a3294861f40849b37ae5bd9da2fece3c1f729c4",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:342eb9b45786abcf",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "CreateOrderRequest.quantity required=true validation=[Range:1:100]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 8,
+          "startColumn": 15,
+          "startLine": 8
+        },
+        "symbolName": "CreateOrderRequest.quantity",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "c047be131a7ad7aeaef443653ab4d2597ee661324fbb71a11580c02301f09ee0",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:39a622448c009008",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (string.IsNullOrWhiteSpace(request.Sku))",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 40,
+          "endLine": 29,
+          "startColumn": 9,
+          "startLine": 28
+        },
+        "symbolName": "IActionResult OrdersController.Create(CreateOrderRequest request)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "4adc88574dbab7a3d2ba4dc44c54769d95b8e93dfb63a0416f6bfa5169ee6d0e",
+        "directness": "direct",
+        "file": "api/Shared/NoteDto.cs",
+        "freshness": "current",
+        "id": "ev:4d42f74b9de00fbd",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "NoteDto.note required=true validation=[Required]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 8,
+          "startColumn": 15,
+          "startLine": 8
+        },
+        "symbolName": "NoteDto.note",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "0bcb5e28368f26a9e3781e9a55be1a1d4d9f25b2680a88fb6cd44bccf58a0271",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:5d9b05047d0ae2b7",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "CreateOrderRequest.sku required=true validation=[Required]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 8,
+          "startColumn": 15,
+          "startLine": 8
+        },
+        "symbolName": "CreateOrderRequest.sku",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "e15d9e237d6d19eaecec86a65ef8b1b95ae40395e25004f1438ed5d30ad6b396",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:5f8e7fbb233bdfe5",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "CreateContentRequest.title required=true validation=[Required]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 8,
+          "startColumn": 15,
+          "startLine": 8
+        },
+        "symbolName": "CreateContentRequest.title",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "ed84b1ee73ebb204c4d51d195377d6b67b182a9c009844ff85d2f9f262e92044",
+        "directness": "direct",
+        "file": "src/features/local/DraftPreviewPage.tsx",
+        "freshness": "current",
+        "id": "ev:6813492cedfe6dfb",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!draft.trim()) {\n    return null;\n  }",
+        "sourceFileHash": "cd32fd96edda6bb889c06abf826dfe5006e72f66dc0fb5e8e4b6322d0cfaec84",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 4,
+          "endLine": 5,
+          "startColumn": 3,
+          "startLine": 3
+        },
+        "symbolName": "DraftPreviewPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/Admin/ReportsApi.cs",
+        "freshness": "current",
+        "id": "ev:7032aab30221b8d1",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 32,
+          "endLine": 18,
+          "startColumn": 26,
+          "startLine": 18
+        },
+        "symbolName": "backend:endpoint:aspnet-core:api/Admin/ReportsApi.cs:ReportsController.Export:GET",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "0c100a06010bac5696e9ba25d7029c1f14a0017fe9fcccef7aec68054ca97fce",
+        "directness": "direct",
+        "file": "src/features/admin/CreateContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:7204a114aab0079c",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!canCreate) return;",
+        "sourceFileHash": "e3ced56d3bed628dde07cab5748bfa8db45d806970dfad985e19cdc07bf79c2a",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 28,
+          "endLine": 14,
+          "startColumn": 5,
+          "startLine": 14
+        },
+        "symbolName": "handleCreate",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "8a5b40cfee04e57f21f227a2bc8cc985a41ab9db326a5a48f275ecb2366a801a",
+        "directness": "direct",
+        "file": "src/features/billing/OrdersPage.tsx",
+        "freshness": "current",
+        "id": "ev:76c9f8f38d031a57",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!canOrder) return;",
+        "sourceFileHash": "c8ec76b03caac607abf58b948dda38e3dbfbd364c7d5f9dbfa895c5ad9ded4d2",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 27,
+          "endLine": 14,
+          "startColumn": 5,
+          "startLine": 14
+        },
+        "symbolName": "handleCreateOrder",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "48e0a9662099236447ae4989248d6993221a07d2a4a72ea75d87abfaee31f87e",
+        "directness": "direct",
+        "file": "src/features/admin/PublishContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:79877aa3479692d7",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!canPublish) return;",
+        "sourceFileHash": "7ad295079d1cd02e7059c5691d645832fb7e611ec3ae12cf8c6936165ad7c903",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 29,
+          "endLine": 16,
+          "startColumn": 5,
+          "startLine": 16
+        },
+        "symbolName": "handlePublish",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "1411be88be2aaa54b6d685aafeed700a26f0c7a44825ab27f8306c2e8ad5daf0",
+        "directness": "direct",
+        "file": "src/features/admin/PublishContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:7ac24ca44e3dc589",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!isNonEmpty(title)) return;",
+        "sourceFileHash": "7ad295079d1cd02e7059c5691d645832fb7e611ec3ae12cf8c6936165ad7c903",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 36,
+          "endLine": 17,
+          "startColumn": 5,
+          "startLine": 17
+        },
+        "symbolName": "handlePublish",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:7dab696439012bbd",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 33,
+          "endLine": 51,
+          "startColumn": 26,
+          "startLine": 51
+        },
+        "symbolName": "backend:endpoint:aspnet-core:api/Admin/ContentApi.cs:ContentController.Publish:POST",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:841ad824e606cb68",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 32,
+          "endLine": 39,
+          "startColumn": 26,
+          "startLine": 39
+        },
+        "symbolName": "backend:endpoint:aspnet-core:api/Admin/ContentApi.cs:ContentController.Create:POST",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "c3a25b323de9a4e64264c9b2fb0a3db334a336bada44a93942517ffa70b4e6ca",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:85389982ddda12de",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (request.Quantity <= 0)",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 43,
+          "endLine": 32,
+          "startColumn": 9,
+          "startLine": 31
+        },
+        "symbolName": "IActionResult OrdersController.Create(CreateOrderRequest request)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "23fe4cc64236aa4efe22c8bacb25ac34cc01ae319e1b34799e0344892ebe52cc",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:96c963a113e5f81c",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!_auth.IsAuthenticated(User.Identity?.Name))",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 35,
+          "endLine": 42,
+          "startColumn": 9,
+          "startLine": 41
+        },
+        "symbolName": "IActionResult ContentController.Create(CreateContentRequest request)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "e4b525b01d9c02a35faaa5c4c0e96c6a9477f84017128df1af0f1331162e1f2b",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:982123613f211803",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[] policies=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 37,
+          "endLine": 16,
+          "startColumn": 21,
+          "startLine": 16
+        },
+        "symbolName": "OrdersController",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "b06d7c5c70e830434132012ef37f8fcf41fe47652b355bcc47717043dc26b9e6",
+        "directness": "direct",
+        "file": "src/features/admin/PublishContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:9d3898e1cb0d8859",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "hidden={hidden}",
+        "sourceFileHash": "7ad295079d1cd02e7059c5691d645832fb7e611ec3ae12cf8c6936165ad7c903",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 88,
+          "endLine": 31,
+          "startColumn": 73,
+          "startLine": 31
+        },
+        "symbolName": "PublishContentPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "57d998783b2168b37c5741b66898be3b94545c44a8ee350eefa83ffa9a30e381",
+        "directness": "direct",
+        "file": "src/features/admin/PublishContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:9fab8591c1d57ad5",
+        "kind": "file-span",
+        "note": "Presentational/loading interaction restriction",
+        "redacted": false,
+        "redactedExcerpt": "disabled={loading}",
+        "sourceFileHash": "7ad295079d1cd02e7059c5691d645832fb7e611ec3ae12cf8c6936165ad7c903",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 47,
+          "endLine": 34,
+          "startColumn": 29,
+          "startLine": 34
+        },
+        "symbolName": "PublishContentPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "83fcaac1534cf76ba9c84b520dfca988823bd7ae9d329155cd8703d4a95aa3fe",
+        "directness": "direct",
+        "file": "src/features/admin/CreateContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:a46e63a90b8ea696",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!isAdmin) {\n    return null;\n  }",
+        "sourceFileHash": "e3ced56d3bed628dde07cab5748bfa8db45d806970dfad985e19cdc07bf79c2a",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 4,
+          "endLine": 24,
+          "startColumn": 3,
+          "startLine": 22
+        },
+        "symbolName": "CreateContentPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "fbffe297580f3e94329aded79996ffac85fe9606f20188e70b1154ff2247a69e",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:a61ff4786057cb01",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "CreateContentRequest.meta required=true validation=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 8,
+          "startColumn": 15,
+          "startLine": 8
+        },
+        "symbolName": "CreateContentRequest.meta",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "141a51fc7348c509bf1178a907c2e1854d119f6352d064c851aac0fad0ee0c33",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:a82609a474f62231",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (string.IsNullOrWhiteSpace(request.Title))",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 40,
+          "endLine": 57,
+          "startColumn": 9,
+          "startLine": 56
+        },
+        "symbolName": "IActionResult ContentController.Publish(string id, PublishContentRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "23fe4cc64236aa4efe22c8bacb25ac34cc01ae319e1b34799e0344892ebe52cc",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:a950ae9f86625100",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!_auth.IsAuthenticated(User.Identity?.Name))",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 35,
+          "endLine": 26,
+          "startColumn": 9,
+          "startLine": 25
+        },
+        "symbolName": "IActionResult OrdersController.Create(CreateOrderRequest request)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "105de3b94b83efe39898c56e42a111af18da95670389c188991710ab1d3d0207",
+        "directness": "direct",
+        "file": "src/features/admin/PublishContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:ab08748536a67453",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!title.trim()) {\n    return null;\n  }",
+        "sourceFileHash": "7ad295079d1cd02e7059c5691d645832fb7e611ec3ae12cf8c6936165ad7c903",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 4,
+          "endLine": 27,
+          "startColumn": 3,
+          "startLine": 25
+        },
+        "symbolName": "PublishContentPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "e4b525b01d9c02a35faaa5c4c0e96c6a9477f84017128df1af0f1331162e1f2b",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:b1681c3e57243cee",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[] policies=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 32,
+          "endLine": 23,
+          "startColumn": 26,
+          "startLine": 23
+        },
+        "symbolName": "backend:endpoint:aspnet-core:api/Billing/OrdersApi.cs:OrdersController.Create:POST",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "e22b62ead1486b6b69715781c9acf971ff3178521d8366d7f4a20964f8389909",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:b3ceaa071da369ee",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "PublishContentRequest.title required=true validation=[Required]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 13,
+          "startColumn": 15,
+          "startLine": 13
+        },
+        "symbolName": "PublishContentRequest.title",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "7f7496a9ae2c97dd923a4f2d6437a303bb7a272f65ee014649461656db42d04a",
+        "directness": "direct",
+        "file": "src/features/admin/PublishContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:b512ab8c61ba4d76",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "disabled={disabled}",
+        "sourceFileHash": "7ad295079d1cd02e7059c5691d645832fb7e611ec3ae12cf8c6936165ad7c903",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 48,
+          "endLine": 31,
+          "startColumn": 29,
+          "startLine": 31
+        },
+        "symbolName": "PublishContentPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "a54d6576282bf9d3fd9487d8f11c00b1c4ceb04b2a3473e725a6289724d75bfe",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:b628ba1836ef7574",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (entity.Status == ContentStatus.Published)",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 50,
+          "endLine": 63,
+          "startColumn": 9,
+          "startLine": 62
+        },
+        "symbolName": "IActionResult ContentController.Publish(string id, PublishContentRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "d4927efba0408037bcf1b4aa4e68a8a7c0151ae2df4a4204bb97a918ddb2239c",
+        "directness": "direct",
+        "file": "src/features/billing/OrdersPage.tsx",
+        "freshness": "current",
+        "id": "ev:bbddb48838ee9600",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!isNonEmpty(sku)) return;",
+        "sourceFileHash": "c8ec76b03caac607abf58b948dda38e3dbfbd364c7d5f9dbfa895c5ad9ded4d2",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 34,
+          "endLine": 15,
+          "startColumn": 5,
+          "startLine": 15
+        },
+        "symbolName": "handleCreateOrder",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/Admin/ReportsApi.cs",
+        "freshness": "current",
+        "id": "ev:c2c3000098ad2663",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 38,
+          "endLine": 11,
+          "startColumn": 21,
+          "startLine": 11
+        },
+        "symbolName": "ReportsController",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "60cef484504bf5fe42f73912135d13176111471bef4a5e545693ef24896d8c47",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:cd88fef71ed3d3e3",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "CreateContentRequest.body required=true validation=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 8,
+          "startColumn": 15,
+          "startLine": 8
+        },
+        "symbolName": "CreateContentRequest.body",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "dbc78cb89fd86218cf4a09d48444044a230a5d10e0f4424fcab0ab0e1a5277b0",
+        "directness": "direct",
+        "file": "api/Billing/OrdersApi.cs",
+        "freshness": "current",
+        "id": "ev:cfc55bd721729644",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "CreateOrderRequest.meta required=true validation=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 8,
+          "startColumn": 15,
+          "startLine": 8
+        },
+        "symbolName": "CreateOrderRequest.meta",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "unknown",
+        "contentHash": "7da204f3bf4d1eff0c58a58718a05d76dea10dcd92e4836b6a9a02c40d63442d",
+        "directness": "unresolved",
+        "file": "src/features/admin/PublishContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:d3688c31340ded3a",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "// business rule: publishers always bypass ownership (comment claim — unsupported)",
+        "sourceFileHash": "7ad295079d1cd02e7059c5691d645832fb7e611ec3ae12cf8c6936165ad7c903",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 85,
+          "endLine": 24,
+          "startColumn": 3,
+          "startLine": 24
+        },
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "7f7496a9ae2c97dd923a4f2d6437a303bb7a272f65ee014649461656db42d04a",
+        "directness": "direct",
+        "file": "src/features/admin/CreateContentPage.tsx",
+        "freshness": "current",
+        "id": "ev:dcb65271cefb0994",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "disabled={disabled}",
+        "sourceFileHash": "e3ced56d3bed628dde07cab5748bfa8db45d806970dfad985e19cdc07bf79c2a",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 48,
+          "endLine": 28,
+          "startColumn": 29,
+          "startLine": 28
+        },
+        "symbolName": "CreateContentPage",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "23fe4cc64236aa4efe22c8bacb25ac34cc01ae319e1b34799e0344892ebe52cc",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:dfa6124019cef042",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (!_auth.IsAuthenticated(User.Identity?.Name))",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 35,
+          "endLine": 54,
+          "startColumn": 9,
+          "startLine": 53
+        },
+        "symbolName": "IActionResult ContentController.Publish(string id, PublishContentRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "dad57c90d7bc2418f7d186ac1bb26562da12350cfa6547b30b44c86461eda256",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:ee1a3aa8f2da3526",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "Authorize roles=[Admin] policies=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 38,
+          "endLine": 32,
+          "startColumn": 21,
+          "startLine": 32
+        },
+        "symbolName": "ContentController",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "medium",
+        "contentHash": "529e284671020583d5ddaa997b21ee3365959240607dbf37231d96ad7361490b",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:f35bc76397068e8b",
+        "kind": "file-span",
+        "note": "Declared constraint; enforcement wiring not confirmed",
+        "redacted": false,
+        "redactedExcerpt": "PublishContentRequest.meta required=true validation=[]",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 15,
+          "endLine": 13,
+          "startColumn": 15,
+          "startLine": 13
+        },
+        "symbolName": "PublishContentRequest.meta",
+        "untrustedSourceData": true
+      },
+      {
+        "confidence": "high",
+        "contentHash": "f63eb45166e620fe8d3bacb6b6f874af82b235f93ffb860854063f8710db77aa",
+        "directness": "direct",
+        "file": "api/Admin/ContentApi.cs",
+        "freshness": "current",
+        "id": "ev:fa89d920ece038d8",
+        "kind": "file-span",
+        "redacted": false,
+        "redactedExcerpt": "if (entity.OwnerId != User.Identity?.Name)",
+        "sourceSnapshotId": "docs-feature-discovery-v1",
+        "span": {
+          "endColumn": 29,
+          "endLine": 60,
+          "startColumn": 9,
+          "startLine": 59
+        },
+        "symbolName": "IActionResult ContentController.Publish(string id, PublishContentRequest request, ContentEntity entity)",
+        "untrustedSourceData": true
+      }
+    ],
+    "features": [
+      {
+        "apiOperations": [
+          "POST /api/admin/content/{id}/publish"
+        ],
+        "backendSymbolRefs": [
+          "backend:endpoint:aspnet-core:api/Admin/ContentApi.cs:ContentController.Publish:POST"
+        ],
+        "businessRuleIds": [
+          "rule:023736de429e4130",
+          "rule:1652d127238ee15b",
+          "rule:179ed2a6b600bee5",
+          "rule:2e35dad1e3c8e185",
+          "rule:3b6d438a7d6dd945",
+          "rule:42f0138d65f96726",
+          "rule:479fd47b6249d0a8",
+          "rule:63e56671da4ffd9e",
+          "rule:74ac4ba75e8d4d2f",
+          "rule:825f9bde05bdb5a0",
+          "rule:9a553034c1f55f06",
+          "rule:bdcd9315e1f7f106",
+          "rule:e3c2af1bc800c6d1",
+          "rule:efd29ec2c9c50a57",
+          "rule:faf93a3cd52bd953"
+        ],
+        "candidateStatus": "discovered-candidate",
+        "confidence": "high",
+        "description": "Discovered feature candidate anchored on operation:POST /api/admin/content/{id}/publish, function:web/src/features/admin/PublishContentPage.tsx:15:3:handlePublish, component:web/src/features/admin/PublishContentPage.tsx:11:1:PublishContentPage. API operations: POST /api/admin/content/{id}/publish. Frontend symbols linked: 8. Backend symbols linked: 1. This is a discovered candidate, not an approved feature definition. Relationships are static and source-backed; runtime sequencing is not verified.",
+        "discoveryAnchorIds": [
+          "anchor:action:function:web/src/features/admin/PublishContentPage.tsx:15:3:handlePublish",
+          "anchor:op:operation:POST /api/admin/content/{id}/publish",
+          "anchor:page:component:web/src/features/admin/AmbiguousDashboardPage.tsx:5:1:AmbiguousDashboardPage",
+          "anchor:page:component:web/src/features/admin/PublishContentPage.tsx:11:1:PublishContentPage"
+        ],
+        "discoveryReasons": [
+          "Canonical API_OPERATION node from OpenAPI/backend unification.",
+          "Named user-action handler enclosed by a page/form component.",
+          "Page/action AmbiguousDashboardPage also reaches this operation; multi-op page kept as separate workflows (expansion not merged).",
+          "Page/form component naming or features/pages path boundary."
+        ],
+        "dtoRefs": [
+          "dto:aspnet-core:api/Admin/ContentApi.cs:PublishContentRequest"
+        ],
+        "entryPoints": [
+          "component:web/src/features/admin/PublishContentPage.tsx:11:1:PublishContentPage",
+          "function:web/src/features/admin/PublishContentPage.tsx:15:3:handlePublish",
+          "operation:POST /api/admin/content/{id}/publish",
+          "POST /api/admin/content/{id}/publish"
+        ],
+        "evidenceIds": [],
+        "featureKind": "subfeature",
+        "frontendSymbolRefs": [
+          "call:web/src/features/admin/AmbiguousDashboardPage.tsx:11:11:POST /api/admin/content/{id}/publish:fetch:medium:POST:/api/admin/content/{id}/publish",
+          "call:web/src/features/admin/AmbiguousDashboardPage.tsx:7:11:POST /api/admin/content:fetch:high:POST:/api/admin/content",
+          "call:web/src/features/admin/PublishContentPage.tsx:18:11:POST /api/admin/content/{id}/publish:fetch:medium:POST:/api/admin/content/{id}/publish",
+          "component:web/src/features/admin/AmbiguousDashboardPage.tsx:5:1:AmbiguousDashboardPage",
+          "component:web/src/features/admin/PublishContentPage.tsx:11:1:PublishContentPage",
+          "function:web/src/features/admin/AmbiguousDashboardPage.tsx:18:3:dynamicUnsupported",
+          "function:web/src/features/admin/AmbiguousDashboardPage.tsx:6:3:loadBoth",
+          "function:web/src/features/admin/PublishContentPage.tsx:15:3:handlePublish"
+        ],
+        "id": "feat:51399cef1dd9f987",
+        "name": "POST content publish",
+        "observationClassification": "observed",
+        "parentFeatureId": "feat:7c56a83765bf922d",
+        "persistenceRefs": [],
+        "requirementIds": [],
+        "revision": 1,
+        "scope": "/api/admin/content",
+        "sharedDependencyRefs": [
+          "aspnet:auth:api/Admin/ContentApi.cs:51:Admin",
+          "aspnet:service-ref:api/Admin/ContentApi.cs:AuthService",
+          "function:web/src/shared/validationHelper.ts:2:1:isNonEmpty"
+        ],
+        "testIds": [],
+        "unresolvedRelationshipNotes": []
+      },
+      {
+        "apiOperations": [
+          "POST /api/admin/content",
+          "POST /api/admin/content/{id}/publish"
+        ],
+        "backendSymbolRefs": [
+          "backend:endpoint:aspnet-core:api/Admin/ContentApi.cs:ContentController.Create:POST",
+          "backend:endpoint:aspnet-core:api/Admin/ContentApi.cs:ContentController.Publish:POST"
+        ],
+        "businessRuleIds": [],
+        "candidateStatus": "discovered-candidate",
+        "confidence": "medium",
+        "description": "Discovered feature group for API path prefix /api/admin/content. Contains 2 related workflow candidates. Group membership is structural (shared path prefix), not a claim of identical business intent.",
+        "discoveryAnchorIds": [
+          "anchor:action:function:web/src/features/admin/CreateContentPage.tsx:13:3:handleCreate",
+          "anchor:action:function:web/src/features/admin/PublishContentPage.tsx:15:3:handlePublish",
+          "anchor:op:operation:POST /api/admin/content",
+          "anchor:op:operation:POST /api/admin/content/{id}/publish",
+          "anchor:page:component:web/src/features/admin/AmbiguousDashboardPage.tsx:5:1:AmbiguousDashboardPage",
+          "anchor:page:component:web/src/features/admin/CreateContentPage.tsx:10:1:CreateContentPage",
+          "anchor:page:component:web/src/features/admin/PublishContentPage.tsx:11:1:PublishContentPage"
+        ],
+        "discoveryReasons": [
+          "Grouped by shared API path prefix /api/admin/content.",
+          "Subfeatures remain separate workflows."
+        ],
+        "dtoRefs": [
+          "dto:aspnet-core:api/Admin/ContentApi.cs:CreateContentRequest",
+          "dto:aspnet-core:api/Admin/ContentApi.cs:PublishContentRequest"
+        ],
+        "entryPoints": [
+          "/api/admin/content"
+        ],
+        "evidenceIds": [],
+        "featureKind": "feature-group",
+        "frontendSymbolRefs": [
+          "call:web/src/features/admin/AmbiguousDashboardPage.tsx:11:11:POST /api/admin/content/{id}/publish:fetch:medium:POST:/api/admin/content/{id}/publish",
+          "call:web/src/features/admin/AmbiguousDashboardPage.tsx:7:11:POST /api/admin/content:fetch:high:POST:/api/admin/content",
+          "call:web/src/features/admin/CreateContentPage.tsx:16:11:POST /api/admin/content:fetch:high:POST:/api/admin/content",
+          "call:web/src/features/admin/PublishContentPage.tsx:18:11:POST /api/admin/content/{id}/publish:fetch:medium:POST:/api/admin/content/{id}/publish",
+          "component:web/src/features/admin/AmbiguousDashboardPage.tsx:5:1:AmbiguousDashboardPage",
+          "component:web/src/features/admin/CreateContentPage.tsx:10:1:CreateContentPage",
+          "component:web/src/features/admin/PublishContentPage.tsx:11:1:PublishContentPage",
+          "function:web/src/features/admin/AmbiguousDashboardPage.tsx:18:3:dynamicUnsupported",
+          "function:web/src/features/admin/AmbiguousDashboardPage.tsx:6:3:loadBoth",
+          "function:web/src/features/admin/CreateContentPage.tsx:13:3:handleCreate",
+          "function:web/src/features/admin/PublishContentPage.tsx:15:3:handlePublish"
+        ],
+        "id": "feat:7c56a83765bf922d",
+        "name": "Feature group /api/admin/content",
+        "observationClassification": "inferred",
+        "persistenceRefs": [],
+        "requirementIds": [],
+        "revision": 1,
+        "scope": "/api/admin/content",
+        "sharedDependencyRefs": [
+          "aspnet:auth:api/Admin/ContentApi.cs:39:Admin",
+          "aspnet:auth:api/Admin/ContentApi.cs:51:Admin",
+          "aspnet:service-ref:api/Admin/ContentApi.cs:AuthService",
+          "function:web/src/shared/validationHelper.ts:2:1:isNonEmpty"
+        ],
+        "testIds": [],
+        "unresolvedRelationshipNotes": []
+      },
+      {
+        "apiOperations": [
+          "POST /api/billing/orders"
+        ],
+        "backendSymbolRefs": [
+          "backend:endpoint:aspnet-core:api/Billing/OrdersApi.cs:OrdersController.Create:POST"
+        ],
+        "businessRuleIds": [
+          "rule:0374396c18886291",
+          "rule:1066de54c31eb4c1",
+          "rule:1c7042b21fe549aa",
+          "rule:abd7104079bef818",
+          "rule:bf5bf31f5318d482",
+          "rule:e05070e81ad11bfe",
+          "rule:e164a3844c444b5c",
+          "rule:ecfb85e07ce61d91"
+        ],
+        "candidateStatus": "discovered-candidate",
+        "confidence": "high",
+        "description": "Discovered feature candidate anchored on operation:POST /api/billing/orders, function:web/src/features/billing/OrdersPage.tsx:13:3:handleCreateOrder, component:web/src/features/billing/OrdersPage.tsx:10:1:OrdersPage. API operations: POST /api/billing/orders. Frontend symbols linked: 3. Backend symbols linked: 1. This is a discovered candidate, not an approved feature definition. Relationships are static and source-backed; runtime sequencing is not verified.",
+        "discoveryAnchorIds": [
+          "anchor:action:function:web/src/features/billing/OrdersPage.tsx:13:3:handleCreateOrder",
+          "anchor:op:operation:POST /api/billing/orders",
+          "anchor:page:component:web/src/features/billing/OrdersPage.tsx:10:1:OrdersPage"
+        ],
+        "discoveryReasons": [
+          "Canonical API_OPERATION node from OpenAPI/backend unification.",
+          "Named user-action handler enclosed by a page/form component.",
+          "Page/form component naming or features/pages path boundary."
+        ],
+        "dtoRefs": [
+          "dto:aspnet-core:api/Billing/OrdersApi.cs:CreateOrderRequest"
+        ],
+        "entryPoints": [
+          "component:web/src/features/billing/OrdersPage.tsx:10:1:OrdersPage",
+          "function:web/src/features/billing/OrdersPage.tsx:13:3:handleCreateOrder",
+          "operation:POST /api/billing/orders",
+          "POST /api/billing/orders"
+        ],
+        "evidenceIds": [],
+        "featureKind": "feature",
+        "frontendSymbolRefs": [
+          "call:web/src/features/billing/OrdersPage.tsx:17:11:POST /api/billing/orders:fetch:high:POST:/api/billing/orders",
+          "component:web/src/features/billing/OrdersPage.tsx:10:1:OrdersPage",
+          "function:web/src/features/billing/OrdersPage.tsx:13:3:handleCreateOrder"
+        ],
+        "id": "feat:b74ac90e1c73d493",
+        "name": "POST billing orders",
+        "observationClassification": "observed",
+        "persistenceRefs": [],
+        "requirementIds": [],
+        "revision": 1,
+        "scope": "/api/billing/orders",
+        "sharedDependencyRefs": [
+          "aspnet:service-ref:api/Admin/ContentApi.cs:AuthService",
+          "function:web/src/shared/validationHelper.ts:2:1:isNonEmpty",
+          "function:web/src/shared/validationHelper.ts:6:1:clampQuantity"
+        ],
+        "testIds": [],
+        "unresolvedRelationshipNotes": []
+      },
+      {
+        "apiOperations": [],
+        "backendSymbolRefs": [],
+        "businessRuleIds": [
+          "rule:ae95d8cc16ba0766"
+        ],
+        "candidateStatus": "discovered-candidate",
+        "confidence": "medium",
+        "description": "Discovered feature candidate anchored on component:web/src/features/local/DraftPreviewPage.tsx:2:1:DraftPreviewPage. No linked API operations observed. Frontend symbols linked: 1. No backend symbols linked. This is a discovered candidate, not an approved feature definition. Relationships are static and source-backed; runtime sequencing is not verified.",
+        "discoveryAnchorIds": [
+          "anchor:page:component:web/src/features/local/DraftPreviewPage.tsx:2:1:DraftPreviewPage"
+        ],
+        "discoveryReasons": [
+          "No linked API_OPERATION; frontend-only candidate.",
+          "Page/form component naming or features/pages path boundary."
+        ],
+        "dtoRefs": [],
+        "entryPoints": [
+          "component:web/src/features/local/DraftPreviewPage.tsx:2:1:DraftPreviewPage"
+        ],
+        "evidenceIds": [],
+        "featureKind": "feature",
+        "frontendSymbolRefs": [
+          "component:web/src/features/local/DraftPreviewPage.tsx:2:1:DraftPreviewPage"
+        ],
+        "id": "feat:c1b72d6fb3162171",
+        "name": "Frontend: DraftPreviewPage",
+        "observationClassification": "observed",
+        "persistenceRefs": [],
+        "requirementIds": [],
+        "revision": 1,
+        "scope": "fe-only:component:web/src/features/local/DraftPreviewPage.tsx:2:1:DraftPreviewPage",
+        "sharedDependencyRefs": [],
+        "testIds": [],
+        "unresolvedRelationshipNotes": []
+      },
+      {
+        "apiOperations": [
+          "POST /api/admin/content"
+        ],
+        "backendSymbolRefs": [
+          "backend:endpoint:aspnet-core:api/Admin/ContentApi.cs:ContentController.Create:POST"
+        ],
+        "businessRuleIds": [
+          "rule:023736de429e4130",
+          "rule:286da73cf0142979",
+          "rule:2e35dad1e3c8e185",
+          "rule:3b6d438a7d6dd945",
+          "rule:42f0138d65f96726",
+          "rule:43d7a0b07dbc9216",
+          "rule:479fd47b6249d0a8",
+          "rule:5e0596d6d136fb52",
+          "rule:63e56671da4ffd9e",
+          "rule:74ac4ba75e8d4d2f",
+          "rule:825f9bde05bdb5a0",
+          "rule:9a0497d57f0a15eb",
+          "rule:9a553034c1f55f06",
+          "rule:bdcd9315e1f7f106",
+          "rule:faf93a3cd52bd953"
+        ],
+        "candidateStatus": "discovered-candidate",
+        "confidence": "high",
+        "description": "Discovered feature candidate anchored on operation:POST /api/admin/content, function:web/src/features/admin/CreateContentPage.tsx:13:3:handleCreate, component:web/src/features/admin/CreateContentPage.tsx:10:1:CreateContentPage. API operations: POST /api/admin/content. Frontend symbols linked: 8. Backend symbols linked: 1. This is a discovered candidate, not an approved feature definition. Relationships are static and source-backed; runtime sequencing is not verified.",
+        "discoveryAnchorIds": [
+          "anchor:action:function:web/src/features/admin/CreateContentPage.tsx:13:3:handleCreate",
+          "anchor:op:operation:POST /api/admin/content",
+          "anchor:page:component:web/src/features/admin/AmbiguousDashboardPage.tsx:5:1:AmbiguousDashboardPage",
+          "anchor:page:component:web/src/features/admin/CreateContentPage.tsx:10:1:CreateContentPage"
+        ],
+        "discoveryReasons": [
+          "Canonical API_OPERATION node from OpenAPI/backend unification.",
+          "Named user-action handler enclosed by a page/form component.",
+          "Page/action AmbiguousDashboardPage also reaches this operation; multi-op page kept as separate workflows (expansion not merged).",
+          "Page/form component naming or features/pages path boundary."
+        ],
+        "dtoRefs": [
+          "dto:aspnet-core:api/Admin/ContentApi.cs:CreateContentRequest"
+        ],
+        "entryPoints": [
+          "component:web/src/features/admin/CreateContentPage.tsx:10:1:CreateContentPage",
+          "function:web/src/features/admin/CreateContentPage.tsx:13:3:handleCreate",
+          "operation:POST /api/admin/content",
+          "POST /api/admin/content"
+        ],
+        "evidenceIds": [],
+        "featureKind": "subfeature",
+        "frontendSymbolRefs": [
+          "call:web/src/features/admin/AmbiguousDashboardPage.tsx:11:11:POST /api/admin/content/{id}/publish:fetch:medium:POST:/api/admin/content/{id}/publish",
+          "call:web/src/features/admin/AmbiguousDashboardPage.tsx:7:11:POST /api/admin/content:fetch:high:POST:/api/admin/content",
+          "call:web/src/features/admin/CreateContentPage.tsx:16:11:POST /api/admin/content:fetch:high:POST:/api/admin/content",
+          "component:web/src/features/admin/AmbiguousDashboardPage.tsx:5:1:AmbiguousDashboardPage",
+          "component:web/src/features/admin/CreateContentPage.tsx:10:1:CreateContentPage",
+          "function:web/src/features/admin/AmbiguousDashboardPage.tsx:18:3:dynamicUnsupported",
+          "function:web/src/features/admin/AmbiguousDashboardPage.tsx:6:3:loadBoth",
+          "function:web/src/features/admin/CreateContentPage.tsx:13:3:handleCreate"
+        ],
+        "id": "feat:c545dae29fb037b3",
+        "name": "POST admin content",
+        "observationClassification": "observed",
+        "parentFeatureId": "feat:7c56a83765bf922d",
+        "persistenceRefs": [],
+        "requirementIds": [],
+        "revision": 1,
+        "scope": "/api/admin/content",
+        "sharedDependencyRefs": [
+          "aspnet:auth:api/Admin/ContentApi.cs:39:Admin",
+          "aspnet:service-ref:api/Admin/ContentApi.cs:AuthService",
+          "function:web/src/shared/validationHelper.ts:2:1:isNonEmpty"
+        ],
+        "testIds": [],
+        "unresolvedRelationshipNotes": []
+      },
+      {
+        "apiOperations": [
+          "GET /api/admin/reports/export"
+        ],
+        "backendSymbolRefs": [
+          "backend:endpoint:aspnet-core:api/Admin/ReportsApi.cs:ReportsController.Export:GET"
+        ],
+        "businessRuleIds": [],
+        "candidateStatus": "discovered-candidate",
+        "confidence": "medium",
+        "description": "Discovered feature candidate anchored on operation:GET /api/admin/reports/export. API operations: GET /api/admin/reports/export. No frontend symbols linked. Backend symbols linked: 1. This is a discovered candidate, not an approved feature definition. Relationships are static and source-backed; runtime sequencing is not verified.",
+        "discoveryAnchorIds": [
+          "anchor:op:operation:GET /api/admin/reports/export"
+        ],
+        "discoveryReasons": [
+          "Canonical API_OPERATION node from OpenAPI/backend unification."
+        ],
+        "dtoRefs": [],
+        "entryPoints": [
+          "GET /api/admin/reports/export",
+          "operation:GET /api/admin/reports/export"
+        ],
+        "evidenceIds": [],
+        "featureKind": "feature",
+        "frontendSymbolRefs": [],
+        "id": "feat:f057150f3948fb55",
+        "name": "GET reports export",
+        "observationClassification": "observed",
+        "persistenceRefs": [],
+        "requirementIds": [],
+        "revision": 1,
+        "scope": "/api/admin/reports/export",
+        "sharedDependencyRefs": [
+          "aspnet:auth:api/Admin/ReportsApi.cs:18:Admin",
+          "aspnet:service-ref:api/Admin/ContentApi.cs:AuthService"
+        ],
+        "testIds": [],
+        "unresolvedRelationshipNotes": []
+      }
+    ],
+    "identity": {
+      "analyzerVersions": {
+        "backend": "roslyn-semantic",
+        "docs-extract": "f9.2",
+        "docs-features": "f9.3"
+      },
+      "graphSchemaVersion": "1.1.0",
+      "projectId": "proj:docs-feature-discovery",
+      "projectName": "docs-feature-discovery-fixture",
+      "sourceChunkSchemaVersion": "1.0.0",
+      "sourceSnapshotId": "docs-feature-discovery-v1"
+    },
+    "relationships": [
+      {
+        "confidence": "high",
+        "fromId": "rule:abd7104079bef818",
+        "id": "rel:026864cb578ad5f1",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:76c9f8f38d031a57"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:ee1a3aa8f2da3526"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:04670884a1a3f25f",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:42f0138d65f96726"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:efd29ec2c9c50a57",
+        "id": "rel:08b71c8ec6ed47da",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:9d3898e1cb0d8859"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:286da73cf0142979",
+        "id": "rel:105ddd48b510ad89",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:1cb997994e28199d"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:bbddb48838ee9600"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:12980899d69f9c91",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:1c7042b21fe549aa"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:b628ba1836ef7574"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:144d47aad77bcc4a",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:bdcd9315e1f7f106"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:bf5bf31f5318d482",
+        "id": "rel:1524c069bb20ca57",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:5d9b05047d0ae2b7"
+      },
+      {
+        "confidence": "high",
+        "evidenceIds": [
+          "ev:cfc55bd721729644"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:15e17d391b600017",
+        "kind": "feature-contains-rule",
+        "note": "Evidence file path overlaps feature member files.",
+        "origin": "source-backed",
+        "toId": "rule:e05070e81ad11bfe"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:f35bc76397068e8b"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:17037851359cb168",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:479fd47b6249d0a8"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:2213511a603bc77c",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:7032aab30221b8d1"
+      },
+      {
+        "confidence": "unknown",
+        "fromId": "rule:141ddb2e9fbcc60e",
+        "id": "rel:23c0c9de80ab5acd",
+        "kind": "rule-supported-by-evidence",
+        "origin": "unresolved",
+        "toId": "ev:d3688c31340ded3a"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:cd88fef71ed3d3e3"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:24fb48ec863a24ad",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:023736de429e4130"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:e05070e81ad11bfe",
+        "id": "rel:2a4d4d46d987ea66",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:cfc55bd721729644"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:1066de54c31eb4c1",
+        "id": "rel:2be01f39678f85af",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:85389982ddda12de"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "feat:7c56a83765bf922d",
+        "id": "rel:2f5928a095743493",
+        "kind": "feature-parent-of",
+        "note": "Parent feature-group inferred from shared API path prefix.",
+        "origin": "inferred",
+        "toId": "feat:c545dae29fb037b3"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:a61ff4786057cb01"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:313b0e9ab669173e",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:3b6d438a7d6dd945"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:0f67dc292c0250f3"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:331bfe5fa2ed3a23",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:74ac4ba75e8d4d2f"
+      },
+      {
+        "confidence": "high",
+        "evidenceIds": [
+          "ev:85389982ddda12de"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:389033430b9ab596",
+        "kind": "feature-contains-rule",
+        "note": "Evidence file path overlaps feature member files.",
+        "origin": "source-backed",
+        "toId": "rule:1066de54c31eb4c1"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:ee1a3aa8f2da3526"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:39daed9eabf2195b",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:42f0138d65f96726"
+      },
+      {
+        "confidence": "high",
+        "evidenceIds": [
+          "ev:39a622448c009008"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:3b1a60fef6cb313b",
+        "kind": "feature-contains-rule",
+        "note": "Evidence file path overlaps feature member files.",
+        "origin": "source-backed",
+        "toId": "rule:0374396c18886291"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:96c963a113e5f81c"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:3c9955008c71c244",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:63e56671da4ffd9e"
+      },
+      {
+        "confidence": "high",
+        "evidenceIds": [
+          "ev:342eb9b45786abcf"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:3e59e0c48449306f",
+        "kind": "feature-contains-rule",
+        "note": "Evidence file path overlaps feature member files.",
+        "origin": "source-backed",
+        "toId": "rule:ecfb85e07ce61d91"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:1652d127238ee15b",
+        "id": "rel:41394f8d79af5906",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:13229555dc99e3e7"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:b512ab8c61ba4d76"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:417edeef933fe9ff",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:1652d127238ee15b"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:825f9bde05bdb5a0",
+        "id": "rel:42c0d576cd47dc30",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:b3ceaa071da369ee"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:cd88fef71ed3d3e3"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:45120959f45fd296",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:023736de429e4130"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:b628ba1836ef7574"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:4b904fbce28b6c56",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:bdcd9315e1f7f106"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:4c7e879b39d1f23e",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:ee1a3aa8f2da3526"
+      },
+      {
+        "confidence": "high",
+        "evidenceIds": [
+          "ev:982123613f211803"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:52ff7560c9f2e75c",
+        "kind": "feature-contains-rule",
+        "note": "Evidence file path overlaps feature member files.",
+        "origin": "source-backed",
+        "toId": "rule:e164a3844c444b5c"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:1c7042b21fe549aa",
+        "id": "rel:55978f4bd615fc69",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:bbddb48838ee9600"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:9a0497d57f0a15eb",
+        "id": "rel:56df8603bf1c6d0d",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:9fab8591c1d57ad5"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:74ac4ba75e8d4d2f",
+        "id": "rel:6324574b237d2646",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:0f67dc292c0250f3"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "feat:7c56a83765bf922d",
+        "id": "rel:64082c4c15c35be6",
+        "kind": "feature-parent-of",
+        "note": "Parent feature-group inferred from shared API path prefix.",
+        "origin": "inferred",
+        "toId": "feat:51399cef1dd9f987"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:faf93a3cd52bd953",
+        "id": "rel:6645ee0bec2e7467",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:a82609a474f62231"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:1652d127238ee15b",
+        "id": "rel:6845d0e68d6ea5f0",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:dcb65271cefb0994"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:479fd47b6249d0a8",
+        "id": "rel:6959cd54741a013f",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:f35bc76397068e8b"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:5f8e7fbb233bdfe5"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:6d9191dd42326d3a",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:9a553034c1f55f06"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:7204a114aab0079c"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:6e5f89815b23a84e",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:5e0596d6d136fb52"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:5e0596d6d136fb52",
+        "id": "rel:71c3889ccdd2edfa",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:7204a114aab0079c"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:e164a3844c444b5c",
+        "id": "rel:73de8fedced25c2d",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:982123613f211803"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:023736de429e4130",
+        "id": "rel:75d44d6599c98234",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:cd88fef71ed3d3e3"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:63e56671da4ffd9e",
+        "id": "rel:76b55e4e7a0dcf48",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:2628546dacf82879"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:63e56671da4ffd9e",
+        "id": "rel:780efc519623b5cd",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:96c963a113e5f81c"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:43d7a0b07dbc9216",
+        "id": "rel:7883fee4cd069400",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:a46e63a90b8ea696"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:b3ceaa071da369ee"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:7c62de7d8b1190b5",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:825f9bde05bdb5a0"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:bdcd9315e1f7f106",
+        "id": "rel:7e944a390e09c491",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:b628ba1836ef7574"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:76c9f8f38d031a57"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:808171a5e23d3272",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:abd7104079bef818"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:63e56671da4ffd9e",
+        "id": "rel:8820054b39190b9b",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:a950ae9f86625100"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:0374396c18886291",
+        "id": "rel:8eb6c0c7bddc8088",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:39a622448c009008"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:5f8e7fbb233bdfe5"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:9844e637c66b8ee4",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:9a553034c1f55f06"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:9a0497d57f0a15eb",
+        "id": "rel:a0dc83582716783b",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:292f26efb7dc8019"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:a61ff4786057cb01"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:a782b4aeb5f8b5af",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:3b6d438a7d6dd945"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:ab08748536a67453"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:b01d922b9a0a92be",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:e3c2af1bc800c6d1"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:6813492cedfe6dfb"
+        ],
+        "fromId": "feat:c1b72d6fb3162171",
+        "id": "rel:b1944be9b5aabcfe",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:ae95d8cc16ba0766"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:9d3898e1cb0d8859"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:b282e0f9f16a4ed5",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:efd29ec2c9c50a57"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:286da73cf0142979",
+        "id": "rel:b287943491057c58",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:7ac24ca44e3dc589"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:79877aa3479692d7"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:b4aa2fe32550179e",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:179ed2a6b600bee5"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:b8e8d1a1dbc55094",
+        "id": "rel:ba1c3f8608ce78ef",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:4d42f74b9de00fbd"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:1cb997994e28199d"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:bd6d370825f22a27",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:286da73cf0142979"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:ecfb85e07ce61d91",
+        "id": "rel:bf692b7350998ef1",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:342eb9b45786abcf"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:faf93a3cd52bd953",
+        "id": "rel:bfe23c7cc84d434d",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:2d79f83d9322747b"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:fa89d920ece038d8"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:c5075e6661ce5cd0",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:2e35dad1e3c8e185"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:292f26efb7dc8019"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:c55f61d2fe70cb51",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:9a0497d57f0a15eb"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:c8714ad1922dcb39",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:c2c3000098ad2663"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:96c963a113e5f81c"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:c9b3f4a5cd2770bd",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:63e56671da4ffd9e"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:3b6d438a7d6dd945",
+        "id": "rel:cc8188710179a6c2",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:a61ff4786057cb01"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:cd7bd95564e3c4d8",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:7dab696439012bbd"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:a46e63a90b8ea696"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:ceea07283e14a365",
+        "kind": "feature-contains-rule",
+        "note": "Evidence symbol name matches a feature graph node.",
+        "origin": "source-backed",
+        "toId": "rule:43d7a0b07dbc9216"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:2d79f83d9322747b"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:cf2d9abe6008d965",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:faf93a3cd52bd953"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:63e56671da4ffd9e",
+        "id": "rel:d13b737704e4668d",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:dfa6124019cef042"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:9a553034c1f55f06",
+        "id": "rel:e290fce3b2c650a8",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:5f8e7fbb233bdfe5"
+      },
+      {
+        "confidence": "high",
+        "evidenceIds": [
+          "ev:5d9b05047d0ae2b7"
+        ],
+        "fromId": "feat:b74ac90e1c73d493",
+        "id": "rel:e5a68488da1ff92d",
+        "kind": "feature-contains-rule",
+        "note": "Evidence file path overlaps feature member files.",
+        "origin": "source-backed",
+        "toId": "rule:bf5bf31f5318d482"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:42f0138d65f96726",
+        "id": "rel:e847d96d77aa0c72",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:841ad824e606cb68"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:ae95d8cc16ba0766",
+        "id": "rel:e96d6d5a541cc78e",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:6813492cedfe6dfb"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:b3ceaa071da369ee"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:eb6ebb22905e1add",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:825f9bde05bdb5a0"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:2d79f83d9322747b"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:eba39a953a87f1e0",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:faf93a3cd52bd953"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:179ed2a6b600bee5",
+        "id": "rel:ec8fa7848a82e3fc",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:79877aa3479692d7"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:e3c2af1bc800c6d1",
+        "id": "rel:ee4f939c54ba8cab",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:ab08748536a67453"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:e164a3844c444b5c",
+        "id": "rel:f32dbdb645d3dd0d",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:b1681c3e57243cee"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:fa89d920ece038d8"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:f8e92343071bb10f",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:2e35dad1e3c8e185"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:f35bc76397068e8b"
+        ],
+        "fromId": "feat:51399cef1dd9f987",
+        "id": "rel:fc19dbad229a8e4f",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:479fd47b6249d0a8"
+      },
+      {
+        "confidence": "medium",
+        "fromId": "rule:1652d127238ee15b",
+        "id": "rel:fd00d1185c6efc7b",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:b512ab8c61ba4d76"
+      },
+      {
+        "confidence": "high",
+        "fromId": "rule:2e35dad1e3c8e185",
+        "id": "rel:fe90f6d2c1913e1a",
+        "kind": "rule-supported-by-evidence",
+        "origin": "source-backed",
+        "toId": "ev:fa89d920ece038d8"
+      },
+      {
+        "confidence": "medium",
+        "evidenceIds": [
+          "ev:0f67dc292c0250f3"
+        ],
+        "fromId": "feat:c545dae29fb037b3",
+        "id": "rel:ff6a81de67506f60",
+        "kind": "feature-shares-dependency",
+        "note": "Evidence file path overlaps feature member files. Shared file across 2 features.",
+        "origin": "source-backed",
+        "toId": "rule:74ac4ba75e8d4d2f"
+      }
+    ],
+    "requirements": [
+      {
+        "acceptanceCriteria": [
+          "When status is Published, publish returns a conflict outcome.",
+          "The requirement is human-approved and must not be overwritten by extraction."
+        ],
+        "approval": {
+          "approvedAt": "2026-01-01T00:00:00.000Z",
+          "approvedBy": "fixture-author",
+          "note": "Frozen for F9.3 requirement preservation",
+          "source": "human"
+        },
+        "businessRuleIds": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "featureIds": [],
+        "id": "req:admin-publish-no-republish-v1",
+        "revision": 1,
+        "statement": "An admin must not republish content that is already published.",
+        "status": "approved",
+        "testIds": [],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    ],
+    "schemaVersion": "1.0.0",
+    "tests": [],
+    "unresolvedNotes": [
+      "Unassigned observation rule:141ddb2e9fbcc60e",
+      "Unassigned observation rule:b8e8d1a1dbc55094",
+      "Unresolved comment claim in src/features/admin/PublishContentPage.tsx: business rule: publishers always bypass ownership (comment claim — unsupported)"
+    ]
+  }
+}

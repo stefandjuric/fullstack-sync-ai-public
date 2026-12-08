@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F11.2",
+  "date": "2026-12-05",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "f11_2Verdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "policyVersion": "1.0.0",
+  "exportSchemaVersion": "1.0.0",
+  "commands": {
+    "plan": "pnpm release:export:plan",
+    "export": "pnpm release:export",
+    "verify": "pnpm release:export:verify"
+  },
+  "policyPath": "tools/release-export/policy.v1.json",
+  "frozenVerification": {
+    "manifest": "tools/release-export/frozen-verification-manifest.json",
+    "scenarios": "S01-S24",
+    "testFile": "tools/release-export/release-export.test.ts",
+    "result": "26/26 passed"
+  },
+  "actualCandidateExport": {
+    "status": "NOT_READY_FOR_PUBLICATION",
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "stagingRelativeDir": ".local/release-export/candidate",
+    "copiedFileCount": 639,
+    "copiedBytes": 6946992,
+    "contentManifestSha256": "eb75a52a008cb4744dd77781cd57c4c37027c0706cdad1468027cbf69962505e",
+    "packageClosureComplete": true,
+    "passiveDependencyPresent": true,
+    "licenseStatus": "INCONSISTENT_PREVIEW_STAMP",
+    "includedPackageDirs": [
+      "apps/cli",
+      "apps/mcp-server",
+      "packages/context",
+      "packages/core",
+      "packages/docs",
+      "packages/eval",
+      "packages/graph",
+      "packages/openapi",
+      "packages/react-analyzer",
+      "packages/reporter",
+      "packages/retrieval",
+      "packages/test-execution",
+      "packages/test-intelligence"
+    ],
+    "excludedContentCategories": [
+      "GENERATED_ARTIFACT",
+      "GIT_HISTORY",
+      "IGNORED",
+      "INTERNAL_DOCUMENTATION",
+      "LOCAL_SNAPSHOT",
+      "PRIVATE_EVALUATION",
+      "PRIVATE_PROJECT_MATERIAL",
+      "SENSITIVE_OR_REVIEW_REQUIRED"
+    ],
+    "findingCategoryCounts": {
+      "LOCAL_SNAPSHOT": 1,
+      "UNKNOWN_CONTENT": 1,
+      "GIT_HISTORY": 1,
+      "HUMAN_REVIEW_REQUIRED": 191,
+      "PRIVATE_PROJECT_MATERIAL": 83,
+      "HEURISTIC_SECRET_INDICATOR": 54,
+      "ABSOLUTE_DEVELOPER_PATH": 261,
+      "UNAPPROVED_LICENSE": 1,
+      "INCORRECT_LICENSE_STAMP": 1
+    },
+    "publicManifestContainsAbsoluteHomePaths": false,
+    "verifyOk": true,
+    "bestPublicDemoFixtureCandidate": "fixtures/valid-project"
+  },
+  "sourceIntegrity": {
+    "workingTreeFingerprintUnchangedByExport": true,
+    "note": "git status --porcelain hash identical before and after export"
+  },
+  "dependencyClosureAssessment": {
+    "requiredPackagesPresent": true,
+    "docsIncluded": true,
+    "testIntelligenceIncluded": true,
+    "testExecutionIncludedForPassive": true,
+    "executionDisabledForPublicAlpha": true,
+    "f11_5PackagingBlockers": [
+      "scripts/pack-preview.mjs omits @fssync/docs, @fssync/test-intelligence, @fssync/test-execution",
+      "scripts/pack-preview.mjs stamps license: 'MIT' while project remains UNLICENSED / unapproved"
+    ]
+  },
+  "materialDiscrepanciesAtSessionStart": [
+    "docs/roadmap/open-source-release-roadmap.md was missing (created in F11.2)",
+    "docs/roadmap/open-source-release-blockers.json was missing (created in F11.2)",
+    "Branch/HEAD matched F11.1 handover; substantial uncommitted work preserved"
+  ],
+  "humanDecisionsRequired": [
+    "Approve or reject Apache-2.0 (or alternate) license after checklist",
+    "Decide rewrite vs exclude for Synprivx/Synprivy mentions in otherwise-public docs",
+    "Review heuristic secret findings in tests for false-positive exceptions",
+    "Authorize F11.3 CLI artifact lifecycle scope"
+  ]
+}

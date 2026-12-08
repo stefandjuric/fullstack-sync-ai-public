@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "status": "ok",
+  "resultOrigin": "loaded-artifact",
+  "findings": [
+    {
+      "classification": "PARTIAL_SCENARIO_EVIDENCE",
+      "relatedBusinessRuleIds": ["rule:title-min-length"]
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "NO_COVERAGE_PERCENT",
+      "message": "No aggregate coverage percent is claimed."
+    }
+  ]
+}

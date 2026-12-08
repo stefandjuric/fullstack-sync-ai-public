@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F13.4a",
+  "updatedAt": "2026-12-06",
+  "verdict": "PUBLIC_CANDIDATE_PREPARED_PENDING_OWNER_J",
+  "publicationAuthorized": false,
+  "privateWorkspace": {
+    "branch": "feature/context-budget-optimization",
+    "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+    "packageJsonPrivate": true,
+    "limitedPilotPackageSha256": "029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866",
+    "limitedPilotApprovalDoesNotTransfer": true
+  },
+  "accounts": {
+    "githubCli": true,
+    "githubAuthenticated": true,
+    "githubUser": "stefandjuric",
+    "githubExistingPrivateRepo": "stefandjuric/fullstack-sync-ai",
+    "githubOrgFullstackSyncAi": "not_found_or_inaccessible",
+    "proposedPublicRepo": "stefandjuric/fullstack-sync-ai-public",
+    "npmCli": true,
+    "npmAuthenticated": false,
+    "npmPackageName": "fullstack-sync-ai",
+    "npmNameLookup": "404_not_found_unpublished"
+  },
+  "publicSource": {
+    "path": ".local/public-release/source",
+    "fileCount": 650,
+    "contentManifestSha256": "90af363a6ff71cb8ca84e1492a5d934e423ce72701d58a915ddc7e167111677d",
+    "includesPrivateGitHistory": false,
+    "residualDetectorMarkersInExportTooling": true
+  },
+  "publicNpm": {
+    "path": ".local/public-release/npm/fullstack-sync-ai-0.1.0-alpha.1.tgz",
+    "sha256": "77566e3b1358b589e51f4a49e117e7e4c24e2c070664fd2eb5fc3d3def017ba4",
+    "bytes": 693427,
+    "entries": 434,
+    "version": "0.1.0-alpha.1",
+    "private": false,
+    "publishConfigTag": "alpha",
+    "license": "Apache-2.0"
+  },
+  "verification": {
+    "cleanInstallIgnoreScripts": true,
+    "cliVersion": "0.1.0-alpha.1",
+    "cliCommands": 8,
+    "mcpTools": 19,
+    "passiveGetDocumentationStatus": true,
+    "v26AbsoluteOutputRejected": true,
+    "testExecutionExecuteAbsent": true,
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA",
+    "licenseFilesPresent": true,
+    "runtimeDepsResolved": true,
+    "noPrivateMarkerPathsInTarball": true
+  },
+  "pilot": {
+    "participantsContacted": 0,
+    "completedIndependentEvaluations": 0,
+    "exitCriterionMet": false,
+    "proposedOwnerDecision": "DEFER_INDEPENDENT_EVALUATION_UNTIL_AFTER_PUBLIC_ALPHA"
+  },
+  "blockersRemainingForPublication": [
+    "OWNER_DECISION_J_PUBLIC_PUBLICATION",
+    "OWNER_CONFIRM_COPYRIGHT_NOTICE_STRING",
+    "OWNER_CONFIRM_DCO_INBOUND_POLICY",
+    "OWNER_ACCEPT_OR_REDACT_SOURCE_EXPORT_DETECTOR_MARKERS",
+    "OWNER_DEFER_OR_REQUIRE_PILOT_EXIT_CRITERION",
+    "NPM_LOGIN_BEFORE_PUBLISH",
+    "CREATE_NEW_PUBLIC_REPO_WITHOUT_PRIVATE_HISTORY",
+    "OPTIONAL_SBOM_DEPTH"
+  ]
+}

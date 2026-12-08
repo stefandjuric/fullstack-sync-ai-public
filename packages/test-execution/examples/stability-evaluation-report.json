@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "classification": "CONSISTENT_PASS",
+  "attempts": [
+    { "attemptIndex": 1, "outcome": "PASSED", "runId": "run:stab:1", "infrastructureFailure": false },
+    { "attemptIndex": 2, "outcome": "PASSED", "runId": "run:stab:2", "infrastructureFailure": false },
+    { "attemptIndex": 3, "outcome": "PASSED", "runId": "run:stab:3", "infrastructureFailure": false }
+  ],
+  "flakinessClaim": "not-claimed",
+  "notes": [
+    "Three successful executions do not prove a test is non-flaky",
+    "Infrastructure failures must not become flaky-test claims"
+  ]
+}

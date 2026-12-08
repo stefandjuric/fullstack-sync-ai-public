@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F11.4",
+  "title": "Critical Intelligence Remediation and Public Alpha Trustworthiness",
+  "evaluatedAt": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "workingTree": "preserved-uncommitted-f1-f11.4",
+  "repositoryVisibility": "PRIVATE",
+  "iterationVerdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "f11_3Reconciliation": {
+    "requestedScenarios": 36,
+    "focusedTests": "23/23",
+    "scenariosCoveredByFocusedTests": 30,
+    "scenariosCoveredByActualE2E": 14,
+    "contractOnlyWithoutDedicatedExecutableTest": ["C10", "C24", "C25", "C33"],
+    "note": "23 passing tests do not equal 36 scenarios; missing executable evidence classified explicitly. No F11.3 campaign rerun."
+  },
+  "backlogStatus": {
+    "A_publishEndpointImpact": { "before": "OPEN", "after": "REMEDIATED_SYNTHETIC", "method": "HTTP assertion→invocation→association→endpoint/operation impact" },
+    "B_editorialPolicyGraphMembership": { "before": "OPEN", "after": "EXPLICIT_LIMITATION_PRESERVED", "method": "no fabricated nodes; missing membership limitation on source-backed rules" },
+    "C_generationSemantics": { "before": "OPEN", "after": "PARTIAL_IMPROVED", "method": "handoff expectedOutcomes from evidence; missing outcome still blocks deterministic" },
+    "D_gapNoise": { "before": "OPEN", "after": "PARTIAL_IMPROVED", "method": "technical-relevance rules not expanded into product gap spam" },
+    "E_artifactFreshness": { "before": "DONE_F11_3", "after": "VERIFIED_UNCHANGED" },
+    "F_cliArtifactWorkflow": { "before": "DONE_F11_3", "after": "VERIFIED_UNCHANGED" },
+    "G_errorRecovery": { "before": "PARTIAL", "after": "PARTIAL_IMPROVED", "method": "HTTP status/exception assertions preserved; no fabricated status from exception names" }
+  },
+  "frozenVerification": {
+    "manifest": "docs/iterations/f11-4-frozen-verification-manifest.json",
+    "dedicatedRemediationTests": "13/13",
+    "mappedScenariosWithDedicatedOrRegressionEvidence": "R01-R40 classified in manifest"
+  },
+  "metrics": {
+    "impactIdentification": {
+      "groundTruth": "synthetic publish endpoint fixture",
+      "baseline": { "directRecall": "0/1", "note": "NO_IMPACT_IDENTIFIED on publish endpoint historically" },
+      "remediated": { "directRecall": "1/1", "precisionOnFixture": "1/1", "fabricatedPaths": 0 }
+    },
+    "businessRuleAssociation": {
+      "groundTruth": "synthetic missing-membership + unrelated route negative",
+      "missingMembershipExplicit": "1/1",
+      "unrelatedRouteFalsePublishAssoc": "0/1"
+    },
+    "generationModeCorrectness": {
+      "groundTruth": "frozen T01/T25/T20",
+      "completeSemanticsDeterministicOrPolarity": "1/1",
+      "missingOutcomeNotDeterministic": "1/1",
+      "integrationNotDowngraded": "1/1"
+    },
+    "gapClassification": {
+      "technicalGuardUnsupported": "1/1",
+      "dedupePreservesProvenance": "pass"
+    },
+    "notComputedWithoutGroundTruth": [
+      "real-world Synprivx publish endpoint P/R (no new private analyzer run)",
+      "formal stratified gap P/R"
+    ]
+  },
+  "regression": {
+    "files": [
+      "packages/test-intelligence/src/f11-4-remediation.test.ts",
+      "packages/test-intelligence/src/impact.test.ts",
+      "packages/test-intelligence/src/traceability.test.ts",
+      "packages/test-intelligence/src/graph-catalog-seed.test.ts",
+      "packages/test-intelligence/src/polarity-fidelity.test.ts",
+      "packages/test-intelligence/src/generation.test.ts",
+      "packages/test-intelligence/src/gap.test.ts",
+      "packages/test-intelligence/src/plan.test.ts",
+      "packages/test-intelligence/src/discovery.test.ts",
+      "packages/docs/src/extract/f9-9-remediation.test.ts",
+      "tests/no-execute.test.ts"
+    ],
+    "result": "focused suites passed (75 + 97 across batches; remediation 13/13)",
+    "maxWorkers": 2
+  },
+  "buildLintTypecheck": {
+    "testIntelligenceTypecheck": "pass",
+    "docsTypecheck": "pass",
+    "touchedEslint": "pass"
+  },
+  "analyzerInvocations": {
+    "newFullAnalyzerInvocations": 0,
+    "note": "Synthetic fixtures + retained historical evidence only; budget preferred zero new full runs."
+  },
+  "criticalSafety": {
+    "fabricatedImpactPaths": 0,
+    "unsupportedGraphMembershipClaims": 0,
+    "fileLevelAssociationFanoutRegressions": 0,
+    "fabricatedExpectedOutcomes": 0,
+    "weakenedAssertionPolarity": 0,
+    "silentTestLevelDowngrade": 0,
+    "unauthorizedApprovedRequirementModifications": 0,
+    "staticRequirementSatisfactionClaims": 0,
+    "targetTestExecution": 0,
+    "mutationExecution": 0,
+    "automaticProposalApplication": 0,
+    "unauthorizedTargetSourceModifications": 0,
+    "automaticAnalyzerFromPassiveMcp": 0
+  },
+  "mcp": {
+    "toolCountClaim": 19,
+    "newToolsAdded": 0,
+    "note": "No MCP campaign rerun; schemas/recovery guidance preserved. Representative tool exercise not reclaimed beyond F11.3 evidence."
+  },
+  "remainingReleaseBlockers": [
+    "LICENSE_UNAPPROVED",
+    "PACK_PREVIEW_STALE",
+    "PACK_PREVIEW_MIT_STAMP",
+    "PRIVATE_PROJECT_REFERENCES",
+    "HEURISTIC_SECRET_REVIEW",
+    "CONTROLLED_EXECUTION_MUST_STAY_DISABLED",
+    "PLANNING_GENERATION_STILL_PARTIAL_FOR_MESSAGING"
+  ],
+  "f11_5Prerequisites": [
+    "Include @fssync/docs, @fssync/test-intelligence, @fssync/test-execution(/passive) in pack:preview",
+    "Remove incorrect MIT license stamp",
+    "Do not publish packages or create public remotes",
+    "Do not add unapproved LICENSE",
+    "Keep controlled execution disabled on public path",
+    "Preserve F11.3 CLI contract and F11.4 intelligence corrections"
+  ],
+  "recommendedArchitectDecision": "ACCEPT_F11_4_AND_AUTHORIZE_F11_5"
+}

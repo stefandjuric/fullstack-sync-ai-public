@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F13.4b",
+  "updatedAt": "2026-12-06",
+  "outcome": "PARTIALLY_PUBLISHED",
+  "decisionJ": "AUTHORIZED",
+  "blockers": [
+    {
+      "id": "NPM_AUTHENTICATION",
+      "status": "open",
+      "summary": "npm whoami returns ENEEDAUTH. Owner must run interactive `npm login` before `npm publish <tarball> --tag alpha --access public`."
+    }
+  ],
+  "ownerDecisions": {
+    "copyrightHolder": "Stefan Đurić",
+    "license": "Apache-2.0",
+    "dco": "APPROVED",
+    "privateMarkers": "removed_from_public_source_replaced_with_synprivx_synprivy",
+    "stripeShapedTestFixtures": "replaced_with_fssync_syn_secret_for_push_protection",
+    "pilot": "DEFERRED_UNTIL_AFTER_PUBLIC_ALPHA",
+    "sbom": "basic",
+    "publicRepo": "stefandjuric/fullstack-sync-ai-public",
+    "npmPackage": "fullstack-sync-ai",
+    "version": "0.1.0-alpha.1",
+    "npmTag": "alpha",
+    "announcements": "approved_after_successful_release",
+    "J": "AUTHORIZED"
+  },
+  "artifacts": {
+    "sourcePath": ".local/public-release/source",
+    "sourceContentManifestSha256": "0d8f1bfad5770512fcb529a92c66b3e424ed10d95fa443afeff258a2421b6459",
+    "sourceFileCount": 651,
+    "npmTarball": ".local/public-release/npm/fullstack-sync-ai-0.1.0-alpha.1.tgz",
+    "npmSha256": "069442cc91d81fe44106593d73c6f7c302078744e503e63999e70b85750fa536",
+    "npmBytes": 694018,
+    "npmEntries": 435,
+    "sbom": ".local/public-release/source/sbom.cdx.json"
+  },
+  "verificationLocal": {
+    "cleanInstall": true,
+    "cliVersion": "0.1.0-alpha.1",
+    "cliCommands": 8,
+    "mcpTools": 19,
+    "passiveGetDocumentationStatus": true,
+    "v26AbsoluteOutputRejected": true,
+    "executeModuleAbsent": true,
+    "licenseFilesPresent": true,
+    "sbomPresentInPackage": true,
+    "privateProjectMarkersAbsent": true,
+    "confirmedSecrets": 0
+  },
+  "github": {
+    "url": "https://github.com/stefandjuric/fullstack-sync-ai-public",
+    "private": false,
+    "commit": "e24308c09aa8a8bc2fe45269f33b09094f59bcef",
+    "tag": "v0.1.0-alpha.1",
+    "prereleaseUrl": "https://github.com/stefandjuric/fullstack-sync-ai-public/releases/tag/v0.1.0-alpha.1",
+    "publicHttpStatus": 200
+  },
+  "npm": {
+    "published": false,
+    "authenticated": false,
+    "registryLookup": "404_before_publish"
+  },
+  "privateRepo": {
+    "url": "https://github.com/stefandjuric/fullstack-sync-ai",
+    "private": true,
+    "historyExported": false
+  },
+  "notLegalClearance": true,
+  "pilotCompleted": false
+}

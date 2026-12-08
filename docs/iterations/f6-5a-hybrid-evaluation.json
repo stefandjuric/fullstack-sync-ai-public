@@ -1,0 +1,4904 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F6.5a",
+  "generatedAt": "2026-11-26T12:06:23.403Z",
+  "environment": {
+    "nodeVersion": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "synprivxGitHead": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "datasetId": "synprivx-f6-3d-v2",
+    "datasetVersion": "2.0.0",
+    "checkpointVerified": true,
+    "checkpointWarnings": [],
+    "coldSetupMs": 7915.83,
+    "fusionDefaults": {
+      "k": 60,
+      "graphWeight": 1,
+      "bm25Weight": 1
+    },
+    "candidateChannelLimit": 100,
+    "finalResultLimit": 50
+  },
+  "frozenQueries": {
+    "explore-search-pagination": "Explore search, category filter, and pagination behavior",
+    "saved-bookmark-removal": "SavedPage content and idea bookmark listing and removal flow",
+    "concurrent-mutation-rollback": "Per-item removal guard and rollback without clobbering concurrent removals",
+    "auth-cache-isolation": "Auth store consumers, login path, and per-user cache isolation",
+    "reader-bookmark-sync": "Reader pages and bookmark synchronization across content and idea views",
+    "api-contract-changes": "Frontend dependents affected by DELETE /api/example/bookmarks/{contentId} contract change",
+    "content-editor-editorial-flow": "ContentEditorPage editorial workflow, form serialization, publication guards, and admin API mutations"
+  },
+  "methodologicalNotes": [
+    "Candidate-level retrieval evaluation only — separated from final context serialization and budget packing (deferred to F6.5b).",
+    "Default RRF parameters (k = 60, graphWeight = 1.0, bm25Weight = 1.0) were used without tuning against the seven frozen Synprivx tasks.",
+    "Seeded strategies (graph-only, graph-filtered-bm25, hybrid-rrf-seeded) and seed-free strategies (bm25-only, hybrid-rrf-seed-free) are reported in separate groups.",
+    "First-relevant evidence MRR is measured over verified behavioral evidence spans in synprivx-f6-3d-v2; chunk-level precision is NOT claimed because chunk-level irrelevant ground truth does not exist."
+  ],
+  "aggregates": [
+    {
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "label": "Graph-only candidate retrieval (F6.4a.3)",
+      "taskCount": 7,
+      "byK": {
+        "@5": {
+          "complete": 11,
+          "partial": 1,
+          "analyzableReqs": 25,
+          "completeRecall": 0.44,
+          "matchedFrags": 26,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.3714,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@10": {
+          "complete": 13,
+          "partial": 1,
+          "analyzableReqs": 25,
+          "completeRecall": 0.52,
+          "matchedFrags": 32,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.4571,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@15": {
+          "complete": 13,
+          "partial": 3,
+          "analyzableReqs": 25,
+          "completeRecall": 0.52,
+          "matchedFrags": 38,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.5429,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@20": {
+          "complete": 17,
+          "partial": 3,
+          "analyzableReqs": 25,
+          "completeRecall": 0.68,
+          "matchedFrags": 53,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.7571,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        }
+      },
+      "meanFirstEvidenceMrr": 0.7071,
+      "poolAverages": {
+        "meanGraphDirect": 41.857,
+        "meanGraphExpanded": 0,
+        "meanBm25": 0,
+        "meanUnion": 41.857,
+        "meanIntersection": 0,
+        "meanJaccardOverlap": 0,
+        "totalOrphansReturned": 0,
+        "totalAmbiguousReturned": 4
+      },
+      "latencyMs": {
+        "meanOfTaskMedianMs": 1.918,
+        "maxTaskMedianMs": 2.718,
+        "maxTaskP95Ms": 3.752,
+        "totalSuiteMedianMs": 13.426
+      },
+      "integrityAndDeterminism": {
+        "determinismFailures": 0,
+        "provenanceViolations": 0
+      }
+    },
+    {
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "label": "Graph-filtered pure BM25 (zero score fusion)",
+      "taskCount": 7,
+      "byK": {
+        "@5": {
+          "complete": 9,
+          "partial": 1,
+          "analyzableReqs": 25,
+          "completeRecall": 0.36,
+          "matchedFrags": 23,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.3286,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@10": {
+          "complete": 12,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.48,
+          "matchedFrags": 34,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.4857,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@15": {
+          "complete": 15,
+          "partial": 3,
+          "analyzableReqs": 25,
+          "completeRecall": 0.6,
+          "matchedFrags": 46,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.6571,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@20": {
+          "complete": 17,
+          "partial": 3,
+          "analyzableReqs": 25,
+          "completeRecall": 0.68,
+          "matchedFrags": 51,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.7286,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        }
+      },
+      "meanFirstEvidenceMrr": 0.5782,
+      "poolAverages": {
+        "meanGraphDirect": 0,
+        "meanGraphExpanded": 0,
+        "meanBm25": 30.571,
+        "meanUnion": 30.571,
+        "meanIntersection": 0,
+        "meanJaccardOverlap": 0,
+        "totalOrphansReturned": 1,
+        "totalAmbiguousReturned": 2
+      },
+      "latencyMs": {
+        "meanOfTaskMedianMs": 0.495,
+        "maxTaskMedianMs": 0.92,
+        "maxTaskP95Ms": 1.282,
+        "totalSuiteMedianMs": 3.466
+      },
+      "integrityAndDeterminism": {
+        "determinismFailures": 0,
+        "provenanceViolations": 0
+      }
+    },
+    {
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "label": "Hybrid RRF with explicit graph seeds (k=60, wG=1, wB=1)",
+      "taskCount": 7,
+      "byK": {
+        "@5": {
+          "complete": 11,
+          "partial": 1,
+          "analyzableReqs": 25,
+          "completeRecall": 0.44,
+          "matchedFrags": 26,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.3714,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@10": {
+          "complete": 14,
+          "partial": 3,
+          "analyzableReqs": 25,
+          "completeRecall": 0.56,
+          "matchedFrags": 38,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.5429,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@15": {
+          "complete": 16,
+          "partial": 3,
+          "analyzableReqs": 25,
+          "completeRecall": 0.64,
+          "matchedFrags": 48,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.6857,
+          "orphansInTopK": 2,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@20": {
+          "complete": 17,
+          "partial": 3,
+          "analyzableReqs": 25,
+          "completeRecall": 0.68,
+          "matchedFrags": 52,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.7429,
+          "orphansInTopK": 2,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        }
+      },
+      "meanFirstEvidenceMrr": 0.623,
+      "poolAverages": {
+        "meanGraphDirect": 41.857,
+        "meanGraphExpanded": 6,
+        "meanBm25": 91.857,
+        "meanUnion": 109.286,
+        "meanIntersection": 30.429,
+        "meanJaccardOverlap": 0.265,
+        "totalOrphansReturned": 6,
+        "totalAmbiguousReturned": 4
+      },
+      "latencyMs": {
+        "meanOfTaskMedianMs": 2.638,
+        "maxTaskMedianMs": 3.392,
+        "maxTaskP95Ms": 6.144,
+        "totalSuiteMedianMs": 18.464
+      },
+      "integrityAndDeterminism": {
+        "determinismFailures": 0,
+        "provenanceViolations": 0
+      }
+    },
+    {
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "label": "Pure BM25 lexical retrieval (F6.4b, no graph seeds)",
+      "taskCount": 7,
+      "byK": {
+        "@5": {
+          "complete": 4,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.16,
+          "matchedFrags": 11,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.1571,
+          "orphansInTopK": 3,
+          "validationSchemasInTopK": 1,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@10": {
+          "complete": 9,
+          "partial": 1,
+          "analyzableReqs": 25,
+          "completeRecall": 0.36,
+          "matchedFrags": 22,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.3143,
+          "orphansInTopK": 4,
+          "validationSchemasInTopK": 1,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@15": {
+          "complete": 12,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.48,
+          "matchedFrags": 34,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.4857,
+          "orphansInTopK": 5,
+          "validationSchemasInTopK": 1,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@20": {
+          "complete": 14,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.56,
+          "matchedFrags": 41,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.5857,
+          "orphansInTopK": 5,
+          "validationSchemasInTopK": 1,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        }
+      },
+      "meanFirstEvidenceMrr": 0.5272,
+      "poolAverages": {
+        "meanGraphDirect": 0,
+        "meanGraphExpanded": 0,
+        "meanBm25": 91.857,
+        "meanUnion": 91.857,
+        "meanIntersection": 0,
+        "meanJaccardOverlap": 0,
+        "totalOrphansReturned": 14,
+        "totalAmbiguousReturned": 2
+      },
+      "latencyMs": {
+        "meanOfTaskMedianMs": 0.687,
+        "maxTaskMedianMs": 0.808,
+        "maxTaskP95Ms": 1.175,
+        "totalSuiteMedianMs": 4.808
+      },
+      "integrityAndDeterminism": {
+        "determinismFailures": 0,
+        "provenanceViolations": 0
+      }
+    },
+    {
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "label": "Hybrid RRF without explicit seeds (lexical seed discovery + bounded expansion, k=60, wG=1, wB=1)",
+      "taskCount": 7,
+      "byK": {
+        "@5": {
+          "complete": 7,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.28,
+          "matchedFrags": 18,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.2571,
+          "orphansInTopK": 0,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@10": {
+          "complete": 12,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.48,
+          "matchedFrags": 32,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.4571,
+          "orphansInTopK": 1,
+          "validationSchemasInTopK": 0,
+          "expansionOnlyChunksInTopK": 0,
+          "expansionUniqueFragmentsInTopK": 0
+        },
+        "@15": {
+          "complete": 14,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.56,
+          "matchedFrags": 40,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.5714,
+          "orphansInTopK": 3,
+          "validationSchemasInTopK": 1,
+          "expansionOnlyChunksInTopK": 3,
+          "expansionUniqueFragmentsInTopK": 1
+        },
+        "@20": {
+          "complete": 16,
+          "partial": 2,
+          "analyzableReqs": 25,
+          "completeRecall": 0.64,
+          "matchedFrags": 48,
+          "analyzableFrags": 70,
+          "fragmentRecall": 0.6857,
+          "orphansInTopK": 3,
+          "validationSchemasInTopK": 1,
+          "expansionOnlyChunksInTopK": 6,
+          "expansionUniqueFragmentsInTopK": 1
+        }
+      },
+      "meanFirstEvidenceMrr": 0.5587,
+      "poolAverages": {
+        "meanGraphDirect": 0,
+        "meanGraphExpanded": 32.429,
+        "meanBm25": 91.857,
+        "meanUnion": 103.143,
+        "meanIntersection": 21.143,
+        "meanJaccardOverlap": 0.197,
+        "totalOrphansReturned": 10,
+        "totalAmbiguousReturned": 6
+      },
+      "latencyMs": {
+        "meanOfTaskMedianMs": 2.121,
+        "maxTaskMedianMs": 2.416,
+        "maxTaskP95Ms": 2.74,
+        "totalSuiteMedianMs": 14.848
+      },
+      "integrityAndDeterminism": {
+        "determinismFailures": 0,
+        "provenanceViolations": 0
+      }
+    }
+  ],
+  "syntheticGeneralization": [
+    {
+      "id": "syn-theme-toggle",
+      "query": "dark and light theme toggle persistence store",
+      "expectedFiles": [
+        "apps/web/src/stores/theme.ts"
+      ],
+      "note": "Tests unseen Zustand store with known ambiguousOwnership (useTheme) and its consumers.",
+      "bm25Only": {
+        "firstExpectedFileRank": 1,
+        "mrr": 1,
+        "expectedFileChunksInTop5": 3,
+        "expectedFileChunksInTop10": 4,
+        "orphansInTop10": 1,
+        "validationSchemasInTop10": 0,
+        "ambiguousInTop10": 1,
+        "expansionAddedCount": 0,
+        "discoveredSeedCount": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/stores/theme.ts",
+            "kind": "hook",
+            "symbolName": "useTheme",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": true,
+            "fusedScore": 0.016393
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/stores/theme.ts",
+            "kind": "function",
+            "symbolName": "readStoredTheme",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.016129
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/stores/theme.ts",
+            "kind": "function",
+            "symbolName": "applyTheme",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015873
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/components/PublicLayout.tsx",
+            "kind": "jsx-action-block",
+            "symbolName": "<div>",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015625
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/components/PublicLayout.tsx",
+            "kind": "component",
+            "symbolName": "PublicLayout",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015385
+          }
+        ]
+      },
+      "hybridSeedFree": {
+        "firstExpectedFileRank": 1,
+        "mrr": 1,
+        "expectedFileChunksInTop5": 3,
+        "expectedFileChunksInTop10": 4,
+        "orphansInTop10": 1,
+        "validationSchemasInTop10": 0,
+        "ambiguousInTop10": 1,
+        "expansionAddedCount": 22,
+        "discoveredSeedCount": 7,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/stores/theme.ts",
+            "kind": "function",
+            "symbolName": "readStoredTheme",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.032522
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/stores/theme.ts",
+            "kind": "hook",
+            "symbolName": "useTheme",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": true,
+            "fusedScore": 0.032266
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/stores/theme.ts",
+            "kind": "function",
+            "symbolName": "applyTheme",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.032002
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/components/PublicLayout.tsx",
+            "kind": "component",
+            "symbolName": "PublicLayout",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.03101
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/App.tsx",
+            "kind": "function",
+            "symbolName": "Boot",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.03009
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn-profile-validation",
+      "query": "user profile display name update and form validation schema",
+      "expectedFiles": [
+        "apps/web/src/features/profile/ProfilePage.tsx"
+      ],
+      "note": "Tests unseen page containing an orphan Zod validation-schema chunk.",
+      "bm25Only": {
+        "firstExpectedFileRank": 1,
+        "mrr": 1,
+        "expectedFileChunksInTop5": 3,
+        "expectedFileChunksInTop10": 5,
+        "orphansInTop10": 3,
+        "validationSchemasInTop10": 3,
+        "ambiguousInTop10": 0,
+        "expansionAddedCount": 0,
+        "discoveredSeedCount": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/features/profile/ProfilePage.tsx",
+            "kind": "variable",
+            "symbolName": "form",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.016393
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/features/profile/ProfilePage.tsx",
+            "kind": "validation-schema",
+            "symbolName": "schema",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": true,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.016129
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/features/profile/ProfilePage.tsx",
+            "kind": "jsx-action-block",
+            "symbolName": "<div>",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015873
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/features/auth/AuthPages.tsx",
+            "kind": "component",
+            "symbolName": "RegisterPage",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015625
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "variable",
+            "symbolName": "form",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015385
+          }
+        ]
+      },
+      "hybridSeedFree": {
+        "firstExpectedFileRank": 2,
+        "mrr": 0.5,
+        "expectedFileChunksInTop5": 2,
+        "expectedFileChunksInTop10": 4,
+        "orphansInTop10": 0,
+        "validationSchemasInTop10": 0,
+        "ambiguousInTop10": 0,
+        "expansionAddedCount": 25,
+        "discoveredSeedCount": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/features/auth/AuthPages.tsx",
+            "kind": "component",
+            "symbolName": "RegisterPage",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.031754
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/features/profile/ProfilePage.tsx",
+            "kind": "jsx-action-block",
+            "symbolName": "<div>",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.031498
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/features/profile/ProfilePage.tsx",
+            "kind": "component",
+            "symbolName": "ProfilePage",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.030798
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "update",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.029857
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "create",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.028372
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn-admin-categories",
+      "query": "admin categories management create update delete and validation schema",
+      "expectedFiles": [
+        "apps/web/src/features/admin/CategoriesPage.tsx"
+      ],
+      "note": "Tests unseen admin CRUD page with orphan validation-schema and API mutations.",
+      "bm25Only": {
+        "firstExpectedFileRank": 1,
+        "mrr": 1,
+        "expectedFileChunksInTop5": 5,
+        "expectedFileChunksInTop10": 7,
+        "orphansInTop10": 3,
+        "validationSchemasInTop10": 3,
+        "ambiguousInTop10": 0,
+        "expansionAddedCount": 0,
+        "discoveredSeedCount": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "create",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.016393
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "update",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.016129
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "validation-schema",
+            "symbolName": "schema",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": true,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015873
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "variable",
+            "symbolName": "form",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015625
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "remove",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015385
+          }
+        ]
+      },
+      "hybridSeedFree": {
+        "firstExpectedFileRank": 1,
+        "mrr": 1,
+        "expectedFileChunksInTop5": 5,
+        "expectedFileChunksInTop10": 7,
+        "orphansInTop10": 1,
+        "validationSchemasInTop10": 1,
+        "ambiguousInTop10": 0,
+        "expansionAddedCount": 8,
+        "discoveredSeedCount": 8,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "create",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.032787
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "update",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.032258
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "remove",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.03031
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "query-config",
+            "symbolName": "categories",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.028992
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/features/admin/CategoriesPage.tsx",
+            "kind": "component",
+            "symbolName": "CategoriesPage",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.028718
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn-api-error-wrapper",
+      "query": "HTTP API request wrapper error handling status code and JSON parsing",
+      "expectedFiles": [
+        "apps/web/src/lib/api.ts"
+      ],
+      "note": "Tests unseen core HTTP client module with orphan ApiError class.",
+      "bm25Only": {
+        "firstExpectedFileRank": 2,
+        "mrr": 0.5,
+        "expectedFileChunksInTop5": 2,
+        "expectedFileChunksInTop10": 2,
+        "orphansInTop10": 2,
+        "validationSchemasInTop10": 1,
+        "ambiguousInTop10": 1,
+        "expansionAddedCount": 0,
+        "discoveredSeedCount": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/stores/auth.ts",
+            "kind": "hook",
+            "symbolName": "useAuth",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": true,
+            "fusedScore": 0.016393
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/lib/api.ts",
+            "kind": "function",
+            "symbolName": "api",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.016129
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/features/admin/StudioPage.tsx",
+            "kind": "mutation-config",
+            "symbolName": "save",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015873
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "kind": "validation-schema",
+            "symbolName": "sourceLinkSchema",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": true,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015625
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/lib/api.ts",
+            "kind": "function",
+            "symbolName": "ApiError",
+            "sources": [
+              "bm25"
+            ],
+            "isOrphan": true,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.015385
+          }
+        ]
+      },
+      "hybridSeedFree": {
+        "firstExpectedFileRank": 2,
+        "mrr": 0.5,
+        "expectedFileChunksInTop5": 1,
+        "expectedFileChunksInTop10": 2,
+        "orphansInTop10": 2,
+        "validationSchemasInTop10": 1,
+        "ambiguousInTop10": 1,
+        "expansionAddedCount": 7,
+        "discoveredSeedCount": 8,
+        "top5": [
+          {
+            "rank": 1,
+            "file": "apps/web/src/stores/auth.ts",
+            "kind": "hook",
+            "symbolName": "useAuth",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": true,
+            "fusedScore": 0.032787
+          },
+          {
+            "rank": 2,
+            "file": "apps/web/src/lib/api.ts",
+            "kind": "function",
+            "symbolName": "api",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.032002
+          },
+          {
+            "rank": 3,
+            "file": "apps/web/src/features/profile/ProfilePage.tsx",
+            "kind": "component",
+            "symbolName": "ProfilePage",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.023152
+          },
+          {
+            "rank": 4,
+            "file": "apps/web/src/features/auth/AuthPages.tsx",
+            "kind": "component",
+            "symbolName": "RegisterPage",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.022329
+          },
+          {
+            "rank": 5,
+            "file": "apps/web/src/features/auth/AuthPages.tsx",
+            "kind": "component",
+            "symbolName": "LoginPage",
+            "sources": [
+              "bm25",
+              "graph-expansion"
+            ],
+            "isOrphan": false,
+            "hasAmbiguousOwnership": false,
+            "fusedScore": 0.022204
+          }
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "taskId": "explore-search-pagination",
+      "taskTitle": "Explore search and pagination",
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "query": "Explore search, category filter, and pagination behavior",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.963,
+        "medianMs": 2.718,
+        "p95Ms": 3.752,
+        "maxMs": 8.024
+      },
+      "poolStats": {
+        "graphDirectCandidates": 82,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 82,
+        "bm25Candidates": 0,
+        "unionCandidates": 82,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 82,
+        "bm25OnlyCandidates": 0,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "saved-bookmark-removal",
+      "taskTitle": "Saved bookmark removal",
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "query": "SavedPage content and idea bookmark listing and removal flow",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.637,
+        "medianMs": 1.911,
+        "p95Ms": 2.379,
+        "maxMs": 2.598
+      },
+      "poolStats": {
+        "graphDirectCandidates": 47,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 47,
+        "bm25Candidates": 0,
+        "unionCandidates": 47,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 47,
+        "bm25OnlyCandidates": 0,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 47,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 4,
+        "evidenceMrr": 0.25
+      }
+    },
+    {
+      "taskId": "concurrent-mutation-rollback",
+      "taskTitle": "Concurrent mutation rollback",
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "query": "Per-item removal guard and rollback without clobbering concurrent removals",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.013,
+        "medianMs": 1.247,
+        "p95Ms": 1.504,
+        "maxMs": 1.539
+      },
+      "poolStats": {
+        "graphDirectCandidates": 7,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 7,
+        "bm25Candidates": 0,
+        "unionCandidates": 7,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 7,
+        "bm25OnlyCandidates": 0,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 7,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "auth-cache-isolation",
+      "taskTitle": "Authentication and cache isolation",
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "query": "Auth store consumers, login path, and per-user cache isolation",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.875,
+        "medianMs": 2.135,
+        "p95Ms": 2.509,
+        "maxMs": 2.538
+      },
+      "poolStats": {
+        "graphDirectCandidates": 57,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 57,
+        "bm25Candidates": 0,
+        "unionCandidates": 57,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 57,
+        "bm25OnlyCandidates": 0,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 5,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.5556,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 5,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.5556,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.7778,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.7778,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "reader-bookmark-sync",
+      "taskTitle": "Reader and bookmark synchronization",
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "query": "Reader pages and bookmark synchronization across content and idea views",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.254,
+        "medianMs": 1.45,
+        "p95Ms": 1.852,
+        "maxMs": 1.857
+      },
+      "poolStats": {
+        "graphDirectCandidates": 13,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 13,
+        "bm25Candidates": 0,
+        "unionCandidates": 13,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 13,
+        "bm25OnlyCandidates": 0,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 13,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0,
+            "matchedFrags": 2,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.25,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 8,
+            "analyzableFrags": 8,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 8,
+            "analyzableFrags": 8,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 8,
+            "analyzableFrags": 8,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 2,
+        "evidenceMrr": 0.5
+      }
+    },
+    {
+      "taskId": "api-contract-changes",
+      "taskTitle": "API contract changes",
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "query": "Frontend dependents affected by DELETE /api/example/bookmarks/{contentId} contract change",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.254,
+        "medianMs": 1.807,
+        "p95Ms": 1.955,
+        "maxMs": 2.054
+      },
+      "poolStats": {
+        "graphDirectCandidates": 19,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 19,
+        "bm25Candidates": 0,
+        "unionCandidates": 19,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 19,
+        "bm25OnlyCandidates": 0,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 19,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "content-editor-editorial-flow",
+      "taskTitle": "Content editor editorial flow and persistence",
+      "strategyId": "graph-only",
+      "group": "seeded",
+      "query": "ContentEditorPage editorial workflow, form serialization, publication guards, and admin API mutations",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.859,
+        "medianMs": 2.158,
+        "p95Ms": 3.362,
+        "maxMs": 4.019
+      },
+      "poolStats": {
+        "graphDirectCandidates": 68,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 68,
+        "bm25Candidates": 0,
+        "unionCandidates": 68,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 68,
+        "bm25OnlyCandidates": 0,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0.1667,
+            "matchedFrags": 2,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0.1667,
+            "matchedFrags": 2,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.1667,
+            "matchedFrags": 6,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.3,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 4,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.6667,
+            "matchedFrags": 17,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.85,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 5,
+        "evidenceMrr": 0.2
+      }
+    },
+    {
+      "taskId": "explore-search-pagination",
+      "taskTitle": "Explore search and pagination",
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "query": "Explore search, category filter, and pagination behavior",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.632,
+        "medianMs": 0.92,
+        "p95Ms": 1.282,
+        "maxMs": 1.328
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 55,
+        "unionCandidates": 55,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 55,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 4,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.4,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 4,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.4,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.75,
+            "matchedFrags": 8,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.8,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 3,
+        "evidenceMrr": 0.3333
+      }
+    },
+    {
+      "taskId": "saved-bookmark-removal",
+      "taskTitle": "Saved bookmark removal",
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "query": "SavedPage content and idea bookmark listing and removal flow",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.702,
+        "medianMs": 0.76,
+        "p95Ms": 0.844,
+        "maxMs": 0.862
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 33,
+        "unionCandidates": 33,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 33,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 33,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 7,
+        "evidenceMrr": 0.1429
+      }
+    },
+    {
+      "taskId": "concurrent-mutation-rollback",
+      "taskTitle": "Concurrent mutation rollback",
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "query": "Per-item removal guard and rollback without clobbering concurrent removals",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.23,
+        "medianMs": 0.243,
+        "p95Ms": 0.275,
+        "maxMs": 0.285
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 6,
+        "unionCandidates": 6,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 6,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 6,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "auth-cache-isolation",
+      "taskTitle": "Authentication and cache isolation",
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "query": "Auth store consumers, login path, and per-user cache isolation",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.358,
+        "medianMs": 0.427,
+        "p95Ms": 0.655,
+        "maxMs": 0.767
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 30,
+        "unionCandidates": 30,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 30,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 30,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.3333,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 4,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.4444,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.7778,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.7778,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "reader-bookmark-sync",
+      "taskTitle": "Reader and bookmark synchronization",
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "query": "Reader pages and bookmark synchronization across content and idea views",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.186,
+        "medianMs": 0.198,
+        "p95Ms": 0.357,
+        "maxMs": 4.172
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 13,
+        "unionCandidates": 13,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 13,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 13,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.75,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.875,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 8,
+            "analyzableFrags": 8,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 8,
+            "analyzableFrags": 8,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 2,
+        "evidenceMrr": 0.5
+      }
+    },
+    {
+      "taskId": "api-contract-changes",
+      "taskTitle": "API contract changes",
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "query": "Frontend dependents affected by DELETE /api/example/bookmarks/{contentId} contract change",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.249,
+        "medianMs": 0.262,
+        "p95Ms": 0.286,
+        "maxMs": 0.287
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 16,
+        "unionCandidates": 16,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 16,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 16,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "content-editor-editorial-flow",
+      "taskTitle": "Content editor editorial flow and persistence",
+      "strategyId": "graph-filtered-bm25",
+      "group": "seeded",
+      "query": "ContentEditorPage editorial workflow, form serialization, publication guards, and admin API mutations",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.573,
+        "medianMs": 0.656,
+        "p95Ms": 0.721,
+        "maxMs": 0.734
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 61,
+        "unionCandidates": 61,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 61,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 1,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.1667,
+            "matchedFrags": 6,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.3,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.3333,
+            "matchedFrags": 9,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.45,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 14,
+        "evidenceMrr": 0.0714
+      }
+    },
+    {
+      "taskId": "explore-search-pagination",
+      "taskTitle": "Explore search and pagination",
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "query": "Explore search, category filter, and pagination behavior",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.948,
+        "medianMs": 3.392,
+        "p95Ms": 6.144,
+        "maxMs": 11.181
+      },
+      "poolStats": {
+        "graphDirectCandidates": 82,
+        "graphExpandedCandidates": 1,
+        "graphTotalCandidates": 83,
+        "bm25Candidates": 100,
+        "unionCandidates": 127,
+        "intersectionCandidates": 56,
+        "graphOnlyCandidates": 27,
+        "bm25OnlyCandidates": 44,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0.4409
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 1,
+        "expandedNodeCount": 25,
+        "skippedOrphanCount": 1,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 2,
+        "evidenceMrr": 0.5
+      }
+    },
+    {
+      "taskId": "saved-bookmark-removal",
+      "taskTitle": "Saved bookmark removal",
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "query": "SavedPage content and idea bookmark listing and removal flow",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.525,
+        "medianMs": 2.747,
+        "p95Ms": 3.04,
+        "maxMs": 5.422
+      },
+      "poolStats": {
+        "graphDirectCandidates": 47,
+        "graphExpandedCandidates": 1,
+        "graphTotalCandidates": 48,
+        "bm25Candidates": 100,
+        "unionCandidates": 118,
+        "intersectionCandidates": 30,
+        "graphOnlyCandidates": 18,
+        "bm25OnlyCandidates": 70,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.2542
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 1,
+        "expandedNodeCount": 20,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 4,
+        "evidenceMrr": 0.25
+      }
+    },
+    {
+      "taskId": "concurrent-mutation-rollback",
+      "taskTitle": "Concurrent mutation rollback",
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "query": "Per-item removal guard and rollback without clobbering concurrent removals",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.772,
+        "medianMs": 1.878,
+        "p95Ms": 2.02,
+        "maxMs": 2.07
+      },
+      "poolStats": {
+        "graphDirectCandidates": 7,
+        "graphExpandedCandidates": 1,
+        "graphTotalCandidates": 8,
+        "bm25Candidates": 66,
+        "unionCandidates": 67,
+        "intersectionCandidates": 7,
+        "graphOnlyCandidates": 1,
+        "bm25OnlyCandidates": 59,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0.1045
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 1,
+        "expandedNodeCount": 2,
+        "skippedOrphanCount": 1,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 7,
+            "analyzableFrags": 7,
+            "fragmentRecall": 1,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "auth-cache-isolation",
+      "taskTitle": "Authentication and cache isolation",
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "query": "Auth store consumers, login path, and per-user cache isolation",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.585,
+        "medianMs": 2.795,
+        "p95Ms": 3.354,
+        "maxMs": 6.124
+      },
+      "poolStats": {
+        "graphDirectCandidates": 57,
+        "graphExpandedCandidates": 15,
+        "graphTotalCandidates": 72,
+        "bm25Candidates": 77,
+        "unionCandidates": 118,
+        "intersectionCandidates": 31,
+        "graphOnlyCandidates": 41,
+        "bm25OnlyCandidates": 46,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.2627
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 15,
+        "expandedNodeCount": 72,
+        "skippedOrphanCount": 1,
+        "boundedByLimit": true
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.6667,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.6667,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.7778,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.7778,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "reader-bookmark-sync",
+      "taskTitle": "Reader and bookmark synchronization",
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "query": "Reader pages and bookmark synchronization across content and idea views",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.089,
+        "medianMs": 2.275,
+        "p95Ms": 2.684,
+        "maxMs": 5.092
+      },
+      "poolStats": {
+        "graphDirectCandidates": 13,
+        "graphExpandedCandidates": 15,
+        "graphTotalCandidates": 28,
+        "bm25Candidates": 100,
+        "unionCandidates": 109,
+        "intersectionCandidates": 19,
+        "graphOnlyCandidates": 9,
+        "bm25OnlyCandidates": 81,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0.1743
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 15,
+        "expandedNodeCount": 24,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": true
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.75,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 7,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.875,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 8,
+            "analyzableFrags": 8,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 8,
+            "analyzableFrags": 8,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 2,
+        "evidenceMrr": 0.5
+      }
+    },
+    {
+      "taskId": "api-contract-changes",
+      "taskTitle": "API contract changes",
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "query": "Frontend dependents affected by DELETE /api/example/bookmarks/{contentId} contract change",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.251,
+        "medianMs": 2.465,
+        "p95Ms": 3.477,
+        "maxMs": 6.62
+      },
+      "poolStats": {
+        "graphDirectCandidates": 19,
+        "graphExpandedCandidates": 8,
+        "graphTotalCandidates": 27,
+        "bm25Candidates": 100,
+        "unionCandidates": 112,
+        "intersectionCandidates": 15,
+        "graphOnlyCandidates": 12,
+        "bm25OnlyCandidates": 85,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.1339
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 8,
+        "expandedNodeCount": 15,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "content-editor-editorial-flow",
+      "taskTitle": "Content editor editorial flow and persistence",
+      "strategyId": "hybrid-rrf-seeded",
+      "group": "seeded",
+      "query": "ContentEditorPage editorial workflow, form serialization, publication guards, and admin API mutations",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.67,
+        "medianMs": 2.912,
+        "p95Ms": 3.639,
+        "maxMs": 5.899
+      },
+      "poolStats": {
+        "graphDirectCandidates": 68,
+        "graphExpandedCandidates": 1,
+        "graphTotalCandidates": 69,
+        "bm25Candidates": 100,
+        "unionCandidates": 114,
+        "intersectionCandidates": 55,
+        "graphOnlyCandidates": 14,
+        "bm25OnlyCandidates": 45,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.4825
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 1,
+        "expandedNodeCount": 39,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.1667,
+            "matchedFrags": 4,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.3333,
+            "matchedFrags": 8,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.4,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.5,
+            "matchedFrags": 12,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 9,
+        "evidenceMrr": 0.1111
+      }
+    },
+    {
+      "taskId": "explore-search-pagination",
+      "taskTitle": "Explore search and pagination",
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "query": "Explore search, category filter, and pagination behavior",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.677,
+        "medianMs": 0.692,
+        "p95Ms": 0.822,
+        "maxMs": 1.032
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 100,
+        "unionCandidates": 100,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 100,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 3,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 1,
+            "analyzableReqs": 4,
+            "completeRecall": 0,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.25,
+            "matchedFrags": 4,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.4,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 3,
+        "evidenceMrr": 0.3333
+      }
+    },
+    {
+      "taskId": "saved-bookmark-removal",
+      "taskTitle": "Saved bookmark removal",
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "query": "SavedPage content and idea bookmark listing and removal flow",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.743,
+        "medianMs": 0.786,
+        "p95Ms": 1.175,
+        "maxMs": 1.508
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 100,
+        "unionCandidates": 100,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 100,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 7,
+        "evidenceMrr": 0.1429
+      }
+    },
+    {
+      "taskId": "concurrent-mutation-rollback",
+      "taskTitle": "Concurrent mutation rollback",
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "query": "Per-item removal guard and rollback without clobbering concurrent removals",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.493,
+        "medianMs": 0.505,
+        "p95Ms": 0.693,
+        "maxMs": 0.72
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 66,
+        "unionCandidates": 66,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 66,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.2857,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "auth-cache-isolation",
+      "taskTitle": "Authentication and cache isolation",
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "query": "Auth store consumers, login path, and per-user cache isolation",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.525,
+        "medianMs": 0.547,
+        "p95Ms": 0.722,
+        "maxMs": 6.442
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 77,
+        "unionCandidates": 77,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 77,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.3333,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 1,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.3333,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 1,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.3333,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 1,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 4,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.4444,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 1,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "reader-bookmark-sync",
+      "taskTitle": "Reader and bookmark synchronization",
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "query": "Reader pages and bookmark synchronization across content and idea views",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.662,
+        "medianMs": 0.688,
+        "p95Ms": 0.753,
+        "maxMs": 0.817
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 100,
+        "unionCandidates": 100,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 100,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.375,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.375,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.75,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 7,
+        "evidenceMrr": 0.1429
+      }
+    },
+    {
+      "taskId": "api-contract-changes",
+      "taskTitle": "API contract changes",
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "query": "Frontend dependents affected by DELETE /api/example/bookmarks/{contentId} contract change",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.759,
+        "medianMs": 0.782,
+        "p95Ms": 0.85,
+        "maxMs": 0.89
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 100,
+        "unionCandidates": 100,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 100,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 6,
+            "fragmentRecall": 0.6667,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "content-editor-editorial-flow",
+      "taskTitle": "Content editor editorial flow and persistence",
+      "strategyId": "bm25-only",
+      "group": "seed-free",
+      "query": "ContentEditorPage editorial workflow, form serialization, publication guards, and admin API mutations",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 0.776,
+        "medianMs": 0.808,
+        "p95Ms": 1.108,
+        "maxMs": 5.821
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 0,
+        "graphTotalCandidates": 0,
+        "bm25Candidates": 100,
+        "unionCandidates": 100,
+        "intersectionCandidates": 0,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 100,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 3,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0
+      },
+      "expansion": {
+        "performed": false,
+        "addedChunkCount": 0,
+        "expandedNodeCount": 0,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": null,
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.1667,
+            "matchedFrags": 6,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.3,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.3333,
+            "matchedFrags": 9,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.45,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 14,
+        "evidenceMrr": 0.0714
+      }
+    },
+    {
+      "taskId": "explore-search-pagination",
+      "taskTitle": "Explore search and pagination",
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "query": "Explore search, category filter, and pagination behavior",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.168,
+        "medianMs": 2.256,
+        "p95Ms": 2.346,
+        "maxMs": 2.354
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 47,
+        "graphTotalCandidates": 47,
+        "bm25Candidates": 100,
+        "unionCandidates": 115,
+        "intersectionCandidates": 32,
+        "graphOnlyCandidates": 15,
+        "bm25OnlyCandidates": 68,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.2783
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 47,
+        "expandedNodeCount": 45,
+        "skippedOrphanCount": 1,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": {
+        "discoveredSeedCount": 6,
+        "matchedExplicitSeedCount": 1,
+        "matchedRelevantGraphUnitCount": 3,
+        "relevantSeedPrecision": 0.5,
+        "ambiguousSeedChunkCount": 0,
+        "skippedOrphanChunkCount": 1,
+        "discoveredSeeds": [
+          {
+            "fromChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:jsx-action-block:ExplorePage.<header>..<div>:195:7-242:12",
+            "fromChunkRank": 1,
+            "nodeIds": [
+              "component:apps/web/src/features/explore/ExplorePage.tsx:43:1:ExplorePage"
+            ],
+            "association": "inherited",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/explore/ExplorePage.tsx:query-config:ExplorePage.results:154:3-169:5",
+            "fromChunkRank": 2,
+            "nodeIds": [
+              "function:apps/web/src/features/explore/ExplorePage.tsx:158:14:queryFn",
+              "function:apps/web/src/features/explore/ExplorePage.tsx:168:23:getNextPageParam"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/api/publicContent.ts:function:searchContent:44:1-55:1",
+            "fromChunkRank": 3,
+            "nodeIds": [
+              "call:apps/web/src/api/publicContent.ts:54:10:GET /api/search:wrapper:high:GET:/api/search",
+              "function:apps/web/src/api/publicContent.ts:44:1:searchContent",
+              "operation:GET /api/search"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          }
+        ]
+      },
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 4,
+            "completeRecall": 0.5,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 2,
+        "evidenceMrr": 0.5
+      }
+    },
+    {
+      "taskId": "saved-bookmark-removal",
+      "taskTitle": "Saved bookmark removal",
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "query": "SavedPage content and idea bookmark listing and removal flow",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.207,
+        "medianMs": 2.31,
+        "p95Ms": 2.642,
+        "maxMs": 5.274
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 37,
+        "graphTotalCandidates": 37,
+        "bm25Candidates": 100,
+        "unionCandidates": 112,
+        "intersectionCandidates": 25,
+        "graphOnlyCandidates": 12,
+        "bm25OnlyCandidates": 75,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.2232
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 37,
+        "expandedNodeCount": 50,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": {
+        "discoveredSeedCount": 8,
+        "matchedExplicitSeedCount": 1,
+        "matchedRelevantGraphUnitCount": 2,
+        "relevantSeedPrecision": 0.25,
+        "ambiguousSeedChunkCount": 0,
+        "skippedOrphanChunkCount": 0,
+        "discoveredSeeds": [
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:component:SavedPage:27:1-38:1",
+            "fromChunkRank": 1,
+            "nodeIds": [
+              "component:apps/web/src/features/bookmarks/SavedPage.tsx:27:1:SavedPage"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:mutation-config:SavedPage.removeIdea:73:3-88:5",
+            "fromChunkRank": 2,
+            "nodeIds": [
+              "call:apps/web/src/features/bookmarks/SavedPage.tsx:80:24:DELETE /api/card-bookmarks/{cardId}:wrapper:medium:DELETE:/api/card-bookmarks/{input.cardId}",
+              "function:apps/web/src/features/bookmarks/SavedPage.tsx:74:17:mutationFn",
+              "function:apps/web/src/features/bookmarks/SavedPage.tsx:79:15:idOf",
+              "function:apps/web/src/features/bookmarks/SavedPage.tsx:80:18:request",
+              "function:apps/web/src/features/bookmarks/SavedPage.tsx:81:21:invalidate",
+              "operation:DELETE /api/card-bookmarks/{cardId}"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:function:focusRemoval:311:1-316:1",
+            "fromChunkRank": 5,
+            "nodeIds": [
+              "function:apps/web/src/features/bookmarks/SavedPage.tsx:311:1:focusRemoval"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          }
+        ]
+      },
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0,
+            "matchedFrags": 1,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 10,
+            "fragmentRecall": 0.6,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 5,
+        "evidenceMrr": 0.2
+      }
+    },
+    {
+      "taskId": "concurrent-mutation-rollback",
+      "taskTitle": "Concurrent mutation rollback",
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "query": "Per-item removal guard and rollback without clobbering concurrent removals",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.568,
+        "medianMs": 1.62,
+        "p95Ms": 1.887,
+        "maxMs": 4.068
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 9,
+        "graphTotalCandidates": 9,
+        "bm25Candidates": 66,
+        "unionCandidates": 66,
+        "intersectionCandidates": 9,
+        "graphOnlyCandidates": 0,
+        "bm25OnlyCandidates": 57,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 0,
+        "jaccardOverlap": 0.1364
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 9,
+        "expandedNodeCount": 8,
+        "skippedOrphanCount": 1,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": {
+        "discoveredSeedCount": 4,
+        "matchedExplicitSeedCount": 1,
+        "matchedRelevantGraphUnitCount": 1,
+        "relevantSeedPrecision": 0.25,
+        "ambiguousSeedChunkCount": 0,
+        "skippedOrphanChunkCount": 1,
+        "discoveredSeeds": [
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/savedLibrary.ts:function:claimRemoval:33:1-37:1",
+            "fromChunkRank": 1,
+            "nodeIds": [
+              "function:apps/web/src/features/bookmarks/savedLibrary.ts:33:1:claimRemoval"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/savedLibrary.ts:function:releaseRemoval:39:1-41:1",
+            "fromChunkRank": 2,
+            "nodeIds": [
+              "function:apps/web/src/features/bookmarks/savedLibrary.ts:39:1:releaseRemoval"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/savedLibrary.ts:function:resetRemovalGuards:43:1-45:1",
+            "fromChunkRank": 3,
+            "nodeIds": [
+              "function:apps/web/src/features/bookmarks/savedLibrary.ts:43:1:resetRemovalGuards"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/savedLibrary.ts:function:withoutPagedItem:75:1-81:1",
+            "fromChunkRank": 4,
+            "nodeIds": [
+              "function:apps/web/src/features/bookmarks/savedLibrary.ts:75:1:withoutPagedItem"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          }
+        ]
+      },
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 2,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.2857,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 4,
+            "analyzableFrags": 7,
+            "fragmentRecall": 0.5714,
+            "orphansInTopK": 2,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "auth-cache-isolation",
+      "taskTitle": "Authentication and cache isolation",
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "query": "Auth store consumers, login path, and per-user cache isolation",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.981,
+        "medianMs": 2.032,
+        "p95Ms": 2.142,
+        "maxMs": 2.368
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 33,
+        "graphTotalCandidates": 33,
+        "bm25Candidates": 77,
+        "unionCandidates": 100,
+        "intersectionCandidates": 10,
+        "graphOnlyCandidates": 23,
+        "bm25OnlyCandidates": 67,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 2,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.1
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 33,
+        "expandedNodeCount": 55,
+        "skippedOrphanCount": 1,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": {
+        "discoveredSeedCount": 8,
+        "matchedExplicitSeedCount": 0,
+        "matchedRelevantGraphUnitCount": 1,
+        "relevantSeedPrecision": 0.125,
+        "ambiguousSeedChunkCount": 1,
+        "skippedOrphanChunkCount": 1,
+        "discoveredSeeds": [
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:component:SavedPage:27:1-38:1",
+            "fromChunkRank": 1,
+            "nodeIds": [
+              "component:apps/web/src/features/bookmarks/SavedPage.tsx:27:1:SavedPage"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/stores/auth.ts:hook:useAuth:17:1-51:4",
+            "fromChunkRank": 2,
+            "nodeIds": [
+              "call:apps/web/src/stores/auth.ts:23:26:GET /api/auth/me:wrapper:high:GET:/api/auth/me",
+              "call:apps/web/src/stores/auth.ts:34:24:POST /api/auth/login:wrapper:high:POST:/api/auth/login",
+              "call:apps/web/src/stores/auth.ts:41:24:POST /api/auth/register:wrapper:high:POST:/api/auth/register",
+              "call:apps/web/src/stores/auth.ts:48:11:POST /api/auth/logout:wrapper:high:POST:/api/auth/logout",
+              "function:apps/web/src/stores/auth.ts:20:12:setUser",
+              "function:apps/web/src/stores/auth.ts:21:9:load",
+              "function:apps/web/src/stores/auth.ts:33:10:login"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": true
+          }
+        ]
+      },
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.3333,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.3333,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 4,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.4444,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 1,
+            "expansionOnlyChunksInTopK": 2,
+            "expansionUniqueFragmentsInTopK": 1
+          },
+          "@20": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 4,
+            "analyzableFrags": 9,
+            "fragmentRecall": 0.4444,
+            "orphansInTopK": 1,
+            "validationSchemasInTopK": 1,
+            "expansionOnlyChunksInTopK": 5,
+            "expansionUniqueFragmentsInTopK": 1
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "reader-bookmark-sync",
+      "taskTitle": "Reader and bookmark synchronization",
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "query": "Reader pages and bookmark synchronization across content and idea views",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.137,
+        "medianMs": 2.246,
+        "p95Ms": 2.383,
+        "maxMs": 2.569
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 47,
+        "graphTotalCandidates": 47,
+        "bm25Candidates": 100,
+        "unionCandidates": 119,
+        "intersectionCandidates": 28,
+        "graphOnlyCandidates": 19,
+        "bm25OnlyCandidates": 72,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 0,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.2353
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 47,
+        "expandedNodeCount": 49,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": {
+        "discoveredSeedCount": 4,
+        "matchedExplicitSeedCount": 0,
+        "matchedRelevantGraphUnitCount": 1,
+        "relevantSeedPrecision": 0.25,
+        "ambiguousSeedChunkCount": 0,
+        "skippedOrphanChunkCount": 0,
+        "discoveredSeeds": [
+          {
+            "fromChunkId": "chunk:apps/web/src/components/ReaderIdeaCard.tsx:component:ReaderIdeaCard:7:1-33:4",
+            "fromChunkRank": 1,
+            "nodeIds": [
+              "component:apps/web/src/components/ReaderIdeaCard.tsx:7:1:ReaderIdeaCard"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/bookmarks/SavedPage.tsx:variable:SavedPage.contentItems..ideaItems:90:3-91:76",
+            "fromChunkRank": 2,
+            "nodeIds": [
+              "component:apps/web/src/features/bookmarks/SavedPage.tsx:27:1:SavedPage"
+            ],
+            "association": "inherited",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/content/readerNavigation.ts:function:ideaDomId:6:1-8:1",
+            "fromChunkRank": 4,
+            "nodeIds": [
+              "function:apps/web/src/features/content/readerNavigation.ts:6:1:ideaDomId"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/content/IdeaPage.tsx:function:IdeaPage.toggleBookmark:123:3-126:3",
+            "fromChunkRank": 5,
+            "nodeIds": [
+              "function:apps/web/src/features/content/IdeaPage.tsx:123:3:toggleBookmark"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          }
+        ]
+      },
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.3333,
+            "matchedFrags": 3,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.375,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.75,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 2,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 0.6667,
+            "matchedFrags": 6,
+            "analyzableFrags": 8,
+            "fragmentRecall": 0.75,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 10,
+        "evidenceMrr": 0.1
+      }
+    },
+    {
+      "taskId": "api-contract-changes",
+      "taskTitle": "API contract changes",
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "query": "Frontend dependents affected by DELETE /api/example/bookmarks/{contentId} contract change",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 1.897,
+        "medianMs": 1.968,
+        "p95Ms": 2.197,
+        "maxMs": 5.641
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 8,
+        "graphTotalCandidates": 8,
+        "bm25Candidates": 100,
+        "unionCandidates": 101,
+        "intersectionCandidates": 7,
+        "graphOnlyCandidates": 1,
+        "bm25OnlyCandidates": 93,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 1,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.0693
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 8,
+        "expandedNodeCount": 15,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": {
+        "discoveredSeedCount": 8,
+        "matchedExplicitSeedCount": 1,
+        "matchedRelevantGraphUnitCount": 2,
+        "relevantSeedPrecision": 0.25,
+        "ambiguousSeedChunkCount": 0,
+        "skippedOrphanChunkCount": 0,
+        "discoveredSeeds": [
+          {
+            "fromChunkId": "chunk:apps/web/src/features/content/ContentPage.tsx:function:removeContentBookmark:26:1-28:1",
+            "fromChunkRank": 1,
+            "nodeIds": [
+              "call:apps/web/src/features/content/ContentPage.tsx:27:10:DELETE /api/example/bookmarks/{contentId}:wrapper:medium:DELETE:/api/example/bookmarks/{contentId}",
+              "function:apps/web/src/features/content/ContentPage.tsx:26:1:removeContentBookmark",
+              "operation:DELETE /api/example/bookmarks/{contentId}"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/content/ContentPage.tsx:function:saveContentBookmark:22:1-24:1",
+            "fromChunkRank": 2,
+            "nodeIds": [
+              "call:apps/web/src/features/content/ContentPage.tsx:23:10:POST /api/example/bookmarks/{contentId}:wrapper:medium:POST:/api/example/bookmarks/{contentId}",
+              "function:apps/web/src/features/content/ContentPage.tsx:22:1:saveContentBookmark",
+              "operation:POST /api/example/bookmarks/{contentId}"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/components/BookmarkButton.tsx:component:BookmarkButton:18:1-63:1",
+            "fromChunkRank": 3,
+            "nodeIds": [
+              "call:apps/web/src/components/BookmarkButton.tsx:32:23:POST /api/example/bookmarks/{contentId}:wrapper:medium:POST:/api/example/bookmarks/{contentId}",
+              "call:apps/web/src/components/BookmarkButton.tsx:33:18:DELETE /api/example/bookmarks/{contentId}:wrapper:medium:DELETE:/api/example/bookmarks/{contentId}"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          }
+        ]
+      },
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 1,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 3,
+            "partial": 0,
+            "analyzableReqs": 3,
+            "completeRecall": 1,
+            "matchedFrags": 6,
+            "analyzableFrags": 6,
+            "fragmentRecall": 1,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 1,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 1,
+        "evidenceMrr": 1
+      }
+    },
+    {
+      "taskId": "content-editor-editorial-flow",
+      "taskTitle": "Content editor editorial flow and persistence",
+      "strategyId": "hybrid-rrf-seed-free",
+      "group": "seed-free",
+      "query": "ContentEditorPage editorial workflow, form serialization, publication guards, and admin API mutations",
+      "deterministic": true,
+      "provenanceIntegrity": {
+        "valid": true,
+        "errors": []
+      },
+      "latencyMs": {
+        "warmupRuns": 5,
+        "measuredRuns": 30,
+        "minMs": 2.282,
+        "medianMs": 2.416,
+        "p95Ms": 2.74,
+        "maxMs": 4.734
+      },
+      "poolStats": {
+        "graphDirectCandidates": 0,
+        "graphExpandedCandidates": 46,
+        "graphTotalCandidates": 46,
+        "bm25Candidates": 100,
+        "unionCandidates": 109,
+        "intersectionCandidates": 37,
+        "graphOnlyCandidates": 9,
+        "bm25OnlyCandidates": 63,
+        "duplicatesEliminated": 0,
+        "returnedCandidates": 50,
+        "orphanCandidatesReturned": 1,
+        "ambiguousCandidatesReturned": 1,
+        "jaccardOverlap": 0.3394
+      },
+      "expansion": {
+        "performed": true,
+        "addedChunkCount": 46,
+        "expandedNodeCount": 58,
+        "skippedOrphanCount": 0,
+        "boundedByLimit": false
+      },
+      "seedDiscoveryAccuracy": {
+        "discoveredSeedCount": 7,
+        "matchedExplicitSeedCount": 1,
+        "matchedRelevantGraphUnitCount": 3,
+        "relevantSeedPrecision": 0.4286,
+        "ambiguousSeedChunkCount": 0,
+        "skippedOrphanChunkCount": 0,
+        "discoveredSeeds": [
+          {
+            "fromChunkId": "chunk:apps/web/src/features/admin/ContentEditorPage.tsx:variable:ContentEditorPage.status..selectedKind:190:3-194:42",
+            "fromChunkRank": 1,
+            "nodeIds": [
+              "component:apps/web/src/features/admin/ContentEditorPage.tsx:81:1:ContentEditorPage"
+            ],
+            "association": "inherited",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/admin/ContentEditorPage.tsx:mutation-config:ContentEditorPage.publishNow:268:3-292:5",
+            "fromChunkRank": 2,
+            "nodeIds": [
+              "call:apps/web/src/features/admin/ContentEditorPage.tsx:275:14:POST /api/admin/content/{id}/publish:wrapper:medium:POST:/api/admin/content/{saved.id}/publish",
+              "function:apps/web/src/features/admin/ContentEditorPage.tsx:269:17:mutationFn",
+              "function:apps/web/src/features/admin/ContentEditorPage.tsx:277:16:onSuccess",
+              "function:apps/web/src/features/admin/ContentEditorPage.tsx:284:14:onError",
+              "operation:POST /api/admin/content/{id}/publish"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          },
+          {
+            "fromChunkId": "chunk:apps/web/src/features/admin/ContentEditorPage.tsx:function:ContentEditorPage.bookFieldsBlank:208:3-210:3",
+            "fromChunkRank": 4,
+            "nodeIds": [
+              "function:apps/web/src/features/admin/ContentEditorPage.tsx:208:3:bookFieldsBlank"
+            ],
+            "association": "direct",
+            "ambiguousOwnership": false
+          }
+        ]
+      },
+      "candidateEvidence": {
+        "byK": {
+          "@5": {
+            "complete": 0,
+            "partial": 0,
+            "analyzableReqs": 6,
+            "completeRecall": 0,
+            "matchedFrags": 0,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@10": {
+            "complete": 1,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.1667,
+            "matchedFrags": 4,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.2,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@15": {
+            "complete": 2,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.3333,
+            "matchedFrags": 8,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.4,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          },
+          "@20": {
+            "complete": 4,
+            "partial": 1,
+            "analyzableReqs": 6,
+            "completeRecall": 0.6667,
+            "matchedFrags": 16,
+            "analyzableFrags": 20,
+            "fragmentRecall": 0.8,
+            "orphansInTopK": 0,
+            "validationSchemasInTopK": 0,
+            "expansionOnlyChunksInTopK": 0,
+            "expansionUniqueFragmentsInTopK": 0
+          }
+        },
+        "firstEvidenceRank": 9,
+        "evidenceMrr": 0.1111
+      }
+    }
+  ]
+}

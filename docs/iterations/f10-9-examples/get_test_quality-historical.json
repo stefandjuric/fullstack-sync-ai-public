@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "status": "ok",
+  "passive": true,
+  "executionInvoked": false,
+  "freshness": "HISTORICAL",
+  "availability": "HISTORICAL",
+  "f108Readiness": "PARTIAL",
+  "environment": {
+    "trustedFixtureOnly": true,
+    "verifiedGeneralIsolation": false,
+    "xUnitLiveExecutionSupported": false,
+    "mcpTriggeredExecutionSupported": false
+  },
+  "provenance": {
+    "requirementSatisfactionClaim": "unverified",
+    "historical": true
+  }
+}

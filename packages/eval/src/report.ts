@@ -39,23 +39,68 @@ export function formatEvalMarkdown(report: EvalReport): string {
   for (const strategy of report.settings.strategies) {
     lines.push(`- Strategy \`${strategy.id}\`: ${strategy.note}`);
   }
-  lines.push('');
-
-  const hasTokens = report.settings.tokenizer !== null;
-  lines.push('## Aggregate strategy comparison (macro means + micro recall/counts)');
-  lines.push('');
-  lines.push(
-    `| Strategy | Budget | MRR | Disc MRR | P@5 | P@10 | Disc P@10 | R@10 | Disc R@10 | Micro R | Micro Snap R | Disc Evid | Budget Ret | Ops Kept | Diags Kept | Chars | UTF-8 Bytes |${hasTokens ? ' Payload Tokens |' : ''} Median ms |`,
-  );
-  lines.push(
-    `| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |${hasTokens ? ' ---: |' : ''} ---: |`,
-  );
-  for (const row of report.aggregates) {
+  if (report.provenance) {
+    const p = report.provenance;
+    lines.push(`- Generated at: \`${p.generatedAt}\``);
     lines.push(
-      `| ${row.strategyLabel} | ${formatBudget(row.characterBudget)} | ${fmtNum(row.meanMrr)} | ${fmtNum(row.meanDiscoveryMrr)} | ${fmtNum(row.meanPrecisionAt5)} | ${fmtNum(row.meanPrecisionAt10)} | ${fmtNum(row.meanDiscoveryPrecisionAt10)} | ${fmtNum(row.meanRecallAt10)} | ${fmtNum(row.meanDiscoveryRecallAt10)} | ${fmtNum(row.microRecall)} | ${fmtNullable(row.microSnapshotRecall)} | ${fmtNullable(row.meanDiscoveryEvidenceCoverage)} | ${fmtNullable(row.meanBudgetRetentionRatio)} | ${row.totalRelevantOperationsRetained}/${row.totalRelevantOperationsExpected} | ${row.totalRelevantDiagnosticsRetained}/${row.totalRelevantDiagnosticsExpected} | ${row.meanSerializedCharacters} | ${row.meanUtf8Bytes} |${hasTokens ? ` ${row.meanPayloadTokens ?? 'n/a'} |` : ''} ${row.medianLatencyMs} |`,
+      `- Provenance verified (inputs stable before/after run): ${String(p.provenanceVerified)} (changes detected: ${p.targetRepo.changedDuringRun.length})`,
+    );
+    lines.push(
+      `- Target repo git status: available=${String(p.targetRepo.gitAvailable)}, HEAD \`${p.targetRepo.gitHead ?? 'unavailable'}\`, clean=${p.targetRepo.gitAvailable ? String(p.targetRepo.workingTreeClean) : 'unavailable (null)'}, entries=${p.targetRepo.gitStatusShort ? p.targetRepo.gitStatusShort.length : 'unavailable'}`,
+    );
+    lines.push(
+      `- Target frontend fingerprint (\`${p.targetRepo.frontendRoot}\`, ${p.targetRepo.frontendFileCount} files): before=\`${p.targetRepo.frontendContentFingerprint}\`, after=\`${p.targetRepo.frontendContentFingerprintAfter}\``,
+    );
+    lines.push(
+      `- Scanner repo git status (from ${p.scannerRepo.resolvedFrom}): available=${String(p.scannerRepo.gitAvailable)}, HEAD \`${p.scannerRepo.gitHead ?? 'unavailable'}\`, clean=${p.scannerRepo.gitAvailable ? String(p.scannerRepo.workingTreeClean) : 'unavailable (null)'}`,
     );
   }
   lines.push('');
+
+  const hasDualTokens = report.aggregates.some(
+    (row) => row.meanO200kTokens !== undefined && row.meanO200kTokens !== null,
+  );
+  const hasTokens = report.settings.tokenizer !== null && !hasDualTokens;
+  const hasSourceEvidence = report.aggregates.some((row) => row.sourceEvidenceSummary !== undefined);
+
+  lines.push('## Aggregate strategy comparison (macro means + micro recall/counts)');
+  lines.push('');
+  lines.push(
+    `| Strategy | Budget | MRR | Disc MRR | P@5 | P@10 | Disc P@10 | R@10 | Disc R@10 | Micro R | Micro Snap R | Disc Evid | Budget Ret | Ops Kept | Diags Kept | Chars | UTF-8 Bytes |${hasDualTokens ? ' Mean o200k | Mean cl100k | Sum o200k | Sum cl100k |' : hasTokens ? ' Payload Tokens |' : ''} Median ms |`,
+  );
+  lines.push(
+    `| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |${hasDualTokens ? ' ---: | ---: | ---: | ---: |' : hasTokens ? ' ---: |' : ''} ---: |`,
+  );
+  for (const row of report.aggregates) {
+    const tokenCols = hasDualTokens
+      ? ` ${row.meanO200kTokens ?? 'n/a'} | ${row.meanCl100kTokens ?? 'n/a'} | ${row.totalO200kTokens ?? 'n/a'} | ${row.totalCl100kTokens ?? 'n/a'} |`
+      : hasTokens
+        ? ` ${row.meanPayloadTokens ?? 'n/a'} |`
+        : '';
+    lines.push(
+      `| ${row.strategyLabel} | ${formatBudget(row.characterBudget)} | ${fmtNum(row.meanMrr)} | ${fmtNum(row.meanDiscoveryMrr)} | ${fmtNum(row.meanPrecisionAt5)} | ${fmtNum(row.meanPrecisionAt10)} | ${fmtNum(row.meanDiscoveryPrecisionAt10)} | ${fmtNum(row.meanRecallAt10)} | ${fmtNum(row.meanDiscoveryRecallAt10)} | ${fmtNum(row.microRecall)} | ${fmtNullable(row.microSnapshotRecall)} | ${fmtNullable(row.meanDiscoveryEvidenceCoverage)} | ${fmtNullable(row.meanBudgetRetentionRatio)} | ${row.totalRelevantOperationsRetained}/${row.totalRelevantOperationsExpected} | ${row.totalRelevantDiagnosticsRetained}/${row.totalRelevantDiagnosticsExpected} | ${row.meanSerializedCharacters} | ${row.meanUtf8Bytes} |${tokenCols} ${row.medianLatencyMs} |`,
+    );
+  }
+  lines.push('');
+
+  if (hasSourceEvidence) {
+    lines.push('## Behavioral source evidence coverage (separate from graph retrieval coverage)');
+    lines.push('');
+    lines.push(
+      '| Strategy | Budget | Complete | Partial | Missing | Complete Rate | Analyzable Complete | Spans Complete/Partial/Total | Unique Lines | Dup/Overlap Lines | Snips Kept | Budget Omitted | Missing/Stale/Rej/Redacted | Blind Spot | Retr Miss | Extract Gap | Budget Miss |',
+    );
+    lines.push(
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |',
+    );
+    for (const row of report.aggregates) {
+      const ev = row.sourceEvidenceSummary;
+      if (!ev) continue;
+      lines.push(
+        `| ${row.strategyLabel} | ${formatBudget(row.characterBudget)} | ${ev.completeCount}/${ev.totalRequirements} | ${ev.partialCount} | ${ev.missingCount} | ${fmtNullable(ev.completeCoverageRate)} | ${fmtNullable(ev.analyzableCompleteCoverageRate)} | ${ev.retainedCompleteSpans}/${ev.retainedPartialSpans}/${ev.totalRequiredSpans} | ${ev.totalUniqueSourceLines} | ${ev.totalDuplicateOrOverlappingLines} | ${ev.totalSnippetsRetained} | ${ev.totalSnippetsBudgetOmitted} | ${ev.totalSnippetsMissing}/${ev.totalSnippetsStale}/${ev.totalSnippetsRejected}/${ev.totalSnippetsRedacted} | ${ev.attributionCounts.analyzerBlindSpot} | ${ev.attributionCounts.retrievalMiss} | ${ev.attributionCounts.snippetExtractionGap} | ${ev.attributionCounts.budgetOmitted} |`,
+      );
+    }
+    lines.push('');
+  }
 
   lines.push('## Failure attribution (aggregate counts)');
   lines.push('');

@@ -1,0 +1,122 @@
+{
+  "fixtureId": "docs-f9-9-extraction-v1",
+  "frozenAt": "2026-12-05T11:30:00.000Z",
+  "note": "Frozen BEFORE evaluating F9.9 extraction fixes. Independent of private evaluation samples.",
+  "expectations": [
+    {
+      "id": "fe-zod-title-bounds",
+      "layer": "frontend",
+      "category": "validation",
+      "match": "title",
+      "matchAlso": ["min=3", "max=80"],
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "fe-zod-email",
+      "layer": "frontend",
+      "category": "validation",
+      "match": "email",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "fe-zod-url-refine",
+      "layer": "frontend",
+      "category": "validation",
+      "match": "homepageUrl",
+      "matchAlso": ["refine"],
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "fe-isadmin-helper-call",
+      "layer": "frontend",
+      "category": "authorization",
+      "match": "isAdmin",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "fe-isadmin-flag-binding",
+      "layer": "frontend",
+      "category": "authorization",
+      "match": "authorization flag",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "be-create-require-auth",
+      "layer": "backend",
+      "category": "authorization",
+      "match": "RequireAuthorization",
+      "fileContains": "CreateOrder",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "be-publish-require-auth",
+      "layer": "backend",
+      "category": "authorization",
+      "match": "RequireAuthorization",
+      "fileContains": "PublishCatalog",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "be-create-missing-category",
+      "layer": "backend",
+      "category": "validation",
+      "match": "MissingCategory",
+      "fileContains": "CreateOrder",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "be-publish-missing-category",
+      "layer": "backend",
+      "category": "validation",
+      "match": "MissingCategory",
+      "fileContains": "PublishCatalog",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "be-cards-count-prerequisite",
+      "layer": "backend",
+      "category": "validation",
+      "match": "Cards.Count == 0",
+      "expectedRelevance": "workflow-prerequisite",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "be-cantouch-ownership",
+      "layer": "backend",
+      "category": "validation",
+      "match": "!CanTouch",
+      "expectedRelevance": "authorization-ownership",
+      "classification": "observed",
+      "negativeControl": false
+    },
+    {
+      "id": "neg-trivial-isadmin-literal",
+      "layer": "frontend",
+      "negativeControl": true,
+      "negativeKind": "trivial-literal-as-auth",
+      "mustNotMatchDescription": "isAdmin: true"
+    },
+    {
+      "id": "neg-loading-as-invariant",
+      "layer": "frontend",
+      "negativeControl": true,
+      "negativeKind": "loading-guard-as-invariant"
+    },
+    {
+      "id": "neg-comment-as-observed",
+      "layer": "frontend",
+      "negativeControl": true,
+      "negativeKind": "comment-as-observed"
+    }
+  ]
+}

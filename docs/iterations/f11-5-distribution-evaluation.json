@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F11.5",
+  "date": "2026-12-06",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+  "f11_5Verdict": "COMPLETE",
+  "publicReleaseVerdict": "NOT_READY",
+  "distributionArchitecture": {
+    "packageNameCandidate": "fullstack-sync-ai",
+    "packageNameAvailabilityVerified": false,
+    "cliBinaries": ["fssync", "fullstack-sync-ai"],
+    "mcpBinary": "fssync-mcp",
+    "nodeEngines": ">=22",
+    "licenseMetadata": "UNLICENSED",
+    "private": true,
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA",
+    "adr": "docs/architecture/public-distribution-adr.md"
+  },
+  "runtimeClosure": {
+    "includedInternalPackages": [
+      "@fssync/openapi",
+      "@fssync/graph",
+      "@fssync/react-analyzer",
+      "@fssync/core",
+      "@fssync/context",
+      "@fssync/retrieval",
+      "@fssync/reporter",
+      "@fssync/docs",
+      "@fssync/test-intelligence",
+      "@fssync/test-execution",
+      "@fssync/cli",
+      "@fssync/mcp-server"
+    ],
+    "externalDependencies": [
+      "@modelcontextprotocol/server",
+      "ts-morph",
+      "typescript",
+      "zod"
+    ],
+    "workspaceProtocolInPreviewManifest": false,
+    "executionEngineModulesOmittedFromTarball": true,
+    "passiveEntryPresent": true
+  },
+  "packagingArtifact": {
+    "path": ".local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz",
+    "sha256": "90eeea7bc7df2b8273ec13c5184ce431b8a3052bde6b64691bab69c2fe8104e4",
+    "sizeBytes": 692432,
+    "fileCount": 431,
+    "unpackedSizeBytes": 3295520,
+    "published": false
+  },
+  "sanitizedExport": {
+    "staging": ".local/release-export/candidate",
+    "copiedFileCount": 614,
+    "copiedBytes": 5953102,
+    "contentManifestSha256": "e4f1bc5f1a8f9c7e8c4d767a3ac27b82f928d73487fe1b5b1709e21c9f8a5f6e",
+    "status": "NOT_READY_FOR_PUBLICATION",
+    "verifyOk": true,
+    "packagingBlockersForF11_5": [],
+    "incorrectMitStampDetected": false,
+    "findingCategoryCountsFinal": {
+      "LOCAL_SNAPSHOT": 1,
+      "UNKNOWN_CONTENT": 1,
+      "GIT_HISTORY": 1,
+      "HUMAN_REVIEW_REQUIRED": 2,
+      "HEURISTIC_SECRET_INDICATOR": 54,
+      "PRIVATE_PROJECT_MATERIAL": 64,
+      "ABSOLUTE_DEVELOPER_PATH": 10,
+      "UNAPPROVED_LICENSE": 1
+    },
+    "historicalBaselineF11_2": {
+      "copiedFileCount": 639,
+      "ABSOLUTE_DEVELOPER_PATH": 261,
+      "PRIVATE_PROJECT_MATERIAL": 83,
+      "HEURISTIC_SECRET_INDICATOR": 54
+    }
+  },
+  "smoke": {
+    "npmOfflineInstall": "BLOCKED_DEPENDENCY",
+    "isolatedExtractSmoke": "PASSED",
+    "summaryPath": ".local/f11-5-smoke-summary.json",
+    "mcpToolCount": 19,
+    "cliCommands": ["init", "doctor", "scan", "status", "refresh", "explain", "impact", "mcp"]
+  },
+  "focusedVerification": {
+    "releaseExportAndPackTests": "28/28",
+    "pathRemediationUnitTests": "72/72 across 4 files including release-export + pack-preview + api-graph + context",
+    "exportSafetyFrozen": "S01-S24 preserved"
+  },
+  "roslyn": {
+    "bundledBinaryInNpmTarball": false,
+    "sourceInExport": true,
+    "prerequisite": ".NET SDK >= 8 + local build or FSSYNC_CSHARP_ANALYZER",
+    "silentDowngradeWhenRoslynRequired": false
+  },
+  "remainingPublicationBlockers": [
+    "LICENSE_UNAPPROVED",
+    "RESIDUAL_PRIVATE_NAME_MENTIONS_IN_ALLOWLISTED_DOCS",
+    "HEURISTIC_REVIEW_ACKNOWLEDGEMENT",
+    "F11_6_CLEAN_ENVIRONMENT_INSTALL"
+  ]
+}

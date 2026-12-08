@@ -1,0 +1,23 @@
+{
+  "missingExecution": {
+    "ok": true,
+    "status": "NOT_EXECUTED",
+    "executionInvoked": false,
+    "availability": "MISSING"
+  },
+  "crossProject": {
+    "ok": false,
+    "code": "CROSS_PROJECT_ARTIFACT",
+    "message": "Execution report projectId other-project does not match expected fixture-test-intelligence-planning."
+  },
+  "corrupt": {
+    "ok": false,
+    "code": "ARTIFACT_CORRUPT",
+    "message": "Execution report is not valid JSON"
+  },
+  "missingTestIntelligence": {
+    "ok": false,
+    "code": "TEST_INTELLIGENCE_UNAVAILABLE",
+    "message": "Test Intelligence artifact not found"
+  }
+}

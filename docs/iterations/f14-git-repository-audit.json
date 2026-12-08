@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-GIT",
+  "kind": "repository-stabilization-audit",
+  "generatedAt": "2026-12-08",
+  "executionStatus": "SPEC_ONLY_NOT_EXECUTED",
+  "prerequisite": {
+    "f14_2": "F14_2_COMPLETE",
+    "a1_a14": "14/14 PASS",
+    "syntheticPrecision": 1.0,
+    "syntheticRecall": 1.0,
+    "falseExactMerges": 0,
+    "graphSchema": "1.1.0",
+    "mcpProductionTools": 19,
+    "npmAlphaVerified": "fullstack-sync-ai@0.1.0-alpha.1",
+    "authenticSarifPending": true,
+    "intelligencePackageMustPreserve": "@fssync/intelligence"
+  },
+  "deferred": {
+    "f14_3": "Do not start — CSN implementation parked until private checkpoint accepted"
+  },
+  "git": {
+    "branch": "feature/context-budget-optimization",
+    "head": "7f4bc1e3cdb2a3f7fc3ef786f3cf16c0aacec36d",
+    "headSubject": "feat(context): optimize evidence compression and budget retention",
+    "main": "b3eace8",
+    "commitsAheadOfMain": 10,
+    "privateRemote": "git@github.com:stefandjuric/fullstack-sync-ai.git",
+    "publicAlphaCommitInThisClone": null,
+    "publicAlphaCommitReported": "e24308c09aa8a8bc2fe45269f33b09094f59bcef",
+    "note": "Public alpha commit is not present in this private clone object store; it lived in sanitized export / public repo."
+  },
+  "workingTree": {
+    "dirtyPathCountApprox": 313,
+    "modifiedApprox": 56,
+    "untrackedApprox": 257,
+    "packagesOnHead": [
+      "context",
+      "core",
+      "eval",
+      "graph",
+      "openapi",
+      "react-analyzer",
+      "reporter"
+    ],
+    "packagesUntrackedInWorkingTree": [
+      "docs",
+      "retrieval",
+      "test-intelligence",
+      "test-execution",
+      "intelligence"
+    ],
+    "primaryRisk": "F7–F14.2 product surface exists largely as uncommitted working-tree content on an early F6 HEAD"
+  },
+  "publicFreeze": {
+    "githubPublicRepo": "stefandjuric/fullstack-sync-ai-public",
+    "githubPrerelease": "v0.1.0-alpha.1",
+    "npmPackage": "fullstack-sync-ai@0.1.0-alpha.1",
+    "mutationAllowed": false
+  },
+  "proposedNextPhases": [
+    "A-inventory-and-offline-backup",
+    "B-ignore-and-secret-scrub",
+    "C-private-checkpoint-commit-REQUIRES-APPROVAL",
+    "D-private-remote-push-REQUIRES-APPROVAL",
+    "E-optional-git-bundle",
+    "F-gate-f14-3"
+  ],
+  "spec": "docs/specifications/f14-git-repository-stabilization.md"
+}

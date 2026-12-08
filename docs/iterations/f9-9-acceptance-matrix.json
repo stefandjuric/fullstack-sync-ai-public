@@ -1,0 +1,109 @@
+{
+  "iteration": "F9.9",
+  "artifactVersion": "f9-9-acceptance-matrix-v1",
+  "frozenAt": "2026-12-05T11:28:00.000Z",
+  "note": "Post-remediation matrix. F9.8 matrix preserved at f9-8-acceptance-matrix.json. Implementation existence alone never implies PASS.",
+  "overallVerdict": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+  "generalProductionReadiness": false,
+  "f98VerdictPreserved": "PARTIAL_REMEDIATION_REQUIRED",
+  "subsystems": [
+    {
+      "id": "documentation-foundation",
+      "f98Status": "PASS",
+      "f99Status": "PASS"
+    },
+    {
+      "id": "business-rule-extraction",
+      "f98Status": "PARTIAL",
+      "f99Status": "PASS",
+      "evaluated": "synthetic + generalization fixture + frozen Synprivx 19-rule sample",
+      "metrics": {
+        "synprivxSupportedRecall": { "numerator": 19, "denominator": 19 },
+        "synprivxPrecision": { "numerator": 19, "denominator": 19 },
+        "syntheticRecall": { "numerator": 12, "denominator": 12 }
+      },
+      "limitations": ["Named policy bodies unresolved", "Comment claims unresolved"]
+    },
+    {
+      "id": "feature-discovery",
+      "f98Status": "PARTIAL",
+      "f99Status": "PASS",
+      "limitations": ["Discovered candidates are not human-approved boundaries"]
+    },
+    {
+      "id": "requirement-lifecycle",
+      "f98Status": "PASS",
+      "f99Status": "PASS"
+    },
+    {
+      "id": "traceability",
+      "f98Status": "PARTIAL",
+      "f99Status": "PARTIAL",
+      "evaluated": "original 36 unassigned reconciliation + association lift",
+      "metrics": {
+        "original36Shared": 2,
+        "original36MissingGraphMembership": 34,
+        "assignedLift": { "before": 207, "after": 401 },
+        "incorrectCreatePublishDirectMerges": 0
+      },
+      "limitations": [
+        "Frontend pages absent from API-feature memberFiles remain unassigned",
+        "No file-level direct membership fan-out"
+      ]
+    },
+    {
+      "id": "business-relevance-classification",
+      "f98Status": "PARTIAL",
+      "f99Status": "PASS",
+      "metrics": {
+        "cardsCount": "workflow-prerequisite",
+        "canTouch": "authorization-ownership",
+        "remainingErrors": 0
+      }
+    },
+    {
+      "id": "drift-detection",
+      "f98Status": "PASS",
+      "f99Status": "PASS",
+      "limitations": ["Finding-level P/R unavailable; F9.8 used scenario pass counts"]
+    },
+    {
+      "id": "incremental-documentation-updates",
+      "f98Status": "PASS",
+      "f99Status": "PASS",
+      "limitations": ["Analyzer-level incremental unsupported (R5)"]
+    },
+    {
+      "id": "mcp-integration",
+      "f98Status": "PASS",
+      "f99Status": "PASS",
+      "evaluated": "budgets 8k/16k/32k; discovery without known feature id; 13 tools",
+      "metrics": {
+        "budgetViolations": 0,
+        "createPublishDiscoverable": true,
+        "productionTools": 13
+      }
+    },
+    {
+      "id": "safety",
+      "f98Status": "PASS",
+      "f99Status": "PASS"
+    },
+    {
+      "id": "performance",
+      "f98Status": "PARTIAL",
+      "f99Status": "PARTIAL",
+      "limitations": ["Full-project analyzer cost dominates updates"]
+    }
+  ],
+  "unsupportedCampaignCapabilities": [
+    "embeddings",
+    "paid AI agent sessions",
+    "new MCP tools",
+    "automatic requirement approval/modification",
+    "target application execution",
+    "live Synprivx/Synprivy modification",
+    "F10 test intelligence",
+    "file-fan-out-as-direct-membership"
+  ]
+}

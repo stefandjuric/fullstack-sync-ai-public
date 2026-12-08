@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "pilotId": "f6-6c-pilot-v1",
+  "frozenTarget": {
+    "project": "synprivx",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "openapiSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "openapiOperationCount": 37,
+    "openapiVersion": "3.1.1"
+  },
+  "limits": {
+    "maxSessions": 6,
+    "maxConcurrency": 1,
+    "campaignCeilingSeconds": 2400,
+    "automaticRetries": 0,
+    "vitestMaxWorkers": 2
+  },
+  "arms": [
+    {
+      "id": "A_native",
+      "label": "Arm A — Native Cursor",
+      "mcpEnabled": false,
+      "expectedGetTaskContextMode": null
+    },
+    {
+      "id": "B_prod_mcp",
+      "label": "Arm B — Production FullStack Sync AI MCP",
+      "mcpEnabled": true,
+      "expectedGetTaskContextMode": "production",
+      "skillFile": "skill_arm_b_prod.md"
+    },
+    {
+      "id": "C_hybrid_mcp",
+      "label": "Arm C — Experimental Hybrid MCP",
+      "mcpEnabled": true,
+      "expectedGetTaskContextMode": "experimental-hybrid",
+      "skillFile": "skill_arm_c_hybrid.md"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "heldout-categories-contract-impact",
+      "shortId": "P1",
+      "title": "Category API Contract Change Impact & Mutation Audit",
+      "provenance": "held-out-new",
+      "workspaceMode": "read-only",
+      "cliMode": "ask",
+      "timeoutSeconds": 300,
+      "armOrder": ["A_native", "B_prod_mcp", "C_hybrid_mcp"],
+      "prompt": "You are reviewing a proposed API contract change in this repository (Synprivx). Do not modify any files.\n\nProposed change:\n1. `GET /api/categories` will rename `description` to `summary`, make `slug` nullable, and wrap the array response in `{ items: Category[], totalCount: number }`.\n2. We also want to audit the existing category admin mutations (`POST /api/example/categories`, `PUT /api/example/categories/{id}`, `DELETE /api/example/categories/{id}`) before making any edits.\n\nProvide a precise, code-grounded engineering report with exact file paths, symbol names, and line numbers covering:\n1. Every frontend file and query that calls `GET /api/categories`, its React Query key, and which fields of `Category` it uses.\n2. Every shared TypeScript type, helper, or generated API type file affected by the `GET /api/categories` response change (distinguishing direct API contract types from transitive UI dependencies).\n3. Every frontend mutation calling `POST/PUT/DELETE /api/example/categories`, how form validation and role gating behave in the UI, and which React Query keys are invalidated on success.\n4. The backend ASP.NET Core endpoint implementation for all four category endpoints, including exact authorization rules, validation/sanitization behavior, and conflict/error status codes (e.g., deleting an in-use category).\n5. Any concrete runtime defects, stale-UI risks, or React Query cache-invalidation gaps you observe in the current category flows (distinguish confirmed runtime defects from static/contract risks, cite exact lines, and do not speculate without evidence)."
+    },
+    {
+      "id": "heldout-impl-idea-pluralization",
+      "shortId": "P2",
+      "title": "Shared Serbian Latin Idea-Count Pluralization Fix",
+      "provenance": "held-out-new",
+      "workspaceMode": "writable",
+      "cliMode": "agent",
+      "timeoutSeconds": 420,
+      "armOrder": ["C_hybrid_mcp", "B_prod_mcp", "A_native"],
+      "prompt": "Fix a Serbian Latin UI pluralization bug across the frontend (`apps/web`) in this repository.\n\nProblem:\nMultiple components format idea counts using naive `count === 1 ? \"ideja\" : \"ideje\"`, which produces grammatically incorrect labels such as `\"0 ideje\"` and `\"5 ideje\"`, while another component has its own separate inline pluralization helper.\n\nRequirements:\n1. Add and export a shared helper `ideaCountLabel(count: number): string` in `apps/web/src/lib/format.ts` implementing Serbian Latin plural rules for non-negative integers:\n   - Ends in 1 (except 11): `\"${count} ideja\"` (e.g., `1 ideja`, `21 ideja`)\n   - Ends in 2, 3, or 4 (except 12, 13, 14): `\"${count} ideje\"` (e.g., `2 ideje`, `4 ideje`, `22 ideje`)\n   - All other counts (including `0`, `5..20`, `25`, `111`, `112`): `\"${count} ideja\"`\n2. Find and update every frontend component under `apps/web/src/` that formats numeric idea counts (`ideja` / `ideje`) to use `ideaCountLabel`, removing duplicated local pluralization helpers. Do not change unrelated Serbian labels (such as `\"Samostalna ideja\"`, `\"Sačuvane ideje\"`, or `\"Izvori ideje\"`).\n3. Add deterministic unit tests for `ideaCountLabel` in `apps/web/src/lib/format.test.ts` covering `0`, `1`, `2`, `4`, `5`, `11`, `12`, `14`, `21`, `22`, and `25`.\n4. Run `npm test` and `npm run build` inside `apps/web` and ensure both pass with zero failures or regressions.\n\nReport the exact files changed and the verification commands you ran."
+    }
+  ]
+}

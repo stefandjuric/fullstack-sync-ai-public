@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "publicReleaseVerdict": "PARTIALLY_PUBLISHED",
+  "ownerDecisionRecording": "F13_3_PILOT_AUTHORIZED",
+  "targetLabel": "v0.1.0-alpha",
+  "repositoryVisibility": "PRIVATE",
+  "f11_2Verdict": "COMPLETE",
+  "f11_3Verdict": "COMPLETE",
+  "f11_4Verdict": "COMPLETE",
+  "f11_5Verdict": "COMPLETE",
+  "blockers": [
+    {
+      "id": "LICENSE_UNAPPROVED",
+      "severity": "critical",
+      "status": "resolved-decision-a",
+      "summary": "F13.2b: owner Decision A approved Apache-2.0. LICENSE/NOTICE applied; preview stamps Apache-2.0 with private:true. Publication still blocked by remaining owner gates B\u2013J.",
+      "ownerIteration": "F13.2b",
+      "evidence": [
+        "LICENSE",
+        "NOTICE",
+        "docs/iterations/f13-2b-final-license-and-owner-gate.md",
+        "tools/release-export/license-decision-checklist.md"
+      ]
+    },
+    {
+      "id": "PRIVATE_PROJECT_REFERENCES",
+      "severity": "critical",
+      "status": "accepted-owner-e-npm",
+      "summary": "Owner Decision E accepted residual private markers for distribution of the verified npm package only (markers absent from tarball). Source candidate remains INTERNAL USE ONLY (Decision F).",
+      "ownerIteration": "F13.3",
+      "evidence": [
+        "docs/iterations/f13-3-pilot-readiness-report.md",
+        "docs/iterations/f13-2b-owner-decision-form.md"
+      ]
+    },
+    {
+      "id": "MCP_TOOL_COUNT_DOCS_DRIFT",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "F12 rewrote public README/integrations/quickstart/CLI/MCP docs to the nineteen-tool + status/refresh surface. Residual historical iteration narratives remain repo-internal evidence.",
+      "ownerIteration": "F12",
+      "evidence": [
+        "docs/mcp-integration.md",
+        "README.md",
+        "docs/mcp/tool-reference.md",
+        "apps/mcp-server/src/tool-names.ts"
+      ]
+    },
+    {
+      "id": "HEURISTIC_SECRET_REVIEW",
+      "severity": "high",
+      "status": "accepted-owner-d",
+      "summary": "Owner Decision D acknowledged 55 heuristic findings with 0 confirmed secrets; residual risk accepted for limited pilot. Heuristics still do not prove absence of secrets.",
+      "ownerIteration": "F13.3",
+      "evidence": [
+        "docs/iterations/f13-3-pilot-readiness-report.md",
+        "docs/iterations/f13-2b-owner-decision-form.md"
+      ]
+    },
+    {
+      "id": "OWNER_DECISIONS_B_J",
+      "severity": "critical",
+      "status": "recorded-pilot-done-publication-prep-pending-j",
+      "summary": "A\u2013I recorded for limited pilot. F13.4a prepared isolated public candidate 0.1.0-alpha.1. Decision J remains NOT AUTHORIZED. Pilot exit criterion unmet (0 evaluations).",
+      "ownerIteration": "F13.4a",
+      "evidence": [
+        "docs/iterations/f13-4a-public-release-readiness.md",
+        "docs/iterations/f13-4a-public-release-evaluation.json"
+      ]
+    },
+    {
+      "id": "OWNER_DECISIONS_C_G",
+      "severity": "critical",
+      "status": "resolved-owner-approvals",
+      "summary": "Owner approved C\u2013G for pinned candidate SHA 029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866. Source candidate not for pilot distribution.",
+      "ownerIteration": "F13.3",
+      "evidence": [
+        "docs/iterations/f13-owner-decisions-and-pilot-readiness.md",
+        "docs/iterations/f13-2b-owner-decision-form.md"
+      ]
+    },
+    {
+      "id": "F11_6_CLEAN_ENVIRONMENT_INSTALL",
+      "severity": "critical",
+      "status": "resolved",
+      "summary": "F11.6 verified independent npm install (host disposable + Docker node:22), installed CLI/MCP, Roslyn via disposable build, and sanitized source build. Public publication remains NOT READY for other blockers.",
+      "ownerIteration": "F11.6",
+      "evidence": [
+        "docs/iterations/f11-6-clean-environment-verification.md",
+        "docs/iterations/f11-6-acceptance-matrix.json",
+        "docs/iterations/f11-6-clean-environment-evaluation.json"
+      ]
+    },
+    {
+      "id": "CONTROLLED_EXECUTION_MUST_STAY_DISABLED",
+      "severity": "critical",
+      "status": "accepted-constraint",
+      "summary": "Public alpha must keep controlled target execution disabled; passive report inspection only.",
+      "ownerIteration": "F11.5/F13",
+      "evidence": [
+        "docs/architecture/test-execution-adr.md",
+        "docs/architecture/public-distribution-adr.md"
+      ]
+    },
+    {
+      "id": "PLANNING_GENERATION_STILL_PARTIAL_FOR_MESSAGING",
+      "severity": "high",
+      "status": "accepted-constraint",
+      "summary": "After F11.4, planning/generation remain experimental: deterministic mode requires complete GenerationSemantics; advertise limitations, not full reliability.",
+      "ownerIteration": "F11.5/F12 messaging",
+      "evidence": [
+        "docs/iterations/f11-4-acceptance-matrix.json",
+        "docs/iterations/f11-4-critical-intelligence-remediation.md"
+      ]
+    },
+    {
+      "id": "V26_ABSOLUTE_OUTPUT_PATH_POLICY",
+      "severity": "medium",
+      "status": "resolved",
+      "summary": "F13.1 hardened scan --output / config output.path to fail closed under --project (absolute, traversal, and symlink escapes rejected). Tests cover unit + CLI e2e.",
+      "ownerIteration": "F13.1",
+      "evidence": [
+        "docs/iterations/f13-1-v26-output-path-investigation.md",
+        "apps/cli/src/lifecycle/paths.ts",
+        "apps/cli/src/main.ts",
+        "apps/cli/src/cli.test.ts"
+      ]
+    },
+    {
+      "id": "PACKAGE_NAME_AVAILABILITY_UNVERIFIED",
+      "severity": "high",
+      "status": "verified-available",
+      "summary": "npm view fullstack-sync-ai returned 404 Not Found on 2026-12-06 (name not currently published). Availability is not a reservation; publish remains owner-authorized.",
+      "ownerIteration": "F13.1",
+      "evidence": [
+        "docs/iterations/f13-1-blocker-reconciliation.md",
+        "docs/architecture/public-distribution-adr.md"
+      ]
+    },
+    {
+      "id": "PUBLIC_PUBLICATION_AUTHORIZATION_J",
+      "severity": "critical",
+      "status": "authorized-partial-publication",
+      "summary": "Decision J authorized. GitHub public repo + prerelease published. npm alpha publish pending interactive npm login.",
+      "ownerIteration": "F13.4b",
+      "evidence": [
+        "docs/iterations/f13-4a-public-release-readiness.md",
+        "docs/launch/public-launch-tracker.json"
+      ]
+    },
+    {
+      "id": "INDEPENDENT_PILOT_EXIT_CRITERION",
+      "severity": "high",
+      "status": "deferred-by-owner",
+      "summary": "Owner explicitly deferred independent pilot until after public alpha. Not completed.",
+      "ownerIteration": "F13.4b",
+      "evidence": [
+        "docs/pilot/f13-3-pilot-tracking.json",
+        "docs/iterations/f13-4a-public-release-readiness.md"
+      ]
+    },
+    {
+      "id": "NPM_PUBLISH_AUTHENTICATION",
+      "severity": "critical",
+      "status": "open",
+      "summary": "npm whoami ENEEDAUTH. Owner must run interactive npm login, then publish verified tarball with --tag alpha.",
+      "ownerIteration": "F13.4b",
+      "evidence": [
+        "docs/iterations/f13-4b-publication-report.md"
+      ]
+    }
+  ],
+  "resolvedInF11_5": [
+    {
+      "id": "PACK_PREVIEW_STALE",
+      "summary": "pack:preview now includes @fssync/docs, @fssync/test-intelligence, and @fssync/test-execution/passive with relative rewrite closure."
+    },
+    {
+      "id": "PACK_PREVIEW_MIT_STAMP",
+      "summary": "Preview packaging stamps license UNLICENSED; MIT/Apache stamps rejected by closure detection."
+    }
+  ],
+  "resolvedInF11_4": [
+    {
+      "id": "PUBLISH_ENDPOINT_NO_IMPACT",
+      "summary": "Synthetic remediation: HTTP assertion route evidence associates tests to publish operations/endpoints; endpoint change seeds expand to implemented operations. Prior private real-world P/R was not recomputed."
+    },
+    {
+      "id": "GAP_TECHNICAL_GUARD_NOISE",
+      "summary": "Technical-relevance business rules are not expanded into product gap scenario spam."
+    },
+    {
+      "id": "MISSING_GRAPH_MEMBERSHIP_SILENT",
+      "summary": "Source-backed rules without graphNodeId now carry an explicit analysis limitation; nodes are not fabricated."
+    }
+  ],
+  "resolvedInF11_3": [
+    {
+      "id": "MISSING_DOCS_TI_CLI",
+      "summary": "User-facing fssync status/refresh generate and inspect Living Documentation and Test Intelligence artifacts without requiring internal package APIs."
+    }
+  ],
+  "resolvedInF11_2": [
+    {
+      "id": "NO_SANITIZED_EXPORT_PROCESS",
+      "summary": "Deterministic allowlist export tooling, policy, manifests, and frozen S01\u2013S24 verification now exist."
+    }
+  ],
+  "f11_6Notes": [
+    "COMPLETE pending architect acceptance",
+    "Candidate checksum unchanged from F11.5",
+    "CLEAN_ENVIRONMENT_PARTIAL due to host .NET for Roslyn (Docker covered npm install)"
+  ],
+  "f11_6Verdict": "COMPLETE",
+  "resolvedInF11_6": [
+    {
+      "id": "F11_6_CLEAN_ENVIRONMENT_INSTALL",
+      "summary": "Independent registry install of local preview tarball succeeded; CLI/MCP/Roslyn/source-build verified on Linux. Do not treat as publication readiness."
+    }
+  ],
+  "f12Notes": [
+    "Public documentation and DX materials prepared",
+    "Historical F11 iteration narratives removed from public export allowlist",
+    "License / heuristic acknowledgement / publication authorization remain owner gates",
+    "No publish, outreach, LICENSE file, or private:true removal",
+    "V26 absolute --output documented as soft safety limitation"
+  ],
+  "f12Verdict": "COMPLETE_DOCS_PENDING_OWNER_GATES",
+  "f13_1Verdict": "COMPLETE_TECHNICAL_GATE_PENDING_OWNER",
+  "f13_1Notes": [
+    "V26 scan output containment hardened",
+    "npm name fullstack-sync-ai currently unpublished (404)",
+    "License / heuristic acknowledgement / publication authorization remain owner gates",
+    "No publish, LICENSE file, private:true removal, or outreach"
+  ],
+  "resolvedInF13_1": [
+    {
+      "id": "V26_ABSOLUTE_OUTPUT_PATH_POLICY",
+      "summary": "Project-root containment for scan report output paths."
+    },
+    {
+      "id": "PACKAGE_NAME_AVAILABILITY_UNVERIFIED",
+      "summary": "Registry availability checked (404); not published/reserved."
+    }
+  ],
+  "f13_2Verdict": "COMPLETE_INTERNAL_RC_PENDING_OWNER",
+  "f13_2Notes": [
+    "Regenerated package SHA-256 9997d8414d2a31666f48e10d0231d00413d3fc0ddafa7b93ed566aea5a44926e (supersedes 90eeea7b\u2026)",
+    "Packaged V26 containment verified in disposable install",
+    "Owner decisions A\u2013J were PENDING at F13.2 close",
+    "No publish, private:true removal, or outreach"
+  ],
+  "resolvedInF13_2": [
+    {
+      "id": "STALE_PRE_V26_PACKAGE_CANDIDATE",
+      "summary": "Internal preview tarball regenerated after V26 harden; prior checksum must not be used as final RC."
+    }
+  ],
+  "f13_2bVerdict": "COMPLETE_LICENSE_APPLIED_PENDING_OWNER_B_J",
+  "f13_2bNotes": [
+    "Decision A APPROVED \u2014 Apache-2.0 LICENSE/NOTICE applied",
+    "Regenerated package SHA-256 029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866 (supersedes 9997d841\u2026)",
+    "private:true retained; publication NOT_READY_FOR_PUBLICATION",
+    "Owner decisions B\u2013J remain PENDING",
+    "No publish, visibility change, pilot contact, or automatic B\u2013J approvals"
+  ],
+  "resolvedInF13_2b": [
+    {
+      "id": "LICENSE_UNAPPROVED",
+      "summary": "Apache-2.0 selected and applied; remaining publication blockers are ownership/heuristic/residual/authorization gates."
+    }
+  ],
+  "f13_2cVerdict": "COMPLETE_OWNER_EVIDENCE_REVIEW_ACCEPTED",
+  "f13_2cNotes": [
+    "Evidence-only review accepted at report level; package SHA-256 029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866 re-verified",
+    "Source contentManifestSha256 a1ae2efe8296616fac63d132cf274876bc2483dca86516e2d21a9777a13b9d24 re-verified",
+    "Sanitization groups confirmed: 55 heuristic / 34 private-material / 12 absolute-path / 0 confirmed secrets",
+    "No rebuild, publish, visibility change, pilot contact, or commits"
+  ],
+  "f13OwnerDecisionsVerdict": "RECORDED_PENDING_C_G",
+  "f13OwnerDecisionsNotes": [
+    "A APPROVED; B OWNER_CONFIRMED; H APPROVED; I CONDITIONALLY_APPROVED (not effective until C\u2013G close); J PENDING / not authorized",
+    "C\u2013G evidence reconciled without auto-approval; SBOM treated as optional improvement for private pilot",
+    "Verified candidate unchanged: package 029d596a\u20267866; source a1ae2efe\u20269d24",
+    "F13.3 pilot runbook prepared; no outreach or distribution",
+    "No rebuild, publish, visibility change, commits, or npm publication"
+  ],
+  "limitedPilotStatus": "READY_FOR_LIMITED_INDEPENDENT_PILOT",
+  "pilotEvaluationStatus": "AWAITING_INDEPENDENT_PARTICIPANTS",
+  "f13_3Verdict": "READY_FOR_LIMITED_INDEPENDENT_PILOT_AWAITING_PARTICIPANTS",
+  "f13_3Notes": [
+    "Owner C\u2013G approved; I AUTHORIZED for pinned npm package only",
+    "Package SHA-256 029d596ab6189c90eaa57619556857d44c2c50b081d2ecb87824792f14cc7866 re-verified unchanged",
+    "Source candidate INTERNAL USE ONLY \u2014 not for pilot distribution",
+    "Public publication NOT_READY_FOR_PUBLICATION / J not authorized",
+    "Participant kit prepared; 0 independent participants contacted or evaluated this session",
+    "No rebuild, outreach, commits, visibility change, or npm publish"
+  ],
+  "resolvedInF13_3": [
+    {
+      "id": "OWNER_DECISIONS_C_G",
+      "summary": "Owner approved C\u2013G for limited pilot of pinned package."
+    },
+    {
+      "id": "PILOT_AUTHORIZATION_I",
+      "summary": "Decision I authorized limited independent pilot distribution of pinned npm package."
+    }
+  ],
+  "f13_4aVerdict": "PUBLIC_CANDIDATE_PREPARED_PENDING_OWNER_J",
+  "f13_4aNotes": [
+    "Isolated public source + npm 0.1.0-alpha.1 prepared under .local/public-release/",
+    "npm SHA-256 77566e3b1358b589e51f4a49e117e7e4c24e2c070664fd2eb5fc3d3def017ba4",
+    "source contentManifestSha256 90af363a6ff71cb8ca84e1492a5d934e423ce72701d58a915ddc7e167111677d",
+    "Private repo stefandjuric/fullstack-sync-ai must not be made public; propose fullstack-sync-ai-public",
+    "npm auth missing; package name 404 unpublished",
+    "Pilot exit criterion unmet (0 evaluations); propose defer after public alpha \u2014 owner decision required",
+    "Decision J still NOT AUTHORIZED; no publish/push/announce"
+  ],
+  "f13_4bVerdict": "PARTIALLY_PUBLISHED",
+  "f13_4bNotes": [
+    "GitHub public repo published: https://github.com/stefandjuric/fullstack-sync-ai-public",
+    "Prerelease v0.1.0-alpha.1 at commit e24308c09aa8a8bc2fe45269f33b09094f59bcef",
+    "npm publish blocked on authentication (npm login required)",
+    "Private repo stefandjuric/fullstack-sync-ai remains private",
+    "Pilot deferred; not completed"
+  ]
+}

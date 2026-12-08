@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/fssync.config.schema.json",
+  "frontend": {
+    "root": "./apps/web",
+    "tsconfig": "./apps/web/tsconfig.json"
+  },
+  "backend": {
+    "openapi": "./openapi.json",
+    "root": "./apps/api",
+    "framework": "nestjs",
+    "tsconfig": "./apps/api/tsconfig.json"
+  },
+  "output": {
+    "format": "console"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.2",
+  "generatedAt": "2026-12-08",
+  "environment": {
+    "node": "v24.14.1",
+    "pnpm": "12.18.0",
+    "os": "linux 7.0.0-44-generic",
+    "arch": "x64",
+    "cpus": 12,
+    "memTotalGiB": 31
+  },
+  "note": "Synthetic deterministic fixtures only. Do not generalize as real-world provider performance.",
+  "sarifImport": [
+    {
+      "findingCount": 100,
+      "importMs": 15,
+      "persistMs": 22,
+      "reimportMs": 10,
+      "artifactBytes": 209620,
+      "peakMemoryHintRss": 204148736
+    },
+    {
+      "findingCount": 1000,
+      "importMs": 80,
+      "persistMs": 52,
+      "reimportMs": 75,
+      "artifactBytes": 2016751,
+      "peakMemoryHintRss": 258072576
+    },
+    {
+      "findingCount": 10000,
+      "importMs": 553,
+      "persistMs": 441,
+      "reimportMs": 635,
+      "artifactBytes": 20111794,
+      "peakMemoryHintRss": 408346624
+    }
+  ],
+  "observations": [
+    "Import scales roughly linearly with finding count on these fixtures.",
+    "No quadratic full-file re-indexing observed in the importer path (single JSON parse + O(n) normalize).",
+    "Persistence size ~2KB per finding at 10k (stable JSON with sorted keys)."
+  ]
+}

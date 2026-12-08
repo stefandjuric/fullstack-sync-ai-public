@@ -1,0 +1,2796 @@
+{
+  "reportVersion": "1.0.0",
+  "iteration": "F6.6b",
+  "generatedAt": "2026-11-27T12:04:39.540Z",
+  "completed": true,
+  "stoppedEarlyDueToCeiling": false,
+  "elapsedWallClockMs": 12096.683,
+  "protocol": {
+    "datasetId": "synprivx-f6-3d-v2",
+    "datasetVersion": "2.0.0",
+    "frozenTaskIds": [
+      "content-editor-editorial-flow",
+      "saved-bookmark-removal",
+      "concurrent-mutation-rollback",
+      "explore-search-pagination",
+      "auth-cache-isolation",
+      "api-contract-changes"
+    ],
+    "reconciliationNote": "Reconciled F6.6a Section 5.2 (7-task synprivx-f6-3d-v2 suite) with the F6.6b Architect hard bound (max 6 tasks x 2 modes x 3 measured repetitions + 1 warm-up per mode). Froze 6 tasks from synprivx-f6-3d-v2 before running (excluding reader-bookmark-sync strictly for the 6-task cap), preserving all 3 F6.6a Phase-1 pilot tasks, balanced 3 dependencies / 3 dependents directions, all 3/3 relevant diagnostics, the 1/1 task-relevant analysis omission, and the 1/1 outside-frontend-scope backend handler requirement.",
+    "hardLimits": {
+      "maxTasks": 6,
+      "maxModes": 2,
+      "maxMeasuredRepetitions": 3,
+      "maxWarmupRunsPerMode": 1,
+      "maxWallClockMs": 1800000
+    },
+    "configuredLimits": {
+      "taskCount": 6,
+      "modeCount": 2,
+      "measuredRepetitions": 3,
+      "warmupRunsPerMode": 1,
+      "wallClockCeilingMs": 1800000,
+      "callTimeoutMs": 120000
+    },
+    "characterBudget": 16000,
+    "maxUtf8Bytes": 262144,
+    "modes": [
+      {
+        "id": "production-compact-snippets",
+        "armLabel": "Control Arm A — Production MCP (mode omitted, format=\"compact\", includeSnippets=true)",
+        "mcpModeArgument": "omitted-production-default",
+        "formatArgument": "compact",
+        "includeSnippetsArgument": true,
+        "passesDescriptionMetadata": true,
+        "passesCanonicalQuery": false,
+        "characterBudget": 16000,
+        "expectedEnvelopeVersion": "compact-1.0.0",
+        "fixedServerDefaultsNote": "Production get_task_context default path (mode omitted); description is stored as metadata only (descriptionUsedForRetrieval: false); bounded AST snippets enabled."
+      },
+      {
+        "id": "experimental-hybrid-compact",
+        "armLabel": "Treatment Arm B — Experimental Compact Hybrid MCP (mode=\"experimental-hybrid\")",
+        "mcpModeArgument": "experimental-hybrid",
+        "formatArgument": null,
+        "includeSnippetsArgument": null,
+        "passesDescriptionMetadata": false,
+        "passesCanonicalQuery": true,
+        "characterBudget": 16000,
+        "expectedEnvelopeVersion": "0.2.0-experimental-compact",
+        "fixedServerDefaultsNote": "Explicit opt-in mode=\"experimental-hybrid\" with server-enforced F6.5c defaults: compact (0.2.0-experimental-compact), rank-first, diagnosticScopeHops=1, maxOneHopDiagnostics=6, RRF k=60 (graph 0.55 / BM25 0.45), orphan preservation enabled, fail-closed receipt & freshness verification."
+      }
+    ],
+    "protocolConfigSha256": "2d11847464b22b3600f019e48205274edbabb11515d35bce72d17b623a10e369",
+    "frozenTasksAndLabelsSha256": "30d4cd13e17964146b2d498e681c79abc1526d3c6dc78f346193c9ee2339cf2f",
+    "tokenizers": {
+      "o200k_base": {
+        "packageName": "gpt-tokenizer",
+        "packageVersion": "4.1.2",
+        "encoding": "o200k_base",
+        "scope": "serialized-payload-only",
+        "note": "Exact local BPE token count of the serialized JSON payload via gpt-tokenizer@4.1.2 (o200k_base). Payload tokens are distinct from Cursor or provider-billed end-to-end token usage."
+      },
+      "cl100k_base": {
+        "packageName": "gpt-tokenizer",
+        "packageVersion": "4.1.2",
+        "encoding": "cl100k_base",
+        "scope": "serialized-payload-only",
+        "note": "Exact local BPE token count of the serialized JSON payload via gpt-tokenizer@4.1.2 (cl100k_base). Payload tokens are distinct from Cursor or provider-billed end-to-end token usage."
+      }
+    }
+  },
+  "environment": {
+    "nodeVersion": "v24.22.1",
+    "pnpmVersion": "12.18.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "unknown",
+    "availableParallelism": 12,
+    "mcpServerEntry": "apps/mcp-server/dist/main.js",
+    "mcpServerEntrySha256": "ebf50e48993e785bd3d094f5edd4111e32134d9d2431b47bafa37c73cf66aa14"
+  },
+  "provenance": {
+    "scannerRepo": {
+      "resolvedFrom": "scanner-package-location",
+      "gitAvailable": true,
+      "gitHead": "400d2208c2c47fca33f600ee6da4a3304dd309d8",
+      "gitBranch": "master",
+      "workingTreeClean": false,
+      "gitStatusShort": [
+        " M packages/eval/src/hybrid-strategy.ts",
+        " M packages/eval/src/index.ts",
+        " M packages/eval/src/strategies.ts",
+        "?? docs/iterations/f6-6b-controlled-mcp-benchmark-raw.json",
+        "?? docs/iterations/f6-6b-controlled-mcp-benchmark.json",
+        "?? docs/iterations/f6-6b-controlled-mcp-benchmark.md",
+        "?? packages/eval/src/mcp-benchmark-cli.ts",
+        "?? packages/eval/src/mcp-benchmark.test.ts",
+        "?? packages/eval/src/mcp-benchmark.ts"
+      ],
+      "gitDiffStat": "packages/eval/src/hybrid-strategy.ts | 300 +++++++++++++++++++----------------\n packages/eval/src/index.ts           |  42 +++++\n packages/eval/src/strategies.ts      |   5 +-\n 3 files changed, 212 insertions(+), 135 deletions(-)",
+      "gitCachedDiffStat": null,
+      "gitDiffSha256": "d44873a57519921094f3e45639cba4d34345ed1ec17b683936ca12dae87854c4",
+      "inputFileHashes": {
+        "apps/mcp-server/dist/main.js": "ebf50e48993e785bd3d094f5edd4111e32134d9d2431b47bafa37c73cf66aa14",
+        "apps/mcp-server/src/server.ts": "92743d0621c289c8009d95bfb31cb4bc58d7759e26c59328e2a3d5853bffb2c3",
+        "apps/mcp-server/src/session.ts": "36af385e6442fbd48d335bf72b47e922aae227d74b7e4c49e2e4765373084409",
+        "apps/mcp-server/src/hybrid-context.ts": "a42f06f49321c9dbcc76f1245185cd871006c47214be6eae5a32db13d1c320d1",
+        "packages/retrieval/src/hybrid-context.ts": "8c3f9a896e5a35e39e55038717a093cc26604963790bbf3a7ebe4090d7e5c55b",
+        "packages/context/src/compact.ts": "85a7873d538e6eb8e428a2f84862b4f73ea04606ca638044d201cca398536225",
+        "packages/eval/src/dataset.ts": "8352763f81d22530aee9c33dc118c211373420ef199d186a68974d4c14c9fe70",
+        "packages/eval/src/mcp-benchmark.ts": "0a8860b4755e9936c6ba9d52b545275601fd99b40112636f98e4de6801cc0afa",
+        "packages/eval/src/mcp-benchmark-cli.ts": "00c3f6f790229e1ab6bdcd95e842d791c9399d5b1cd7e4d2e48db0476add5f3e"
+      }
+    },
+    "targetRepo": {
+      "targetKind": "read-only-partial-synprivx-target",
+      "targetRoot": "/eval-target",
+      "currentGitStateBefore": {
+        "status": "unverifiable",
+        "gitAvailable": false,
+        "gitHead": null,
+        "workingTreeClean": null,
+        "gitStatusShort": null,
+        "reason": "Target directory does not expose an accessible Git repository (.git missing or git command failed); current commit SHA and working-tree cleanliness are unverifiable."
+      },
+      "currentGitStateAfter": {
+        "status": "unverifiable",
+        "gitAvailable": false,
+        "gitHead": null,
+        "workingTreeClean": null,
+        "gitStatusShort": null,
+        "reason": "Target directory does not expose an accessible Git repository (.git missing or git command failed); current commit SHA and working-tree cleanliness are unverifiable."
+      },
+      "historicalProvenanceFile": {
+        "present": true,
+        "relativePath": "provenance.txt",
+        "sha256": "340ac2b40d0ff0dde8ec48f3fdd4514d2de4711c00dddaa64b66777ac6a3ec0b",
+        "status": "historical-evidence-only",
+        "proofOfCurrentState": false,
+        "note": "Historical metadata file copied with read-only partial target; NOT proof of current Git commit or working-tree cleanliness. Current Git state is never inferred from this file."
+      },
+      "configFile": {
+        "path": "fssync.config.json",
+        "sha256Before": "45242daa7ffedbd6f927c9dd301ee4e778dc01f3f0434416f13326bacf2a3a3c",
+        "sha256After": "45242daa7ffedbd6f927c9dd301ee4e778dc01f3f0434416f13326bacf2a3a3c",
+        "stable": true
+      },
+      "openapiFile": {
+        "path": "openapi.json",
+        "sha256Before": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sha256After": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "stable": true,
+        "operationCount": 37,
+        "expectedSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "expectedSha256Matches": true,
+        "expectedOperationCount": 37,
+        "expectedOperationCountMatches": true
+      },
+      "tsconfigFile": {
+        "path": "apps/web/tsconfig.json",
+        "sha256Before": "0870725828890efa165627b682ba57135317ca2c5e3534350c95a75c7d1b4e67",
+        "sha256After": "0870725828890efa165627b682ba57135317ca2c5e3534350c95a75c7d1b4e67",
+        "stable": true
+      },
+      "frontendRoot": "/eval-target/apps/web",
+      "frontendFileCountBefore": 47,
+      "frontendFileCountAfter": 47,
+      "frontendContentFingerprintBefore": "5b53bf04366845f23ae56f92f2f670562cbc85376fbbcc41e783009e2f6aabe3",
+      "frontendContentFingerprintAfter": "5b53bf04366845f23ae56f92f2f670562cbc85376fbbcc41e783009e2f6aabe3",
+      "frontendFileManifest": {
+        "apps/web/src/api/publicContent.ts": "1a4cf9195eca57d9b5ed20ad0e194e3f653869e1c9ed70916ce394dc6f53731e",
+        "apps/web/src/App.tsx": "cb5ef854d3cef7a0bb70915371ce540e11a0a2a703ed1fc921e223f774dccfd9",
+        "apps/web/src/assets/illustrations/CategoryArt.tsx": "cd93c345ed7ea2e50c69ec5725ae441bc028521b13ad7421845ce12eda7c459c",
+        "apps/web/src/components/AdminLayout.tsx": "813eb89125ed3d0f66ed76627230e1afede6b93c4a9f2e0c967c09db2d9a055a",
+        "apps/web/src/components/BookCover.tsx": "884cd906b84c5629035ef2f38db7090d4f1ea34e90d178ce1217742cb5dbb16b",
+        "apps/web/src/components/BookCoverFallback.tsx": "a7a1822dca049ee3ea23819e91a2c9afdc0644faea100e635a4dcb091719e561",
+        "apps/web/src/components/BookmarkButton.tsx": "e42cbd4555df945d9abc56265cecc077a37fb0e67b61d55ea588c6b788ef5306",
+        "apps/web/src/components/BookSummaryRail.tsx": "74b82fb3d2355946e9362e1f5c5d45b7bfb7084abce7fc3d7876f69811178f6c",
+        "apps/web/src/components/ContentCard.tsx": "8c1218995e0980af4185f9c37ebd5504dfcc6ebc0a1a51be0263c15c912cf4b1",
+        "apps/web/src/components/CoverMedia.tsx": "d6c6b85fc5c7a048dbfe7c0347ca115ca70a9ced35c54fc4886e9eb51b071e6e",
+        "apps/web/src/components/FeaturedContent.tsx": "eda9c0a2b131bc289d760499f026dd042b27845f93e272840148cb1d5a8b9811",
+        "apps/web/src/components/Guards.tsx": "3afe7bfdcdfb1c075a3023faaec78ec4de7a46ffb6f735ef6e92f25a927508b7",
+        "apps/web/src/components/Logo.tsx": "44f90eccab6424204e0aa605577cb864568d0b5a57528ea35a1c56211f53ee6e",
+        "apps/web/src/components/PublicLayout.tsx": "f01484324b42143189c52f505ffce30f27f153889bfeb4cabb3968374fd67716",
+        "apps/web/src/components/ReaderIdeaCard.tsx": "26214a60418b4e5b0ce0c550f589ab18e07cbb045c9172b7722385c5a5373d2c",
+        "apps/web/src/components/SourceList.tsx": "cde1e0f246d653e5e8de48c79326fd0664d5a385ce2f192985171ac452ca0e95",
+        "apps/web/src/components/ui.tsx": "48342080c72a4b0d60b9264d1d0457c23b4de6d3087050829be1a62c4227808e",
+        "apps/web/src/features/admin/AuthorsPage.tsx": "aa72a713f776d2566c7717dff62e63b2e3fd39010c272a5c999d235700952ecf",
+        "apps/web/src/features/admin/CategoriesPage.tsx": "26104ce80143f16c72213ce90b2472d29be2adaa02f11bce085d9c8685f751f7",
+        "apps/web/src/features/admin/ContentEditorPage.tsx": "3f05bcddc3e71b6113d5e5a92130af6835e36395ffaeac080ca67e8d8f5852cb",
+        "apps/web/src/features/admin/contentForm.ts": "44d46bab11a032177b26b50af4c15fc41ce1cee6c9350ed8d37cddf54551be5f",
+        "apps/web/src/features/admin/ContentListPage.tsx": "ff4f768e98b261e1b0c55ea6cdf8a3e7c142358348cd710685aa53a2f185709f",
+        "apps/web/src/features/admin/DashboardPage.tsx": "5772615e9f8d472b556167e7188bc43b79c4c06628357ab456b63248112335ab",
+        "apps/web/src/features/admin/editorialActions.ts": "afbb18640651ad44c882f8a78875e9d8d382db30eeb6e413b706825c0199bdbb",
+        "apps/web/src/features/admin/StudioPage.tsx": "2ae6cfab7bb9e007151f6bb51ffe8449585b7c2d70cf0bd3d5fde49c9f02ca28",
+        "apps/web/src/features/auth/AuthPages.tsx": "9edd43dad343ce8f03d09d078e1db6adfd09350663adf6e03e62673aff2dce0f",
+        "apps/web/src/features/bookmarks/savedLibrary.ts": "8d2ab92be0b828af2d01f0e2eac7e36c12b06e8bfa6fe7edf67adf214b8bc244",
+        "apps/web/src/features/bookmarks/SavedPage.tsx": "e4d7072c668bc254a906d7378b7d3eb65a9e3a0dbfe08684b7412ccbd1d03509",
+        "apps/web/src/features/content/ContentPage.tsx": "cb3f063af838b8eecdf32ca1858ed1c2746392a7802b5021aad49f14e217feb0",
+        "apps/web/src/features/content/IdeaPage.tsx": "0fe9a7f4c73d3ac3fea439cd55043b7b3ebc0d2a6463db74287294d1d94cd1ea",
+        "apps/web/src/features/content/readerNavigation.ts": "20b7bf0bb648f48ba23929ced2919e5f66631634c3f1fabe121f05070f1d6d0a",
+        "apps/web/src/features/content/useActiveIdea.ts": "09da9eb77b366867cb1df38ff444bcb1c5b94b47b15145a70a2c60767d9d2b5b",
+        "apps/web/src/features/explore/ExplorePage.tsx": "cc980837418285dee34063de2a472b3fda8d1aead2807e7427ea8d3a3c2309c4",
+        "apps/web/src/features/feed/homeFeed.ts": "0d203a1f7028e65450799153ed30e0d75900e9da8c61979a4ee4bfa16a56c2ca",
+        "apps/web/src/features/feed/HomePage.tsx": "95cd18d8a37b0c560f2bc54dec773c84cfa8fba07e3e8c231560cae1d0b66726",
+        "apps/web/src/features/profile/ProfilePage.tsx": "c7633fda3aaa524dee577612bb106ca2d87a662b0c6a7f66501e88e677a28ca8",
+        "apps/web/src/lib/api.ts": "eeffb4b3bd1b83f868eb7db14d6c083bd57a8b294389cd5ae71182621cac02a6",
+        "apps/web/src/lib/categories.ts": "58f24b39450a2df394d4ba1cfd84851cc7a562521c64be009cfd4736017aed22",
+        "apps/web/src/lib/format.ts": "3cc1c6e47b63ed47d82a7a498532667eb7ea8dacf9917143a46aaa24aeb76ce9",
+        "apps/web/src/lib/share.ts": "e46ce2cca1a6e52d0454f6dd56fe2c7bf8ab8549d771742a0b5d2baa1d407f56",
+        "apps/web/src/lib/title.ts": "8f285dc8f3cc050a291ebe749b1de5036e5e0f759d6fa9dac22e64de6a196619",
+        "apps/web/src/lib/utils.ts": "c0adf27efbfa148d5abcf99e860f8e3e6c8fc77a1f99e023c08ef4f12e6ece29",
+        "apps/web/src/main.tsx": "33f672d659fc0c3569a0e71106fa61bb80c801da2f2338840dbe03c2bf543b66",
+        "apps/web/src/stores/auth.ts": "191350aa6d6fe1114b9b6bf1ae99a01303ca790a1051b5ba8c857e23556aba67",
+        "apps/web/src/stores/theme.ts": "11a2217e34be0b22822af12891d26cc1a878e20739d47f1986a3399daae6bd95",
+        "apps/web/src/types/api.generated.ts": "7c15d291f7032d0dcee596901f4320b99e12135551cd22bd82200f837c268327",
+        "apps/web/src/types/models.ts": "6cf8ac4cee321858eedeba0781990928389ee3b3a471cb4298997e685a837e13"
+      },
+      "referencedTargetFiles": {
+        "apps/web/src/api/publicContent.ts": "1a4cf9195eca57d9b5ed20ad0e194e3f653869e1c9ed70916ce394dc6f53731e",
+        "apps/web/src/App.tsx": "cb5ef854d3cef7a0bb70915371ce540e11a0a2a703ed1fc921e223f774dccfd9",
+        "apps/web/src/assets/illustrations/CategoryArt.tsx": "cd93c345ed7ea2e50c69ec5725ae441bc028521b13ad7421845ce12eda7c459c",
+        "apps/web/src/components/AdminLayout.tsx": "813eb89125ed3d0f66ed76627230e1afede6b93c4a9f2e0c967c09db2d9a055a",
+        "apps/web/src/components/BookCover.tsx": "884cd906b84c5629035ef2f38db7090d4f1ea34e90d178ce1217742cb5dbb16b",
+        "apps/web/src/components/BookCoverFallback.tsx": "a7a1822dca049ee3ea23819e91a2c9afdc0644faea100e635a4dcb091719e561",
+        "apps/web/src/components/BookmarkButton.tsx": "e42cbd4555df945d9abc56265cecc077a37fb0e67b61d55ea588c6b788ef5306",
+        "apps/web/src/components/BookSummaryRail.tsx": "74b82fb3d2355946e9362e1f5c5d45b7bfb7084abce7fc3d7876f69811178f6c",
+        "apps/web/src/components/ContentCard.tsx": "8c1218995e0980af4185f9c37ebd5504dfcc6ebc0a1a51be0263c15c912cf4b1",
+        "apps/web/src/components/CoverMedia.tsx": "d6c6b85fc5c7a048dbfe7c0347ca115ca70a9ced35c54fc4886e9eb51b071e6e",
+        "apps/web/src/components/FeaturedContent.tsx": "eda9c0a2b131bc289d760499f026dd042b27845f93e272840148cb1d5a8b9811",
+        "apps/web/src/components/Guards.tsx": "3afe7bfdcdfb1c075a3023faaec78ec4de7a46ffb6f735ef6e92f25a927508b7",
+        "apps/web/src/components/PublicLayout.tsx": "f01484324b42143189c52f505ffce30f27f153889bfeb4cabb3968374fd67716",
+        "apps/web/src/components/ui.tsx": "48342080c72a4b0d60b9264d1d0457c23b4de6d3087050829be1a62c4227808e",
+        "apps/web/src/features/admin/CategoriesPage.tsx": "26104ce80143f16c72213ce90b2472d29be2adaa02f11bce085d9c8685f751f7",
+        "apps/web/src/features/admin/ContentEditorPage.tsx": "3f05bcddc3e71b6113d5e5a92130af6835e36395ffaeac080ca67e8d8f5852cb",
+        "apps/web/src/features/admin/contentForm.ts": "44d46bab11a032177b26b50af4c15fc41ce1cee6c9350ed8d37cddf54551be5f",
+        "apps/web/src/features/admin/ContentListPage.tsx": "ff4f768e98b261e1b0c55ea6cdf8a3e7c142358348cd710685aa53a2f185709f",
+        "apps/web/src/features/admin/editorialActions.ts": "afbb18640651ad44c882f8a78875e9d8d382db30eeb6e413b706825c0199bdbb",
+        "apps/web/src/features/admin/StudioPage.tsx": "2ae6cfab7bb9e007151f6bb51ffe8449585b7c2d70cf0bd3d5fde49c9f02ca28",
+        "apps/web/src/features/auth/AuthPages.tsx": "9edd43dad343ce8f03d09d078e1db6adfd09350663adf6e03e62673aff2dce0f",
+        "apps/web/src/features/bookmarks/savedLibrary.ts": "8d2ab92be0b828af2d01f0e2eac7e36c12b06e8bfa6fe7edf67adf214b8bc244",
+        "apps/web/src/features/bookmarks/SavedPage.tsx": "e4d7072c668bc254a906d7378b7d3eb65a9e3a0dbfe08684b7412ccbd1d03509",
+        "apps/web/src/features/content/ContentPage.tsx": "cb3f063af838b8eecdf32ca1858ed1c2746392a7802b5021aad49f14e217feb0",
+        "apps/web/src/features/content/IdeaPage.tsx": "0fe9a7f4c73d3ac3fea439cd55043b7b3ebc0d2a6463db74287294d1d94cd1ea",
+        "apps/web/src/features/explore/ExplorePage.tsx": "cc980837418285dee34063de2a472b3fda8d1aead2807e7427ea8d3a3c2309c4",
+        "apps/web/src/features/feed/homeFeed.ts": "0d203a1f7028e65450799153ed30e0d75900e9da8c61979a4ee4bfa16a56c2ca",
+        "apps/web/src/features/feed/HomePage.tsx": "95cd18d8a37b0c560f2bc54dec773c84cfa8fba07e3e8c231560cae1d0b66726",
+        "apps/web/src/features/profile/ProfilePage.tsx": "c7633fda3aaa524dee577612bb106ca2d87a662b0c6a7f66501e88e677a28ca8",
+        "apps/web/src/lib/api.ts": "eeffb4b3bd1b83f868eb7db14d6c083bd57a8b294389cd5ae71182621cac02a6",
+        "apps/web/src/lib/format.ts": "3cc1c6e47b63ed47d82a7a498532667eb7ea8dacf9917143a46aaa24aeb76ce9",
+        "apps/web/src/lib/title.ts": "8f285dc8f3cc050a291ebe749b1de5036e5e0f759d6fa9dac22e64de6a196619",
+        "apps/web/src/lib/utils.ts": "c0adf27efbfa148d5abcf99e860f8e3e6c8fc77a1f99e023c08ef4f12e6ece29",
+        "apps/web/src/main.tsx": "33f672d659fc0c3569a0e71106fa61bb80c801da2f2338840dbe03c2bf543b66",
+        "apps/web/src/stores/auth.ts": "191350aa6d6fe1114b9b6bf1ae99a01303ca790a1051b5ba8c857e23556aba67"
+      },
+      "inputsStableDuringRun": true,
+      "changedDuringRun": []
+    },
+    "provenanceGaps": [
+      "target-git-state-unverifiable: Target directory has no accessible .git metadata; current Git commit and working-tree cleanliness are explicitly marked unverifiable (historical provenance.txt is not proof of current state).",
+      "coding-agent-effectiveness-unavailable: Controlled coding-agent experiments are unavailable without additional paid API usage; task correctness, actual model token consumption, agent tool calls, and agent execution time are reported as unavailable."
+    ]
+  },
+  "codingAgentAssessment": {
+    "supportedWithoutAdditionalPaidApi": false,
+    "executed": false,
+    "reason": "Controlled coding-agent experiments are unavailable in this isolated sandbox without additional paid API usage: no offline local LLM/coding-agent runner with identical model controls and token/tool telemetry is available, network access to external model providers is prohibited, and /eval-target is a read-only partial frontend-only Synprivx snapshot without backend code, node_modules, or Git metadata.",
+    "controlsChecked": {
+      "localOfflineCodingAgentRunnerWithoutPaidApi": false,
+      "identicalModelSettingsControllableLocally": false,
+      "actualModelTokenTelemetryWithoutPaidApi": false,
+      "isolatedWritableFullTargetWithBackendAndTests": false
+    },
+    "unavailableMetrics": [
+      "taskCorrectness",
+      "actualModelTokenConsumption",
+      "agentToolCalls",
+      "agentExecutionTimeMs"
+    ],
+    "distinctionNote": "All token numbers in this F6.6b report are deterministic local BPE tokenizer counts (gpt-tokenizer@4.1.2 o200k_base and cl100k_base) of serialized MCP response payloads only. They measure retrieval payload size and are NOT actual model token consumption, prompt-cache usage, or coding-agent task effectiveness."
+  },
+  "sessions": [
+    {
+      "modeId": "production-compact-snippets",
+      "serverEntry": "apps/mcp-server/dist/main.js",
+      "serverStartupAndHandshakeMs": 641.161,
+      "listedTools": [
+        "get_change_impact",
+        "get_contract_operation",
+        "get_dependency_graph",
+        "get_findings",
+        "get_scan_summary",
+        "get_task_context",
+        "scan_project"
+      ],
+      "toolDiscoveryPreserved": true,
+      "serverStderr": "",
+      "warmupColdStart": {
+        "executed": true,
+        "taskId": "content-editor-editorial-flow",
+        "durationMs": 2782.653,
+        "isError": false,
+        "integrityValid": true,
+        "integrityErrors": [],
+        "serverReportedCached": false,
+        "serverReportedAnalysisDurationMs": 2710,
+        "serverReportedAssemblyDurationMs": 30,
+        "label": "Unmeasured cold-start warm-up (includes initial graph build + first production compact+snippets call; excluded from cached stats)"
+      }
+    },
+    {
+      "modeId": "experimental-hybrid-compact",
+      "serverEntry": "apps/mcp-server/dist/main.js",
+      "serverStartupAndHandshakeMs": 629.266,
+      "listedTools": [
+        "get_change_impact",
+        "get_contract_operation",
+        "get_dependency_graph",
+        "get_findings",
+        "get_scan_summary",
+        "get_task_context",
+        "scan_project"
+      ],
+      "toolDiscoveryPreserved": true,
+      "serverStderr": "",
+      "warmupColdStart": {
+        "executed": true,
+        "taskId": "content-editor-editorial-flow",
+        "durationMs": 3546.68,
+        "isError": false,
+        "integrityValid": true,
+        "integrityErrors": [],
+        "serverReportedCached": null,
+        "serverReportedAnalysisDurationMs": null,
+        "serverReportedAssemblyDurationMs": null,
+        "label": "Unmeasured cold-start warm-up (includes initial graph build + verified chunk/BM25 index build + first experimental hybrid call; excluded from cached stats)"
+      }
+    }
+  ],
+  "aggregates": [
+    {
+      "modeId": "production-compact-snippets",
+      "armLabel": "Control Arm A — Production MCP (mode omitted, format=\"compact\", includeSnippets=true)",
+      "tasksCompleted": 6,
+      "plannedMeasuredCalls": 18,
+      "completedMeasuredCalls": 18,
+      "errorCalls": 0,
+      "integrityFailureCalls": 0,
+      "tasksWithCanonicalDeterminism": 6,
+      "tasksWithRawDeterminism": 0,
+      "serverStartupAndHandshakeMs": 641.161,
+      "coldStartWarmupMs": 2782.653,
+      "cachedLatencyMedianAcrossTasksMs": 35.574,
+      "cachedLatencyMinMs": 9.592,
+      "cachedLatencyMaxMs": 48.874,
+      "totalSerializedCharacters": 87199,
+      "meanSerializedCharacters": 14533,
+      "totalUtf8Bytes": 87247,
+      "meanUtf8Bytes": 14541,
+      "totalO200kTokens": 27278,
+      "meanO200kTokens": 4546,
+      "totalCl100kTokens": 26827,
+      "meanCl100kTokens": 4471,
+      "meanSourceSharePercent": 52.36,
+      "analyzableRequirementsComplete": 11,
+      "analyzableRequirementsPartial": 6,
+      "analyzableRequirementsMissing": 5,
+      "analyzableRequirementsTotal": 22,
+      "outsideScopeRequirementsTotal": 1,
+      "matchedAnalyzableFragments": 46,
+      "totalAnalyzableFragments": 62,
+      "fragmentCoverageRate": 0.7419,
+      "relevantUnitsRetrieved": 59,
+      "totalRelevantUnits": 71,
+      "snapshotPresentRelevantUnits": 59,
+      "microRecall": 0.831,
+      "microSnapshotRecall": 1,
+      "meanMrr": 1,
+      "meanDiscoveryMrr": 0.4405,
+      "relevantOperationsRetained": 17,
+      "relevantOperationsExpected": 17,
+      "relevantDiagnosticsRetained": 3,
+      "relevantDiagnosticsExpected": 3,
+      "totalDiagnosticsReturned": 44,
+      "taskRelevantAnalysisOmissionsRetained": 0,
+      "taskRelevantAnalysisOmissionsExpected": 1,
+      "totalAnalysisOmissionsReturned": 0,
+      "totalSnippetsOrChunksRetained": 86,
+      "totalUniqueSourceLines": 1268
+    },
+    {
+      "modeId": "experimental-hybrid-compact",
+      "armLabel": "Treatment Arm B — Experimental Compact Hybrid MCP (mode=\"experimental-hybrid\")",
+      "tasksCompleted": 6,
+      "plannedMeasuredCalls": 18,
+      "completedMeasuredCalls": 18,
+      "errorCalls": 0,
+      "integrityFailureCalls": 0,
+      "tasksWithCanonicalDeterminism": 6,
+      "tasksWithRawDeterminism": 6,
+      "serverStartupAndHandshakeMs": 629.266,
+      "coldStartWarmupMs": 3546.68,
+      "cachedLatencyMedianAcrossTasksMs": 49.669,
+      "cachedLatencyMinMs": 33.006,
+      "cachedLatencyMaxMs": 65.482,
+      "totalSerializedCharacters": 95852,
+      "meanSerializedCharacters": 15975,
+      "totalUtf8Bytes": 95904,
+      "meanUtf8Bytes": 15984,
+      "totalO200kTokens": 30022,
+      "meanO200kTokens": 5004,
+      "totalCl100kTokens": 29521,
+      "meanCl100kTokens": 4920,
+      "meanSourceSharePercent": 54.41,
+      "analyzableRequirementsComplete": 14,
+      "analyzableRequirementsPartial": 2,
+      "analyzableRequirementsMissing": 6,
+      "analyzableRequirementsTotal": 22,
+      "outsideScopeRequirementsTotal": 1,
+      "matchedAnalyzableFragments": 39,
+      "totalAnalyzableFragments": 62,
+      "fragmentCoverageRate": 0.629,
+      "relevantUnitsRetrieved": 44,
+      "totalRelevantUnits": 71,
+      "snapshotPresentRelevantUnits": 59,
+      "microRecall": 0.6197,
+      "microSnapshotRecall": 0.7458,
+      "meanMrr": 0.8472,
+      "meanDiscoveryMrr": 0.165,
+      "relevantOperationsRetained": 17,
+      "relevantOperationsExpected": 17,
+      "relevantDiagnosticsRetained": 3,
+      "relevantDiagnosticsExpected": 3,
+      "totalDiagnosticsReturned": 40,
+      "taskRelevantAnalysisOmissionsRetained": 1,
+      "taskRelevantAnalysisOmissionsExpected": 1,
+      "totalAnalysisOmissionsReturned": 1,
+      "totalSnippetsOrChunksRetained": 98,
+      "totalUniqueSourceLines": 1357
+    }
+  ],
+  "results": [
+    {
+      "taskId": "content-editor-editorial-flow",
+      "taskTitle": "Content editor editorial flow and persistence",
+      "modeId": "production-compact-snippets",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": false,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          34.903,
+          38.498,
+          29.596
+        ],
+        "minMs": 29.596,
+        "medianMs": 34.903,
+        "meanMs": 34.332,
+        "maxMs": 38.498
+      },
+      "size": {
+        "serializedCharacters": 15885,
+        "utf8Bytes": 15887,
+        "tokenizerCounts": {
+          "o200kBase": 5017,
+          "cl100kBase": 4922
+        },
+        "sourceTextChars": 7390,
+        "sourceSharePercent": 46.52
+      },
+      "coverage": {
+        "analyzableRequirements": 6,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 4,
+        "partialRequirements": 1,
+        "missingAnalyzableRequirements": 1,
+        "rawMissingRequirements": 1,
+        "matchedAnalyzableFragments": 16,
+        "totalAnalyzableFragments": 20,
+        "fragmentCoverageRate": 0.8,
+        "relevantUnitsRetrieved": 23,
+        "totalRelevantUnits": 26,
+        "snapshotPresentRelevantUnits": 23,
+        "microRecall": 0.8846,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 0.5,
+        "precisionAt5": 0.6,
+        "precisionAt10": 0.8,
+        "recallAt10": 0.3077,
+        "confirmedIrrelevantRetrieved": 1,
+        "unjudgedRetrieved": 25,
+        "uniqueSourceLines": 191,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 20,
+        "requirementDetails": [
+          {
+            "id": "ev-editor-persist-mutation",
+            "title": "persist() book-clearing confirmation, replaceCards flag, and POST/PUT dispatch",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          },
+          {
+            "id": "ev-editor-form-payload",
+            "title": "toContentInput() and toSourceLinkInput() request serialization rules",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 3,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-editor-publication-block",
+            "title": "publicationBlock() IDEA single-card and BOOK_SUMMARY metadata enforcement",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 3,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-editor-role-actions",
+            "title": "editorialActions() role and status permissions matrix",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          },
+          {
+            "id": "ev-editor-dynamic-transitions",
+            "title": "Dynamic editorial transition endpoint (/api/admin/content/${id}/${action.path})",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-editor-form-generation-guard",
+            "title": "Stale server response and form-generation guard",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 2,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 8,
+        "relevantRetained": 8,
+        "totalReturned": 8,
+        "retainedUnits": [
+          "operation:GET /api/categories",
+          "operation:GET /api/admin/sources",
+          "operation:GET /api/admin/content/{id}",
+          "operation:POST /api/admin/content",
+          "operation:PUT /api/admin/content/{id}",
+          "operation:POST /api/admin/content/{id}/publish",
+          "operation:POST /api/admin/content/{id}/submit-review",
+          "operation:DELETE /api/admin/content/{id}"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 2,
+        "globalCountReported": 91,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 580,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 619,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 1,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 3,
+          "relationships": 3,
+          "diagnostics": 17,
+          "operations": 0,
+          "analysisOmissions": 1,
+          "snippetsOrChunks": 26
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "compact-1.0.0",
+        "chunksUntrusted": null,
+        "serverVerifiedFlag": null
+      },
+      "referencedFiles": [
+        "apps/web/src/components/ui.tsx",
+        "apps/web/src/features/admin/ContentEditorPage.tsx",
+        "apps/web/src/features/admin/contentForm.ts",
+        "apps/web/src/features/admin/editorialActions.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/format.ts",
+        "apps/web/src/lib/title.ts",
+        "apps/web/src/lib/utils.ts",
+        "apps/web/src/stores/auth.ts"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "content-editor-editorial-flow",
+      "taskTitle": "Content editor editorial flow and persistence",
+      "modeId": "experimental-hybrid-compact",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": true,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          37.895,
+          46.116,
+          46.408
+        ],
+        "minMs": 37.895,
+        "medianMs": 46.116,
+        "meanMs": 43.473,
+        "maxMs": 46.408
+      },
+      "size": {
+        "serializedCharacters": 15951,
+        "utf8Bytes": 15959,
+        "tokenizerCounts": {
+          "o200kBase": 4994,
+          "cl100kBase": 4914
+        },
+        "sourceTextChars": 7340,
+        "sourceSharePercent": 46.02
+      },
+      "coverage": {
+        "analyzableRequirements": 6,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 2,
+        "partialRequirements": 1,
+        "missingAnalyzableRequirements": 3,
+        "rawMissingRequirements": 3,
+        "matchedAnalyzableFragments": 8,
+        "totalAnalyzableFragments": 20,
+        "fragmentCoverageRate": 0.4,
+        "relevantUnitsRetrieved": 13,
+        "totalRelevantUnits": 26,
+        "snapshotPresentRelevantUnits": 23,
+        "microRecall": 0.5,
+        "microSnapshotRecall": 0.5652,
+        "mrr": 1,
+        "discoveryMrr": 0.1111,
+        "precisionAt5": 0.2,
+        "precisionAt10": 0.2,
+        "recallAt10": 0.0769,
+        "confirmedIrrelevantRetrieved": 1,
+        "unjudgedRetrieved": 23,
+        "uniqueSourceLines": 169,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 14,
+        "requirementDetails": [
+          {
+            "id": "ev-editor-persist-mutation",
+            "title": "persist() book-clearing confirmation, replaceCards flag, and POST/PUT dispatch",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          },
+          {
+            "id": "ev-editor-form-payload",
+            "title": "toContentInput() and toSourceLinkInput() request serialization rules",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "retrieval-miss",
+            "matchedFragments": 0,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-editor-publication-block",
+            "title": "publicationBlock() IDEA single-card and BOOK_SUMMARY metadata enforcement",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "retrieval-miss",
+            "matchedFragments": 0,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-editor-role-actions",
+            "title": "editorialActions() role and status permissions matrix",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "retrieval-miss",
+            "matchedFragments": 0,
+            "totalFragments": 4
+          },
+          {
+            "id": "ev-editor-dynamic-transitions",
+            "title": "Dynamic editorial transition endpoint (/api/admin/content/${id}/${action.path})",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-editor-form-generation-guard",
+            "title": "Stale server response and form-generation guard",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "retrieval-miss",
+            "matchedFragments": 2,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 8,
+        "relevantRetained": 8,
+        "totalReturned": 8,
+        "retainedUnits": [
+          "operation:GET /api/categories",
+          "operation:GET /api/admin/sources",
+          "operation:GET /api/admin/content/{id}",
+          "operation:POST /api/admin/content",
+          "operation:PUT /api/admin/content/{id}",
+          "operation:POST /api/admin/content/{id}/publish",
+          "operation:POST /api/admin/content/{id}/submit-review",
+          "operation:DELETE /api/admin/content/{id}"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 8,
+        "globalCountReported": null,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 580,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 619,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 490,
+            "reason": "dynamic-call",
+            "classification": "unsupported-pattern"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 495,
+            "reason": "dynamic-call",
+            "classification": "unsupported-pattern"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 500,
+            "reason": "dynamic-call",
+            "classification": "unsupported-pattern"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 121,
+            "reason": "unresolved-jsx",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 40,
+            "reason": "unresolved-callee",
+            "classification": "unknown"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 256,
+            "reason": "unresolved-callee",
+            "classification": "framework-boundary"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 1,
+        "taskRelevantAnalysisOmissionsExpected": 1,
+        "taskRelevantAnalysisOmissionsRetained": 1,
+        "analysisOmissionsDetails": [
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 314,
+            "col": 7,
+            "reason": "unresolved",
+            "detail": "The URL pattern contains dynamic segments that do not align with a documented path. It was not guessed."
+          }
+        ],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 4,
+          "operations": 0,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 86
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "0.2.0-experimental-compact",
+        "chunksUntrusted": true,
+        "serverVerifiedFlag": true
+      },
+      "referencedFiles": [
+        "apps/web/src/components/ui.tsx",
+        "apps/web/src/features/admin/CategoriesPage.tsx",
+        "apps/web/src/features/admin/ContentEditorPage.tsx",
+        "apps/web/src/features/admin/ContentListPage.tsx",
+        "apps/web/src/features/admin/StudioPage.tsx",
+        "apps/web/src/features/explore/ExplorePage.tsx",
+        "apps/web/src/features/feed/HomePage.tsx"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "saved-bookmark-removal",
+      "taskTitle": "Saved bookmark removal",
+      "modeId": "production-compact-snippets",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": false,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          36.245,
+          37.619,
+          32.726
+        ],
+        "minMs": 32.726,
+        "medianMs": 36.245,
+        "meanMs": 35.53,
+        "maxMs": 37.619
+      },
+      "size": {
+        "serializedCharacters": 15970,
+        "utf8Bytes": 15971,
+        "tokenizerCounts": {
+          "o200kBase": 5197,
+          "cl100kBase": 5116
+        },
+        "sourceTextChars": 7404,
+        "sourceSharePercent": 46.36
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 2,
+        "partialRequirements": 1,
+        "missingAnalyzableRequirements": 0,
+        "rawMissingRequirements": 0,
+        "matchedAnalyzableFragments": 8,
+        "totalAnalyzableFragments": 10,
+        "fragmentCoverageRate": 0.8,
+        "relevantUnitsRetrieved": 10,
+        "totalRelevantUnits": 11,
+        "snapshotPresentRelevantUnits": 10,
+        "microRecall": 0.9091,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 0.3333,
+        "precisionAt5": 0.4,
+        "precisionAt10": 0.2,
+        "recallAt10": 0.1818,
+        "confirmedIrrelevantRetrieved": 2,
+        "unjudgedRetrieved": 50,
+        "uniqueSourceLines": 214,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 19,
+        "requirementDetails": [
+          {
+            "id": "ev-saved-inactive-tab-gating",
+            "title": "Inactive SavedPage library tab query gating",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-saved-run-removal-orchestration",
+            "title": "runRemoval optimistic removal, rollback, and guard cleanup",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          },
+          {
+            "id": "ev-saved-take-restore-helpers",
+            "title": "takePagedItem and restorePagedItem paged cache mutations",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 4,
+        "relevantRetained": 4,
+        "totalReturned": 4,
+        "retainedUnits": [
+          "operation:GET /api/example/bookmarks",
+          "operation:GET /api/card-bookmarks",
+          "operation:DELETE /api/example/bookmarks/{contentId}",
+          "operation:DELETE /api/card-bookmarks/{cardId}"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 2,
+        "relevantRetained": 2,
+        "totalReturned": 9,
+        "globalCountReported": 91,
+        "retainedRelevantUnits": [
+          "diagnostic:apps/web/src/features/bookmarks/savedLibrary.ts:16:unresolved-callee",
+          "diagnostic:apps/web/src/features/bookmarks/SavedPage.tsx:290:unresolved-callee"
+        ],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/assets/illustrations/CategoryArt.tsx",
+            "line": 23,
+            "reason": "unresolved-jsx",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 16,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 58,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 90,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 91,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 290,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 300,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 362,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 121,
+            "reason": "unresolved-jsx",
+            "classification": "unresolved-local"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 12,
+          "operations": 0,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 25
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "compact-1.0.0",
+        "chunksUntrusted": null,
+        "serverVerifiedFlag": null
+      },
+      "referencedFiles": [
+        "apps/web/src/assets/illustrations/CategoryArt.tsx",
+        "apps/web/src/components/BookCover.tsx",
+        "apps/web/src/components/BookCoverFallback.tsx",
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/ContentCard.tsx",
+        "apps/web/src/components/CoverMedia.tsx",
+        "apps/web/src/components/ui.tsx",
+        "apps/web/src/features/bookmarks/savedLibrary.ts",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/title.ts",
+        "apps/web/src/lib/utils.ts",
+        "apps/web/src/stores/auth.ts"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "saved-bookmark-removal",
+      "taskTitle": "Saved bookmark removal",
+      "modeId": "experimental-hybrid-compact",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": true,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          45.8,
+          52.399,
+          53.607
+        ],
+        "minMs": 45.8,
+        "medianMs": 52.399,
+        "meanMs": 50.602,
+        "maxMs": 53.607
+      },
+      "size": {
+        "serializedCharacters": 15969,
+        "utf8Bytes": 15972,
+        "tokenizerCounts": {
+          "o200kBase": 5168,
+          "cl100kBase": 5078
+        },
+        "sourceTextChars": 7786,
+        "sourceSharePercent": 48.76
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 2,
+        "partialRequirements": 0,
+        "missingAnalyzableRequirements": 1,
+        "rawMissingRequirements": 1,
+        "matchedAnalyzableFragments": 6,
+        "totalAnalyzableFragments": 10,
+        "fragmentCoverageRate": 0.6,
+        "relevantUnitsRetrieved": 8,
+        "totalRelevantUnits": 11,
+        "snapshotPresentRelevantUnits": 10,
+        "microRecall": 0.7273,
+        "microSnapshotRecall": 0.8,
+        "mrr": 1,
+        "discoveryMrr": 0.04,
+        "precisionAt5": 0.2,
+        "precisionAt10": 0.1,
+        "recallAt10": 0.0909,
+        "confirmedIrrelevantRetrieved": 1,
+        "unjudgedRetrieved": 31,
+        "uniqueSourceLines": 216,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 20,
+        "requirementDetails": [
+          {
+            "id": "ev-saved-inactive-tab-gating",
+            "title": "Inactive SavedPage library tab query gating",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-saved-run-removal-orchestration",
+            "title": "runRemoval optimistic removal, rollback, and guard cleanup",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          },
+          {
+            "id": "ev-saved-take-restore-helpers",
+            "title": "takePagedItem and restorePagedItem paged cache mutations",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "retrieval-miss",
+            "matchedFragments": 0,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 4,
+        "relevantRetained": 4,
+        "totalReturned": 4,
+        "retainedUnits": [
+          "operation:GET /api/example/bookmarks",
+          "operation:GET /api/card-bookmarks",
+          "operation:DELETE /api/example/bookmarks/{contentId}",
+          "operation:DELETE /api/card-bookmarks/{cardId}"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 2,
+        "relevantRetained": 2,
+        "totalReturned": 9,
+        "globalCountReported": null,
+        "retainedRelevantUnits": [
+          "diagnostic:apps/web/src/features/bookmarks/savedLibrary.ts:16:unresolved-callee",
+          "diagnostic:apps/web/src/features/bookmarks/SavedPage.tsx:290:unresolved-callee"
+        ],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 290,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 300,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 362,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 16,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 58,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 90,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 91,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 121,
+            "reason": "unresolved-jsx",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 40,
+            "reason": "unresolved-callee",
+            "classification": "unknown"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 4,
+          "operations": 0,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 80
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "0.2.0-experimental-compact",
+        "chunksUntrusted": true,
+        "serverVerifiedFlag": true
+      },
+      "referencedFiles": [
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/ContentCard.tsx",
+        "apps/web/src/components/ui.tsx",
+        "apps/web/src/features/bookmarks/savedLibrary.ts",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/features/content/ContentPage.tsx",
+        "apps/web/src/features/content/IdeaPage.tsx"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "concurrent-mutation-rollback",
+      "taskTitle": "Concurrent mutation rollback",
+      "modeId": "production-compact-snippets",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": false,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          10.004,
+          10.132,
+          9.592
+        ],
+        "minMs": 9.592,
+        "medianMs": 10.004,
+        "meanMs": 9.909,
+        "maxMs": 10.132
+      },
+      "size": {
+        "serializedCharacters": 8595,
+        "utf8Bytes": 8595,
+        "tokenizerCounts": {
+          "o200kBase": 2438,
+          "cl100kBase": 2404
+        },
+        "sourceTextChars": 4897,
+        "sourceSharePercent": 56.97
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 2,
+        "partialRequirements": 1,
+        "missingAnalyzableRequirements": 0,
+        "rawMissingRequirements": 0,
+        "matchedAnalyzableFragments": 7,
+        "totalAnalyzableFragments": 7,
+        "fragmentCoverageRate": 1,
+        "relevantUnitsRetrieved": 5,
+        "totalRelevantUnits": 7,
+        "snapshotPresentRelevantUnits": 5,
+        "microRecall": 0.7143,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 1,
+        "precisionAt5": 0.8,
+        "precisionAt10": 0.5,
+        "recallAt10": 0.7143,
+        "confirmedIrrelevantRetrieved": 0,
+        "unjudgedRetrieved": 13,
+        "uniqueSourceLines": 120,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 6,
+        "requirementDetails": [
+          {
+            "id": "ev-rollback-claim-guard",
+            "title": "Per-token concurrent removal guard",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-rollback-restore-isolated",
+            "title": "Isolated rollback preserving concurrent deletes",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 3,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-rollback-captured-userid",
+            "title": "Mutation captures input.userId for cache key and invalidation",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 0,
+        "retainedUnits": []
+      },
+      "diagnostics": {
+        "relevantExpected": 1,
+        "relevantRetained": 1,
+        "totalReturned": 11,
+        "globalCountReported": 91,
+        "retainedRelevantUnits": [
+          "diagnostic:apps/web/src/features/bookmarks/savedLibrary.ts:90:unresolved-callee"
+        ],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 90,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 91,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 16,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 58,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 290,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 300,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 362,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/App.tsx",
+            "line": 42,
+            "reason": "unresolved-callee",
+            "classification": "unsupported-pattern"
+          },
+          {
+            "file": "apps/web/src/App.tsx",
+            "line": 43,
+            "reason": "unresolved-callee",
+            "classification": "unsupported-pattern"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 99,
+            "reason": "unresolved-callee",
+            "classification": "framework-boundary"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 102,
+            "reason": "unresolved-callee",
+            "classification": "framework-boundary"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": false,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 0,
+          "operations": 0,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 0
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "compact-1.0.0",
+        "chunksUntrusted": null,
+        "serverVerifiedFlag": null
+      },
+      "referencedFiles": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/features/bookmarks/savedLibrary.ts",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/main.tsx"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "concurrent-mutation-rollback",
+      "taskTitle": "Concurrent mutation rollback",
+      "modeId": "experimental-hybrid-compact",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": true,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          47.243,
+          50.533,
+          43.486
+        ],
+        "minMs": 43.486,
+        "medianMs": 47.243,
+        "meanMs": 47.087,
+        "maxMs": 50.533
+      },
+      "size": {
+        "serializedCharacters": 15968,
+        "utf8Bytes": 15974,
+        "tokenizerCounts": {
+          "o200kBase": 4884,
+          "cl100kBase": 4843
+        },
+        "sourceTextChars": 9342,
+        "sourceSharePercent": 58.5
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 3,
+        "partialRequirements": 0,
+        "missingAnalyzableRequirements": 0,
+        "rawMissingRequirements": 0,
+        "matchedAnalyzableFragments": 7,
+        "totalAnalyzableFragments": 7,
+        "fragmentCoverageRate": 1,
+        "relevantUnitsRetrieved": 5,
+        "totalRelevantUnits": 7,
+        "snapshotPresentRelevantUnits": 5,
+        "microRecall": 0.7143,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 0.5,
+        "precisionAt5": 0.6,
+        "precisionAt10": 0.3,
+        "recallAt10": 0.4286,
+        "confirmedIrrelevantRetrieved": 0,
+        "unjudgedRetrieved": 23,
+        "uniqueSourceLines": 227,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 20,
+        "requirementDetails": [
+          {
+            "id": "ev-rollback-claim-guard",
+            "title": "Per-token concurrent removal guard",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-rollback-restore-isolated",
+            "title": "Isolated rollback preserving concurrent deletes",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 3,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-rollback-captured-userid",
+            "title": "Mutation captures input.userId for cache key and invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 0,
+        "retainedUnits": []
+      },
+      "diagnostics": {
+        "relevantExpected": 1,
+        "relevantRetained": 1,
+        "totalReturned": 6,
+        "globalCountReported": null,
+        "retainedRelevantUnits": [
+          "diagnostic:apps/web/src/features/bookmarks/savedLibrary.ts:90:unresolved-callee"
+        ],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 90,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 91,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 16,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/savedLibrary.ts",
+            "line": 58,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 290,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 300,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 19,
+          "operations": 2,
+          "analysisOmissions": 1,
+          "snippetsOrChunks": 47
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "0.2.0-experimental-compact",
+        "chunksUntrusted": true,
+        "serverVerifiedFlag": true
+      },
+      "referencedFiles": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/ContentCard.tsx",
+        "apps/web/src/features/admin/ContentEditorPage.tsx",
+        "apps/web/src/features/admin/contentForm.ts",
+        "apps/web/src/features/bookmarks/savedLibrary.ts",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/features/content/ContentPage.tsx"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "explore-search-pagination",
+      "taskTitle": "Explore search and pagination",
+      "modeId": "production-compact-snippets",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": false,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          34.693,
+          34.125,
+          34.862
+        ],
+        "minMs": 34.125,
+        "medianMs": 34.693,
+        "meanMs": 34.56,
+        "maxMs": 34.862
+      },
+      "size": {
+        "serializedCharacters": 15957,
+        "utf8Bytes": 15971,
+        "tokenizerCounts": {
+          "o200kBase": 5325,
+          "cl100kBase": 5247
+        },
+        "sourceTextChars": 6519,
+        "sourceSharePercent": 40.85
+      },
+      "coverage": {
+        "analyzableRequirements": 4,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 1,
+        "partialRequirements": 0,
+        "missingAnalyzableRequirements": 3,
+        "rawMissingRequirements": 3,
+        "matchedAnalyzableFragments": 4,
+        "totalAnalyzableFragments": 10,
+        "fragmentCoverageRate": 0.4,
+        "relevantUnitsRetrieved": 8,
+        "totalRelevantUnits": 11,
+        "snapshotPresentRelevantUnits": 8,
+        "microRecall": 0.7273,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 0.5,
+        "precisionAt5": 0.4,
+        "precisionAt10": 0.3,
+        "recallAt10": 0.2727,
+        "confirmedIrrelevantRetrieved": 2,
+        "unjudgedRetrieved": 60,
+        "uniqueSourceLines": 222,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 23,
+        "requirementDetails": [
+          {
+            "id": "ev-explore-debounce",
+            "title": "300ms search debounce timer",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-explore-two-char-rule",
+            "title": "Minimum 2-character search gating",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-explore-kategorija-param",
+            "title": "URL kategorija param mapping and kind parser",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-explore-public-api-wrappers",
+            "title": "getFeed and searchContent query-string serialization",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 3,
+        "relevantRetained": 3,
+        "totalReturned": 5,
+        "retainedUnits": [
+          "operation:GET /api/feed",
+          "operation:GET /api/search",
+          "operation:GET /api/categories"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 3,
+        "globalCountReported": 91,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/assets/illustrations/CategoryArt.tsx",
+            "line": 23,
+            "reason": "unresolved-jsx",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/explore/ExplorePage.tsx",
+            "line": 88,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 121,
+            "reason": "unresolved-jsx",
+            "classification": "unresolved-local"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 17,
+          "operations": 0,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 35
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "compact-1.0.0",
+        "chunksUntrusted": null,
+        "serverVerifiedFlag": null
+      },
+      "referencedFiles": [
+        "apps/web/src/api/publicContent.ts",
+        "apps/web/src/assets/illustrations/CategoryArt.tsx",
+        "apps/web/src/components/BookCover.tsx",
+        "apps/web/src/components/BookCoverFallback.tsx",
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/BookSummaryRail.tsx",
+        "apps/web/src/components/ContentCard.tsx",
+        "apps/web/src/components/CoverMedia.tsx",
+        "apps/web/src/components/FeaturedContent.tsx",
+        "apps/web/src/components/ui.tsx",
+        "apps/web/src/features/explore/ExplorePage.tsx",
+        "apps/web/src/features/feed/homeFeed.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/title.ts",
+        "apps/web/src/lib/utils.ts",
+        "apps/web/src/stores/auth.ts"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "explore-search-pagination",
+      "taskTitle": "Explore search and pagination",
+      "modeId": "experimental-hybrid-compact",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": true,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          42.845,
+          42.762,
+          33.006
+        ],
+        "minMs": 33.006,
+        "medianMs": 42.762,
+        "meanMs": 39.538,
+        "maxMs": 42.845
+      },
+      "size": {
+        "serializedCharacters": 15967,
+        "utf8Bytes": 15989,
+        "tokenizerCounts": {
+          "o200kBase": 5137,
+          "cl100kBase": 5056
+        },
+        "sourceTextChars": 7994,
+        "sourceSharePercent": 50.07
+      },
+      "coverage": {
+        "analyzableRequirements": 4,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 2,
+        "partialRequirements": 0,
+        "missingAnalyzableRequirements": 2,
+        "rawMissingRequirements": 2,
+        "matchedAnalyzableFragments": 6,
+        "totalAnalyzableFragments": 10,
+        "fragmentCoverageRate": 0.6,
+        "relevantUnitsRetrieved": 7,
+        "totalRelevantUnits": 11,
+        "snapshotPresentRelevantUnits": 8,
+        "microRecall": 0.6364,
+        "microSnapshotRecall": 0.875,
+        "mrr": 1,
+        "discoveryMrr": 0.2,
+        "precisionAt5": 0.2,
+        "precisionAt10": 0.2,
+        "recallAt10": 0.1818,
+        "confirmedIrrelevantRetrieved": 1,
+        "unjudgedRetrieved": 20,
+        "uniqueSourceLines": 257,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 21,
+        "requirementDetails": [
+          {
+            "id": "ev-explore-debounce",
+            "title": "300ms search debounce timer",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-explore-two-char-rule",
+            "title": "Minimum 2-character search gating",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-explore-kategorija-param",
+            "title": "URL kategorija param mapping and kind parser",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-explore-public-api-wrappers",
+            "title": "getFeed and searchContent query-string serialization",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 4,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 3,
+        "relevantRetained": 3,
+        "totalReturned": 5,
+        "retainedUnits": [
+          "operation:GET /api/feed",
+          "operation:GET /api/search",
+          "operation:GET /api/categories"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 3,
+        "globalCountReported": null,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/explore/ExplorePage.tsx",
+            "line": 88,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 121,
+            "reason": "unresolved-jsx",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/ui.tsx",
+            "line": 40,
+            "reason": "unresolved-callee",
+            "classification": "unknown"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 7,
+          "operations": 0,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 79
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "0.2.0-experimental-compact",
+        "chunksUntrusted": true,
+        "serverVerifiedFlag": true
+      },
+      "referencedFiles": [
+        "apps/web/src/api/publicContent.ts",
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/ui.tsx",
+        "apps/web/src/features/admin/CategoriesPage.tsx",
+        "apps/web/src/features/admin/ContentEditorPage.tsx",
+        "apps/web/src/features/admin/StudioPage.tsx",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/features/content/ContentPage.tsx",
+        "apps/web/src/features/explore/ExplorePage.tsx",
+        "apps/web/src/features/feed/homeFeed.ts",
+        "apps/web/src/features/feed/HomePage.tsx"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "auth-cache-isolation",
+      "taskTitle": "Authentication and cache isolation",
+      "modeId": "production-compact-snippets",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": false,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          43.416,
+          40.211,
+          41.273
+        ],
+        "minMs": 40.211,
+        "medianMs": 41.273,
+        "meanMs": 41.633,
+        "maxMs": 43.416
+      },
+      "size": {
+        "serializedCharacters": 15240,
+        "utf8Bytes": 15254,
+        "tokenizerCounts": {
+          "o200kBase": 4601,
+          "cl100kBase": 4509
+        },
+        "sourceTextChars": 9283,
+        "sourceSharePercent": 60.91
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 1,
+        "partialRequirements": 1,
+        "missingAnalyzableRequirements": 1,
+        "rawMissingRequirements": 1,
+        "matchedAnalyzableFragments": 5,
+        "totalAnalyzableFragments": 9,
+        "fragmentCoverageRate": 0.5556,
+        "relevantUnitsRetrieved": 7,
+        "totalRelevantUnits": 9,
+        "snapshotPresentRelevantUnits": 7,
+        "microRecall": 0.7778,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 0.1429,
+        "precisionAt5": 0.4,
+        "precisionAt10": 0.3,
+        "recallAt10": 0.3333,
+        "confirmedIrrelevantRetrieved": 0,
+        "unjudgedRetrieved": 26,
+        "uniqueSourceLines": 239,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 10,
+        "requirementDetails": [
+          {
+            "id": "ev-auth-store-transitions",
+            "title": "Zustand auth store login and status transitions",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-auth-require-guard",
+            "title": "RequireAuth waits for auth ready and redirects unauthenticated users",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 3,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-auth-userid-cache-keys",
+            "title": "User-scoped TanStack query keys and auth-ready query gating",
+            "scope": "analyzable",
+            "status": "missing",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 0,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 1,
+        "relevantRetained": 1,
+        "totalReturned": 1,
+        "retainedUnits": [
+          "operation:POST /api/auth/login"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 8,
+        "globalCountReported": 91,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 68,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 81,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/explore/ExplorePage.tsx",
+            "line": 88,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 192,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 258,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 339,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 275,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 366,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 10,
+          "relationships": 11,
+          "diagnostics": 57,
+          "operations": 0,
+          "analysisOmissions": 2,
+          "snippetsOrChunks": 22
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "compact-1.0.0",
+        "chunksUntrusted": null,
+        "serverVerifiedFlag": null
+      },
+      "referencedFiles": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/AdminLayout.tsx",
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/ContentCard.tsx",
+        "apps/web/src/components/Guards.tsx",
+        "apps/web/src/components/PublicLayout.tsx",
+        "apps/web/src/features/admin/CategoriesPage.tsx",
+        "apps/web/src/features/admin/ContentEditorPage.tsx",
+        "apps/web/src/features/admin/ContentListPage.tsx",
+        "apps/web/src/features/auth/AuthPages.tsx",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/features/content/ContentPage.tsx",
+        "apps/web/src/features/content/IdeaPage.tsx",
+        "apps/web/src/features/explore/ExplorePage.tsx",
+        "apps/web/src/features/feed/HomePage.tsx",
+        "apps/web/src/features/profile/ProfilePage.tsx",
+        "apps/web/src/stores/auth.ts"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "auth-cache-isolation",
+      "taskTitle": "Authentication and cache isolation",
+      "modeId": "experimental-hybrid-compact",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": true,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          65.482,
+          52.095,
+          42.029
+        ],
+        "minMs": 42.029,
+        "medianMs": 52.095,
+        "meanMs": 53.202,
+        "maxMs": 65.482
+      },
+      "size": {
+        "serializedCharacters": 15997,
+        "utf8Bytes": 16007,
+        "tokenizerCounts": {
+          "o200kBase": 4984,
+          "cl100kBase": 4870
+        },
+        "sourceTextChars": 9378,
+        "sourceSharePercent": 58.62
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 0,
+        "completeRequirements": 2,
+        "partialRequirements": 1,
+        "missingAnalyzableRequirements": 0,
+        "rawMissingRequirements": 0,
+        "matchedAnalyzableFragments": 6,
+        "totalAnalyzableFragments": 9,
+        "fragmentCoverageRate": 0.6667,
+        "relevantUnitsRetrieved": 7,
+        "totalRelevantUnits": 9,
+        "snapshotPresentRelevantUnits": 7,
+        "microRecall": 0.7778,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 0.0556,
+        "precisionAt5": 0.2,
+        "precisionAt10": 0.1,
+        "recallAt10": 0.1111,
+        "confirmedIrrelevantRetrieved": 0,
+        "unjudgedRetrieved": 29,
+        "uniqueSourceLines": 244,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 13,
+        "requirementDetails": [
+          {
+            "id": "ev-auth-store-transitions",
+            "title": "Zustand auth store login and status transitions",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-auth-require-guard",
+            "title": "RequireAuth waits for auth ready and redirects unauthenticated users",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 3,
+            "totalFragments": 3
+          },
+          {
+            "id": "ev-auth-userid-cache-keys",
+            "title": "User-scoped TanStack query keys and auth-ready query gating",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 1,
+            "totalFragments": 4
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 1,
+        "relevantRetained": 1,
+        "totalReturned": 1,
+        "retainedUnits": [
+          "operation:POST /api/auth/login"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 7,
+        "globalCountReported": null,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 68,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 81,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/explore/ExplorePage.tsx",
+            "line": 88,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 580,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/admin/ContentEditorPage.tsx",
+            "line": 619,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 290,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 300,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 36,
+          "operations": 5,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 87
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "0.2.0-experimental-compact",
+        "chunksUntrusted": true,
+        "serverVerifiedFlag": true
+      },
+      "referencedFiles": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/Guards.tsx",
+        "apps/web/src/components/PublicLayout.tsx",
+        "apps/web/src/features/admin/CategoriesPage.tsx",
+        "apps/web/src/features/admin/ContentEditorPage.tsx",
+        "apps/web/src/features/auth/AuthPages.tsx",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/features/content/ContentPage.tsx",
+        "apps/web/src/features/explore/ExplorePage.tsx",
+        "apps/web/src/features/feed/HomePage.tsx",
+        "apps/web/src/features/profile/ProfilePage.tsx",
+        "apps/web/src/stores/auth.ts"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "api-contract-changes",
+      "taskTitle": "API contract changes",
+      "modeId": "production-compact-snippets",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": false,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          48.874,
+          44.361,
+          42.884
+        ],
+        "minMs": 42.884,
+        "medianMs": 44.361,
+        "meanMs": 45.373,
+        "maxMs": 48.874
+      },
+      "size": {
+        "serializedCharacters": 15552,
+        "utf8Bytes": 15569,
+        "tokenizerCounts": {
+          "o200kBase": 4700,
+          "cl100kBase": 4629
+        },
+        "sourceTextChars": 9729,
+        "sourceSharePercent": 62.56
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 1,
+        "completeRequirements": 1,
+        "partialRequirements": 2,
+        "missingAnalyzableRequirements": 0,
+        "rawMissingRequirements": 1,
+        "matchedAnalyzableFragments": 6,
+        "totalAnalyzableFragments": 6,
+        "fragmentCoverageRate": 1,
+        "relevantUnitsRetrieved": 6,
+        "totalRelevantUnits": 7,
+        "snapshotPresentRelevantUnits": 6,
+        "microRecall": 0.8571,
+        "microSnapshotRecall": 1,
+        "mrr": 1,
+        "discoveryMrr": 0.1667,
+        "precisionAt5": 0.2,
+        "precisionAt10": 0.3,
+        "recallAt10": 0.4286,
+        "confirmedIrrelevantRetrieved": 0,
+        "unjudgedRetrieved": 30,
+        "uniqueSourceLines": 282,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 8,
+        "requirementDetails": [
+          {
+            "id": "ev-contract-bookmark-button",
+            "title": "BookmarkButton DELETE /api/example/bookmarks/{contentId} callsite and invalidation",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-contract-content-helper",
+            "title": "ContentPage removeContentBookmark API wrapper",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-contract-saved-delete",
+            "title": "SavedPage DELETE /api/example/bookmarks/{contentId} mutation callsite",
+            "scope": "analyzable",
+            "status": "partial",
+            "failureReason": "snippet-extraction-gap",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-contract-backend-handler",
+            "title": "ASP.NET BookmarkEndpoints DELETE handler (backend outside frontend analyzer scope)",
+            "scope": "outside-frontend-scope",
+            "status": "missing",
+            "failureReason": "analyzer-blind-spot",
+            "matchedFragments": 0,
+            "totalFragments": 0
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 1,
+        "relevantRetained": 1,
+        "totalReturned": 1,
+        "retainedUnits": [
+          "operation:DELETE /api/example/bookmarks/{contentId}"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 11,
+        "globalCountReported": 91,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 68,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 81,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/explore/ExplorePage.tsx",
+            "line": 88,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 192,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 258,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 339,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 275,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/feed/HomePage.tsx",
+            "line": 366,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 290,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 300,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 362,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 15,
+          "operations": 0,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 9
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "compact-1.0.0",
+        "chunksUntrusted": null,
+        "serverVerifiedFlag": null
+      },
+      "referencedFiles": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/BookSummaryRail.tsx",
+        "apps/web/src/components/ContentCard.tsx",
+        "apps/web/src/components/FeaturedContent.tsx",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/features/content/ContentPage.tsx",
+        "apps/web/src/features/explore/ExplorePage.tsx",
+        "apps/web/src/features/feed/HomePage.tsx"
+      ],
+      "errors": []
+    },
+    {
+      "taskId": "api-contract-changes",
+      "taskTitle": "API contract changes",
+      "modeId": "experimental-hybrid-compact",
+      "characterBudget": 16000,
+      "plannedRepetitions": 3,
+      "completedRepetitions": 3,
+      "errorCount": 0,
+      "integrityFailureCount": 0,
+      "repeatRawIdentical": true,
+      "repeatCanonicalIdentical": true,
+      "cachedLatency": {
+        "scope": "cached-retrieval-only",
+        "repetitionCount": 3,
+        "samplesMs": [
+          60.749,
+          58.161,
+          42.521
+        ],
+        "minMs": 42.521,
+        "medianMs": 58.161,
+        "meanMs": 53.81,
+        "maxMs": 60.749
+      },
+      "size": {
+        "serializedCharacters": 16000,
+        "utf8Bytes": 16003,
+        "tokenizerCounts": {
+          "o200kBase": 4855,
+          "cl100kBase": 4760
+        },
+        "sourceTextChars": 10320,
+        "sourceSharePercent": 64.5
+      },
+      "coverage": {
+        "analyzableRequirements": 3,
+        "outsideScopeRequirements": 1,
+        "completeRequirements": 3,
+        "partialRequirements": 0,
+        "missingAnalyzableRequirements": 0,
+        "rawMissingRequirements": 1,
+        "matchedAnalyzableFragments": 6,
+        "totalAnalyzableFragments": 6,
+        "fragmentCoverageRate": 1,
+        "relevantUnitsRetrieved": 4,
+        "totalRelevantUnits": 7,
+        "snapshotPresentRelevantUnits": 6,
+        "microRecall": 0.5714,
+        "microSnapshotRecall": 0.6667,
+        "mrr": 0.0833,
+        "discoveryMrr": 0.0833,
+        "precisionAt5": 0,
+        "precisionAt10": 0,
+        "recallAt10": 0,
+        "confirmedIrrelevantRetrieved": 0,
+        "unjudgedRetrieved": 27,
+        "uniqueSourceLines": 244,
+        "duplicateOrOverlappingLines": 0,
+        "snippetsOrChunksRetained": 10,
+        "requirementDetails": [
+          {
+            "id": "ev-contract-bookmark-button",
+            "title": "BookmarkButton DELETE /api/example/bookmarks/{contentId} callsite and invalidation",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-contract-content-helper",
+            "title": "ContentPage removeContentBookmark API wrapper",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-contract-saved-delete",
+            "title": "SavedPage DELETE /api/example/bookmarks/{contentId} mutation callsite",
+            "scope": "analyzable",
+            "status": "complete",
+            "failureReason": "covered",
+            "matchedFragments": 2,
+            "totalFragments": 2
+          },
+          {
+            "id": "ev-contract-backend-handler",
+            "title": "ASP.NET BookmarkEndpoints DELETE handler (backend outside frontend analyzer scope)",
+            "scope": "outside-frontend-scope",
+            "status": "missing",
+            "failureReason": "analyzer-blind-spot",
+            "matchedFragments": 0,
+            "totalFragments": 0
+          }
+        ]
+      },
+      "operations": {
+        "relevantExpected": 1,
+        "relevantRetained": 1,
+        "totalReturned": 1,
+        "retainedUnits": [
+          "operation:DELETE /api/example/bookmarks/{contentId}"
+        ]
+      },
+      "diagnostics": {
+        "relevantExpected": 0,
+        "relevantRetained": 0,
+        "totalReturned": 7,
+        "globalCountReported": null,
+        "retainedRelevantUnits": [],
+        "returnedDetails": [
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 290,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 300,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 362,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 68,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/features/content/ContentPage.tsx",
+            "line": 81,
+            "reason": "unresolved-callee",
+            "classification": "unresolved-local"
+          },
+          {
+            "file": "apps/web/src/components/BookmarkButton.tsx",
+            "line": 54,
+            "reason": "unresolved-callee",
+            "classification": "framework-boundary"
+          },
+          {
+            "file": "apps/web/src/features/bookmarks/SavedPage.tsx",
+            "line": 99,
+            "reason": "unresolved-callee",
+            "classification": "framework-boundary"
+          }
+        ]
+      },
+      "omissions": {
+        "budgetTruncated": true,
+        "analysisOmissionsReturnedCount": 0,
+        "taskRelevantAnalysisOmissionsExpected": 0,
+        "taskRelevantAnalysisOmissionsRetained": 0,
+        "analysisOmissionsDetails": [],
+        "omittedByBudget": {
+          "nodes": 0,
+          "relationships": 0,
+          "diagnostics": 3,
+          "operations": 2,
+          "analysisOmissions": 0,
+          "snippetsOrChunks": 90
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "errors": [],
+        "envelopeVersion": "0.2.0-experimental-compact",
+        "chunksUntrusted": true,
+        "serverVerifiedFlag": true
+      },
+      "referencedFiles": [
+        "apps/web/src/components/BookmarkButton.tsx",
+        "apps/web/src/components/BookSummaryRail.tsx",
+        "apps/web/src/components/ContentCard.tsx",
+        "apps/web/src/features/bookmarks/SavedPage.tsx",
+        "apps/web/src/features/content/ContentPage.tsx"
+      ],
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "This campaign evaluates live MCP stdio retrieval behavior and payload metrics only. It does NOT measure coding-agent task correctness, actual model token consumption, agent tool calls, or agent execution time.",
+    "Smaller or better-covered retrieved context does NOT prove improved coding-agent effectiveness (see F6.3d.7 for prior evidence that multi-turn prefix-cache behavior can dominate live agent tokens).",
+    "Tokenizer counts use pinned gpt-tokenizer@4.1.2 (o200k_base and cl100k_base) on serialized MCP JSON payloads only and are strictly separate from model/provider-billed token usage.",
+    "Cold-start warm-up latency (which includes initial project graph construction, and for experimental hybrid also verified chunk/BM25 index construction) is reported separately from cached retrieval repetitions.",
+    "Internal HybridContextIntegrityReceipt verification occurs inside the MCP server process before response return; wire-level checks verify retrieval.verified === true, schema invariants, ref integrity, budget compliance, and structuredContent parity.",
+    "All target source text is treated strictly as untrusted data; static reachability is not runtime proof, and backend C# handlers remain outside frontend analyzer scope."
+  ]
+}

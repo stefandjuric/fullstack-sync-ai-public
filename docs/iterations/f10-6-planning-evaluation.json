@@ -1,0 +1,152 @@
+{
+  "iteration": "F10.6",
+  "title": "Evidence-backed Risk-based Test Planning",
+  "date": "2026-12-05",
+  "status": "COMPLETE",
+  "schemaVersion": "1.0.0",
+  "planContractSchemaVersion": "1.0.0",
+  "f10_5_evaluation_checkpoint": {
+    "potentialGapDetectionPrecision": {
+      "numerator": 10,
+      "denominator": 10,
+      "ratio": 1
+    },
+    "potentialGapDetectionRecall": {
+      "numerator": 10,
+      "denominator": 10,
+      "ratio": 1
+    },
+    "partialEvidenceClassificationAccuracy": {
+      "numerator": 8,
+      "denominator": 8,
+      "ratio": 1
+    },
+    "conflictClassificationAccuracy": {
+      "numerator": 12,
+      "denominator": 12,
+      "ratio": 1
+    },
+    "unsupportedUnresolvedClassificationAccuracy": {
+      "numerator": 10,
+      "denominator": 10,
+      "ratio": 1
+    },
+    "evidenceReferenceAccuracy": {
+      "numerator": 85,
+      "denominator": 85,
+      "ratio": 1
+    },
+    "falsePositives": [],
+    "falseNegatives": [],
+    "duplicateScenarios": 0,
+    "duplicateFindings": 58,
+    "scenariosPassed": 36,
+    "scenariosTotal": 36,
+    "g04PositiveOnlyRule": {
+      "determination": "fixture-implementation-correction-consistent-with-frozen-ground-truth",
+      "detail": "rule:title-min-length-pos-only isolates positive-only boundary evidence for G04 without changing G03 matching semantics or evaluation scoring.",
+      "semanticGroundTruthChanged": false,
+      "evaluationSemanticsChanged": false,
+      "invalidExpectationCorrected": false
+    },
+    "frozenG01G36Preserved": true
+  },
+  "report": {
+    "metrics": {
+      "planningActionAccuracy": {
+        "numerator": 23,
+        "denominator": 23,
+        "ratio": 1
+      },
+      "newTestRecommendationPrecision": {
+        "numerator": 9,
+        "denominator": 9,
+        "ratio": 1
+      },
+      "newTestRecommendationRecall": {
+        "numerator": 9,
+        "denominator": 9,
+        "ratio": 1
+      },
+      "adequateTestLevelSelection": {
+        "numerator": 8,
+        "denominator": 8,
+        "ratio": 1
+      },
+      "generationReadinessAccuracy": {
+        "numerator": 6,
+        "denominator": 6,
+        "ratio": 1
+      },
+      "evidenceReferenceAccuracy": {
+        "numerator": 220,
+        "denominator": 220,
+        "ratio": 1
+      }
+    },
+    "falsePositives": [],
+    "falseNegatives": [],
+    "scenariosPassed": 36,
+    "scenariosTotal": 36,
+    "criticalNegativeControls": {
+      "every-gap-not-automatically-create-new": true,
+      "matching-test-not-duplicated": true,
+      "existing-test-not-modified-to-match-incorrect-impl": true,
+      "observed-impl-not-promoted-to-approved": true,
+      "unresolved-conflict-not-generation-ready": true,
+      "test-level-not-from-keyword-alone": true,
+      "unit-not-adequate-for-real-db": true,
+      "mock-not-persistence": true,
+      "frontend-ui-not-backend-authz": true,
+      "e2e-not-for-pure-calculation": true,
+      "unknown-risk-not-automatically-low": true,
+      "critical-unresolved-not-silently-deferred": true,
+      "dynamic-params-not-treated-known": true,
+      "removed-test-not-run": true,
+      "historical-not-relabeled-current": true,
+      "incomplete-analysis-not-safe-omission": true,
+      "distinct-actor-enforcement-not-merged": true,
+      "critical-not-silently-omitted-by-budget": true,
+      "cross-project-rejected": true,
+      "approved-requirement-not-mutated": true,
+      "execution-result-not-fabricated": true,
+      "test-code-not-generated-or-executed": true
+    },
+    "gates": {
+      "targetsMet": true,
+      "zeroFabricatedExecution": true,
+      "zeroSatisfactionClaims": true,
+      "zeroApprovedRequirementMutations": true,
+      "zeroCriticalFalseGenerationReady": true,
+      "zeroTestCodeGeneratedOrExecuted": true
+    }
+  },
+  "performanceObservationExample": {
+    "candidateConstructionMs": 2,
+    "riskAssessmentMs": 1,
+    "testLevelSelectionMs": 1,
+    "reuseAssessmentMs": 0,
+    "deduplicationMs": 0,
+    "prioritizationMs": 16,
+    "reportAssemblyMs": 1,
+    "totalPlanningMs": 28,
+    "candidateActionCount": 37,
+    "finalPlanItemCount": 37,
+    "existingTestReuseCount": 5,
+    "proposedNewTestCount": 19,
+    "investigationAndReviewCount": 13,
+    "serializedReportBytes": 125679,
+    "naiveOneNewTestPerGapCount": 21,
+    "note": "Volatile timings; not part of semantic plan identity. Not a CI/runtime/token-savings claim. naiveOneNewTestPerGapCount is structural comparison only."
+  },
+  "synprivxSmoke": {
+    "status": "skipped",
+    "reason": "No safe bounded compatible Synprivx artifact subset wired for F10.6; carry real-world planning evaluation to F10.10."
+  },
+  "regression": {
+    "command": "pnpm exec vitest run packages/test-intelligence packages/react-analyzer/src/frontend-test-observations.test.ts tests/no-execute.test.ts --pool=forks --maxWorkers=3",
+    "files": 8,
+    "tests": 133,
+    "passed": 133
+  }
+}

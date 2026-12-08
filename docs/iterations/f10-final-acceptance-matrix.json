@@ -1,0 +1,193 @@
+{
+  "iteration": "F10.10",
+  "schemaVersion": "1.0.0",
+  "capabilities": [
+    {
+      "name": "React application analysis",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified",
+      "pilot": "suitable",
+      "production": "not-claimed"
+    },
+    {
+      "name": "ASP.NET Core application analysis",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified",
+      "pilot": "suitable",
+      "production": "not-claimed",
+      "limitations": [
+        "EditorialPolicy graph membership gaps"
+      ]
+    },
+    {
+      "name": "API contract intelligence",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified",
+      "pilot": "suitable",
+      "production": "not-claimed"
+    },
+    {
+      "name": "Unified Dependency Graph",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified-reuse-f8-18",
+      "pilot": "suitable",
+      "production": "not-claimed"
+    },
+    {
+      "name": "Context retrieval",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "prior-F8",
+      "pilot": "suitable-with-limitations",
+      "production": "not-claimed"
+    },
+    {
+      "name": "Living Documentation",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified-reuse-f9-9",
+      "pilot": "suitable",
+      "production": "not-claimed"
+    },
+    {
+      "name": "Business-rule intelligence",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "partial",
+      "pilot": "suitable-with-limitations",
+      "limitations": [
+        "34 observations without graph membership"
+      ]
+    },
+    {
+      "name": "Approved requirement traceability",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "NOT_EVALUATED (no fake Synprivx requirements)",
+      "pilot": "suitable-synthetic-only"
+    },
+    {
+      "name": "Documentation drift",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "prior-F9",
+      "pilot": "suitable-with-limitations"
+    },
+    {
+      "name": "Test discovery",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified 23/23 scoped cases",
+      "pilot": "suitable"
+    },
+    {
+      "name": "Assertion intelligence",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified contentForm 21/21",
+      "pilot": "suitable"
+    },
+    {
+      "name": "Test traceability",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified after catalog seeding",
+      "pilot": "suitable-with-limitations"
+    },
+    {
+      "name": "Test impact",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified after remediation; publish endpoint gap",
+      "pilot": "suitable-with-limitations"
+    },
+    {
+      "name": "Gap detection",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "partial-useful-noisy",
+      "pilot": "suitable-with-review"
+    },
+    {
+      "name": "Risk-based planning",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "verified RUN_EXISTING reuse after remediation",
+      "pilot": "suitable-with-review"
+    },
+    {
+      "name": "Deterministic generation",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "weak without semantics",
+      "pilot": "partial"
+    },
+    {
+      "name": "Agent-assisted generation",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "packages produced",
+      "pilot": "suitable-with-review"
+    },
+    {
+      "name": "Static proposal validation",
+      "status": "implemented",
+      "synthetic": "strong",
+      "realWorld": "partial",
+      "pilot": "suitable"
+    },
+    {
+      "name": "Vitest trusted-fixture execution",
+      "status": "PARTIAL",
+      "synthetic": "E01/E02/E42/E48",
+      "realWorld": "not-rerun",
+      "actualExecution": "trusted-fixture-only",
+      "pilot": "not-for-untrusted"
+    },
+    {
+      "name": "xUnit execution",
+      "status": "PARTIAL",
+      "synthetic": "TRX ingest",
+      "realWorld": "BLOCKED_DEPENDENCY",
+      "pilot": "not-ready"
+    },
+    {
+      "name": "General untrusted-code isolation",
+      "status": "PARTIAL",
+      "actualExecution": "docker controls partial; host bwrap unavailable",
+      "pilot": "not-ready",
+      "production": "blocked"
+    },
+    {
+      "name": "Mutation testing",
+      "status": "PARTIAL",
+      "actualExecution": "1 paired trusted-fixture mutation",
+      "realWorld": "unverified",
+      "pilot": "not-ready"
+    },
+    {
+      "name": "Stability evaluation",
+      "status": "PARTIAL",
+      "synthetic": "contract",
+      "realWorld": "unverified"
+    },
+    {
+      "name": "MCP integration",
+      "status": "implemented",
+      "synthetic": "41+ deferred filled",
+      "realWorld": "W01-W03 verified",
+      "pilot": "suitable-static-passive"
+    }
+  ],
+  "verdicts": {
+    "staticTestIntelligence": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+    "planningAndGeneration": "PARTIAL_REMEDIATION_REQUIRED",
+    "mcpIntegration": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+    "controlledExecution": "PARTIAL",
+    "overallF10": "READY_FOR_CONTROLLED_DEVELOPER_PILOT"
+  }
+}

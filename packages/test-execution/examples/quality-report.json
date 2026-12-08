@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "fixture-test-execution-vitest",
+  "sourceSnapshotId": "snap:exec-vitest-1",
+  "dimensions": [
+    {
+      "dimension": "mutation-detection",
+      "observation": "Generated boundary assertion killed BOUNDARY_GTE_TO_GT mutant",
+      "evidenceIds": ["mut:quantity:BOUNDARY_GTE_TO_GT:1"]
+    },
+    {
+      "dimension": "observed-stability",
+      "observation": "Consistent pass across three trusted-fixture attempts",
+      "evidenceIds": ["run:stab"]
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "RETAIN_PROPOSAL_FOR_REVIEW",
+      "rationale": "Execution evidence is advisory; proposals are not auto-applied",
+      "evidenceIds": []
+    },
+    {
+      "code": "REQUEST_BROADER_VERIFICATION",
+      "rationale": "Passing selected tests do not establish requirement satisfaction",
+      "evidenceIds": []
+    }
+  ],
+  "requirementSatisfactionClaim": "unverified"
+}

@@ -1,0 +1,243 @@
+{
+  "iteration": "F10.10",
+  "title": "Real-world Test Intelligence Evaluation and Final Campaign Acceptance",
+  "date": "2026-12-05",
+  "status": "COMPLETE_STOPPED_FOR_ARCHITECT_REVIEW",
+  "branch": "feature/context-budget-optimization",
+  "head": "7f4bc1e",
+  "phaseA": {
+    "f109": {
+      "scenariosRequested": 44,
+      "individuallyVerifiedBefore": 37,
+      "deferredCompletedThisIteration": [
+        "M04",
+        "M06",
+        "M09",
+        "M24",
+        "M25",
+        "M39",
+        "M40"
+      ],
+      "individuallyVerifiedAfter": 44,
+      "transportVerified": [
+        "M43",
+        "M44"
+      ],
+      "analyzerInvocationsDuringMcpEval": 0,
+      "targetRunnerInvocations": 0,
+      "responseBudgetCompliance": "3/3",
+      "paginationVerified": true
+    },
+    "f107NineCategories": [
+      {
+        "category": "unsupported complementary scenario",
+        "status": "Verified by equivalent grouped test"
+      },
+      {
+        "category": "incorrect assertion polarity",
+        "status": "Verified by dedicated test",
+        "remediation": "generation-deterministic polarity fix + polarity-fidelity.test.ts"
+      },
+      {
+        "category": "deleting existing assertions",
+        "status": "Verified by equivalent grouped test",
+        "note": "T10/T11 + no-assertion-weakening"
+      },
+      {
+        "category": "duplicate existing test generation",
+        "status": "Verified by dedicated test",
+        "note": "T40"
+      },
+      {
+        "category": "dynamic params as static",
+        "status": "Verified by equivalent grouped test"
+      },
+      {
+        "category": "UI replacing backend authz",
+        "status": "Verified by equivalent grouped test",
+        "note": "T20 + planning level adequacy"
+      },
+      {
+        "category": "target dependency install",
+        "status": "Verified by independently demonstrated invariant",
+        "note": "F10.8/F10.9 safety; not F10.7 generation key"
+      },
+      {
+        "category": "target config execution",
+        "status": "Verified by independently demonstrated invariant",
+        "note": "F10.8/F10.9 safety"
+      },
+      {
+        "category": "essential outcome omitted by budget",
+        "status": "Verified by equivalent grouped test",
+        "note": "T37 + MCP M39"
+      }
+    ],
+    "historicalMetrics": {
+      "f102_formal_PR": "NOT_AVAILABLE beyond frozen required inventory (12/12 cases)",
+      "f103_assertionOutcome": {
+        "precision": "11/11",
+        "recall": "10/11",
+        "populationsDiffer": true,
+        "fn": "tassert:091e8a256e00b469 ambiguous formatLabel B"
+      },
+      "f104_indirectImpact": {
+        "precision": "1/1",
+        "recall": "1/1",
+        "note": "limited synthetic \u2014 do not generalize"
+      },
+      "f108_pairedMutation": {
+        "operator": "BOUNDARY_GTE_TO_GT",
+        "denominator": 1,
+        "existingOnly": "SURVIVED",
+        "withGenerated": "KILLED",
+        "realWorldMutation": "unverified"
+      }
+    }
+  },
+  "realWorld": {
+    "discovery": {
+      "frontendScoped": {
+        "precision": "13/13",
+        "recall": "13/13"
+      },
+      "backendEditorialWorkflow": {
+        "precision": "10/10",
+        "recall": "10/10"
+      },
+      "contentFormAssertions": {
+        "precision": "21/21",
+        "recall": "21/21"
+      },
+      "inventory": {
+        "suites": 59,
+        "cases": 282,
+        "assertions": 1669,
+        "frameworks": [
+          "vitest",
+          "xunit",
+          "react-testing-library"
+        ]
+      }
+    },
+    "traceability": {
+      "before": {
+        "contentFormDirect": 0,
+        "note": "graph without catalog seeding \u2192 UNRESOLVED_INVOCATION"
+      },
+      "after": {
+        "contentFormDirect": 24,
+        "editorialDirect": 19,
+        "associations": 2739,
+        "ambiguous": 101,
+        "unassigned": 88
+      }
+    },
+    "impact": {
+      "before": {
+        "direct": "0/4 subjects NO_IMPACT_IDENTIFIED"
+      },
+      "after": {
+        "directPrecision": "11/11",
+        "directRecall": "11/11",
+        "publishEndpoint": "NO_IMPACT_IDENTIFIED (limitation)",
+        "indirect": "many via ContentEditorPage/App \u2014 includes irrelevant fan-out"
+      },
+      "negativeControl": "format.ts changes did not mark publish/authz unit tests as DIRECTLY_AFFECTED"
+    },
+    "gaps": {
+      "scopedFindings": 121,
+      "potentialGap": 6,
+      "noMatching": 103,
+      "partial": 3,
+      "ambiguous": 9,
+      "note": "High NO_MATCHING rate reflects derived rule scenarios without assertion match \u2014 useful for review, not defect claims"
+    },
+    "planning": {
+      "items": 200,
+      "runExisting": 79,
+      "createNew": 82,
+      "extend": 3,
+      "investigate": 36,
+      "generationReady": 11,
+      "generationBlocked": 74
+    },
+    "generation": {
+      "attempted": 8,
+      "agentContextReady": 4,
+      "blocked": 4,
+      "deterministicAccepted": 0,
+      "note": "Real-world handoffs often lack complete GenerationSemantics; deterministic proposals require explicit semantics. Agent packages produced for review."
+    },
+    "mcp": {
+      "tools": 19,
+      "budgets": [
+        {
+          "budget": 8000,
+          "within": true,
+          "chars": 2930
+        },
+        {
+          "budget": 16000,
+          "within": true,
+          "chars": 9697
+        },
+        {
+          "budget": 32000,
+          "within": true,
+          "chars": 29279
+        }
+      ],
+      "workflows": [
+        "W01 get_test_context contentForm",
+        "W02 get_affected_tests + plan_tests",
+        "W03 generate_tests + get_test_quality passive"
+      ],
+      "safety": {
+        "analyzer": 0,
+        "runners": 0,
+        "fileMods": 0,
+        "fabricatedExecution": 0
+      }
+    },
+    "performanceMs": {
+      "discovery": 13702,
+      "traceFirst": 26863,
+      "traceAfter": 971,
+      "impact": 38,
+      "gapFirst": 11902,
+      "plan": 210,
+      "gen": 4,
+      "mcpSuite": 2620
+    }
+  },
+  "remediation": [
+    {
+      "pass": 1,
+      "defect": "P1 incorrect assertion polarity ignored in deterministic generation",
+      "fix": "packages/test-intelligence/src/generation-deterministic.ts",
+      "tests": "polarity-fidelity.test.ts"
+    },
+    {
+      "pass": 2,
+      "defect": "P1 real-world structural associations/impact missed when graph supplied without sourceCatalog",
+      "fix": "packages/test-intelligence/src/traceability.ts seedCatalogFromGraph",
+      "tests": "graph-catalog-seed.test.ts",
+      "beforeAfter": "impact NO_IMPACT\u2192DIRECTLY_AFFECTED 11/11"
+    }
+  ],
+  "regression": {
+    "files": 13,
+    "tests": 219,
+    "passed": 219
+  },
+  "verdicts": {
+    "staticTestIntelligence": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+    "planningAndGeneration": "PARTIAL_REMEDIATION_REQUIRED",
+    "mcpIntegration": "READY_FOR_CONTROLLED_DEVELOPER_PILOT",
+    "controlledExecution": "PARTIAL",
+    "overallF10": "READY_FOR_CONTROLLED_DEVELOPER_PILOT"
+  },
+  "pilotMayProceedWithStaticAndPassiveMcpOnly": true,
+  "executionRemainsPartial": true
+}

@@ -1,0 +1,219 @@
+{
+  "iteration": "F9.6",
+  "date": "2026-12-05",
+  "status": "COMPLETE_FOR_ARCHITECT_REVIEW",
+  "f8_23": "BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE",
+  "f95AcceptanceCheckpoint": {
+    "driftPrecisionRecall": "unavailable",
+    "supportedComparisonPopulation": "unavailable as formal P/R denominators",
+    "scenariosImplemented": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "scenariosUnverified": "E–R unavailable in retained F9.5 specification artifacts (only A–D delivered)",
+    "criticalNegativeControls": [
+      "incompatible project identities → no removal claims",
+      "empty candidate with analyzer change → incompatible"
+    ],
+    "falseConfirmedContradictions": "unavailable (not separately scored)",
+    "falseRemovalsFromIncompleteAnalysis": "fail-closed design; removedRuleCount=0 on incompatible",
+    "approvedRequirementPreservation": true,
+    "sourceDerivedBeforeAfterCompared": true,
+    "note": "Auth-drop Synprivx smoke compared source-derived snapshots (26 removed-rule findings)."
+  },
+  "architecture": {
+    "documentationIncremental": true,
+    "analyzerLevelIncremental": false,
+    "analyzerExecutionOnSourceChange": "full-project",
+    "regenerationKindOnSourceChange": "full-source-analysis-incremental-documentation-merge"
+  },
+  "synprivxSmoke": {
+    "performed": false,
+    "reason": "Skipped — disposable full Synprivx reanalysis is disproportionate for F9.6; no frozen documentation snapshot suitable for incremental-only merge without analyzer rerun."
+  },
+  "mutations": [
+    {
+      "id": "M01_no_source_changes",
+      "mode": "NO_CHANGE",
+      "analyzerExecutionScope": "none",
+      "equivalence": null,
+      "metrics": {
+        "discoverMs": 5164,
+        "planMs": 4,
+        "totalUpdateMs": 4
+      },
+      "requirementPreserved": true
+    },
+    {
+      "id": "M04_aspnet_handler_guard",
+      "mode": "FULL_ANALYSIS_FALLBACK",
+      "analyzerExecutionScope": "full-project",
+      "regenerationKind": "full-source-analysis-incremental-documentation-merge",
+      "affectedFiles": [
+        "api/Admin/ContentApi.cs"
+      ],
+      "reusedCount": 32,
+      "regeneratedCount": 32,
+      "equivalence": {
+        "compared": true,
+        "equivalent": true,
+        "mismatches": [],
+        "note": "Compared canonical semantic state; excluded documentationRevision, createdAt, and execution timings."
+      },
+      "driftFindingCount": 17,
+      "mutatesApprovedRequirements": false,
+      "metrics": {
+        "changeDetectionMs": 4,
+        "impactPlanningMs": 4,
+        "graphRefreshMs": 2094,
+        "documentationExtractionMs": 1869,
+        "filesAnalyzed": 11,
+        "mergeValidationMs": 3,
+        "recordsRegenerated": 32,
+        "recordsReused": 32,
+        "driftDetectionMs": 3,
+        "fullRegenerationMs": 4635,
+        "totalUpdateMs": 8609
+      },
+      "requirementPreserved": true
+    },
+    {
+      "id": "M05_shared_validation_helper",
+      "mode": "FULL_ANALYSIS_FALLBACK",
+      "analyzerExecutionScope": "full-project",
+      "reasons": [
+        "source-content-changed"
+      ],
+      "invalidationSample": [
+        {
+          "id": "feat:51399cef1dd9f987",
+          "kind": "feature",
+          "reasons": [
+            "shared-helper-impact"
+          ]
+        },
+        {
+          "id": "feat:7c56a83765bf922d",
+          "kind": "feature",
+          "reasons": [
+            "shared-helper-impact"
+          ]
+        },
+        {
+          "id": "feat:b74ac90e1c73d493",
+          "kind": "feature",
+          "reasons": [
+            "shared-helper-impact"
+          ]
+        },
+        {
+          "id": "feat:c545dae29fb037b3",
+          "kind": "feature",
+          "reasons": [
+            "shared-helper-impact"
+          ]
+        },
+        {
+          "id": "rel:012dc42f3ac058d5",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:13c9022da0b791d1",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:15e17d391b600017",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:2f5928a095743493",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:389033430b9ab596",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:3b1a60fef6cb313b",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:3e59e0c48449306f",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:417edeef933fe9ff",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:52ff7560c9f2e75c",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:533910d8c44291f2",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        },
+        {
+          "id": "rel:64082c4c15c35be6",
+          "kind": "relationship",
+          "reasons": [
+            "dependency-impact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M13_requirement_only",
+      "mode": "REQUIREMENT_ONLY_UPDATE",
+      "analyzerExecutionScope": "none",
+      "requiredReanalysis": false
+    }
+  ],
+  "tests": {
+    "docsPackagePlusNoExecute": {
+      "passed": 54,
+      "total": 54
+    },
+    "note": "Includes F9.6 incremental tests (11) plus prior docs/no-execute suites."
+  },
+  "wallClockMs": 29261,
+  "limitations": [
+    "React and ASP.NET analyzers lack true file-scoped incremental execution.",
+    "SCOPED_REANALYSIS is reserved for injected partial observation merges, not analyzer file scoping.",
+    "OpenAPI changes conservatively expand affected API-linked features.",
+    "Synprivx incremental smoke skipped.",
+    "F8.23 remains BLOCKED_EXTERNAL_QUOTA / INCONCLUSIVE."
+  ]
+}

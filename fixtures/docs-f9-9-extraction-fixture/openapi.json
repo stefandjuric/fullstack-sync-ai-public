@@ -1,0 +1,18 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "docs-f9-9-extraction", "version": "1.0.0" },
+  "paths": {
+    "/api/orders": {
+      "post": {
+        "operationId": "createOrder",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/api/catalog/{id}/publish": {
+      "post": {
+        "operationId": "publishCatalog",
+        "responses": { "200": { "description": "ok" } }
+      }
+    }
+  }
+}

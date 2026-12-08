@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/fssync.config.schema.json",
+  "frontend": {
+    "root": ".",
+    "tsconfig": "./tsconfig.json"
+  },
+  "backend": {
+    "openapi": "./openapi.json"
+  },
+  "output": {
+    "format": "console"
+  },
+  "mcp": {
+    "mode": "production",
+    "experimentalTools": false
+  }
+}

@@ -41,7 +41,9 @@ export {
 } from './rrf.js';
 export {
   retrieveHybridCandidates,
+  type AdaptiveRankingReport,
   type DiscoveredLexicalSeed,
+  type ExperimentalRankingMode,
   type HybridExpansionReport,
   type HybridGraphSeedInput,
   type HybridRetrievalMode,
@@ -51,6 +53,23 @@ export {
   type HybridSeedDiscoveryReport,
   type HybridSkippedCandidate,
 } from './hybrid.js';
+export {
+  ADAPTIVE_RANKING_VERSION,
+  applyAdaptiveRerank,
+  intentSupportsTestEvidence,
+  resolveAdaptiveChannelWeights,
+  type AdaptiveChannelWeights,
+  type AdaptiveRerankOptions,
+  type RankingContribution,
+} from './adaptive-ranking.js';
+export {
+  QUERY_INTENT_VERSION,
+  classifyQueryIntent,
+  type ExtractedIdentifier,
+  type QueryIntentCategory,
+  type QueryIntentClassification,
+  type QueryIntentSignal,
+} from './query-intent.js';
 export {
   EMBEDDING_PROVIDER_INTERFACE_VERSION,
   EmbeddingProviderError,

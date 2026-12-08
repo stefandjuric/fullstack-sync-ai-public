@@ -40,6 +40,13 @@ import {
 } from './seed-discovery.js';
 import type { Bm25Index, Bm25SearchFilters, Bm25StalenessReport } from './types.js';
 import { EmbeddingProviderError } from './embedding-provider.js';
+import {
+  applyAdaptiveRerank,
+  resolveAdaptiveChannelWeights,
+  type AdaptiveRankingReport,
+  type ExperimentalRankingMode,
+} from './adaptive-ranking.js';
+import { classifyQueryIntent } from './query-intent.js';
 
 export type HybridSeedDiscoveryMode =
   | 'legacy-bm25-association'
@@ -50,6 +57,7 @@ export type HybridSeedDiscoveryMode =
 
 export type HybridRetrievalMode = 'graph-only' | 'bm25-only' | 'embedding-only' | 'hybrid';
 
+export type { ExperimentalRankingMode, AdaptiveRankingReport };
 export interface HybridGraphSeedInput {
   readonly nodeIds?: readonly string[];
   readonly symbols?: readonly (string | SymbolSeed)[];
@@ -125,6 +133,11 @@ export interface HybridRetrievalOptions {
   readonly operations?: readonly SeedOperationContract[];
   /** Verify chunk SHA-256 & snapshot file-hash freshness before emitting candidates (default true). */
   readonly verifyFreshness?: boolean;
+  /**
+   * Experimental adaptive ranking mode (F14-R3). Default `'off'` preserves frozen fixed RRF weights
+   * and post-fusion order. Does not enable embeddings.
+   */
+  readonly rankingMode?: ExperimentalRankingMode;
 }
 
 function seedModeFlags(mode: HybridSeedDiscoveryMode): {
@@ -220,6 +233,8 @@ export interface HybridRetrievalResult {
     readonly skippedUnverifiedCandidates: readonly HybridSkippedCandidate[];
     readonly graphBoundedByDepth: boolean;
     readonly graphUnretrievedBeyondDepth: number;
+    /** Present when experimental rankingMode !== 'off'. */
+    readonly adaptiveRanking?: AdaptiveRankingReport;
   };
   readonly candidates: readonly FusedHybridCandidate[];
 }
@@ -452,9 +467,24 @@ export function retrieveHybridCandidates(
 ): HybridRetrievalResult {
   const mode: HybridRetrievalMode = request.mode ?? 'hybrid';
   const query = request.query ?? '';
+  const rankingMode: ExperimentalRankingMode = options?.rankingMode ?? 'off';
   const rrfK = options?.rrfK ?? DEFAULT_RRF_K;
-  const graphWeight = options?.graphWeight ?? DEFAULT_RRF_GRAPH_WEIGHT;
-  const bm25Weight = options?.bm25Weight ?? DEFAULT_RRF_BM25_WEIGHT;
+  const intentForWeights =
+    rankingMode === 'adaptive-weights' || rankingMode === 'combined'
+      ? classifyQueryIntent(query)
+      : null;
+  const adaptiveWeights = intentForWeights
+    ? resolveAdaptiveChannelWeights(intentForWeights)
+    : null;
+  // Explicit caller weights always win; adaptive weights only fill defaults when rankingMode asks.
+  const graphWeight =
+    options?.graphWeight ??
+    adaptiveWeights?.graphWeight ??
+    DEFAULT_RRF_GRAPH_WEIGHT;
+  const bm25Weight =
+    options?.bm25Weight ??
+    adaptiveWeights?.bm25Weight ??
+    DEFAULT_RRF_BM25_WEIGHT;
   const embeddingWeight =
     options?.embeddingWeight ??
     (mode === 'embedding-only'
@@ -869,6 +899,14 @@ export function retrieveHybridCandidates(
   const effectiveEmbeddingWeight =
     mode === 'graph-only' || mode === 'bm25-only' ? 0 : embeddingWeight;
 
+  // Over-fetch before experimental post-RRF rerank so diversity/boosts can reshuffle.
+  const needsOverFetch =
+    rankingMode === 'symbol-aware' ||
+    rankingMode === 'file-coherence' ||
+    rankingMode === 'combined';
+  const fusionLimit =
+    needsOverFetch && limit > 0 ? Math.min(limit * 5, Math.max(limit, 250)) : limit;
+
   const fusionRes =
     mode === 'graph-only'
       ? fuseCandidatesRrf(allGraphInputs, [], {
@@ -876,7 +914,7 @@ export function retrieveHybridCandidates(
           graphWeight: effectiveGraphWeight > 0 ? effectiveGraphWeight : 1.0,
           bm25Weight: 0,
           embeddingWeight: 0,
-          limit,
+          limit: fusionLimit,
         })
       : mode === 'bm25-only'
         ? fuseCandidatesRrf([], bm25Inputs, {
@@ -884,7 +922,7 @@ export function retrieveHybridCandidates(
             graphWeight: 0,
             bm25Weight: effectiveBm25Weight > 0 ? effectiveBm25Weight : 1.0,
             embeddingWeight: 0,
-            limit,
+            limit: fusionLimit,
           })
         : mode === 'embedding-only'
           ? fuseCandidatesRrf([], [], {
@@ -893,7 +931,7 @@ export function retrieveHybridCandidates(
               bm25Weight: 0,
               embeddingWeight: effectiveEmbeddingWeight > 0 ? effectiveEmbeddingWeight : 1.0,
               embeddingCandidates: embeddingInputs,
-              limit,
+              limit: fusionLimit,
             })
           : fuseCandidatesRrf(allGraphInputs, bm25Inputs, {
               k: rrfK,
@@ -901,11 +939,17 @@ export function retrieveHybridCandidates(
               bm25Weight: effectiveBm25Weight,
               embeddingWeight: effectiveEmbeddingWeight,
               embeddingCandidates: embeddingInputs,
-              limit,
+              limit: fusionLimit,
             });
 
-  const orphanCandidatesReturned = fusionRes.candidates.filter((c) => c.isOrphan).length;
-  const ambiguousCandidatesReturned = fusionRes.candidates.filter(
+  const reranked = applyAdaptiveRerank(fusionRes.candidates, query, {
+    mode: rankingMode,
+    limit,
+  });
+  const finalCandidates = reranked.candidates;
+
+  const orphanCandidatesReturned = finalCandidates.filter((c) => c.isOrphan).length;
+  const ambiguousCandidatesReturned = finalCandidates.filter(
     (c) => c.hasAmbiguousOwnership,
   ).length;
 
@@ -942,7 +986,7 @@ export function retrieveHybridCandidates(
       bm25OnlyCandidates: fusionRes.stats.bm25OnlyCount,
       embeddingOnlyCandidates: fusionRes.stats.embeddingOnlyCount,
       duplicatesEliminated: fusionRes.stats.duplicatesEliminated,
-      returnedCandidates: fusionRes.candidates.length,
+      returnedCandidates: finalCandidates.length,
       orphanCandidatesReturned,
       ambiguousCandidatesReturned,
     },
@@ -951,7 +995,8 @@ export function retrieveHybridCandidates(
       skippedUnverifiedCandidates: skippedUnverified,
       graphBoundedByDepth,
       graphUnretrievedBeyondDepth,
+      ...(rankingMode !== 'off' ? { adaptiveRanking: reranked.report } : {}),
     },
-    candidates: fusionRes.candidates,
+    candidates: finalCandidates,
   };
 }

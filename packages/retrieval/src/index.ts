@@ -127,6 +127,28 @@ export {
   type SessionEvidenceIdentityParts,
 } from './session-dedup.js';
 export {
+  COMPACT_MCP_VERSION,
+  attributeEnvelopeOverhead,
+  buildOptimizedRefPacket,
+  buildTextPacket,
+  compareOptimizedToEnvelope,
+  designCompactToolProfile,
+  estimateModelFacingTokens,
+  evaluateProgressiveDisclosure,
+  measureToolDefinitionOverhead,
+  recoverFullEvidence,
+  savingsFraction,
+  shouldSubstitutePointer,
+  type CompactMcpArmId,
+  type CompactToolProfileDesign,
+  type DisclosureLevel,
+  type EvidenceEquivalenceReport,
+  type OptimizedRefPacket,
+  type OverheadCategoryBreakdown,
+  type ProgressiveSequenceResult,
+  type TextPacket,
+} from './compact-mcp.js';
+export {
   EMBEDDING_INDEX_VERSION,
   buildEmbeddingIndex,
   deserializeEmbeddingIndexCache,

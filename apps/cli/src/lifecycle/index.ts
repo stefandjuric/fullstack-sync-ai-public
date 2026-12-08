@@ -44,3 +44,19 @@ export {
   renderLifecycleRefreshConsole,
 } from './refresh.js';
 export type { RefreshLifecycleOptions } from './refresh.js';
+
+export {
+  INCREMENTAL_ANALYSIS_EXPERIMENT_VERSION,
+  assessIncrementalCapabilities,
+  executeIncrementalRefreshExperiment,
+  planIncrementalRefresh,
+} from './incremental-analysis.js';
+export type {
+  AnalyzerCapabilityEntry,
+  ExecuteIncrementalRefreshOptions,
+  IncrementalCapabilityAudit,
+  IncrementalInvalidationPlan,
+  IncrementalRefreshExecutionResult,
+  IncrementalRefreshScope,
+  PlanIncrementalRefreshOptions,
+} from './incremental-analysis.js';

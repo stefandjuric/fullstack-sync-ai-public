@@ -38,7 +38,7 @@
     "mcpCompatibility": true,
     "releaseBoundaryAudit": true,
     "localDevelopFastForward": true,
-    "finalDevelopHead": "5dd0f0922130475550e45a804105d5b71bc3d3a6",
+    "finalDevelopHead": "234d085ff6a7eba28c024675afaea108ff519d1d",
     "postIntegrationSmoke": {
       "build": true,
       "typecheck": true,
@@ -52,7 +52,8 @@
     "sapHead": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
     "featureBranchPreservedAt": "a9fd32a507e940a5e12661328d13ac377659241c",
     "externalInference": false,
-    "credentialSearch": false
+    "credentialSearch": false,
+    "integrationCandidateHead": "5dd0f0922130475550e45a804105d5b71bc3d3a6"
   },
   "verdict": "F14_R12_DEVELOP_INTEGRATION_PARTIAL",
   "verdictRationale": "Local develop fast-forwarded to verified candidate 5dd0f09; F14 hard gates passed (BM25 1.1.0, compact OPT_IN_ONLY, MCP 19, graph 1.1.0, held-out attribution). Documentation F9.x accuracy gates remain red identically to pre-integration develop (not introduced by F14)."

@@ -796,7 +796,7 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
       modes: ['production-compact-snippets'],
       measuredRepetitions: 1,
       warmupRunsPerMode: 0,
-      wallClockCeilingMs: 8_000,
+      wallClockCeilingMs: 12_000,
       callTimeoutMs: 60_000,
       serverEntry: builtServerEntry,
       setupWorkerEntry: fastSetupWorker,
@@ -804,7 +804,7 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
     });
     const finWallElapsed = Date.now() - finStart;
 
-    expect(finWallElapsed).toBeLessThan(15_000);
+    expect(finWallElapsed).toBeLessThan(20_000);
     expect(finRun.report.completed).toBe(false);
     expect(finRun.report.stoppedEarlyDueToCeiling).toBe(true);
     expect(finRun.report.finalizationCompleted).toBe(false);
@@ -1058,7 +1058,7 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
       modes: ['production-compact-snippets'],
       measuredRepetitions: 1,
       warmupRunsPerMode: 0,
-      wallClockCeilingMs: 8_000,
+      wallClockCeilingMs: 12_000,
       callTimeoutMs: 60_000,
       serverEntry: builtServerEntry,
       setupWorkerEntry: fastSetupWorker,

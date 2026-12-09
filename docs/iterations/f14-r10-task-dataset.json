@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10",
+  "datasetId": "f14-r10-public-fixtures-v1",
+  "taskCount": 50,
+  "tuningCount": 35,
+  "heldOutCount": 15,
+  "tasks": [
+    {
+      "id": "valid-project-nl-feature-UserLoader-0",
+      "title": "nl-feature: UserLoader",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Find the UserLoader feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "UserLoader",
+            "file": "apps/web/src/components/View.tsx"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-exact-symbol-loadContent-1",
+      "title": "exact-symbol: loadContent",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol loadContent",
+        "symbols": [
+          {
+            "name": "loadContent",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-dependency-trace-loadContentFromConstant-2",
+      "title": "dependency-trace: loadContentFromConstant",
+      "categoryHint": "dependency-trace",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol loadContentFromConstant",
+        "symbols": [
+          {
+            "name": "loadContentFromConstant",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 3,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-change-impact-createContent-3",
+      "title": "change-impact: createContent",
+      "categoryHint": "change-impact",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "What depends on createContent?",
+        "symbols": [
+          {
+            "name": "createContent",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-architecture-loadEditors-4",
+      "title": "architecture: loadEditors",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol loadEditors",
+        "symbols": [
+          {
+            "name": "loadEditors",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-nl-feature-loadUsers-5",
+      "title": "nl-feature: loadUsers",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Find the loadUsers feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "loadUsers",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-api-GET-_api_content_slug_-6",
+      "title": "API contract GET /api/content/{slug}",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI GET /api/content/{slug} contract and callers",
+        "operations": [
+          {
+            "method": "GET",
+            "path": "/api/content/{slug}"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "valid-project-api-GET-_api_users-7",
+      "title": "API contract GET /api/users",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI GET /api/users contract and callers",
+        "operations": [
+          {
+            "method": "GET",
+            "path": "/api/users"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "valid-project-api-POST-_api_content_slug_-8",
+      "title": "API contract POST /api/content/{slug}",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI POST /api/content/{slug} contract and callers",
+        "operations": [
+          {
+            "method": "POST",
+            "path": "/api/content/{slug}"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_api_ts-9",
+      "title": "File lookup apps/web/src/api.ts",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Inspect module apps/web/src/api.ts",
+        "files": [
+          "apps/web/src/api.ts"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_components_View_tsx-10",
+      "title": "File lookup apps/web/src/components/View.tsx",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Inspect module apps/web/src/components/View.tsx",
+        "files": [
+          "apps/web/src/components/View.tsx"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_routes_ts-11",
+      "title": "File lookup apps/web/src/routes.ts",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Inspect module apps/web/src/routes.ts",
+        "files": [
+          "apps/web/src/routes.ts"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_types_ts-12",
+      "title": "File lookup apps/web/src/types.ts",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Inspect module apps/web/src/types.ts",
+        "files": [
+          "apps/web/src/types.ts"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "react-aspnet-preview-nl-feature-OrderService-0",
+      "title": "nl-feature: OrderService",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Find the OrderService feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "OrderService",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-exact-symbol-MapGroup(/api/v2/orders).MapGet:82-1",
+      "title": "exact-symbol: MapGroup(/api/v2/orders).MapGet:82",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol MapGroup(/api/v2/orders).MapGet:82",
+        "symbols": [
+          {
+            "name": "MapGroup(/api/v2/orders).MapGet:82",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-dependency-trace-MapGroup(/api/v2/orders).MapPost:83-2",
+      "title": "dependency-trace: MapGroup(/api/v2/orders).MapPost:83",
+      "categoryHint": "dependency-trace",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol MapGroup(/api/v2/orders).MapPost:83",
+        "symbols": [
+          {
+            "name": "MapGroup(/api/v2/orders).MapPost:83",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 3,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-change-impact-OrdersController.Create-3",
+      "title": "change-impact: OrdersController.Create",
+      "categoryHint": "change-impact",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "What depends on OrdersController.Create?",
+        "symbols": [
+          {
+            "name": "OrdersController.Create",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-architecture-OrdersController.Delete-4",
+      "title": "architecture: OrdersController.Delete",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol OrdersController.Delete",
+        "symbols": [
+          {
+            "name": "OrdersController.Delete",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-nl-feature-OrdersController.Get-5",
+      "title": "nl-feature: OrdersController.Get",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Find the OrdersController.Get feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "OrdersController.Get",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-exact-symbol-mutationFn-6",
+      "title": "exact-symbol: mutationFn",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol mutationFn",
+        "symbols": [
+          {
+            "name": "mutationFn",
+            "file": "apps/web/src/orders.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-dependency-trace-onSuccess-7",
+      "title": "dependency-trace: onSuccess",
+      "categoryHint": "dependency-trace",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol onSuccess",
+        "symbols": [
+          {
+            "name": "onSuccess",
+            "file": "apps/web/src/orders.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 3,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-change-impact-queryFn-8",
+      "title": "change-impact: queryFn",
+      "categoryHint": "change-impact",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "What depends on queryFn?",
+        "symbols": [
+          {
+            "name": "queryFn",
+            "file": "apps/web/src/orders.ts"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-architecture-useCreateOrder-9",
+      "title": "architecture: useCreateOrder",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Locate symbol useCreateOrder",
+        "symbols": [
+          {
+            "name": "useCreateOrder",
+            "file": "apps/web/src/orders.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-nl-feature-useOrder-10",
+      "title": "nl-feature: useOrder",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Find the useOrder feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "useOrder",
+            "file": "apps/web/src/orders.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-api-DELETE-_api_orders_id_-11",
+      "title": "API contract DELETE /api/orders/{id}",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI DELETE /api/orders/{id} contract and callers",
+        "operations": [
+          {
+            "method": "DELETE",
+            "path": "/api/orders/{id}"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "react-aspnet-preview-api-GET-_api_orders_id_-12",
+      "title": "API contract GET /api/orders/{id}",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI GET /api/orders/{id} contract and callers",
+        "operations": [
+          {
+            "method": "GET",
+            "path": "/api/orders/{id}"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "react-aspnet-preview-api-GET-_api_v2_orders_id_-13",
+      "title": "API contract GET /api/v2/orders/{id}",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI GET /api/v2/orders/{id} contract and callers",
+        "operations": [
+          {
+            "method": "GET",
+            "path": "/api/v2/orders/{id}"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "react-aspnet-preview-api-POST-_api_orders-14",
+      "title": "API contract POST /api/orders",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI POST /api/orders contract and callers",
+        "operations": [
+          {
+            "method": "POST",
+            "path": "/api/orders"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "react-aspnet-preview-api-POST-_api_v2_orders-15",
+      "title": "API contract POST /api/v2/orders",
+      "categoryHint": "api-contract",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "OpenAPI POST /api/v2/orders contract and callers",
+        "operations": [
+          {
+            "method": "POST",
+            "path": "/api/v2/orders"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "react-aspnet-preview-file-apps_web_src_orders_ts-16",
+      "title": "File lookup apps/web/src/orders.ts",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Inspect module apps/web/src/orders.ts",
+        "files": [
+          "apps/web/src/orders.ts"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "valid-project-nl-feature-UserLoader-0-paraphrase-0",
+      "title": "nl-feature: UserLoader (paraphrase)",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Find the UserLoader feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "UserLoader",
+            "file": "apps/web/src/components/View.tsx"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-exact-symbol-loadContent-1-paraphrase-1",
+      "title": "exact-symbol: loadContent (paraphrase)",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Locate symbol loadContent",
+        "symbols": [
+          {
+            "name": "loadContent",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-dependency-trace-loadContentFromConstant-2-paraphrase-2",
+      "title": "dependency-trace: loadContentFromConstant (paraphrase)",
+      "categoryHint": "dependency-trace",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Locate symbol loadContentFromConstant",
+        "symbols": [
+          {
+            "name": "loadContentFromConstant",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 3,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-change-impact-createContent-3-paraphrase-3",
+      "title": "change-impact: createContent (paraphrase)",
+      "categoryHint": "change-impact",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: What depends on createContent?",
+        "symbols": [
+          {
+            "name": "createContent",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-architecture-loadEditors-4-paraphrase-4",
+      "title": "architecture: loadEditors (paraphrase)",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Locate symbol loadEditors",
+        "symbols": [
+          {
+            "name": "loadEditors",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-nl-feature-loadUsers-5-paraphrase-5",
+      "title": "nl-feature: loadUsers (paraphrase)",
+      "categoryHint": "nl-feature",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Find the loadUsers feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "loadUsers",
+            "file": "apps/web/src/api.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "valid-project-api-GET-_api_content_slug_-6-paraphrase-6",
+      "title": "API contract GET /api/content/{slug} (paraphrase)",
+      "categoryHint": "api-contract",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: OpenAPI GET /api/content/{slug} contract and callers",
+        "operations": [
+          {
+            "method": "GET",
+            "path": "/api/content/{slug}"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "valid-project-api-GET-_api_users-7-paraphrase-7",
+      "title": "API contract GET /api/users (paraphrase)",
+      "categoryHint": "api-contract",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: OpenAPI GET /api/users contract and callers",
+        "operations": [
+          {
+            "method": "GET",
+            "path": "/api/users"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "valid-project-api-POST-_api_content_slug_-8-paraphrase-8",
+      "title": "API contract POST /api/content/{slug} (paraphrase)",
+      "categoryHint": "api-contract",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: OpenAPI POST /api/content/{slug} contract and callers",
+        "operations": [
+          {
+            "method": "POST",
+            "path": "/api/content/{slug}"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_api_ts-9-paraphrase-9",
+      "title": "File lookup apps/web/src/api.ts (paraphrase)",
+      "categoryHint": "file-lookup",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Inspect module apps/web/src/api.ts",
+        "files": [
+          "apps/web/src/api.ts"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_components_View_tsx-10-paraphrase-10",
+      "title": "File lookup apps/web/src/components/View.tsx (paraphrase)",
+      "categoryHint": "file-lookup",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Inspect module apps/web/src/components/View.tsx",
+        "files": [
+          "apps/web/src/components/View.tsx"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_routes_ts-11-paraphrase-11",
+      "title": "File lookup apps/web/src/routes.ts (paraphrase)",
+      "categoryHint": "file-lookup",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Inspect module apps/web/src/routes.ts",
+        "files": [
+          "apps/web/src/routes.ts"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "valid-project-file-apps_web_src_types_ts-12-paraphrase-12",
+      "title": "File lookup apps/web/src/types.ts (paraphrase)",
+      "categoryHint": "file-lookup",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Inspect module apps/web/src/types.ts",
+        "files": [
+          "apps/web/src/types.ts"
+        ],
+        "direction": "dependencies",
+        "maxDepth": 1,
+        "relation": "all"
+      },
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+    },
+    {
+      "id": "react-aspnet-preview-nl-feature-OrderService-0-paraphrase-13",
+      "title": "nl-feature: OrderService (paraphrase)",
+      "categoryHint": "nl-feature",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Find the OrderService feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "OrderService",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-exact-symbol-MapGroup(/api/v2/orders).MapGet:82-1-paraphrase-14",
+      "title": "exact-symbol: MapGroup(/api/v2/orders).MapGet:82 (paraphrase)",
+      "categoryHint": "exact-symbol",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Locate symbol MapGroup(/api/v2/orders).MapGet:82",
+        "symbols": [
+          {
+            "name": "MapGroup(/api/v2/orders).MapGet:82",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-dependency-trace-MapGroup(/api/v2/orders).MapPost:83-2-paraphrase-15",
+      "title": "dependency-trace: MapGroup(/api/v2/orders).MapPost:83 (paraphrase)",
+      "categoryHint": "dependency-trace",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Locate symbol MapGroup(/api/v2/orders).MapPost:83",
+        "symbols": [
+          {
+            "name": "MapGroup(/api/v2/orders).MapPost:83",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 3,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-change-impact-OrdersController.Create-3-paraphrase-16",
+      "title": "change-impact: OrdersController.Create (paraphrase)",
+      "categoryHint": "change-impact",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: What depends on OrdersController.Create?",
+        "symbols": [
+          {
+            "name": "OrdersController.Create",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependents",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-architecture-OrdersController.Delete-4-paraphrase-17",
+      "title": "architecture: OrdersController.Delete (paraphrase)",
+      "categoryHint": "architecture",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Locate symbol OrdersController.Delete",
+        "symbols": [
+          {
+            "name": "OrdersController.Delete",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-nl-feature-OrdersController.Get-5-paraphrase-18",
+      "title": "nl-feature: OrdersController.Get (paraphrase)",
+      "categoryHint": "nl-feature",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Find the OrdersController.Get feature implementation and related helpers",
+        "symbols": [
+          {
+            "name": "OrdersController.Get",
+            "file": "apps/api/SampleApi.cs"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    },
+    {
+      "id": "react-aspnet-preview-exact-symbol-mutationFn-6-paraphrase-19",
+      "title": "exact-symbol: mutationFn (paraphrase)",
+      "categoryHint": "exact-symbol",
+      "split": "held-out-fixture",
+      "relevantCount": 1,
+      "query": {
+        "description": "Semantic paraphrase: Locate symbol mutationFn",
+        "symbols": [
+          {
+            "name": "mutationFn",
+            "file": "apps/web/src/orders.ts"
+          }
+        ],
+        "direction": "dependencies",
+        "maxDepth": 2,
+        "relation": "semantic"
+      },
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+    }
+  ],
+  "privateCorpora": {
+    "synprivx": "authorized local only; never export",
+    "synprivy": "authorized local only; never export",
+    "sap": "deferred until SAP intelligence implemented"
+  },
+  "publicReposPendingApproval": [
+    {
+      "id": "excalidraw",
+      "kind": "benchmark-repo",
+      "repository": "https://github.com/excalidraw/excalidraw",
+      "license": "MIT",
+      "pinnedRef": "master@f50332d53b64180fa3907308a477120cf9559632",
+      "pinnedSha": "f50332d53b64180fa3907308a477120cf9559632",
+      "language": "TypeScript",
+      "installMethodProposed": "Shallow clone --branch/--commit into .local/competitive-benchmark/repos/excalidraw after approval",
+      "notes": "Large TS monorepo candidate; verify practical corpus size before indexing",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "dub",
+      "kind": "benchmark-repo",
+      "repository": "https://github.com/dubinc/dub",
+      "license": "NOASSERTION (verify LICENSE file before use)",
+      "pinnedRef": "main@d491d094ff6d0285916338ce9df27a21690df4e8",
+      "pinnedSha": "d491d094ff6d0285916338ce9df27a21690df4e8",
+      "language": "TypeScript",
+      "installMethodProposed": "Shallow clone pinned commit after license verification + approval",
+      "notes": "React/Next candidate; license file must be inspected before clone",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "dotnet-eshop",
+      "kind": "benchmark-repo",
+      "repository": "https://github.com/dotnet/eShop",
+      "license": "MIT",
+      "pinnedRef": "main@f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
+      "pinnedSha": "f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
+      "language": "C#",
+      "installMethodProposed": "Shallow clone pinned commit after approval; .NET SDK required for L3 only",
+      "notes": "C#/.NET backend category; FSSync OpenAPI/Roslyn path may be PARTIAL without published OpenAPI",
+      "installed": false,
+      "executed": false
+    }
+  ]
+}

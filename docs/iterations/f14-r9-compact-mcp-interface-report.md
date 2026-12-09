@@ -82,7 +82,7 @@ ADR: `docs/architecture/f14-r9-compact-context-representation-adr.md`
 
 ## 19. F14-R10 recommendation
 
-See `docs/specifications/f14-r10-competitive-benchmark-specification.md`.
+See `docs/specifications/f14-r10-competitive-benchmark-specification.md` and preparation artifacts under `docs/iterations/f14-r10-*` / `docs/evaluation/f14-r10-competitive-benchmark-protocol.md` (verdict `F14_R10_BENCHMARK_READY_FOR_PROVISIONING`; competitor install/inference blocked pending approval).
 
 ## Repro
 

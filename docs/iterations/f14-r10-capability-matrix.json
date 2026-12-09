@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10",
+  "note": "Unsupported capabilities are not scored as retrieval failures in the common-capability benchmark.",
+  "capabilities": [
+    {
+      "id": "exact-symbol-lookup",
+      "fssync": "supported",
+      "semble": "supported-expected",
+      "codegraph": "supported-expected",
+      "devlens": "supported-expected"
+    },
+    {
+      "id": "nl-feature-discovery",
+      "fssync": "supported-hybrid-bm25",
+      "semble": "supported-expected",
+      "codegraph": "supported-expected",
+      "devlens": "supported-expected"
+    },
+    {
+      "id": "react-dotnet-cross-layer",
+      "fssync": "supported-specialized",
+      "semble": "unsupported-or-generic",
+      "codegraph": "unsupported-or-generic",
+      "devlens": "partial-unknown"
+    },
+    {
+      "id": "openapi-contract-tracing",
+      "fssync": "supported-specialized",
+      "semble": "unsupported",
+      "codegraph": "unsupported",
+      "devlens": "partial-unknown"
+    },
+    {
+      "id": "change-impact-static",
+      "fssync": "supported",
+      "semble": "partial-unknown",
+      "codegraph": "supported-expected",
+      "devlens": "supported-expected"
+    },
+    {
+      "id": "test-intelligence",
+      "fssync": "supported-specialized",
+      "semble": "unsupported",
+      "codegraph": "unsupported",
+      "devlens": "unsupported"
+    },
+    {
+      "id": "living-documentation",
+      "fssync": "supported-specialized",
+      "semble": "unsupported",
+      "codegraph": "unsupported",
+      "devlens": "unsupported"
+    },
+    {
+      "id": "sarif-import",
+      "fssync": "supported-specialized",
+      "semble": "unsupported",
+      "codegraph": "unsupported",
+      "devlens": "unsupported"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10",
+  "recordedAt": "2026-12-09T00:10:09.628Z",
+  "gitHead": "8b7ce7a1668310b35a8117af64d0cf3068baf4d5",
+  "hardware": {
+    "nodeVersion": "v24.14.1",
+    "cpus": 12,
+    "totalMemBytes": 33420034048,
+    "model": "Intel(R) Core(TM) i7-9850H CPU @ 2.60GHz"
+  },
+  "pinnedReferences": [
+    {
+      "id": "semble",
+      "kind": "competitor",
+      "repository": "https://github.com/MinishLab/semble",
+      "license": "MIT",
+      "pinnedRef": "v0.9.0",
+      "pinnedSha": "22a6c4c6ec1a35ada3ac9dac7682df26f302576c",
+      "packageName": "semble",
+      "language": "Python",
+      "installMethodProposed": "Isolated venv under .local/competitive-benchmark/semble; pip install from pinned tag tarball after approval",
+      "notes": "MCP + embeddings likely; model download required — approval gate",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "codegraph",
+      "kind": "competitor",
+      "repository": "https://github.com/colbymchenry/codegraph",
+      "license": "MIT",
+      "pinnedRef": "v1.6.7",
+      "pinnedSha": "1dd70eb2f9987e2110f8962557f467f6107a94ae",
+      "packageName": "@colbymchenry/codegraph",
+      "packageVersion": "1.6.7",
+      "language": "TypeScript",
+      "installMethodProposed": "Isolated npm prefix under .local/competitive-benchmark/codegraph; npm pack/install pinned tag after approval",
+      "notes": "Local SQLite/index; watcher defaults must be disabled for fair cold/warm benches",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "devlens",
+      "kind": "competitor",
+      "repository": "https://github.com/devlensio/devlensOSS",
+      "license": "AGPL-3.0",
+      "pinnedRef": "v1.0.3",
+      "pinnedSha": "8164fb47db591e1f13b6bcbb812e2d39d6840dea",
+      "packageName": "@devlensio/cli",
+      "packageVersion": "1.0.3",
+      "language": "TypeScript",
+      "installMethodProposed": "Isolated npm prefix under .local/competitive-benchmark/devlens; AGPL compliance review required before install",
+      "notes": "AGPL-3.0 — legal review before any redistribution of derived artifacts",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "fssync-public-alpha",
+      "kind": "fssync-release",
+      "repository": "https://github.com/stefandjuric/fullstack-sync-ai-public",
+      "license": "Apache-2.0",
+      "pinnedRef": "v0.1.0-alpha.1",
+      "pinnedSha": "e24308c09aa8a8bc2fe45269f33b09094f59bcef",
+      "packageName": "fullstack-sync-ai",
+      "packageVersion": "0.1.0-alpha.1",
+      "language": "TypeScript",
+      "installMethodProposed": "npm install fullstack-sync-ai@0.1.0-alpha.1 (alpha tag) in isolated prefix after approval",
+      "notes": "Published public alpha; npm alpha login may still be pending per F13.4b notes",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "excalidraw",
+      "kind": "benchmark-repo",
+      "repository": "https://github.com/excalidraw/excalidraw",
+      "license": "MIT",
+      "pinnedRef": "master@f50332d53b64180fa3907308a477120cf9559632",
+      "pinnedSha": "f50332d53b64180fa3907308a477120cf9559632",
+      "language": "TypeScript",
+      "installMethodProposed": "Shallow clone --branch/--commit into .local/competitive-benchmark/repos/excalidraw after approval",
+      "notes": "Large TS monorepo candidate; verify practical corpus size before indexing",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "dub",
+      "kind": "benchmark-repo",
+      "repository": "https://github.com/dubinc/dub",
+      "license": "NOASSERTION (verify LICENSE file before use)",
+      "pinnedRef": "main@d491d094ff6d0285916338ce9df27a21690df4e8",
+      "pinnedSha": "d491d094ff6d0285916338ce9df27a21690df4e8",
+      "language": "TypeScript",
+      "installMethodProposed": "Shallow clone pinned commit after license verification + approval",
+      "notes": "React/Next candidate; license file must be inspected before clone",
+      "installed": false,
+      "executed": false
+    },
+    {
+      "id": "dotnet-eshop",
+      "kind": "benchmark-repo",
+      "repository": "https://github.com/dotnet/eShop",
+      "license": "MIT",
+      "pinnedRef": "main@f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
+      "pinnedSha": "f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
+      "language": "C#",
+      "installMethodProposed": "Shallow clone pinned commit after approval; .NET SDK required for L3 only",
+      "notes": "C#/.NET backend category; FSSync OpenAPI/Roslyn path may be PARTIAL without published OpenAPI",
+      "installed": false,
+      "executed": false
+    }
+  ],
+  "authorizedFixtures": [
+    {
+      "id": "valid-project",
+      "path": "fixtures/valid-project",
+      "category": "react-openapi-small",
+      "authorized": true,
+      "privateExportForbidden": true
+    },
+    {
+      "id": "react-aspnet-preview",
+      "path": "fixtures/react-aspnet-preview",
+      "category": "react-aspnet-cross-layer",
+      "authorized": true,
+      "privateExportForbidden": true
+    },
+    {
+      "id": "broken-project",
+      "path": "fixtures/broken-project",
+      "category": "diagnostics-heavy",
+      "authorized": true,
+      "privateExportForbidden": true
+    },
+    {
+      "id": "aspnet-roslyn-sample",
+      "path": "fixtures/aspnet-roslyn-sample",
+      "category": "csharp-sample",
+      "authorized": true,
+      "privateExportForbidden": true
+    }
+  ],
+  "researchInstallRoot": ".local/competitive-benchmark/ (gitignored; not created until approval)",
+  "competitorExecution": false,
+  "externalInference": false
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10",
+  "levels": {
+    "L0": "static-analysis correctness / evidence integrity",
+    "L1": "deterministic retrieval / ranking / context / performance",
+    "L2": "live-agent codebase understanding",
+    "L3": "live-agent implementation with independent verification"
+  },
+  "arms": {
+    "A": "Standard coding agent without additional code intelligence MCP",
+    "B": "Published FullStack Sync AI v0.1.0-alpha.1",
+    "C": "Current private development production defaults",
+    "D": {
+      "id": "D_dev_candidate_compact_adaptive",
+      "embeddingWeight": 0,
+      "rankingMode": "off",
+      "packingPolicy": "adaptive-combined",
+      "representation": "compact",
+      "structuralPackingMode": "off",
+      "sessionDedup": "off",
+      "optimizedRefsLibraryOnly": true,
+      "productionMcpUnchanged": true,
+      "note": "Selected from R2/R8/R9 accepted evidence on tuning fixtures only; frozen before held-out public-repo campaign.",
+      "frozenAt": "2026-12-09T00:10:09.628Z",
+      "gitHead": "8b7ce7a1668310b35a8117af64d0cf3068baf4d5"
+    },
+    "E": "Semble (pinned) — requires provisioning approval",
+    "F": "CodeGraph (pinned) — requires provisioning approval",
+    "G": "DevLens (pinned) — requires provisioning approval + AGPL review"
+  },
+  "experimentalMcp": {
+    "productionToolCount": 19,
+    "productionDefaultsUnchanged": true,
+    "experimentalHybridCombinedMode": {
+      "availableViaGetTaskContext": true,
+      "modeArgument": "experimental-hybrid-combined",
+      "note": "Opt-in MCP argument; not a new tool; already covered by F8.22/F8.23 harnesses"
+    },
+    "optimizedRefsRepresentation": {
+      "availableViaProductionMcp": false,
+      "availableViaLibraryHarness": true,
+      "benchmarkOnlyAdapterDesigned": true,
+      "benchmarkOnlyAdapterImplemented": false,
+      "liveAgentArmStatus": "unavailable-until-benchmark-adapter-approved",
+      "note": "R9 optimized refs are library/harness only. A separate benchmark-only MCP entrypoint may wrap get_task_context without modifying the 19-tool registry — not implemented in R10 prep."
+    },
+    "sessionDedup": {
+      "availableViaProductionMcp": false,
+      "liveAgentArmStatus": "unavailable"
+    },
+    "textPackets": {
+      "availableViaProductionMcp": false,
+      "liveAgentArmStatus": "unavailable"
+    }
+  },
+  "pilot": {
+    "taskTypes": 5,
+    "repeats": 3,
+    "armsIfApproved": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "noInferenceUntilApproval": true
+  },
+  "mainCampaign": {
+    "deterministicQueriesTarget": 50,
+    "labeledQueriesPrepared": 50,
+    "liveUnderstandingSubset": "after pilot",
+    "implementationSubset": "after L2 pilot + isolated env approval"
+  },
+  "usageCapture": [
+    "inputTokens",
+    "outputTokens",
+    "cachedTokens",
+    "uncachedTokens",
+    "reasoningTokens",
+    "toolCallCounts",
+    "fallbackFileReads",
+    "duration",
+    "apiCost"
+  ],
+  "unavailableUntilProviderHooks": [
+    "exact tool-registration overhead in client prompt"
+  ]
+}

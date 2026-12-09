@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10",
+  "f14r9ClosedAs": "COMPLETE",
+  "f14r9Closure": {
+    "verdict": "F14_R9_COMPACT_MCP_COMPLETE",
+    "fullPacketChars": 3391,
+    "compactChars": 2911,
+    "optimizedRefsChars": 2579,
+    "textChars": 2735,
+    "compactPlusStructuralChars": 2720,
+    "fullSevenCallChars": 24641,
+    "compactSevenCallChars": 20931,
+    "progressiveCanIncreaseCumulative": true,
+    "combinedSessionLimitedBenefit": true,
+    "noActualLlmTokenSavingsEstablished": true,
+    "productionMcpToolCount": 19,
+    "restarted": false
+  },
+  "preparationComplete": {
+    "protocol": true,
+    "referenceInventory": true,
+    "capabilityMatrix": true,
+    "taskDataset": true,
+    "deterministicLocalResults": true,
+    "agentPlan": true,
+    "provisioningPlan": true,
+    "competitorInstall": false,
+    "competitorExecution": false,
+    "externalInference": false,
+    "publicRepoClone": false
+  },
+  "promotionRecommendations": {
+    "bm25FreshnessCorrection": "PROMOTE_CANDIDATE",
+    "contextReservation": "KEEP_EXPERIMENTAL",
+    "adaptiveRanking": "KEEP_EXPERIMENTAL",
+    "model2vec": "KEEP_EXPERIMENTAL",
+    "structuralPacking": "KEEP_EXPERIMENTAL",
+    "sessionDeduplication": "KEEP_EXPERIMENTAL",
+    "incrementalRefreshPlanner": "KEEP_EXPERIMENTAL",
+    "compactJsonPersistence": "PROMOTE_CANDIDATE",
+    "lazyArtifactLoading": "PROMOTE_CANDIDATE",
+    "optimizedReferences": "PROMOTE_CANDIDATE",
+    "textRepresentation": "KEEP_EXPERIMENTAL"
+  },
+  "hardGatesPreserved": {
+    "productionDefaultsUnchanged": true,
+    "productionMcpToolCount": 19,
+    "graphSchema": "1.1.0",
+    "bm25Schema": "1.1.0",
+    "noPrivateDataExport": true
+  },
+  "verdict": "F14_R10_BENCHMARK_READY_FOR_PROVISIONING"
+}

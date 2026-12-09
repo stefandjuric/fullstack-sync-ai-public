@@ -73,7 +73,7 @@ Unchanged — still based on deterministic evidence only (`f14-r10-production-pr
 ## 17. Commit identities
 
 - Resume base: `fe2a933`
-- Resume documentation commits: see git log after this report update
+- Resume documentation commit: `fa539d7` (`fa539d7 docs: record F14-R10.3 resume still blocked without API credentials`)
 
 ## 18. Remaining requirements
 

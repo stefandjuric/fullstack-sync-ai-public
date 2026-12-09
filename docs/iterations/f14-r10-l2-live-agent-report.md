@@ -73,7 +73,12 @@ Unchanged pending L2 evidence. Prior deterministic classifications retained in `
 ## 17. Commit identities
 
 - Deterministic complete tip: `ee5a8e2`
-- L2 blocked deliverables: see subsequent local commits on this branch
+- L2 blocked deliverables tip: `c725667`
+
+```
+c725667 docs: record F14-R10.3 live-agent pilot blocked on missing API credentials
+76f81e6 feat(eval): add F14-R10.3 spend ledger helpers for gpt-6.1-terra pilot
+```
 
 ## 18. Remaining L3 requirements
 

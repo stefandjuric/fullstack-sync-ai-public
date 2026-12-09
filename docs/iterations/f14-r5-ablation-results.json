@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-R5",
-  "generatedAt": "2026-12-08T19:16:10.918Z",
+  "generatedAt": "2026-12-09T23:11:11.858Z",
   "frozenCriteriaBeforeExecution": {
     "embeddingsDisabled": true,
     "embeddingWeight": 0,
@@ -79,7 +79,7 @@
       "A": {
         "serializedCharacters": 3058,
         "chunkCount": 2,
-        "assemblyMs": 9.018477000000075,
+        "assemblyMs": 24.622314000000188,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": false,
@@ -95,7 +95,7 @@
       "B": {
         "serializedCharacters": 3192,
         "chunkCount": 2,
-        "assemblyMs": 5.66982199999984,
+        "assemblyMs": 17.14859400000023,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -111,7 +111,7 @@
       "C": {
         "serializedCharacters": 3192,
         "chunkCount": 2,
-        "assemblyMs": 3.611391000000367,
+        "assemblyMs": 16.101574000000255,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -127,7 +127,7 @@
       "D": {
         "serializedCharacters": 3192,
         "chunkCount": 2,
-        "assemblyMs": 2.9596040000001267,
+        "assemblyMs": 23.831750999999713,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -143,7 +143,7 @@
       "E": {
         "serializedCharacters": 3192,
         "chunkCount": 2,
-        "assemblyMs": 2.512630000000172,
+        "assemblyMs": 10.373580000000402,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -159,7 +159,7 @@
       "F": {
         "serializedCharacters": 3192,
         "chunkCount": 2,
-        "assemblyMs": 3.9116519999997763,
+        "assemblyMs": 7.254140000000007,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -175,7 +175,7 @@
       "G": {
         "serializedCharacters": 2631,
         "chunkCount": 2,
-        "assemblyMs": 2.2576450000001387,
+        "assemblyMs": 6.075314000000617,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -193,7 +193,7 @@
       "A": {
         "serializedCharacters": 3531,
         "chunkCount": 3,
-        "assemblyMs": 1.7073640000003252,
+        "assemblyMs": 4.551107000000229,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -210,7 +210,7 @@
       "B": {
         "serializedCharacters": 3672,
         "chunkCount": 3,
-        "assemblyMs": 2.0459940000000643,
+        "assemblyMs": 5.084769000000051,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -227,7 +227,7 @@
       "C": {
         "serializedCharacters": 3672,
         "chunkCount": 3,
-        "assemblyMs": 1.2472640000000865,
+        "assemblyMs": 5.2608140000002095,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -244,7 +244,7 @@
       "D": {
         "serializedCharacters": 3672,
         "chunkCount": 3,
-        "assemblyMs": 1.0354130000000623,
+        "assemblyMs": 5.0780079999995,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -261,7 +261,7 @@
       "E": {
         "serializedCharacters": 3672,
         "chunkCount": 3,
-        "assemblyMs": 1.2746240000001308,
+        "assemblyMs": 5.007829999999558,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -278,7 +278,7 @@
       "F": {
         "serializedCharacters": 3672,
         "chunkCount": 3,
-        "assemblyMs": 0.9310879999998178,
+        "assemblyMs": 5.367081999999755,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -295,7 +295,7 @@
       "G": {
         "serializedCharacters": 3758,
         "chunkCount": 3,
-        "assemblyMs": 1.8625029999998333,
+        "assemblyMs": 6.769817999999759,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -314,7 +314,7 @@
       "A": {
         "serializedCharacters": 3532,
         "chunkCount": 3,
-        "assemblyMs": 2.00841999999966,
+        "assemblyMs": 5.408650000000307,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -331,7 +331,7 @@
       "B": {
         "serializedCharacters": 3673,
         "chunkCount": 3,
-        "assemblyMs": 1.1555389999998624,
+        "assemblyMs": 4.8551219999999375,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -348,7 +348,7 @@
       "C": {
         "serializedCharacters": 3673,
         "chunkCount": 3,
-        "assemblyMs": 1.2770070000001397,
+        "assemblyMs": 4.8738860000003115,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -365,7 +365,7 @@
       "D": {
         "serializedCharacters": 3673,
         "chunkCount": 3,
-        "assemblyMs": 1.2569830000002185,
+        "assemblyMs": 5.197242999999617,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -382,7 +382,7 @@
       "E": {
         "serializedCharacters": 3673,
         "chunkCount": 3,
-        "assemblyMs": 1.121592999999848,
+        "assemblyMs": 4.547957999999198,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -399,7 +399,7 @@
       "F": {
         "serializedCharacters": 3673,
         "chunkCount": 3,
-        "assemblyMs": 0.9578060000003461,
+        "assemblyMs": 5.77780999999959,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,
@@ -416,7 +416,7 @@
       "G": {
         "serializedCharacters": 3759,
         "chunkCount": 3,
-        "assemblyMs": 1.128783999999996,
+        "assemblyMs": 5.6970940000001065,
         "validationOk": true,
         "retainedCheckout": true,
         "retainedAuth": true,

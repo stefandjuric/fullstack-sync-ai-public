@@ -34,7 +34,3 @@ Measured write amplification from pretty stableStringify dominates persistence c
 - Production defaults remain JSON + in-memory indexes
 - F14-R9 may pursue compact MCP envelopes without storage migration
 - Release/export and MCP inventories unchanged by this ADR
-
-## F14-R11 consolidation note
-
-Compact JSON persistence and selective/lazy loading remain **REQUIRES_FOLLOW_UP** for production wiring: validate independently per artifact family, preserve atomic writes and recovery, and do not promote on initial-load latency alone. SQLite stays **REJECTED** for current architecture. See `docs/iterations/f14-r11-production-promotion-matrix.json`.

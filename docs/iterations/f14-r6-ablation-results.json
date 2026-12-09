@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-R6",
-  "generatedAt": "2026-12-08T19:27:06.846Z",
+  "generatedAt": "2026-12-09T23:11:17.787Z",
   "arms": {
     "A": {
       "policy": "off",
@@ -13,7 +13,7 @@
       "totalSourceChars": 4968,
       "suppressedTotal": 0,
       "detectedDuplicatesTotal": 0,
-      "p50AssemblyMs": 1.4023520000000644,
+      "p50AssemblyMs": 4.615146999999524,
       "storeSize": 0
     },
     "B": {
@@ -26,7 +26,7 @@
       "totalSourceChars": 4968,
       "suppressedTotal": 0,
       "detectedDuplicatesTotal": 19,
-      "p50AssemblyMs": 1.7817999999997483,
+      "p50AssemblyMs": 3.9174140000004627,
       "storeSize": 5
     },
     "C": {
@@ -39,7 +39,7 @@
       "totalSourceChars": 2783,
       "suppressedTotal": 11,
       "detectedDuplicatesTotal": 19,
-      "p50AssemblyMs": 1.3210370000001603,
+      "p50AssemblyMs": 3.0722050000003946,
       "storeSize": 5
     },
     "D": {
@@ -52,7 +52,7 @@
       "totalSourceChars": 2783,
       "suppressedTotal": 11,
       "detectedDuplicatesTotal": 19,
-      "p50AssemblyMs": 1.2844679999998334,
+      "p50AssemblyMs": 3.2186250000004293,
       "storeSize": 5
     },
     "E": {
@@ -65,7 +65,7 @@
       "totalSourceChars": 2783,
       "suppressedTotal": 11,
       "detectedDuplicatesTotal": 19,
-      "p50AssemblyMs": 1.4639200000001438,
+      "p50AssemblyMs": 4.118862999999692,
       "storeSize": 5
     },
     "unsafeHistoryDiagnostic": {

@@ -1,6 +1,6 @@
 # F14-R10 — Competitive Agent Benchmark (Specification Only)
 
-- **Status:** Preparation complete — awaiting consolidated provisioning & live-agent budget approval (`F14_R10_BENCHMARK_READY_FOR_PROVISIONING`)
+- **Status:** Specification only — do not execute in F14-R9
 - **Depends on:** F14-R9 compact MCP evaluation
 
 ## Objective

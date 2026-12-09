@@ -1,6 +1,6 @@
 # F14-R9 — Compact MCP Interface Experiment (Specification Only)
 
-- **Status:** Evaluated in F14-R9 — see `docs/iterations/f14-r9-compact-mcp-interface-report.md` (library/harness only; production 19-tool inventory unchanged)
+- **Status:** Specification only — do not implement in F14-R8
 - **Depends on:** F14-R5 structural packing (PARTIAL), F14-R6 session deduplication (PARTIAL), F14-R8 storage decision
 
 ## Objective

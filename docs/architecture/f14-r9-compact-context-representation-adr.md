@@ -33,7 +33,3 @@ Reject / do not ship:
 
 - F14-R10 may compare live agents with pinned competitors under explicit approval.
 - No production tool rename/removal/schema change in R9.
-
-## F14-R11 consolidation note
-
-R10/R11 fixture held-out ablations attribute the reported ~18.2% serialized character reduction primarily to `representation: 'compact'` (4110→~3371), with `adaptive-combined` alone near-neutral. Compact remains **OPT_IN_ONLY** for production MCP (experimental-hybrid modes). Character reduction is still not established LLM token savings. See `docs/iterations/f14-r11-production-promotion-matrix.json`.

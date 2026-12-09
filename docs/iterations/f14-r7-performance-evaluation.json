@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-R7",
-  "incrementalRefreshP50Ms": 530.9119900000005,
-  "incrementalRefreshP95Ms": 731.2273179999975,
-  "fullRefreshP50Ms": 2024.1244759999972,
-  "fullRefreshP95Ms": 2356.5650729999998,
-  "noChangeP50Ms": 4,
-  "noChangeP95Ms": 7,
+  "incrementalRefreshP50Ms": 1176.5001340000017,
+  "incrementalRefreshP95Ms": 1473.6987159999844,
+  "fullRefreshP50Ms": 18554.34096100003,
+  "fullRefreshP95Ms": 22943.271919000003,
+  "noChangeP50Ms": 6,
+  "noChangeP95Ms": 16,
   "analyzerInvocationCounts": [
     {
       "fixture": "valid-project",
@@ -24,6 +24,6 @@
       "noChange": 0
     }
   ],
-  "speedupTarget2xRepresentativeSmallChange": 1.958310954702678,
+  "speedupTarget2xRepresentativeSmallChange": 1.4516559953064956,
   "note": "Observed speedups are conservative because current safe implementation still falls back to project-scoped full analyzer refresh for source changes."
 }

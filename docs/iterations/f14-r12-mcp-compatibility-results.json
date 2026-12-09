@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12",
+  "recordedAt": "2026-12-09T16:30:00.000Z",
+  "developBaseline": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+  "candidateHead": "a9fd32a507e940a5e12661328d13ac377659241c",
+  "productionToolCount": 19,
+  "toolNamesEqualToDevelop": true,
+  "productionToolNames": [
+    "detect_documentation_drift",
+    "detect_test_gaps",
+    "generate_tests",
+    "get_affected_tests",
+    "get_business_rules",
+    "get_change_impact",
+    "get_contract_operation",
+    "get_dependency_graph",
+    "get_documentation_status",
+    "get_feature_context",
+    "get_findings",
+    "get_requirements",
+    "get_scan_summary",
+    "get_task_context",
+    "get_test_context",
+    "get_test_quality",
+    "list_features",
+    "plan_tests",
+    "scan_project"
+  ],
+  "hardGates": {
+    "existingToolNamesPreserved": true,
+    "existingInputSchemasPreserved": true,
+    "existingDefaultBehaviorPreserved": true,
+    "graphSchema": "1.1.0",
+    "bm25IndexVersionCandidate": "1.1.0",
+    "bm25IndexVersionDevelop": "1.0.0",
+    "controlledTargetExecutionDisabled": true,
+    "noAutomaticBackgroundAnalysis": true,
+    "noMandatoryResearchDependencies": true
+  },
+  "intentionalCompatibleChanges": [
+    {
+      "change": "BM25 index version 1.0.0 → 1.1.0 with source-inventory freshness correction",
+      "compatible": true,
+      "defaultMcpBehaviorImpact": "none on production mode ranking; lexical freshness fail-closed improved"
+    },
+    {
+      "change": "experimental-hybrid / experimental-hybrid-combined remain opt-in compact modes; documentation clarified",
+      "compatible": true,
+      "defaultMcpBehaviorImpact": "none — production mode default unchanged"
+    },
+    {
+      "change": "Library experimental modules exported for research/eval",
+      "compatible": true,
+      "defaultMcpBehaviorImpact": "none — not registered as MCP tools"
+    }
+  ],
+  "verification": {
+    "apps/mcp-server server.test.ts tool inventory": "PASS (included in critical-path + full suite)",
+    "tool-names.ts diff vs develop": "identical PRODUCTION_TOOL_NAMES"
+  }
+}

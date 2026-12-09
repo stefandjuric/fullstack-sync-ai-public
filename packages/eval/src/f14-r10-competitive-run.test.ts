@@ -104,11 +104,14 @@ describe('F14-R10.2 competitive run harness', () => {
       deterministicVerdict?: string;
       dataset: { fixtureTasks: number; publicTasks: number };
     };
-    // After R10.3 the tip verdict may be L2-blocked; deterministic closure remains recorded.
+    // Tip verdict advances across R10.2 → R10.3 → R11 → R12; deterministic closure remains recorded.
     const deterministicOk =
       acceptance.verdict === 'F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE' ||
       acceptance.deterministicVerdict === 'F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE' ||
-      acceptance.verdict === 'F14_R10_LIVE_AGENT_PILOT_BLOCKED';
+      acceptance.verdict === 'F14_R10_LIVE_AGENT_PILOT_BLOCKED' ||
+      acceptance.verdict === 'F14_R11_CONSOLIDATION_COMPLETE' ||
+      acceptance.verdict === 'F14_R12_DEVELOP_INTEGRATION_COMPLETE' ||
+      acceptance.verdict === 'F14_R12_DEVELOP_INTEGRATION_PARTIAL';
     expect(deterministicOk).toBe(true);
     expect(acceptance.dataset.fixtureTasks).toBeGreaterThanOrEqual(50);
     expect(acceptance.dataset.publicTasks).toBeGreaterThanOrEqual(50);

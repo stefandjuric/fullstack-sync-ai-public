@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12",
+  "recordedAt": "2026-12-09T16:20:00.000Z",
+  "developBaseline": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+  "featureTipAtCheckpoint": "a9fd32a507e940a5e12661328d13ac377659241c",
+  "integrationBranch": "integration/f14-r12-verify",
+  "strategy": "Verify linear feature tip as stacked slices A–E without rewriting research history; fast-forward local develop only after gates. Original feature branch preserved at rollback tag.",
+  "slices": [
+    {
+      "id": "A",
+      "title": "BM25 freshness correctness",
+      "classification": "READY_FOR_INTEGRATION",
+      "sourceCommits": [
+        "77cc417fix(retrieval): reconcile BM25 freshness with zero-chunk source files"
+      ],
+      "affectedPackages": ["@fssync/retrieval"],
+      "affectedFiles": [
+        "packages/retrieval/src/bm25.ts",
+        "packages/retrieval/src/types.ts",
+        "packages/retrieval/src/bm25.test.ts"
+      ],
+      "runtimeDependencies": [],
+      "prerequisites": [],
+      "compatibility": "BM25 index version 1.1.0; graph schema 1.1.0 untouched; no ranking changes",
+      "testRequirements": [
+        "packages/retrieval bm25 freshness tests",
+        "held-out freshness bm25FreshStale=false"
+      ],
+      "rollback": "Revert 77cc417 or restore BM25 1.0.0 path from f14-r12-rollback-develop"
+    },
+    {
+      "id": "B",
+      "title": "Hybrid compact / packing experimental paths + MCP mode docs",
+      "classification": "OPT_IN_ONLY",
+      "sourceCommits": [
+        "155b4c2 feat(retrieval): add opt-in adaptive-combined context reservation packing",
+        "b2e971f test(mcp): align discovery expectations with the 19-tool production inventory",
+        "0354e7c feat(retrieval): add experimental F14-R9 compact MCP representation harness",
+        "05507c1 fix(retrieval): clear compact-mcp TS narrowing for production builds"
+      ],
+      "affectedPackages": ["@fssync/retrieval", "@fssync/mcp-server"],
+      "runtimeDependencies": [],
+      "prerequisites": ["A"],
+      "compatibility": "production get_task_context default unchanged; representation compact via experimental-hybrid*; 19 tools preserved",
+      "testRequirements": [
+        "apps/mcp-server server/framework tests",
+        "packages/retrieval hybrid-context + compact-mcp tests"
+      ],
+      "rollback": "Clients remain on production mode; revert slice B commits if needed"
+    },
+    {
+      "id": "C",
+      "title": "Experimental library modules (ranking, embeddings, structural, session, storage helpers)",
+      "classification": "KEEP_EXPERIMENTAL",
+      "sourceCommits": [
+        "1726c84 feat(retrieval): add opt-in adaptive ranking and query intent classification",
+        "a5ced49 feat(retrieval): add opt-in Model2Vec research embedding provider",
+        "4bc4327 feat(retrieval): add opt-in structural context packing consolidation",
+        "2820c5d feat(retrieval): add experimental acknowledgement-based session dedup",
+        "c235a6e feat(cli): add experimental incremental invalidation planner and equivalence harness",
+        "a09f71a feat(retrieval): add experimental F14-R8 storage evaluation harness"
+      ],
+      "affectedPackages": ["@fssync/retrieval", "@fssync/cli"],
+      "runtimeDependencies": ["research-only Model2Vec worker under tools/research (not package dep)"],
+      "prerequisites": ["B"],
+      "compatibility": "Not production defaults; must not become mandatory MCP/CLI dependencies",
+      "testRequirements": [
+        "retrieval experimental unit tests",
+        "no-execute security tests"
+      ],
+      "rollback": "Leave modules unused; revert C commits without touching A/B defaults"
+    },
+    {
+      "id": "D",
+      "title": "@fssync/eval F14 harnesses + iteration docs",
+      "classification": "RESEARCH_EVIDENCE",
+      "sourceCommits": [
+        "4110893 feat(eval): add F14-R10 competitive benchmark preparation harness",
+        "51287bd feat(eval): add F14-R10.2 competitive run harness and benchmark adapter",
+        "76f81e6 feat(eval): add F14-R10.3 spend ledger helpers for gpt-6.1-terra pilot",
+        "f40ae1f docs: consolidate F14-R11 optimization promotion and R12 integration plan",
+        "a9fd32a docs: fill F14-R11 commit SHA table in consolidation report"
+      ],
+      "affectedPackages": ["@fssync/eval"],
+      "runtimeDependencies": [],
+      "prerequisites": ["C"],
+      "compatibility": "Eval-only; does not alter CLI/MCP production defaults",
+      "testRequirements": [
+        "packages/eval F14-R10 competitive prep/run tests",
+        "artifact non-clobber after R11/R12 acceptance tip"
+      ],
+      "rollback": "Remove eval modules/docs; runtime unaffected"
+    },
+    {
+      "id": "E",
+      "title": "Storage-eval research helpers clearly research-tagged",
+      "classification": "KEEP_EXPERIMENTAL",
+      "sourceCommits": [
+        "a09f71a feat(retrieval): add experimental F14-R8 storage evaluation harness",
+        "8d4581b docs: record F14-R8 storage evaluation, ADR, and R9 compact MCP scope"
+      ],
+      "affectedPackages": ["@fssync/retrieval"],
+      "runtimeDependencies": [],
+      "prerequisites": ["C"],
+      "compatibility": "Not wired to CLI defaults; SQLite remains non-production",
+      "testRequirements": ["storage-eval tests"],
+      "rollback": "Revert E commits; persistence writers unchanged"
+    }
+  ],
+  "hygieneCommitsPlannedOnIntegration": [
+    "eval competitive-run tip verdict acceptance for R11/R12",
+    "eval competitive-prep skipCanonicalWrites for R11/R12 frozen acceptance"
+  ],
+  "excludedOrDeferred": [
+    "L2 live-agent execution (BLOCKED; zero runs; zero API spend)",
+    "L3 unauthorized",
+    "Adaptive ranking / embeddings / structural packing / session dedup as production defaults",
+    "SQLite production migration",
+    "MCP inventory reduction",
+    "SAP CSN implementation (separate track)"
+  ]
+}

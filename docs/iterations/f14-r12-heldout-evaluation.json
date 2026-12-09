@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12",
+  "recordedAt": "2026-12-09T16:20:04.623Z",
+  "heldOutPolicy": "every 5th of buildFixtureTasksFromSnapshot(max 30) max 15; identical task objects for A/B/C; not retuned",
+  "taskIds": [
+    "valid-project-nl-feature-UserLoader-0",
+    "valid-project-nl-feature-loadUsers-5",
+    "valid-project-file-apps_web_src_components_View_tsx-10"
+  ],
+  "distinction": "R12 measured values below; historical R11 numbers listed separately",
+  "A_develop_baseline_production_full": {
+    "label": "full_rank_first",
+    "taskCount": 3,
+    "bm25FreshStale": false,
+    "bm25IndexVersion": "1.0.0",
+    "meanPrecisionAt5": 0.20000000000000004,
+    "meanRecallAt5": 1,
+    "meanMrr": 0.7777666666666666,
+    "meanSerializedChars": 4110,
+    "warmP50Ms": 3.7769859999998516,
+    "assemblyOptions": {
+      "embeddingWeight": 0,
+      "rankingMode": "off",
+      "packingPolicy": "rank-first",
+      "representation": "full"
+    }
+  },
+  "B_integrated_candidate_production_full": {
+    "label": "full_rank_first",
+    "taskCount": 3,
+    "bm25FreshStale": false,
+    "bm25IndexVersion": "1.1.0",
+    "meanPrecisionAt5": 0.20000000000000004,
+    "meanRecallAt5": 1,
+    "meanMrr": 0.7777666666666666,
+    "meanSerializedChars": 4110,
+    "warmP50Ms": 3.5160019999993892,
+    "assemblyOptions": {
+      "embeddingWeight": 0,
+      "rankingMode": "off",
+      "packingPolicy": "rank-first",
+      "representation": "full"
+    }
+  },
+  "C_integrated_candidate_compact_opt_in": {
+    "label": "compact_rank_first",
+    "taskCount": 3,
+    "bm25FreshStale": false,
+    "bm25IndexVersion": "1.1.0",
+    "meanPrecisionAt5": 0.20000000000000004,
+    "meanRecallAt5": 1,
+    "meanMrr": 0.7777666666666666,
+    "meanSerializedChars": 3371,
+    "warmP50Ms": 1.5985959999998158,
+    "assemblyOptions": {
+      "embeddingWeight": 0,
+      "rankingMode": "off",
+      "packingPolicy": "rank-first",
+      "representation": "compact"
+    }
+  },
+  "candidate_armD_compact_adaptive": {
+    "label": "compact_adaptive",
+    "taskCount": 3,
+    "bm25FreshStale": false,
+    "bm25IndexVersion": "1.1.0",
+    "meanPrecisionAt5": 0.20000000000000004,
+    "meanRecallAt5": 1,
+    "meanMrr": 0.7777666666666666,
+    "meanSerializedChars": 3360,
+    "warmP50Ms": 2.140144999999393,
+    "assemblyOptions": {
+      "embeddingWeight": 0,
+      "rankingMode": "off",
+      "packingPolicy": "adaptive-combined",
+      "representation": "compact"
+    }
+  },
+  "developHead": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+  "candidateHead": "a9fd32a507e940a5e12661328d13ac377659241c",
+  "checks": {
+    "retrievalAccuracyPreservedOrImproved": true,
+    "mrrUnchangedCompactVsFullOnCandidate": true,
+    "compactSmallerThanFull": true,
+    "candidateBm25NotStale": true,
+    "developBm25Version": "1.0.0",
+    "candidateBm25Version": "1.1.0"
+  },
+  "attributionCandidate": {
+    "compactDeltaChars": 739,
+    "adaptiveBeyondCompactApproxChars": 11
+  },
+  "historicalR11ReferenceNotRetuned": {
+    "full": 4110,
+    "compactOnly": 3371,
+    "armD": 3360,
+    "adaptiveContributionApprox": 11,
+    "mrrUnchanged": true,
+    "note": "Do not claim these as R12 re-measurements"
+  },
+  "verdictNote": "R12 measured A/B/C match historical R11 compact attribution on identical held-out policy; BM25 advances 1.0.0\u21921.1.0 without MRR change."
+}

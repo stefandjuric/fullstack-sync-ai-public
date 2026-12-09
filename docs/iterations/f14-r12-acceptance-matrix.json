@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12",
+  "recordedAt": "2026-12-09T16:35:00.000Z",
+  "acceptedPrior": "F14_R11_CONSOLIDATION_COMPLETE",
+  "r11Closure": {
+    "bm25Freshness": "READY_FOR_INTEGRATION",
+    "compactContext": "OPT_IN_ONLY",
+    "productionDefaultsPreserved": true,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "productionMcpTools": 19,
+    "compactAttribution": {
+      "baselineChars": 4110,
+      "compactOnlyChars": 3371,
+      "armDChars": 3360,
+      "adaptiveContributionApproxChars": 11,
+      "fixtureMrrUnchanged": true,
+      "noActualLlmTokenSavingsClaimed": true
+    },
+    "l2": "BLOCKED_DEFERRED_ZERO_RUNS_ZERO_SPEND",
+    "l3": "DEFERRED_UNAUTHORIZED"
+  },
+  "gates": {
+    "integrationCheckpointRecorded": true,
+    "slicesAEAudited": true,
+    "bm25FreshnessIntegrated": true,
+    "compactOptInOnly": true,
+    "experimentalIsolationPreserved": true,
+    "fullRegressionExecuted": true,
+    "roslynSuiteExecuted": true,
+    "documentationSuiteExecuted": true,
+    "documentationSuiteGreen": false,
+    "documentationFailuresPreexistingOnDevelop": true,
+    "testIntelligenceSuiteExecuted": true,
+    "testIntelligenceSuiteGreen": true,
+    "heldOutABCExecuted": true,
+    "mcpCompatibility": true,
+    "releaseBoundaryAudit": true,
+    "localDevelopFastForward": "PENDING_AT_MATRIX_WRITE",
+    "remotePush": false,
+    "mainMerge": false,
+    "sapWorktreeUntouched": true,
+    "externalInference": false,
+    "credentialSearch": false
+  },
+  "verdict": "F14_R12_DEVELOP_INTEGRATION_PARTIAL",
+  "verdictRationale": "F14 retrieval integration candidate verified and eligible for local develop fast-forward; documentation F9.x accuracy gates remain red identically on develop baseline (not introduced by F14). All F14-specific hard gates passed."
+}

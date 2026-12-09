@@ -48,9 +48,9 @@ describe('F14-R10 competitive benchmark preparation', () => {
         model: os.cpus()[0]?.model ?? 'unknown',
       };
 
-      // F14-R10.2 owns the canonical iteration artifacts once the deterministic
-      // competitive verdict is recorded. Prep still validates locally but must
-      // not clobber provisioning/L0/L1 deliverables.
+      // Once R10.2+ records a frozen competitive verdict (or a later R11/R12
+      // consolidation tip), prep still validates locally but must not clobber
+      // provisioning/L0/L1/acceptance deliverables.
       const acceptancePath = path.join(outDir, 'f14-r10-acceptance-matrix.json');
       let skipCanonicalWrites = false;
       if (fs.existsSync(acceptancePath)) {
@@ -58,11 +58,16 @@ describe('F14-R10 competitive benchmark preparation', () => {
           const existing = JSON.parse(fs.readFileSync(acceptancePath, 'utf8')) as {
             iteration?: string;
             verdict?: string;
+            deterministicVerdict?: string;
           };
+          const verdict = existing.verdict ?? '';
+          const deterministic = existing.deterministicVerdict ?? '';
           skipCanonicalWrites =
-            existing.iteration === 'F14-R10.2' &&
-            typeof existing.verdict === 'string' &&
-            existing.verdict.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_');
+            deterministic.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_') ||
+            verdict.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_') ||
+            verdict === 'F14_R10_LIVE_AGENT_PILOT_BLOCKED' ||
+            verdict.startsWith('F14_R11_') ||
+            verdict.startsWith('F14_R12_');
         } catch {
           skipCanonicalWrites = false;
         }

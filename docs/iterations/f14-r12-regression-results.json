@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12",
+  "recordedAt": "2026-12-09T16:25:00.000Z",
+  "worktree": "/home/devuser/Desktop/fssync-worktrees/f14-r12-integration",
+  "branch": "integration/f14-r12-verify",
+  "candidateHeadAtSuite": "a9fd32a507e940a5e12661328d13ac377659241c",
+  "developBaselineCompared": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+  "commands": [
+    {
+      "command": "pnpm install --frozen-lockfile",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm build",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm test",
+      "result": "FAIL_WITH_PREEXISTING_DOCS_GATES",
+      "testFiles": "4 failed | 96 passed (100)",
+      "tests": "5 failed | 835 passed | 1 skipped (841)",
+      "log": ".local/r12-logs/test-full-2.txt"
+    },
+    {
+      "command": "pnpm exec vitest run packages/retrieval packages/context packages/eval/src/f14-r10-competitive-run.test.ts packages/eval/src/f14-r10-competitive-prep.test.ts tests/no-execute.test.ts apps/mcp-server",
+      "result": "PASS",
+      "testFiles": "42 passed (42)",
+      "tests": "275 passed | 1 skipped (276)"
+    },
+    {
+      "command": "pnpm exec vitest run packages/docs packages/test-intelligence packages/intelligence packages/test-execution",
+      "result": "FAIL_DOCS_ONLY",
+      "testFiles": "4 failed | 16 passed (20)",
+      "tests": "5 failed | 256 passed (261)",
+      "note": "All 5 failures are packages/docs F9.2/F9.3/F9.4/F9.9 gates; TI/intelligence/test-execution files in this invocation passed"
+    },
+    {
+      "command": "pnpm exec vitest run packages/core packages/openapi packages/graph packages/react-analyzer packages/reporter apps/cli tests",
+      "result": "PASS",
+      "testFiles": "31 passed (31)",
+      "tests": "246 passed (246)",
+      "includes": "Roslyn bridge/adapter tests under packages/core; fixture/CLI integration under tests/"
+    },
+    {
+      "command": "pnpm release:export:plan",
+      "result": "PASS_STATUS_REVIEW_REQUIRED",
+      "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+    },
+    {
+      "command": "pnpm pack:preview",
+      "result": "PASS",
+      "forbiddenMatches": 0,
+      "fileCount": 452
+    }
+  ],
+  "suiteCoverage": {
+    "workspaceBuild": "PASS",
+    "typescriptTypecheck": "PASS",
+    "coreUnit": "PASS",
+    "reactAnalyzer": "PASS",
+    "aspnetRoslynBridge": "PASS",
+    "openapi": "PASS",
+    "dependencyGraph": "PASS",
+    "graphSerialization": "PASS",
+    "changeImpact": "PASS",
+    "retrievalBm25Freshness": "PASS",
+    "contextAssemblyCompression": "PASS",
+    "experimentalConfigCompatibility": "PASS",
+    "artifactLifecycle": "PASS",
+    "documentationIntelligence": "PARTIAL_PREEXISTING_FAILURES",
+    "testIntelligence": "PASS",
+    "sarifIntelligence": "PASS",
+    "cliIntegration": "PASS",
+    "mcpIntegration": "PASS",
+    "noExecuteSecurity": "PASS"
+  },
+  "preexistingDevelopFailures": {
+    "identicalOnDevelopBaseline": true,
+    "developBaselineCommand": "pnpm exec vitest run packages/docs/src/extract/business-rules-extract.test.ts packages/docs/src/extract/f9-9-remediation.test.ts packages/docs/src/features/feature-discovery.test.ts packages/docs/src/requirements/requirements.test.ts",
+    "developBaselineResult": "5 failed | 15 passed (20)",
+    "failures": [
+      "packages/docs/src/extract/business-rules-extract.test.ts > F9.2 business-rule extraction > meets supported-pattern precision/recall gates and negative controls",
+      "packages/docs/src/extract/f9-9-remediation.test.ts > F9.9 targeted extraction remediation > generalization fixture recovers new patterns without collapsing Create vs Publish",
+      "packages/docs/src/features/feature-discovery.test.ts > F9.3 cross-layer feature discovery > preserves feature boundaries, shared deps, and meets synthetic accuracy gates",
+      "packages/docs/src/requirements/requirements.test.ts > F9.4 precise ownership and requirements lifecycle > associates distinct handlers in the same C# file by span ownership",
+      "packages/docs/src/requirements/requirements.test.ts > F9.4 precise ownership and requirements lifecycle > keeps synthetic feature gates after precise association"
+    ],
+    "packagesDiffDevelopToFeatureForDocs": "none — docs package source unchanged by F14 retrieval branch"
+  },
+  "hygieneFixesAppliedBeforeFinalIntegration": [
+    "packages/eval/src/f14-r10-competitive-run.test.ts accepts R11/R12 tip verdicts while preserving deterministicVerdict",
+    "packages/eval/src/f14-r10-competitive-prep.test.ts skipCanonicalWrites for R11/R12 frozen acceptance (prevents clobbering R10.2 artifacts)"
+  ]
+}

@@ -13,19 +13,19 @@ Local publication candidate prepared with sanitized tip + rewritten history. No 
 Backup artifacts (private history preserved):
 
 - Tag on private worktree repo: `backup/f14-oss-2-pre-sanitize-2583da8`
-- Bundle: `/home/stefan/Desktop/fssync-worktrees/.local-oss-backups/f14-oss-2-pre-sanitize-develop-2583da8.bundle`
+- Bundle: `<worktree-root>/.local-oss-backups/f14-oss-2-pre-sanitize-develop-2583da8.bundle`
 - Private remote `stefandjuric/fullstack-sync-ai` untouched
 
 ## 2. Changed files and implementation summary
 
-Isolated candidate: `/home/stefan/Desktop/fssync-worktrees/f14-oss-2-publication-candidate`
+Isolated candidate: `<worktree-root>/f14-oss-2-publication-candidate`
 
 | Area | Action |
 | --- | --- |
 | Secret fixtures | Replaced committed `sk_live_*` / `ghp_*` tokens with `fssync_syn_secret_*` |
 | Redaction / export | `redact.ts` + `sensitive.ts` recognize synthetic fixtures; real `sk_live_`/`ghp_` patterns retained |
 | Private eval names | `zrnce`→`synprivx`, `rivio`→`synprivy` (content + 15 path renames) |
-| Personal paths | `/home/stefan`→`/home/devuser` |
+| Personal paths | `<home>`→`/home/devuser` |
 | History | `git filter-repo --replace-text` + path renames across all reachable commits |
 | Test hygiene | 120s timeouts on two heavy budget tests (assertions unchanged) |
 
@@ -69,7 +69,7 @@ Invariants verified via regression:
 | Check | Result |
 | --- | --- |
 | Tip-tree `sk_live_*` / `ghp_*` fixtures | 0 |
-| Tip-tree `/home/stefan` | 0 |
+| Tip-tree `<home>` | 0 |
 | Tip-tree non-detector `zrnce`/`rivio` | 0 |
 | Reachable history blobs (814) for fixtures/paths/private names | 0 matches |
 | LICENSE / NOTICE | Apache-2.0 present |
@@ -103,7 +103,7 @@ History was rewritten; tip commits after filter:
 Record after completion-report commit via `git -C …/f14-oss-2-publication-candidate rev-parse HEAD`.
 
 Sanitized bundle (pre-report tip):  
-`/home/stefan/Desktop/fssync-worktrees/.local-oss-backups/f14-oss-2-sanitized-develop-5ef528a.bundle`
+`<worktree-root>/.local-oss-backups/f14-oss-2-sanitized-develop-5ef528a.bundle`
 
 ## 10. Exact proposed remote migration operations (OWNER APPROVAL REQUIRED)
 
@@ -111,7 +111,7 @@ Sanitized bundle (pre-report tip):
 # Preconditions already satisfied locally on the candidate.
 # Do NOT force-push. Do NOT change private visibility.
 
-CAND=/home/stefan/Desktop/fssync-worktrees/f14-oss-2-publication-candidate
+CAND=<worktree-root>/f14-oss-2-publication-candidate
 cd "$CAND"
 git remote add public git@github.com:stefandjuric/fullstack-sync-ai-public.git  # if missing
 

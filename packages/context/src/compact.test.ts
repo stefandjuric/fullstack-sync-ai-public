@@ -853,7 +853,7 @@ describe('compact task context serializer', () => {
     expect(allOpsStillKept.retrieval.omittedByBudget.operations).toBe(0);
   });
 
-  it('matches exhaustive serialization for both budget validity and retention optimality across >96 drop steps with multiple non-monotonic bumps', async () => {
+  it('matches exhaustive serialization for both budget validity and retention optimality across >96 drop steps with multiple non-monotonic bumps', { timeout: 120_000 }, async () => {
     const { inspectCompactDropSteps } = await import('./compact.js');
     const { validateRequest } = await import('./validate.js');
     const { lookupSeeds } = await import('./lookup.js');

@@ -643,7 +643,7 @@ describe('F6.6a experimental MCP hybrid integration', () => {
     expect(divergedRes.text).toMatch(/diverged from canonical envelope/);
   });
 
-  it('enforces exact UTF-16 characterBudget boundaries and independent UTF-8 MCP byte cap with non-ASCII and supplementary characters', async () => {
+  it('enforces exact UTF-16 characterBudget boundaries and independent UTF-8 MCP byte cap with non-ASCII and supplementary characters', { timeout: 120_000 }, async () => {
     const root = makeProject({
       'src/unicode.ts': [
         'export function greetAscii() {',

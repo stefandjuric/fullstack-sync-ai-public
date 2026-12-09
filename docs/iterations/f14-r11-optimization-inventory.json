@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R11",
+  "recordedAt": "2026-12-09T15:34:01.291929+00:00",
+  "gitHead": "e05ccb7d6303f186bfd682dbb234c98c43e19528",
+  "l2Status": {
+    "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
+    "inferenceRequests": 0,
+    "completedAgentRuns": 0,
+    "apiExpenditureUsd": 0,
+    "deferred": true,
+    "notNegativeEvidence": true,
+    "harnessResumable": true
+  },
+  "optimizations": [
+    {
+      "id": "bm25-freshness-correction",
+      "hypothesis": "BM25 freshness must not false-stale on zero-chunk inventory files",
+      "implementation": [
+        "packages/retrieval/src/bm25.ts",
+        "packages/retrieval/src/types.ts"
+      ],
+      "experimentalConfig": "none \u2014 production BM25_INDEX_VERSION 1.1.0",
+      "measuredBenefit": "H1 PASS; fresh valid-project isBm25IndexStale false; real edits detected",
+      "negativeResults": [],
+      "correctnessEvidence": "docs/iterations/f14-r2-1-bm25-freshness-report.md; bm25.test.ts",
+      "productionAccessibility": "already integrated on branch",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "low",
+      "limitations": [
+        "lexical freshness \u2260 project snapshot freshness"
+      ],
+      "interactions": [
+        "hybrid assembly uses BM25 freshness"
+      ]
+    },
+    {
+      "id": "compact-context-representation",
+      "hypothesis": "compact hybrid envelope reduces serialized chars without ranking loss",
+      "implementation": [
+        "packages/retrieval/src/hybrid-context.ts",
+        "apps/mcp-server/src/hybrid-context.ts"
+      ],
+      "experimentalConfig": "representation:'compact'; packingPolicy optional",
+      "measuredBenefit": "4110\u21923371 compact-only; 4110\u21923360 compact+adaptive-combined; MRR unchanged on fixture held-out seeds",
+      "negativeResults": [
+        "character reduction \u2260 proven LLM token savings"
+      ],
+      "correctnessEvidence": "f14-r10-optimization-ablation-results.json; R11 held-out re-eval",
+      "productionAccessibility": "OPT_IN via experimental-hybrid / experimental-hybrid-combined MCP modes; production mode unchanged",
+      "evidenceClasses": [
+        "fixture",
+        "synthetic"
+      ],
+      "exactConfigFor18pct": {
+        "representation": "compact",
+        "packingPolicy": "adaptive-combined",
+        "embeddingWeight": 0,
+        "rankingMode": "off",
+        "ablationNote": "compact alone explains nearly all savings (~739 chars); adaptive-combined alone ~11 chars"
+      },
+      "dependencies": [],
+      "maintenanceCost": "medium",
+      "limitations": [
+        "fixture seed-label set; no live-agent token proof"
+      ],
+      "interactions": [
+        "orthogonal to adaptive ranking (kept off in Arm D)"
+      ]
+    },
+    {
+      "id": "compact-json-persistence",
+      "hypothesis": "skip pretty stableStringify on hot non-human artifacts",
+      "implementation": [
+        "packages/retrieval/src/storage-eval.ts (research)",
+        "packages/docs/src/persist.ts still pretty"
+      ],
+      "experimentalConfig": "storage-eval Arm B",
+      "measuredBenefit": "write amplification reduction on synthetic graphs (R8)",
+      "negativeResults": [
+        "not yet wired as production default for docs/TI writers"
+      ],
+      "correctnessEvidence": "f14-r8-storage-architecture-decision.md",
+      "productionAccessibility": "research/eval helpers; production writers still pretty stableStringify",
+      "evidenceClasses": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "medium",
+      "limitations": [
+        "human-readable diffs tradeoff; needs per-artifact decision"
+      ],
+      "interactions": [
+        "independent of selective loading"
+      ]
+    },
+    {
+      "id": "selective-lazy-artifact-loading",
+      "hypothesis": "lazy edge load reduces initial memory without schema change",
+      "implementation": [
+        "packages/retrieval/src/storage-eval.ts"
+      ],
+      "experimentalConfig": "storage-eval Arm C",
+      "measuredBenefit": "lower initial load latency on synthetic; full materialization still required for some tools",
+      "negativeResults": [
+        "must not promote on initial-load latency alone; mixed-generation guards required"
+      ],
+      "correctnessEvidence": "storage-eval.test.ts; R8 ADR",
+      "productionAccessibility": "research only",
+      "evidenceClasses": [
+        "synthetic"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "medium-high",
+      "limitations": [
+        "readers must handle unloaded edges"
+      ],
+      "interactions": [
+        "independent of compact JSON"
+      ]
+    },
+    {
+      "id": "adaptive-ranking",
+      "hypothesis": "query-intent adaptive weights improve retrieval",
+      "implementation": [
+        "packages/retrieval/src/adaptive-ranking.ts",
+        "query-intent.ts",
+        "hybrid.ts"
+      ],
+      "experimentalConfig": "rankingMode adaptive-weights|symbol-aware|file-coherence|combined",
+      "measuredBenefit": "mixed / not selected for Arm D",
+      "negativeResults": [
+        "Arm D keeps rankingMode off"
+      ],
+      "correctnessEvidence": "f14-r3-adaptive-ranking-report.md",
+      "productionAccessibility": "library experimental; not production MCP default",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "medium",
+      "limitations": [],
+      "interactions": [
+        "orthogonal to compact representation"
+      ]
+    },
+    {
+      "id": "context-reservation",
+      "hypothesis": "guaranteed per-group reservations improve constrained packing",
+      "implementation": [
+        "packages/retrieval/src/context-reservation.ts",
+        "hybrid-context packingPolicy adaptive-combined-reserved"
+      ],
+      "experimentalConfig": "packingPolicy:'adaptive-combined-reserved'",
+      "measuredBenefit": "limited",
+      "negativeResults": [
+        "KEEP_EXPERIMENTAL from R2.2/R10"
+      ],
+      "correctnessEvidence": "f14-r2-2-context-reservation-report.md",
+      "productionAccessibility": "experimental packing only",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "medium",
+      "limitations": [],
+      "interactions": [
+        "composes with adaptive-combined"
+      ]
+    },
+    {
+      "id": "optimized-references",
+      "hypothesis": "optimized-refs packets shrink model-facing payloads",
+      "implementation": [
+        "packages/retrieval/src/compact-mcp.ts"
+      ],
+      "experimentalConfig": "representation optimized-refs",
+      "measuredBenefit": "~24% vs full on R9 step0",
+      "negativeResults": [
+        "not production MCP; library/benchmark-adapter only"
+      ],
+      "correctnessEvidence": "f14-r9 ADRs/reports",
+      "productionAccessibility": "library-harness / benchmark adapter only",
+      "evidenceClasses": [
+        "fixture",
+        "synthetic"
+      ],
+      "dependencies": [
+        "integrity receipts"
+      ],
+      "maintenanceCost": "medium",
+      "limitations": [
+        "client readability; must not claim as deployed product feature"
+      ],
+      "interactions": [
+        "can combine with compact; R9 combined multi-call win weak"
+      ]
+    },
+    {
+      "id": "deterministic-text-packets",
+      "hypothesis": "text packets as alternate model-facing form",
+      "implementation": [
+        "packages/retrieval/src/compact-mcp.ts"
+      ],
+      "experimentalConfig": "representation text-packet; disclosure DISCOVERY|TASK_CONTEXT|FULL_EVIDENCE",
+      "measuredBenefit": "alternate form measured in R9",
+      "negativeResults": [
+        "progressive multi-level can exceed single TASK packet"
+      ],
+      "correctnessEvidence": "f14-r9-progressive-disclosure-evaluation.json",
+      "productionAccessibility": "library only",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "medium",
+      "limitations": [],
+      "interactions": [
+        "progressive disclosure"
+      ]
+    },
+    {
+      "id": "model2vec",
+      "hypothesis": "local Model2Vec embeddings improve hybrid retrieval",
+      "implementation": [
+        "packages/retrieval/src/model2vec-provider.ts",
+        "tools/research/model2vec_worker.py"
+      ],
+      "experimentalConfig": ".local/f14-r4-model2vec venv + HF cache",
+      "measuredBenefit": "PARTIAL",
+      "negativeResults": [
+        "not in Arm D; research dependency"
+      ],
+      "correctnessEvidence": "f14-r4-model2vec-evaluation-report.md",
+      "productionAccessibility": "opt-in research provider; must not be release dependency",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [
+        "local python venv",
+        "HF model artifacts"
+      ],
+      "maintenanceCost": "high",
+      "limitations": [
+        "provisioning/approval; not mandatory runtime"
+      ],
+      "interactions": [
+        "embeddingWeight; Arm D forces 0"
+      ]
+    },
+    {
+      "id": "structural-packing",
+      "hypothesis": "structure-aware packing improves budget use",
+      "implementation": [
+        "packages/retrieval/src/structural-packing.ts"
+      ],
+      "experimentalConfig": "structuralPackingMode",
+      "measuredBenefit": "PARTIAL",
+      "negativeResults": [
+        "KEEP_EXPERIMENTAL"
+      ],
+      "correctnessEvidence": "f14-r5-structural-context-packing-report.md",
+      "productionAccessibility": "library experimental",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "medium",
+      "limitations": [],
+      "interactions": [
+        "packing policies"
+      ]
+    },
+    {
+      "id": "progressive-disclosure",
+      "hypothesis": "DISCOVERY\u2192TASK\u2192FULL reduces early payload",
+      "implementation": [
+        "packages/retrieval/src/compact-mcp.ts"
+      ],
+      "experimentalConfig": "disclosure levels",
+      "measuredBenefit": "initial exploration smaller; cumulative can grow",
+      "negativeResults": [
+        "multi-level cumulative may exceed single full packet"
+      ],
+      "correctnessEvidence": "R9 progressive evaluation",
+      "productionAccessibility": "library only",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [
+        "text packets / optimized refs"
+      ],
+      "maintenanceCost": "medium",
+      "limitations": [
+        "must not invent confirmed evidence"
+      ],
+      "interactions": [
+        "session dedup (weak)"
+      ]
+    },
+    {
+      "id": "session-deduplication",
+      "hypothesis": "acknowledged session reuse shrinks repeat payloads",
+      "implementation": [
+        "packages/retrieval/src/session-dedup.ts"
+      ],
+      "experimentalConfig": "simulated acknowledgement only",
+      "measuredBenefit": "limited; not proven real-client",
+      "negativeResults": [
+        "unsafe history-only suppression rejected"
+      ],
+      "correctnessEvidence": "f14-r6 / R9 session reports",
+      "productionAccessibility": "library only; not real MCP session",
+      "evidenceClasses": [
+        "fixture"
+      ],
+      "dependencies": [
+        "client ack protocol (missing)"
+      ],
+      "maintenanceCost": "high",
+      "limitations": [
+        "DEFER until real client ack"
+      ],
+      "interactions": [
+        "compact packets"
+      ]
+    },
+    {
+      "id": "incremental-refresh-planner",
+      "hypothesis": "file/module-scoped incremental analysis",
+      "implementation": [
+        "R7 planner research"
+      ],
+      "experimentalConfig": "planner only",
+      "measuredBenefit": "PARTIAL planner; not file-scoped analysis claim",
+      "negativeResults": [
+        "no R7 file-scoped incremental analysis claim"
+      ],
+      "correctnessEvidence": "f14-r7-incremental-analysis-report.md",
+      "productionAccessibility": "not production",
+      "evidenceClasses": [
+        "fixture",
+        "synthetic"
+      ],
+      "dependencies": [],
+      "maintenanceCost": "high",
+      "limitations": [
+        "DEFER"
+      ],
+      "interactions": []
+    },
+    {
+      "id": "sqlite-production-migration",
+      "hypothesis": "SQLite for artifacts",
+      "implementation": [
+        "storage-eval disposable research only"
+      ],
+      "experimentalConfig": "node:sqlite research arms",
+      "measuredBenefit": "not required vs JSON optimize",
+      "negativeResults": [
+        "REJECTED for production by R8 ADR"
+      ],
+      "correctnessEvidence": "f14-r8-storage-architecture-decision.md",
+      "productionAccessibility": "none \u2014 must not ship",
+      "evidenceClasses": [
+        "synthetic"
+      ],
+      "dependencies": [
+        "would add runtime DB"
+      ],
+      "maintenanceCost": "high",
+      "limitations": [
+        "REJECTED"
+      ],
+      "interactions": []
+    }
+  ]
+}

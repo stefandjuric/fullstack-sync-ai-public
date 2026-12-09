@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "iteration": "F14-R10.3-resume",
+  "iteration": "F14-R11",
   "startingHead": "0902995a982ee7b3468a65d001972c05947322d9",
   "preparationGateAccepted": "F14_R10_BENCHMARK_READY_FOR_PROVISIONING",
   "provisioning": {
@@ -36,7 +36,7 @@
   "privateDataExport": false,
   "sapWorktreeUntouched": true,
   "remotePush": false,
-  "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
+  "verdict": "F14_R11_CONSOLIDATION_COMPLETE",
   "remainingApprovals": [
     "Provide authorized OPENAI_API_KEY in environment and re-run F14-R10.3",
     "Confirm account access to gpt-6.1-terra via Responses API",
@@ -96,5 +96,39 @@
     "productionMcpToolCount": 19
   },
   "l3Unauthorized": true,
-  "updatedAt": "2026-12-09T15:02:28.033894+00:00"
+  "updatedAt": "2026-12-09T15:34:41.265450+00:00",
+  "f14r11Verdict": "F14_R11_CONSOLIDATION_COMPLETE",
+  "l2Deferred": true,
+  "l2NotNegativeEvidence": true,
+  "graphSchema": "1.1.0",
+  "bm25Schema": "1.1.0",
+  "r11Promotion": {
+    "READY_FOR_INTEGRATION": [
+      "bm25-freshness-correction"
+    ],
+    "OPT_IN_ONLY": [
+      "compact-context-representation",
+      "optimized-references"
+    ],
+    "REQUIRES_FOLLOW_UP": [
+      "compact-json-persistence",
+      "selective-lazy-artifact-loading",
+      "session-deduplication",
+      "incremental-file-scoped-analysis"
+    ],
+    "KEEP_EXPERIMENTAL": [
+      "adaptive-ranking",
+      "context-reservation",
+      "model2vec",
+      "structural-packing",
+      "progressive-disclosure",
+      "deterministic-text-packets"
+    ],
+    "REJECTED": [
+      "sqlite-production",
+      "unsafe-history-only-suppression",
+      "second-authoritative-knowledge-graph",
+      "character-count-as-token-savings"
+    ]
+  }
 }

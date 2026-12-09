@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R11",
+  "recordedAt": "2026-12-09T15:34:01.291929+00:00",
+  "productionDefaults": {
+    "mcpTools": 19,
+    "get_task_context_mode": "production",
+    "graphSchema": "1.1.0",
+    "bm25IndexVersion": "1.1.0",
+    "embeddings": "disabled in experimental-hybrid-combined; production path unchanged"
+  },
+  "supportedExperimentalCombinations": [
+    {
+      "id": "mcp-experimental-hybrid",
+      "mode": "experimental-hybrid",
+      "assembly": {
+        "representation": "compact",
+        "packingPolicy": "rank-first",
+        "embeddings": "legacy hybrid weights"
+      },
+      "recommended": true,
+      "notes": "opt-in compact envelope; rank-first"
+    },
+    {
+      "id": "mcp-experimental-hybrid-combined",
+      "mode": "experimental-hybrid-combined",
+      "assembly": {
+        "representation": "compact",
+        "packingPolicy": "adaptive-combined",
+        "embeddings": "off"
+      },
+      "recommended": true,
+      "notes": "matches Arm D freeze for packing+compact; rankingMode remains off"
+    },
+    {
+      "id": "library-compact-only",
+      "assembly": {
+        "representation": "compact",
+        "packingPolicy": "rank-first",
+        "rankingMode": "off",
+        "embeddingWeight": 0
+      },
+      "recommended": true,
+      "notes": "configuration that explains nearly all 18.2% char reduction"
+    },
+    {
+      "id": "library-optimized-refs",
+      "access": "library-harness / benchmark-adapter only",
+      "recommended": false,
+      "notes": "not a production MCP feature"
+    }
+  ],
+  "unsupportedOrDiscouraged": [
+    "rankingMode on + claiming Arm D equivalence",
+    "session dedup without explicit client acknowledgement",
+    "Model2Vec as mandatory runtime dependency",
+    "SQLite production path",
+    "combining all experimental features by default",
+    "history-only evidence suppression"
+  ],
+  "duplicateOrOverlappingMechanisms": [
+    {
+      "pair": [
+        "experimental-hybrid compact",
+        "library representation compact"
+      ],
+      "note": "same envelope family; keep MCP mode as product opt-in surface"
+    },
+    {
+      "pair": [
+        "adaptive-combined packing",
+        "structural packing"
+      ],
+      "note": "related budget policies; do not enable both without ablation"
+    }
+  ],
+  "researchOnlyUtilities": [
+    "packages/retrieval/src/storage-eval.ts",
+    "packages/retrieval/src/model2vec-provider.ts",
+    "tools/research/model2vec_worker.py",
+    "packages/eval/src/f14-r10-*",
+    "packages/eval/src/f14-r10-l2-spend-ledger.ts",
+    ".local/competitive-benchmark/**"
+  ],
+  "hygieneFixInR11": [
+    {
+      "file": "packages/retrieval/src/compact-mcp.ts",
+      "issue": "TS2367 unreachable DISCOVERY compare",
+      "fix": "removed redundant check after continue"
+    }
+  ]
+}

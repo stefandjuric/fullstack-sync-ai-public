@@ -10,18 +10,16 @@ Keep the production 19-tool MCP inventory and existing full/compact hybrid envel
 
 Accept experimental library-layer techniques where measured helpful:
 
-- `C_optimized_refs` — ~24% smaller single-call packets vs full JSON on frozen step0
-- Existing `B_compact_json` representation — also ~15% smaller cumulative multi-call sequence vs full
-- `D_text_packet` as an alternate model-facing form
-- Progressive `DISCOVERY` for initial exploration (cumulative multi-level can exceed a single TASK packet)
+- C_optimized_refs (experimental library)
+- B_compact_json experimental representation (already exists)
+- D_text_packet as alternate model-facing form (experimental)
 
 Reject / do not ship:
 
-- `H_combined` as a stronger-than-B multi-call win on this fixture (~0.4% only)
-- New production MCP tools / schema changes
-- Unsafe history-only session suppression
-- Equating code-aware tokenizer counts with LLM billing tokens
-- Production default flips based only on synthetic success
+- H_combined as proven multi-call size win (target missed on this fixture)
+- new production MCP tools / schema changes
+- unsafe history-only session suppression
+- claiming code-aware tokens equal LLM tokens
 
 ## Rules
 
@@ -35,3 +33,7 @@ Reject / do not ship:
 
 - F14-R10 may compare live agents with pinned competitors under explicit approval.
 - No production tool rename/removal/schema change in R9.
+
+## F14-R11 consolidation note
+
+R10/R11 fixture held-out ablations attribute the reported ~18.2% serialized character reduction primarily to `representation: 'compact'` (4110→~3371), with `adaptive-combined` alone near-neutral. Compact remains **OPT_IN_ONLY** for production MCP (experimental-hybrid modes). Character reduction is still not established LLM token savings. See `docs/iterations/f14-r11-production-promotion-matrix.json`.

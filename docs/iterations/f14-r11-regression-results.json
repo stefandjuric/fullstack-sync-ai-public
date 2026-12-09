@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R11",
+  "recordedAt": "2026-12-09T15:34:01.291929+00:00",
+  "gitHead": "e05ccb7d6303f186bfd682dbb234c98c43e19528",
+  "checks": [
+    {
+      "id": "build",
+      "status": "PASS",
+      "notes": "pnpm build after compact-mcp TS fix"
+    },
+    {
+      "id": "typecheck",
+      "status": "PASS"
+    },
+    {
+      "id": "retrieval-unit-suite",
+      "status": "PASS",
+      "tests": 63,
+      "files": 9
+    },
+    {
+      "id": "fixtures-and-eval-broader",
+      "status": "PASS_WITH_FIX",
+      "notes": "acceptance verdict assertion updated for L2-blocked tip; fixtures/no-execute/compact-mcp-eval/storage-eval-eval passed"
+    },
+    {
+      "id": "mcp-19-tools",
+      "status": "PASS",
+      "notes": "f1010-mcp-eval + analyze-api-change defaults"
+    },
+    {
+      "id": "no-execute",
+      "status": "PASS"
+    },
+    {
+      "id": "graph-unit",
+      "status": "PASS"
+    },
+    {
+      "id": "bm25-freshness",
+      "status": "PASS",
+      "heldOutReevalFresh": false
+    },
+    {
+      "id": "held-out-deterministic-reeval",
+      "status": "PASS",
+      "artifact": ".local/competitive-benchmark/results/r11-heldout-reeval.json",
+      "summary": {
+        "schemaVersion": "1.0.0",
+        "iteration": "F14-R11",
+        "recordedAt": "2026-12-09T15:31:08.685Z",
+        "fixture": "valid-project",
+        "heldOutPolicy": "every 5th of buildFixtureTasksFromSnapshot max 15; frozen labels not retuned",
+        "results": [
+          {
+            "label": "C_full_rank_first",
+            "taskCount": 3,
+            "coldIndexMs": 823.7551579999999,
+            "bm25FreshStale": false,
+            "meanPrecisionAt5": 0.20000000000000004,
+            "meanRecallAt5": 1,
+            "meanMrr": 0.7777666666666666,
+            "meanSerializedChars": 4110,
+            "warmP50Ms": 13.94,
+            "assemblyOptions": {
+              "embeddingWeight": 0,
+              "rankingMode": "off",
+              "packingPolicy": "rank-first",
+              "representation": "full"
+            }
+          },
+          {
+            "label": "compact_only",
+            "taskCount": 3,
+            "coldIndexMs": 651.5354909999996,
+            "bm25FreshStale": false,
+            "meanPrecisionAt5": 0.20000000000000004,
+            "meanRecallAt5": 1,
+            "meanMrr": 0.7777666666666666,
+            "meanSerializedChars": 3371,
+            "warmP50Ms": 5.473,
+            "assemblyOptions": {
+              "embeddingWeight": 0,
+              "rankingMode": "off",
+              "packingPolicy": "rank-first",
+              "representation": "compact"
+            }
+          },
+          {
+            "label": "D_compact_adaptive",
+            "taskCount": 3,
+            "coldIndexMs": 615.0103850000005,
+            "bm25FreshStale": false,
+            "meanPrecisionAt5": 0.20000000000000004,
+            "meanRecallAt5": 1,
+            "meanMrr": 0.7777666666666666,
+            "meanSerializedChars": 3360,
+            "warmP50Ms": 4.896,
+            "assemblyOptions": {
+              "embeddingWeight": 0,
+              "rankingMode": "off",
+              "packingPolicy": "adaptive-combined",
+              "representation": "compact"
+            }
+          },
+          {
+            "label": "adaptive_full",
+            "taskCount": 3,
+            "coldIndexMs": 638.6517080000003,
+            "bm25FreshStale": false,
+            "meanPrecisionAt5": 0.20000000000000004,
+            "meanRecallAt5": 1,
+            "meanMrr": 0.7777666666666666,
+            "meanSerializedChars": 4099,
+            "warmP50Ms": 5.468,
+            "assemblyOptions": {
+              "embeddingWeight": 0,
+              "rankingMode": "off",
+              "packingPolicy": "adaptive-combined",
+              "representation": "full"
+            }
+          }
+        ],
+        "attribution": {
+          "compactDeltaChars": 739,
+          "adaptiveAloneDeltaChars": 11,
+          "armDDeltaChars": 750,
+          "mrrUnchanged": true
+        }
+      }
+    },
+    {
+      "id": "aspnet-roslyn-full",
+      "status": "NOT_RUN",
+      "notes": "heavy; not blocking R11 consolidation \u2014 flag for R12"
+    },
+    {
+      "id": "docs-ti-sarif-full",
+      "status": "NOT_RUN",
+      "notes": "covered partially via package builds; full suite deferred to R12 CI"
+    },
+    {
+      "id": "openapi-contract",
+      "status": "PASS_VIA_BUILD",
+      "notes": "openapi package build/typecheck"
+    }
+  ],
+  "invariants": {
+    "graphSchema": "1.1.0",
+    "bm25IndexVersion": "1.1.0",
+    "productionMcpTools": 19,
+    "noProductionDefaultFlipInR11": true
+  },
+  "heldOutAttribution": {
+    "compactDeltaChars": 739,
+    "adaptiveAloneDeltaChars": 11,
+    "armDDeltaChars": 750,
+    "mrrUnchanged": true
+  }
+}

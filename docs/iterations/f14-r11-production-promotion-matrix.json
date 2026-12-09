@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R11",
+  "recordedAt": "2026-12-09T15:34:01.291929+00:00",
+  "gitHead": "e05ccb7d6303f186bfd682dbb234c98c43e19528",
+  "reconciledAgainst": [
+    "f14-r10-production-promotion-candidates.md",
+    "f14-r10-optimization-ablation-results.json",
+    "f14-r8-storage-architecture-decision.md",
+    "f14-r9-compact-context-representation-adr.md",
+    "r11-heldout-reeval.json"
+  ],
+  "candidates": [
+    {
+      "id": "bm25-freshness-correction",
+      "classification": "READY_FOR_INTEGRATION",
+      "alreadyOnBranch": true,
+      "supportingEvidence": "R2.1 PASS; BM25 1.1.0; R11 re-eval bm25FreshStale=false",
+      "affectedFiles": [
+        "packages/retrieval/src/bm25.ts",
+        "packages/retrieval/src/types.ts"
+      ],
+      "compatibility": "schema BM25 1.1.0; graph 1.1.0 untouched",
+      "regressionResults": "bm25.test.ts PASS in R11",
+      "rollback": "revert bm25 freshness binding commits if needed",
+      "limitations": [
+        "lexical \u2260 project freshness"
+      ]
+    },
+    {
+      "id": "compact-context-representation",
+      "classification": "OPT_IN_ONLY",
+      "alreadyOnBranch": true,
+      "supportingEvidence": "4110\u21923360/3371 chars; MRR unchanged; attributed primarily to representation:compact",
+      "affectedFiles": [
+        "packages/retrieval/src/hybrid-context.ts",
+        "apps/mcp-server/src/hybrid-context.ts"
+      ],
+      "compatibility": "production get_task_context mode unchanged; experimental-hybrid* already compact",
+      "regressionResults": "hybrid-context + compact-mcp tests PASS",
+      "rollback": "clients stay on production mode",
+      "limitations": [
+        "no provider token proof; do not flip production default in R11"
+      ],
+      "exactPromotedConfig": {
+        "representation": "compact",
+        "note": "do not require adaptive-combined for this measurement"
+      }
+    },
+    {
+      "id": "compact-json-persistence",
+      "classification": "REQUIRES_FOLLOW_UP",
+      "supportingEvidence": "R8 synthetic write amplification",
+      "affectedFiles": [
+        "packages/docs/src/persist.ts",
+        "packages/test-intelligence/src/persist.ts",
+        "packages/intelligence"
+      ],
+      "compatibility": "atomic write + schema must stay; readability tradeoff",
+      "regressionResults": "storage-eval tests PASS; production writers not changed in R11",
+      "rollback": "n/a \u2014 not applied",
+      "limitations": [
+        "needs per-artifact integration validation on develop"
+      ]
+    },
+    {
+      "id": "selective-lazy-artifact-loading",
+      "classification": "REQUIRES_FOLLOW_UP",
+      "supportingEvidence": "R8 selective load synthetic",
+      "affectedFiles": [
+        "artifact readers across docs/TI/intelligence"
+      ],
+      "compatibility": "must preserve full materialization semantics when required",
+      "regressionResults": "storage-eval PASS",
+      "rollback": "n/a",
+      "limitations": [
+        "do not promote on initial-load latency alone"
+      ]
+    },
+    {
+      "id": "adaptive-ranking",
+      "classification": "KEEP_EXPERIMENTAL",
+      "supportingEvidence": "R3; Arm D rankingMode off"
+    },
+    {
+      "id": "context-reservation",
+      "classification": "KEEP_EXPERIMENTAL",
+      "supportingEvidence": "R2.2 limited benefit"
+    },
+    {
+      "id": "optimized-references",
+      "classification": "OPT_IN_ONLY",
+      "supportingEvidence": "R9 library ~24%; not production MCP"
+    },
+    {
+      "id": "deterministic-text-packets",
+      "classification": "KEEP_EXPERIMENTAL",
+      "supportingEvidence": "R9"
+    },
+    {
+      "id": "model2vec",
+      "classification": "KEEP_EXPERIMENTAL",
+      "supportingEvidence": "R4 PARTIAL; research deps"
+    },
+    {
+      "id": "structural-packing",
+      "classification": "KEEP_EXPERIMENTAL",
+      "supportingEvidence": "R5 PARTIAL"
+    },
+    {
+      "id": "progressive-disclosure",
+      "classification": "KEEP_EXPERIMENTAL",
+      "supportingEvidence": "R9 cumulative caveat"
+    },
+    {
+      "id": "session-deduplication",
+      "classification": "REQUIRES_FOLLOW_UP",
+      "supportingEvidence": "defer until real client ack; unsafe history-only REJECTED"
+    },
+    {
+      "id": "incremental-file-scoped-analysis",
+      "classification": "REQUIRES_FOLLOW_UP",
+      "supportingEvidence": "R7 planner only; no file-scoped claim"
+    },
+    {
+      "id": "targeted-semantic-rebinding",
+      "classification": "REQUIRES_FOLLOW_UP",
+      "supportingEvidence": "not demonstrated"
+    },
+    {
+      "id": "reduced-mcp-tool-inventory",
+      "classification": "REQUIRES_FOLLOW_UP",
+      "supportingEvidence": "19 tools preserved by policy"
+    },
+    {
+      "id": "sqlite-production",
+      "classification": "REJECTED",
+      "supportingEvidence": "R8 ADR"
+    },
+    {
+      "id": "unsafe-history-only-suppression",
+      "classification": "REJECTED",
+      "supportingEvidence": "R6/R9"
+    },
+    {
+      "id": "second-authoritative-knowledge-graph",
+      "classification": "REJECTED",
+      "supportingEvidence": "architecture invariants"
+    },
+    {
+      "id": "combined-optimizations-without-benefit",
+      "classification": "REJECTED",
+      "supportingEvidence": "R9 H_combined ~0.4%; R10 adaptive alone ~11 chars"
+    },
+    {
+      "id": "character-count-as-token-savings",
+      "classification": "REJECTED",
+      "supportingEvidence": "no provider usage; L2 blocked"
+    }
+  ]
+}

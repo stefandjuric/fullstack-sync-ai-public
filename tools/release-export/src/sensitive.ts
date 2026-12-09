@@ -17,7 +17,7 @@ const HARDCODED_SECRET_ASSIGNMENT =
   /\b(?:api[_-]?key|api[_-]?secret|client[_-]?secret|private[_-]?key|access[_-]?token|auth[_-]?token|refresh[_-]?token|secret[_-]?key|password|passwd|db[_-]?password)\b\s*[:=]\s*(['"`])([^'"`\r\n]{8,})\1/i;
 const ABSOLUTE_DEVELOPER_PATH =
   /(?:\/(?:home|Users)\/[A-Za-z0-9._-]+\/[^\s"'<>\\]+|\b[A-Za-z]:\\Users\\[^\s"'<>]+)/;
-const PRIVATE_PROJECT = /\b(synprivx|synprivy|synprivx|synprivy)\b/i;
+const PRIVATE_PROJECT = /\b(zrnce|rivio|synprivx|synprivy)\b/i;
 const AUTHORIZATION_HEADER = /authorization\s*[:=]\s*['"]?\s*bearer\s+[^\s'"]+/i;
 
 const ENV_BASENAME = /(?:^|\/)\.env(?:\.|$)/i;

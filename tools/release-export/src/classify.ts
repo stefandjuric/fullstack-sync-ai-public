@@ -57,7 +57,7 @@ function isAllowlistedPath(relativePath: string, policy: ReleaseExportPolicy): {
   for (const dir of policy.allowedSourceDirectories) {
     if (pathUnderPrefix(p, dir)) {
       // docs package examples with private markers already excluded by pattern
-      if (p.includes('/examples/') && /synprivx|synprivy/i.test(p)) {
+      if (p.includes('/examples/') && /synprivx|synprivy|synprivx|synprivy/i.test(p)) {
         return { allowed: false, classification: 'PRIVATE_PROJECT_MATERIAL' };
       }
       if (/\.(test|spec)\.[cm]?[jt]sx?$/.test(p) || p.endsWith('.test.ts') || p.endsWith('.test.js')) {
@@ -135,7 +135,7 @@ export function classifyPath(
   const excluded = isExplicitlyExcluded(p, policy);
   if (excluded) {
     const classification: FileClassification =
-      excluded.includes('private project') || /synprivx|synprivy/i.test(p)
+      excluded.includes('private project') || /synprivx|synprivy|synprivx|synprivy/i.test(p)
         ? 'PRIVATE_PROJECT_MATERIAL'
         : excluded.includes('.local')
           ? 'PRIVATE_EVALUATION'

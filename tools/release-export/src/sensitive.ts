@@ -9,7 +9,7 @@ import type { FindingSeverity, ValidationFinding } from './types.ts';
 const PEM_BEGIN = /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----/;
 const BEARER = /bearer\s+[a-z0-9._~+/-]+=*/i;
 const PROVIDER_TOKEN =
-  /\b(?:(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9_]+|sk_test_[A-Za-z0-9_]+)\b/;
+  /\b(?:(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9_]+|sk_test_[A-Za-z0-9_]+|fssync_syn_secret_[A-Za-z0-9_]+)\b/;
 const JWT_TOKEN = /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/;
 const CREDENTIAL_URL =
   /\b(https?|postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|rediss|amqps?):\/\/([^/\s:@"'`]+):([^/\s@"'`]+)@/i;
@@ -17,7 +17,7 @@ const HARDCODED_SECRET_ASSIGNMENT =
   /\b(?:api[_-]?key|api[_-]?secret|client[_-]?secret|private[_-]?key|access[_-]?token|auth[_-]?token|refresh[_-]?token|secret[_-]?key|password|passwd|db[_-]?password)\b\s*[:=]\s*(['"`])([^'"`\r\n]{8,})\1/i;
 const ABSOLUTE_DEVELOPER_PATH =
   /(?:\/(?:home|Users)\/[A-Za-z0-9._-]+\/[^\s"'<>\\]+|\b[A-Za-z]:\\Users\\[^\s"'<>]+)/;
-const PRIVATE_PROJECT = /\b(synprivx|synprivy)\b/i;
+const PRIVATE_PROJECT = /\b(synprivx|synprivy|synprivx|synprivy)\b/i;
 const AUTHORIZATION_HEADER = /authorization\s*[:=]\s*['"]?\s*bearer\s+[^\s'"]+/i;
 
 const ENV_BASENAME = /(?:^|\/)\.env(?:\.|$)/i;

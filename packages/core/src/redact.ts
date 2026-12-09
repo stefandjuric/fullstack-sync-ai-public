@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 const BEARER = /bearer\s+[a-z0-9._~+/-]+=*/gi;
-const SECRET_TOKEN = /\b(?:sk|pk)_(?:live|test)_[A-Za-z0-9]+\b/g;
+const SECRET_TOKEN = /\b(?:(?:sk|pk)_(?:live|test)_[A-Za-z0-9]+|fssync_syn_secret_[A-Za-z0-9]+)\b/g;
 
 const ABSOLUTE_PATH =
   /(?:\/(?:home|Users|tmp|var|opt|private|root)\/[^\s"'<>\\]+|\b[A-Za-z]:[\\/][^\s"'<>]+)/g;

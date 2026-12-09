@@ -56,6 +56,36 @@ Authoritative specs live under `docs/architecture/application-intelligence-v3.md
 
 `.cursor/mcp.json` is local and gitignored. Commit `.cursor/mcp.example.json` instead. Do not commit `.env`, `.local/`, `dist/`, or `node_modules/`.
 
+## Git history, commits, and public development (mandatory)
+
+Owner policy: FullStack Sync AI must become a **complete public open-source project with meaningful Git history**, not a single squashed source dump. See `docs/development-workflow.md` and `CONTRIBUTING.md`.
+
+### History preservation (publication)
+
+1. Prefer publishing the **original Git history** when the complete history passes security, privacy, and licensing audit.
+2. If sanitization is required, preserve **individual commits**, authentic author metadata, timestamps, commit messages, and development structure wherever safe (for example history-filtering that rewrites unsafe blobs while keeping commit topology).
+3. Use a **single snapshot / orphan tip only as a last resort**, and only with **explicit owner approval**.
+4. Do **not** squash the entire project history. Do **not** fabricate historical commits, timestamps, or contribution activity.
+5. Preserve the original private repository and a verified backup. Do **not** delete either repository.
+6. This policy does **not** bypass the initial publication security audit: do not expose previously private Git history before the publication candidate is reviewed and approved (`docs/iterations/f14-oss-1-publication-plan.md`).
+
+### Iterative commit policy
+
+Every implementation iteration must produce **meaningful Git commits** for completed logical units (features, fixes, refactors, tests, docs, ADRs, eval infrastructure, iteration reports). Do **not** accumulate multiple completed iterations into one commit. An iteration is not fully completed until its reviewed changes are **committed**.
+
+Use Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `perf`, `build`, `ci`, `chore`) with the affected package or area when helpful. Messages must describe actual changes.
+
+### Public push policy (only after OSS transition is explicitly approved and completed)
+
+- Push reviewed commits after every completed iteration to the appropriate public `feature/*`, `fix/*`, or `develop` branch.
+- Verify the **remote** commit identity. A local commit is **not** equivalent to successful remote publication.
+- Preserve individual meaningful commits. Integrate into `develop` after mandatory regression gates. Keep `main` release-oriented.
+- Do **not** force-push. Do **not** publish credentials, private datasets, unrelated application source, or unauthorized third-party code.
+
+### Iteration completion reports (required)
+
+Every iteration completion report must include: (1) starting HEAD, (2) changed files and implementation summary, (3) test results, (4) commit messages and SHAs, (5) final local HEAD, (6) remote branch, (7) verified push status, (8) remaining uncommitted changes. Do not claim an iteration was published unless the remote commit has been verified.
+
 ## Rules for findings
 
 Prefer a missed issue over a guessed one.

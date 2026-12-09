@@ -20,13 +20,18 @@ Open source ≠ stable release maturity.
 
 Rationale: the public alpha already exists at `e24308c` / `v0.1.0-alpha.1`. Prefer continuing that repository rather than flipping private-repo visibility (which would publish unsanitized history).
 
-### Preferred migration shape
+### Preferred migration shape (history-preserving)
+
+Owner policy: publish **meaningful Git history**, not a squashed snapshot. See `docs/development-workflow.md`.
 
 1. Keep both remotes; no deletions; no visibility change until owner approval.
-2. Build a **sanitized publication tree** from current `develop` (complete product source).
-3. Publish via **clean continuation commits** onto public `develop`/`main` (do **not** import private Git history wholesale).
-4. Preserve original private history only on the private remote/backup.
-5. Optional later rename (`fullstack-sync-ai-public` → `fullstack-sync-ai`) after private archive rename — owner decision.
+2. **First preference:** publish original private history onto the canonical public development remote **only if** the complete history passes security, privacy, and licensing audit.
+3. **Second preference:** if sanitization is required, rewrite/filter unsafe blobs while **preserving individual commits**, authors, timestamps, messages, and topology wherever safe — then publish that sanitized history.
+4. **Last resort only (explicit owner approval):** orphan/single-snapshot continuation. Do not default to squashing the entire project.
+5. Preserve the original private repository and a verified backup at all times.
+6. Optional later rename (`fullstack-sync-ai-public` → `fullstack-sync-ai`) after private archive rename — owner decision.
+
+This policy does **not** bypass the publication audit: do not expose previously private history before owner review of the candidate.
 
 ## Mandatory pre-push sanitization (blockers)
 

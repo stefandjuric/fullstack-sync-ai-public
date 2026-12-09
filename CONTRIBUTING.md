@@ -27,6 +27,20 @@ CLI and MCP tests spawn built `apps/cli/dist/main.js` and `apps/mcp-server/dist/
 
 Branch conventions for the public development workflow: `main` (release-oriented), `develop` (integration), `feature/*`, `fix/*`, plus versioned tags.
 
+Full workflow, history-preservation rules, Conventional Commits, and iteration completion reporting: [docs/development-workflow.md](docs/development-workflow.md).
+
+## Git history and commits (mandatory)
+
+The owner requires a **complete public project with meaningful Git history**.
+
+- Prefer preserving original history (or sanitized history that keeps individual commits, authors, timestamps, and messages). Squashed single-snapshot publication is a **last resort** and needs explicit owner approval.
+- Do not fabricate historical commits or contribution activity.
+- Commit each completed logical unit of work. Do not bundle multiple finished iterations into one commit.
+- Use [Conventional Commits](https://www.conventionalcommits.org/): `feat`, `fix`, `refactor`, `test`, `docs`, `perf`, `build`, `ci`, `chore` (scope by package/area when useful).
+- After the public repository transition is approved and completed: push reviewed iteration commits to the public remote, verify the remote SHA, and never treat a local-only commit as “published.”
+- Do not force-push. Do not publish secrets, private application source, private datasets, or unauthorized third-party code.
+- The initial publication security audit still gates exposure of previously private history (`docs/iterations/f14-oss-1-publication-plan.md`).
+
 ## Repository structure
 
 | Path | Role |

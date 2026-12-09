@@ -7,17 +7,28 @@
 Preserve existing `v0.1.0-alpha.1`, issues, stars, and external links.
 
 **Keep as private backup:** `https://github.com/stefandjuric/fullstack-sync-ai`  
-Do **not** delete. Do **not** flip to public until/unless a separate history-scrubbed archive plan is approved.
+Do **not** delete. Preserve a verified backup before any history rewrite.
 
-## Why not “make the private repo public”?
+## History preservation (mandatory)
 
-Private history contains:
+Owner policy (`docs/development-workflow.md`):
+
+1. **Prefer publishing original Git history** if the complete history passes security, privacy, and licensing audit.
+2. If sanitization is required, preserve **individual commits**, authentic authors, timestamps, messages, and structure wherever safe (history filter/rewrite of unsafe content — **not** a full squash).
+3. Use a **single snapshot / orphan tip only as a last resort** with **explicit owner approval**.
+4. Do **not** squash the entire project history. Do **not** fabricate commits or contribution activity.
+
+The publication security audit still gates exposure of previously private history.
+
+## Why a raw “make private repo public” is currently blocked
+
+Private history currently contains (working-tree / history audit):
 
 - Private evaluation project markers (`synprivx` / `synprivy`)
 - Personal absolute paths
 - Secret-shaped detector fixtures that GitHub push protection rejects
 
-Removing files from HEAD does not remove them from history.
+Removing files from HEAD does **not** remove them from history. Prefer audit → sanitize-preserving-commits → publish, not invisibility flip of the private remote.
 
 ## Exact proposed remote operations (AFTER owner approval)
 
@@ -25,38 +36,44 @@ Removing files from HEAD does not remove them from history.
 # 0) Preconditions (local)
 git checkout develop
 pnpm build:csharp-analyzer && pnpm build && pnpm typecheck && pnpm test
-# Apply sanitization PR on develop (secret fixtures, path scrub, private-name scrub)
-# Re-run scans + pack:preview + release:export:plan
+# Complete sanitization that preserves commits where required
+# Re-run scans + pack:preview + release:export:plan + history audit
 
-# 1) Add public remote (no push yet)
-git remote add public git@github.com:stefandjuric/fullstack-sync-ai-public.git
-# or: git remote set-url --add --push origin git@github.com:stefandjuric/fullstack-sync-ai-public.git
+# 1) Remotes (no push yet)
+git remote add public git@github.com:stefandjuric/fullstack-sync-ai-public.git || true
+# Keep origin = private backup
 
-# 2) Publish sanitized tip as clean continuation (example)
-# Option A — orphan/clean branch from sanitized tree (preferred if histories diverge heavily):
+# 2A) Preferred — history passes audit as-is
+#   git push public <audited-branch>:develop
+#   Verify: git ls-remote public refs/heads/develop
+
+# 2B) Preferred when scrub needed — preserve commits via history filter
+#   Produce a sanitized clone/branch that keeps commit topology
+#   (tooling TBD in follow-up: e.g. git filter-repo with documented path/blob rules)
+#   Push sanitized branch to public develop
+#   Verify remote SHA; retain private original untouched
+
+# 2C) Last resort ONLY with explicit owner approval — orphan snapshot
 #   git checkout --orphan public-develop-oss
-#   git add -A && git commit -m "feat: open-source develop continuation from sanitized F14 tip"
-#   git push public public-develop-oss:develop
-#   # then open PR on public repo into main, or fast-forward main after review
-
-# Option B — if public repo agrees to reset develop to a reviewed sanitized commit:
-#   git push public SANITIZED_SHA:refs/heads/develop
-#   # NEVER --mirror private → public
+#   … single tree commit …
+#   Document why 2A/2B failed audit
 
 # 3) Do NOT
-# - git push --mirror
-# - gh repo edit --visibility public on the private repo (until history plan exists)
+# - squash all history by default
+# - git push --mirror private → public without audit
+# - force-push
+# - gh repo edit --visibility public on the private repo until a history plan is approved
 # - npm publish (out of scope for OSS.1)
 # - delete either repository
 ```
 
-## Sanitization work items (required before step 2)
+## Sanitization work items (required before public history push)
 
-1. Replace `sk_live_*` / `ghp_*` fixtures with `fssync_syn_secret_*` (match public alpha).
-2. Pseudonymize or remove private project names in published docs/scripts (`synprivx`→`synprivx`, `synprivy`→`synprivy` or delete private-only eval narratives).
+1. Replace `sk_live_*` / `ghp_*` fixtures with `fssync_syn_secret_*` (match public alpha) — preferably as normal commits or a filtering pass that preserves authorship.
+2. Pseudonymize or remove private project names in published docs/scripts (`synprivx`→`synprivx`, `synprivy`→`synprivy` or drop private-only narratives).
 3. Replace `/home/devuser/...` with portable placeholders in docs/iterations.
-4. Confirm `.local/`, competitor trees, and credentials remain gitignored.
-5. Re-audit with release-export + secret scan + full regression.
+4. Confirm `.local/`, competitor trees, and credentials remain gitignored / absent from published history.
+5. Re-audit with release-export + secret scan + full regression + history exposure review.
 
 ## Branch model on public repo
 
@@ -68,6 +85,8 @@ git remote add public git@github.com:stefandjuric/fullstack-sync-ai-public.git
 | `fix/*` | Regression repairs |
 | tags `v*` | Releases |
 
+After transition: push each completed iteration’s reviewed commits and verify remote tips (`docs/development-workflow.md`).
+
 ## npm
 
 No npm publish in OSS.1. Source openness may precede registry release.
@@ -75,4 +94,4 @@ No npm publish in OSS.1. Source openness may precede registry release.
 ## Verdict posture
 
 Preparation + audits + workflow templates are ready for owner review.  
-**Remote publication and visibility changes are gated.**
+**Remote publication and visibility changes remain gated.**

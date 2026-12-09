@@ -97,7 +97,12 @@ Clients remain on production `get_task_context` mode. Merge reverts are safe for
 
 ## 13. Local commit SHAs
 
-Filled after R11 commits (see tip log).
+Tip `f40ae1f`:
+
+```
+f40ae1f docs: consolidate F14-R11 optimization promotion and R12 integration plan
+05507c1 fix(retrieval): clear compact-mcp TS narrowing for production builds
+```
 
 ## 14. Exact recommended F14-R12 scope
 

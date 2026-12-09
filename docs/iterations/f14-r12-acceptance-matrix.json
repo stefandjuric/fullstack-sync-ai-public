@@ -53,7 +53,13 @@
     "featureBranchPreservedAt": "a9fd32a507e940a5e12661328d13ac377659241c",
     "externalInference": false,
     "credentialSearch": false,
-    "integrationCandidateHead": "5dd0f0922130475550e45a804105d5b71bc3d3a6"
+    "integrationCandidateHead": "5dd0f0922130475550e45a804105d5b71bc3d3a6",
+    "integrationFastForwardHead": "5dd0f0922130475550e45a804105d5b71bc3d3a6",
+    "postIntegrationDocCommits": [
+      "234d085ff6a7eba28c024675afaea108ff519d1d",
+      "608152fe4dbe6f1e3513927fd1046befc3a19248"
+    ],
+    "finalDevelopHeadNote": "Resolve live tip with git rev-parse develop; smoke-verified FF tip is integrationFastForwardHead"
   },
   "verdict": "F14_R12_DEVELOP_INTEGRATION_PARTIAL",
   "verdictRationale": "Local develop fast-forwarded to verified candidate 5dd0f09; F14 hard gates passed (BM25 1.1.0, compact OPT_IN_ONLY, MCP 19, graph 1.1.0, held-out attribution). Documentation F9.x accuracy gates remain red identically to pre-integration develop (not introduced by F14)."

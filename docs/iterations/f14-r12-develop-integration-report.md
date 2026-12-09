@@ -105,7 +105,7 @@ Attribution: compact −739 chars; adaptive beyond compact ≈ 11 chars. Matches
 
 ## 13. Final develop HEAD
 
-`234d085ff6a7eba28c024675afaea108ff519d1d` (FF candidate `5dd0f09` + post-integration docs; from `ee5ca43`)
+`5dd0f0922130475550e45a804105d5b71bc3d3a6` fast-forward from `ee5ca43`, plus post-integration documentation commits on `develop` (live tip: `git rev-parse develop`).
 
 ## 14. Rollback references
 
@@ -124,7 +124,8 @@ Follow `docs/specifications/f14-3-sap-track-synchronization-plan.md`: rebase `fe
 
 ## Post-integration verification
 
-- Final develop HEAD: `234d085ff6a7eba28c024675afaea108ff519d1d`
+- Fast-forward candidate HEAD: `5dd0f0922130475550e45a804105d5b71bc3d3a6`
+- Live develop tip after docs closure: run `git rev-parse develop` (includes post-integration documentation commits)
 - Working tree clean after FF: yes
 - Smoke: `pnpm build` PASS; `pnpm typecheck` PASS; MCP server + BM25 + no-execute **52/52** PASS
 - Compact opt-in + production defaults: preserved (MCP 19; BM25 1.1.0; graph 1.1.0)

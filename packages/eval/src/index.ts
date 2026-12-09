@@ -168,3 +168,20 @@ export {
   type PinnedReference,
   type PromotionClass,
 } from './f14-r10-competitive-prep.js';
+export {
+  F14_R10_BENCHMARK_ADAPTER_VERSION,
+  assertProductionMcpUnchanged,
+  benchmarkAdapterAssemblyOptions,
+  benchmarkFeatureAccessMatrix,
+  type BenchmarkAdapterAssemblyOptions,
+  type FeatureAccessChannel,
+  type FeatureAvailabilityRow,
+} from './f14-r10-benchmark-mcp-adapter.js';
+export {
+  F14_R10_NORMALIZATION_POLICY,
+  F14_R10_RESEARCH_ROOT,
+  F14_R10_RUN_VERSION,
+  buildRunManifest,
+  competitiveArmCatalog,
+  revisedLiveAgentBudgetFromMeasuredPayloads,
+} from './f14-r10-competitive-run.js';

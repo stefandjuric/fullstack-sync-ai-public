@@ -48,6 +48,26 @@ describe('F14-R10 competitive benchmark preparation', () => {
         model: os.cpus()[0]?.model ?? 'unknown',
       };
 
+      // F14-R10.2 owns the canonical iteration artifacts once the deterministic
+      // competitive verdict is recorded. Prep still validates locally but must
+      // not clobber provisioning/L0/L1 deliverables.
+      const acceptancePath = path.join(outDir, 'f14-r10-acceptance-matrix.json');
+      let skipCanonicalWrites = false;
+      if (fs.existsSync(acceptancePath)) {
+        try {
+          const existing = JSON.parse(fs.readFileSync(acceptancePath, 'utf8')) as {
+            iteration?: string;
+            verdict?: string;
+          };
+          skipCanonicalWrites =
+            existing.iteration === 'F14-R10.2' &&
+            typeof existing.verdict === 'string' &&
+            existing.verdict.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_');
+        } catch {
+          skipCanonicalWrites = false;
+        }
+      }
+
       const fixtureSnapshots: Array<{
         id: string;
         projectRoot: string;
@@ -226,7 +246,7 @@ describe('F14-R10 competitive benchmark preparation', () => {
         unavailableUntilProviderHooks: ['exact tool-registration overhead in client prompt'],
       };
 
-      writeJson(outDir, 'f14-r10-reference-inventory.json', {
+      if (!skipCanonicalWrites) writeJson(outDir, 'f14-r10-reference-inventory.json', {
         schemaVersion: '1.0.0',
         iteration: 'F14-R10',
         recordedAt: startedAt,
@@ -239,9 +259,9 @@ describe('F14-R10 competitive benchmark preparation', () => {
         externalInference: false,
       });
 
-      writeJson(outDir, 'f14-r10-capability-matrix.json', capabilityMatrix);
+      if (!skipCanonicalWrites) writeJson(outDir, 'f14-r10-capability-matrix.json', capabilityMatrix);
 
-      writeJson(outDir, 'f14-r10-task-dataset.json', {
+      if (!skipCanonicalWrites) writeJson(outDir, 'f14-r10-task-dataset.json', {
         schemaVersion: '1.0.0',
         iteration: 'F14-R10',
         datasetId: dataset.id,
@@ -283,7 +303,7 @@ describe('F14-R10 competitive benchmark preparation', () => {
         ),
       });
 
-      writeJson(outDir, 'f14-r10-deterministic-results.json', {
+      if (!skipCanonicalWrites) writeJson(outDir, 'f14-r10-deterministic-results.json', {
         schemaVersion: '1.0.0',
         iteration: 'F14-R10',
         recordedAt: startedAt,
@@ -297,9 +317,9 @@ describe('F14-R10 competitive benchmark preparation', () => {
         publishedAlphaArmB: 'not-run — isolated install after approval',
       });
 
-      writeJson(outDir, 'f14-r10-agent-evaluation-plan.json', agentPlan);
+      if (!skipCanonicalWrites) writeJson(outDir, 'f14-r10-agent-evaluation-plan.json', agentPlan);
 
-      writeJson(outDir, 'f14-r10-acceptance-matrix.json', {
+      if (!skipCanonicalWrites) writeJson(outDir, 'f14-r10-acceptance-matrix.json', {
         schemaVersion: '1.0.0',
         iteration: 'F14-R10',
         f14r9ClosedAs: 'COMPLETE',
@@ -342,33 +362,35 @@ describe('F14-R10 competitive benchmark preparation', () => {
         verdict: 'F14_R10_BENCHMARK_READY_FOR_PROVISIONING',
       });
 
-      writeProtocol();
-      writeProvisioningPlan(budget, mcpAvail);
-      writeReport({
-        head,
-        hw,
-        startedAt,
-        taskCount: dataset.tasks.length,
-        deterministicResults,
-        promotions,
-        budget,
-        mcpAvail,
-      });
+      if (!skipCanonicalWrites) {
+        writeProtocol();
+        writeProvisioningPlan(budget, mcpAvail);
+        writeReport({
+          head,
+          hw,
+          startedAt,
+          taskCount: dataset.tasks.length,
+          deterministicResults,
+          promotions,
+          budget,
+          mcpAvail,
+        });
 
-      // Spec status update
-      fs.writeFileSync(
-        path.join(repoRoot, 'docs/specifications/f14-r10-competitive-benchmark-specification.md'),
-        fs
-          .readFileSync(
-            path.join(repoRoot, 'docs/specifications/f14-r10-competitive-benchmark-specification.md'),
-            'utf8',
-          )
-          .replace(
-            '- **Status:** Specification only — do not execute in F14-R9',
-            '- **Status:** Preparation complete — awaiting consolidated provisioning & live-agent budget approval (`F14_R10_BENCHMARK_READY_FOR_PROVISIONING`)',
-          ),
-        'utf8',
-      );
+        // Spec status update
+        fs.writeFileSync(
+          path.join(repoRoot, 'docs/specifications/f14-r10-competitive-benchmark-specification.md'),
+          fs
+            .readFileSync(
+              path.join(repoRoot, 'docs/specifications/f14-r10-competitive-benchmark-specification.md'),
+              'utf8',
+            )
+            .replace(
+              '- **Status:** Specification only — do not execute in F14-R9',
+              '- **Status:** Preparation complete — awaiting consolidated provisioning & live-agent budget approval (`F14_R10_BENCHMARK_READY_FOR_PROVISIONING`)',
+            ),
+          'utf8',
+        );
+      }
 
       expect(deterministicResults.length).toBeGreaterThanOrEqual(4);
       expect(deterministicResults.every((r) => r.taskCount > 0)).toBe(true);

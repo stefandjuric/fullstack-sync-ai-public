@@ -185,3 +185,12 @@ export {
   competitiveArmCatalog,
   revisedLiveAgentBudgetFromMeasuredPayloads,
 } from './f14-r10-competitive-run.js';
+export {
+  F14_R10_L2_HARD_CEILING_USD,
+  GPT_61_TERRA_STANDARD_RATES_USD_PER_M,
+  canReserve,
+  emptyLedger,
+  estimateReservationUsd,
+  type SpendLedgerState,
+  type SpendReservation,
+} from './f14-r10-l2-spend-ledger.js';

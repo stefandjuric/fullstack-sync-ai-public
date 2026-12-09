@@ -139,8 +139,15 @@ Arms A–G × 5 tasks × 3 repeats = **105 runs**. Estimated ≈ **$0.64**; **ha
 ## 17. Commit identities
 
 - Prep gate HEAD: `0902995`
-- Competitor / public repo SHAs: inventory
-- R10.2 harness + evidence commits: follow this report
+- R10.2 harness: `51287bd`
+- R10.2 evidence docs: `e45bbe2` (tip before SHA-table fill: `e45bbe2dee606403aa4b579a8a918b280d8bc4cd`)
+- Competitor / public repo SHAs: `f14-r10-reference-inventory.json`
+
+```
+e45bbe2 docs: record F14-R10.2 deterministic competitive benchmark results
+51287bd feat(eval): add F14-R10.2 competitive run harness and benchmark adapter
+```
+
 
 ## 18. Remaining approvals
 

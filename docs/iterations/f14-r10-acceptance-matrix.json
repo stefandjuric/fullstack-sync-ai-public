@@ -59,5 +59,10 @@
     "optimizedReferences": "PROMOTE_CANDIDATE",
     "textRepresentation": "KEEP_EXPERIMENTAL",
     "compactRepresentation": "PROMOTE_CANDIDATE"
-  }
+  },
+  "endingHeadPendingCommit": false,
+  "r10_2Commits": [
+    "51287bd",
+    "e45bbe2"
+  ]
 }

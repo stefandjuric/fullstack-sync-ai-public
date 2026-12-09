@@ -37,13 +37,23 @@
     "heldOutABCExecuted": true,
     "mcpCompatibility": true,
     "releaseBoundaryAudit": true,
-    "localDevelopFastForward": "PENDING_AT_MATRIX_WRITE",
+    "localDevelopFastForward": true,
+    "finalDevelopHead": "5dd0f0922130475550e45a804105d5b71bc3d3a6",
+    "postIntegrationSmoke": {
+      "build": true,
+      "typecheck": true,
+      "mcpServerTests": true,
+      "bm25Tests": true,
+      "noExecute": true
+    },
     "remotePush": false,
     "mainMerge": false,
     "sapWorktreeUntouched": true,
+    "sapHead": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+    "featureBranchPreservedAt": "a9fd32a507e940a5e12661328d13ac377659241c",
     "externalInference": false,
     "credentialSearch": false
   },
   "verdict": "F14_R12_DEVELOP_INTEGRATION_PARTIAL",
-  "verdictRationale": "F14 retrieval integration candidate verified and eligible for local develop fast-forward; documentation F9.x accuracy gates remain red identically on develop baseline (not introduced by F14). All F14-specific hard gates passed."
+  "verdictRationale": "Local develop fast-forwarded to verified candidate 5dd0f09; F14 hard gates passed (BM25 1.1.0, compact OPT_IN_ONLY, MCP 19, graph 1.1.0, held-out attribution). Documentation F9.x accuracy gates remain red identically to pre-integration develop (not introduced by F14)."
 }

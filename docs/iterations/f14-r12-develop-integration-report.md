@@ -105,7 +105,7 @@ Attribution: compact −739 chars; adaptive beyond compact ≈ 11 chars. Matches
 
 ## 13. Final develop HEAD
 
-Recorded after fast-forward in the acceptance matrix / post-integration section below.
+`5dd0f0922130475550e45a804105d5b71bc3d3a6` (fast-forward from `ee5ca43` via `integration/f14-r12-verify`)
 
 ## 14. Rollback references
 
@@ -124,9 +124,10 @@ Follow `docs/specifications/f14-3-sap-track-synchronization-plan.md`: rebase `fe
 
 ## Post-integration verification
 
-Filled after develop fast-forward:
-
-- Final develop HEAD: _(pending)_
-- Working tree clean: _(pending)_
-- Smoke build/typecheck/MCP: _(pending)_
-- SAP worktree unchanged: `ee5ca43` expected
+- Final develop HEAD: `5dd0f0922130475550e45a804105d5b71bc3d3a6`
+- Working tree clean after FF: yes
+- Smoke: `pnpm build` PASS; `pnpm typecheck` PASS; MCP server + BM25 + no-execute **52/52** PASS
+- Compact opt-in + production defaults: preserved (MCP 19; BM25 1.1.0; graph 1.1.0)
+- SAP worktree unchanged: `feature/f14-sap-csn` @ `ee5ca43`
+- Feature branch preserved: `feature/f14-retrieval-optimization` @ `a9fd32a`
+- Public repo / npm: unchanged (no push, no publish)

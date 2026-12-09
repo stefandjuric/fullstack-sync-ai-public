@@ -150,3 +150,21 @@ export {
   symbolUnit,
   unitKindOf,
 } from './units.js';
+export {
+  F14_R10_AUTHORIZED_FIXTURES,
+  F14_R10_PINNED_REFERENCES,
+  F14_R10_PRIMARY_CANDIDATE,
+  F14_R10_PREP_VERSION,
+  buildFixtureTasksFromSnapshot,
+  buildPublicFixtureDataset,
+  classifyPromotionCandidates,
+  estimateLiveAgentBudget,
+  experimentalMcpAvailability,
+  loadFixtureConfig,
+  runDeterministicFixtureArm,
+  type BenchmarkArmId,
+  type DeterministicArmResult,
+  type FixtureCorpusSpec,
+  type PinnedReference,
+  type PromotionClass,
+} from './f14-r10-competitive-prep.js';

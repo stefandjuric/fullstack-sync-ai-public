@@ -3,6 +3,14 @@
 **Status:** Owner authorized L2 under USD 15 ceiling with model `gpt-6.1-terra` — **BLOCKED on missing API credentials**  
 **Deterministic prerequisite:** `F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE` (accepted)
 
+## Resume attempt (F14-R10.3)
+
+- Checked at HEAD `fe2a933`.
+- Authorized ceiling for resume: **USD 5**.
+- Model unchanged: `gpt-6.1-terra`.
+- Result: still **BLOCKED** — `OPENAI_API_KEY` not present in process env / project-local dotenv.
+- Actual spend: **$0.00**.
+
 ## Model (updated from gpt-5-mini)
 
 | Field | Value |

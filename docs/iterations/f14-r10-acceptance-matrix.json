@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "iteration": "F14-R10.3",
+  "iteration": "F14-R10.3-resume",
   "startingHead": "0902995a982ee7b3468a65d001972c05947322d9",
   "preparationGateAccepted": "F14_R10_BENCHMARK_READY_FOR_PROVISIONING",
   "provisioning": {
@@ -68,7 +68,7 @@
   ],
   "deterministicVerdict": "F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE",
   "l2Verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
-  "l2BlockReason": "No authorized OpenAI API credentials in environment; gpt-6.1-terra pricing verified but smoke call not possible; no silent model substitution.",
+  "l2BlockReason": "Resume at fe2a933: OPENAI_API_KEY unavailable; smoke/Phase1 not started; ceiling now USD 5.",
   "l2Model": {
     "id": "gpt-6.1-terra",
     "defaultSnapshot": "gpt-6.1-terra",
@@ -80,7 +80,7 @@
       "cacheWrite30m": 1.25,
       "output": 5.0
     },
-    "hardCeilingUsd": 15.0,
+    "hardCeilingUsd": 5.0,
     "actualSpendUsd": 0.0
   },
   "deterministicClosure": {
@@ -96,5 +96,5 @@
     "productionMcpToolCount": 19
   },
   "l3Unauthorized": true,
-  "updatedAt": "2026-12-09T01:30:38.310171+00:00"
+  "updatedAt": "2026-12-09T15:02:28.033894+00:00"
 }

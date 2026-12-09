@@ -1,11 +1,12 @@
 {
-  "schemaVersion": "1.0.0",
-  "iteration": "F14-R10.3",
+  "schemaVersion": "1.1.0",
+  "iteration": "F14-R10.3-resume",
   "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
   "currency": "USD",
-  "hardCeiling": 15.0,
+  "hardCeiling": 5.0,
+  "priorCeilingNote": "Owner resume authorization set initial hard ceiling to USD 5 (was 15 in blocked prep).",
   "pricingVerifiedAt": "2026-12-09",
-  "pricingSource": "https://developers.openai.com/api/docs/pricing",
+  "pricingSource": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
   "model": "gpt-6.1-terra",
   "ratesUsdPerMTokens": {
     "input": 1.0,
@@ -13,21 +14,27 @@
     "cacheWrite30m": 1.25,
     "output": 5.0
   },
-  "reservationPolicy": {
-    "beforeEachRequest": "reserve conservative upper bound from known input size + max_output_tokens + applicable rates including cache writes",
-    "inFlight": "account reserved cost before starting additional work",
-    "execution": "prefer sequential",
-    "stopIf": [
-      "projected spend would exceed hardCeiling",
-      "usage accounting unavailable or irreconcilable",
-      "credentials missing"
-    ]
+  "resumeCheck": {
+    "checkedAt": "2026-12-09T15:02:28.033894+00:00",
+    "startingHead": "fe2a933ef0e6db7d6dc79905d28b5bd88f38e527",
+    "openaiApiKeyPresent": false,
+    "smokeTestAttempted": false,
+    "modelDocsReachable": true,
+    "accountAvailabilityVerified": false
   },
   "entries": [
     {
-      "id": "ledger-init",
+      "id": "resume-init",
       "type": "meta",
-      "description": "Ledger opened; no API credentials available — no reservations or charges",
+      "description": "Resume F14-R10.3; key absent; no charges",
+      "reservedUsd": 0,
+      "actualUsd": 0,
+      "status": "blocked"
+    },
+    {
+      "id": "smoke-skipped",
+      "type": "smoke",
+      "description": "Responses API smoke not started \u2014 credentials unavailable",
       "reservedUsd": 0,
       "actualUsd": 0,
       "status": "blocked"
@@ -35,7 +42,7 @@
   ],
   "reservedInFlightUsd": 0,
   "actualSpendUsd": 0,
-  "remainingCeilingUsd": 15.0,
+  "remainingCeilingUsd": 5.0,
   "smokeTestsCountedSeparately": true,
   "smokeTestSpendUsd": 0
 }

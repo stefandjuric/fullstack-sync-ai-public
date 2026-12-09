@@ -68,16 +68,54 @@
     }
   ],
   "arms": {
-    "A": { "label": "agent-only", "executedRuns": 0, "mcp": null },
-    "B": { "label": "fssync-public-alpha", "executedRuns": 0, "mcp": "alpha get_task_context production defaults" },
-    "C": { "label": "fssync-dev-defaults", "executedRuns": 0, "mcp": "current get_task_context production defaults" },
-    "D": { "label": "fssync-frozen-candidate", "executedRuns": 0, "mcp": "experimental-hybrid-combined / compact; embeddings off; no library-only optimized-refs as product claim" },
-    "E": { "label": "semble-0.9.0", "executedRuns": 0, "mcp": "CLI semble search only (no agent install wiring)" },
-    "F": { "label": "codegraph-1.6.7", "executedRuns": 0, "mcp": "CLI codegraph query/context (no codegraph install wiring)" },
-    "G": { "label": "devlens-1.0.3", "executedRuns": 0, "mcp": "CLI find-nodes/get-context; AGPL isolated process" }
+    "A": {
+      "label": "agent-only",
+      "executedRuns": 0,
+      "mcp": null
+    },
+    "B": {
+      "label": "fssync-public-alpha",
+      "executedRuns": 0,
+      "mcp": "alpha get_task_context production defaults"
+    },
+    "C": {
+      "label": "fssync-dev-defaults",
+      "executedRuns": 0,
+      "mcp": "current get_task_context production defaults"
+    },
+    "D": {
+      "label": "fssync-frozen-candidate",
+      "executedRuns": 0,
+      "mcp": "experimental-hybrid-combined / compact; embeddings off; no library-only optimized-refs as product claim"
+    },
+    "E": {
+      "label": "semble-0.9.0",
+      "executedRuns": 0,
+      "mcp": "CLI semble search only (no agent install wiring)"
+    },
+    "F": {
+      "label": "codegraph-1.6.7",
+      "executedRuns": 0,
+      "mcp": "CLI codegraph query/context (no codegraph install wiring)"
+    },
+    "G": {
+      "label": "devlens-1.0.3",
+      "executedRuns": 0,
+      "mcp": "CLI find-nodes/get-context; AGPL isolated process"
+    }
   },
   "runs": [],
   "phase1Complete": false,
   "phase2Complete": false,
-  "phase3Complete": false
+  "phase3Complete": false,
+  "resume": {
+    "checkedAt": "2026-12-09T15:02:28.033894+00:00",
+    "startingHead": "fe2a933ef0e6db7d6dc79905d28b5bd88f38e527",
+    "hardCeilingUsd": 5.0,
+    "openaiApiKeyPresent": false,
+    "smokeTestExecuted": false,
+    "phase1Executed": false,
+    "phase2Executed": false,
+    "blockReason": "OPENAI_API_KEY still unavailable in process env and project-local dotenv files; unrelated credential stores not accessed."
+  }
 }

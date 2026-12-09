@@ -6,7 +6,7 @@
     "taskCount": 115,
     "sembleHeldOutFileMrr": 0.685,
     "codegraphHeldOutFileMrr": 0.632,
-    "devlensHeldOutFileMrr": 0.250,
+    "devlensHeldOutFileMrr": 0.25,
     "fssyncBcdFixtureSeedRanking": "tied",
     "compactCharsBefore": 4110,
     "compactCharsAfter": 3360,
@@ -40,5 +40,10 @@
     ],
     "doNotCompareDirectly": "FSSync in-process retrieval latency vs competitor subprocess or end-to-end latency"
   },
-  "statisticalClaim": "No statistical superiority claimed or computable (zero runs)."
+  "statisticalClaim": "No statistical superiority claimed or computable (zero runs).",
+  "resume": {
+    "checkedAt": "2026-12-09T15:02:28.033894+00:00",
+    "hardCeilingUsd": 5.0,
+    "runsCompleted": 0
+  }
 }

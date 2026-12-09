@@ -18,14 +18,18 @@
       "missingCriticalEvidence"
     ],
     "agentSelfAssessmentNotGroundTruth": true,
-    "paidLlmJudge": "not used in blocked pilot; if used later must be booked in $15 ceiling"
+    "paidLlmJudge": "not used; blocked before any model call; if used later must be booked in $5 ceiling"
   },
   "tasks": [
     {
       "pilotIndex": 1,
       "taskId": "excalidraw-exact-WorkerPool",
-      "requiredFiles": ["workers.ts"],
-      "requiredSymbols": ["WorkerPool"],
+      "requiredFiles": [
+        "workers.ts"
+      ],
+      "requiredSymbols": [
+        "WorkerPool"
+      ],
       "requiredRelationships": [],
       "evidenceBasis": "export class WorkerPool in workers.ts (line ~23)",
       "agentAnswers": [],
@@ -34,8 +38,12 @@
     {
       "pilotIndex": 2,
       "taskId": "dub-nl-nodemailer",
-      "requiredFiles": ["packages/email/src/send-via-nodemailer.ts"],
-      "requiredSymbols": ["sendViaNodeMailer"],
+      "requiredFiles": [
+        "packages/email/src/send-via-nodemailer.ts"
+      ],
+      "requiredSymbols": [
+        "sendViaNodeMailer"
+      ],
       "requiredRelationships": [],
       "evidenceBasis": "export const sendViaNodeMailer in send-via-nodemailer.ts",
       "agentAnswers": [],
@@ -49,7 +57,11 @@
         "packages/email/src/send-via-resend.ts",
         "packages/email/src/send-via-nodemailer.ts"
       ],
-      "requiredSymbols": ["sendEmail", "sendEmailViaResend", "sendViaNodeMailer"],
+      "requiredSymbols": [
+        "sendEmail",
+        "sendEmailViaResend",
+        "sendViaNodeMailer"
+      ],
       "requiredRelationships": [
         "sendEmail branches to sendEmailViaResend or sendViaNodeMailer"
       ],
@@ -60,8 +72,14 @@
     {
       "pilotIndex": 4,
       "taskId": "l2-impact-WorkerPool-callers",
-      "requiredFiles": ["workers.ts", "subset/subset-main.ts"],
-      "requiredSymbols": ["WorkerPool", "getOrCreateWorkerPool"],
+      "requiredFiles": [
+        "workers.ts",
+        "subset/subset-main.ts"
+      ],
+      "requiredSymbols": [
+        "WorkerPool",
+        "getOrCreateWorkerPool"
+      ],
       "requiredRelationships": [
         "subset-main.ts imports WorkerPool from ../workers and calls WorkerPool.create"
       ],
@@ -72,8 +90,12 @@
     {
       "pilotIndex": 5,
       "taskId": "excalidraw-arch-AppState",
-      "requiredFiles": ["types.ts"],
-      "requiredSymbols": ["AppState"],
+      "requiredFiles": [
+        "types.ts"
+      ],
+      "requiredSymbols": [
+        "AppState"
+      ],
       "requiredRelationships": [],
       "evidenceBasis": "export interface AppState extends ElementsState in types.ts (~line 304)",
       "agentAnswers": [],
@@ -81,5 +103,7 @@
     }
   ],
   "scores": [],
-  "pendingManualJudgments": "all — no agent outputs"
+  "pendingManualJudgments": "all \u2014 no agent outputs",
+  "resumeCheckedAt": "2026-12-09T15:02:28.033894+00:00",
+  "frozenLabelsUnchanged": true
 }

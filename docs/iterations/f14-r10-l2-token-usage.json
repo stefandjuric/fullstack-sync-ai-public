@@ -17,5 +17,7 @@
   "perTask": [],
   "unavailableFields": [
     "provider_usage_until_first_successful_response"
-  ]
+  ],
+  "resumeCheckedAt": "2026-12-09T15:02:28.033894+00:00",
+  "hardCeilingUsd": 5.0
 }

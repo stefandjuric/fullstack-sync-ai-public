@@ -208,7 +208,10 @@ Single consolidated gate in the provisioning plan (install + AGPL + clones + inf
 
 ## Commits
 
-Recorded after local commits.
+| Change | SHA |
+| --- | --- |
+| Prep harness | `4110893` |
+| Documentation / artifacts / approval gate | `5ef0c89` |
 
 ## Repro (prep only)
 

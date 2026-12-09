@@ -4,7 +4,7 @@
 
 FullStack Sync AI is a local-first Application Knowledge Infrastructure for developers and AI coding agents. It builds source-backed knowledge about frontend components, backend endpoints, API contracts, architecture, dependencies, business rules, requirements, tests, change impact, and potential test gaps — then exposes that knowledge through a CLI and an MCP server your coding agent can query.
 
-> **Status:** Pre-1.0 developer preview. License: **Apache-2.0**. The project is moving to **full open-source development** (complete product source + active branches). That is **not** a claim of stable release maturity. npm package publication remains a **separate** owner-authorized step; the workspace package may still be `private: true` until then. See [ROADMAP.md](ROADMAP.md) and [docs/iterations/f14-oss-1-publication-plan.md](docs/iterations/f14-oss-1-publication-plan.md).
+> **Status:** Pre-1.0 developer preview. License: **Apache-2.0**. The canonical public development branch is **`develop`** (complete product source, including Living Documentation, Test Intelligence, SARIF/intelligence foundations, and eval harnesses). `main` / `v0.1.0-alpha.1` preserve the earlier alpha snapshot. Full open-source availability is **not** stable release maturity. npm publication remains a **separate** owner-authorized step (`private: true` until then). See [ROADMAP.md](ROADMAP.md) and [docs/development-workflow.md](docs/development-workflow.md).
 
 It is **not** a replacement for coding agents, static analyzers, test runners, or observability systems. Analysis is static and incomplete by design: prefer a missed finding over a guessed one.
 
@@ -43,9 +43,13 @@ The tool stores a description of a task as metadata; production retrieval uses e
 | ASP.NET Core Roslyn analysis | AVAILABLE_WITH_EXPLICIT_CONFIGURATION (source-build) |
 | ASP.NET Core static subset | AVAILABLE_WITH_EXPLICIT_CONFIGURATION (`auto` fallback) |
 | Experimental hybrid / adaptive context modes | EXPERIMENTAL (opt-in tool args) |
+| Compact task context representation | EXPERIMENTAL (opt-in; serialized **character** budgets ≠ measured LLM **token** savings) |
+| Passive SARIF / intelligence import (`@fssync/intelligence`) | AVAILABLE (imported-tool-claim only) |
+| Retrieval / MCP evaluation harness (`@fssync/eval`) | AVAILABLE (deterministic; no AI provider) |
 | Experimental test planning / generation | EXPERIMENTAL |
 | Passive execution-report inspection | AVAILABLE (persisted reports only) |
 | Controlled target test execution | DISABLED_FOR_PUBLIC_ALPHA |
+| SAP CAP CSN importer | PLANNED (separate public-safe feature branch; not in this tree yet) |
 
 See [docs/capability-matrix.md](docs/capability-matrix.md) for the full matrix and limitations.
 
@@ -159,6 +163,8 @@ See [docs/use-cases.md](docs/use-cases.md) and [docs/developer-onboarding.md](do
 - Impact reachability is not a runtime or breakage prediction; `NO_IMPACT_IDENTIFIED` is not “safe to change”.
 - Experimental planning/generation must not be treated as compiled or executed.
 - Controlled target execution: `DISABLED_FOR_PUBLIC_ALPHA`.
+- Live embedding / L2–L3 agent evaluation tracks remain deferred where noted in F14 docs.
+- Compact/hybrid size wins are reported as serialized character (and related) metrics — **do not** treat them as measured LLM token savings.
 - Scan report `--output` paths must stay under `--project` (absolute/traversal escapes rejected; see CLI reference).
 - Verified on Linux x86_64 only for clean-environment install.
 

@@ -587,11 +587,10 @@ export function buildTextPacket(
       lines.push(`prov: ${JSON.stringify(c.prov)}`);
       if (c.red) lines.push(`redaction: ${JSON.stringify(c.red)}`);
     }
-    if (disclosure !== 'DISCOVERY') {
-      lines.push('```');
-      lines.push(c.text);
-      lines.push('```');
-    }
+    // DISCOVERY returns above via continue; remaining levels include source text.
+    lines.push('```');
+    lines.push(c.text);
+    lines.push('```');
   }
 
   if (disclosure === 'FULL_EVIDENCE') {

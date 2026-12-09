@@ -73,7 +73,9 @@ Skipped: Model2Vec research eval (venv absent) — acceptable experimental defer
 
 ## 11–12. Develop integration / rollback
 
-Recorded after fast-forward below. Pre-repair tag: `f14-r12-1-rollback-develop` → `a4548ae`.
+- Final develop HEAD: `f5a0e892739e47a89a10410e774e3788e7487a87`
+- Pre-repair rollback tag: `f14-r12-1-rollback-develop` → `a4548ae`
+- Integration: local fast-forward only (no push)
 
 ## 13. Remaining limitations
 
@@ -87,5 +89,5 @@ Develop is clean for SAP rebase once this repair is fast-forwarded. Update `f14-
 
 ## Post-integration
 
-- Final develop HEAD: _(filled on FF)_
+- Final develop HEAD: `f5a0e892739e47a89a10410e774e3788e7487a87`
 - SAP unchanged: `ee5ca43`

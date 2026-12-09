@@ -17,7 +17,16 @@
     "productionDefaultsUnchanged": true,
     "fullSuiteRepeatedPass": true,
     "sapWorktreeUntouched": true,
-    "remotePush": false
+    "remotePush": false,
+    "finalDevelopHead": "f5a0e892739e47a89a10410e774e3788e7487a87",
+    "localDevelopFastForward": true,
+    "postIntegrationSmoke": {
+      "build": true,
+      "typecheck": true,
+      "docsAccuracy": true,
+      "mcp": true,
+      "noExecute": true
+    }
   },
   "verdict": "F14_R12_1_DOCUMENTATION_REGRESSION_REPAIR_COMPLETE",
   "verdictRationale": "All five inherited Documentation Intelligence failures resolved by restoring Roslyn-semantic analysis and fail-closed accuracy-gate prerequisites; full suite green twice; schemas/MCP/defaults unchanged."

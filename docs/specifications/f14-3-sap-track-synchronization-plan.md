@@ -4,7 +4,7 @@
 - **Date:** 2026-12-09
 - **SAP branch:** `feature/f14-sap-csn` @ `ee5ca43` (unchanged; still behind post-R12 develop)
 - **Post-R12 develop tip (historical PARTIAL):** `a4548ae` — retrieval integrated; docs accuracy red without built Roslyn DLL
-- **Post-R12.1 verified develop baseline:** resolve via `git rev-parse develop` after R12.1 fast-forward (docs accuracy green with Roslyn built)
+- **Post-R12.1 verified develop baseline:** `f5a0e892739e47a89a10410e774e3788e7487a87` (docs accuracy green; build Roslyn via `pnpm build:csharp-analyzer`)
 - **CSN spec:** `docs/specifications/f14-3-sap-csn-implementation-specification.md`
 - **R12.1 note:** Rebase SAP onto the R12.1 develop tip (not `a4548ae`) so Documentation Intelligence accuracy gates and `build:csharp-analyzer` hygiene are present before CSN work.
 

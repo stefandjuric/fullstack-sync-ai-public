@@ -3,7 +3,7 @@
 - **Date:** 2026-12-09
 - **Worktree:** `/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization`
 - **Branch:** `feature/f14-retrieval-optimization`
-- **Starting HEAD:** `ed76ff7` (verified `74ab71f13f145d06bf09f26f6bd41e63d6dc8e2c`)
+- **Starting HEAD:** `ed76ff7` (verified `ed76ff79f8d909ce1e912b5ea0617e58368dfcd9`)
 - **Verdict:** `F14_R9_COMPACT_MCP_COMPLETE`
 
 ## 1. Starting repository state
@@ -60,15 +60,18 @@ Hard gates and hypotheses are in `f14-r9-acceptance-matrix.json`.
 
 ## 16. Accepted / rejected
 
-**Accepted:** ["C_optimized_refs (experimental library)","B_compact_json experimental representation (already exists)","D_text_packet as alternate model-facing form (experimental)"]
+**Accepted:** C optimized refs (~24% single-call vs full); existing compact JSON; compact JSON sequence (~15% cumulative vs full); text packets as alternate form; progressive DISCOVERY for initial exploration
 
-**Rejected:** ["H_combined as proven multi-call size win (target missed on this fixture)","new production MCP tools / schema changes","unsafe history-only session suppression","claiming code-aware tokens equal LLM tokens"]
+**Rejected:** H_combined as stronger-than-B multi-call win on this fixture; new production MCP tools/schemas; unsafe history-only suppression; equating code-aware tokens with LLM tokens
 
 ADR: `docs/architecture/f14-r9-compact-context-representation-adr.md`
 
 ## 17. Commits
 
-Recorded after local commits.
+| Change | SHA |
+| --- | --- |
+| Compact MCP harness | `0354e7c` |
+| Documentation / artifacts / ADR / R10 spec | `291a797` |
 
 ## 18. Remaining limitations
 
@@ -79,7 +82,7 @@ Recorded after local commits.
 
 ## 19. F14-R10 recommendation
 
-See `docs/specifications/f14-r10-competitive-benchmark-specification.md`.
+See `docs/specifications/f14-r10-competitive-benchmark-specification.md` and preparation artifacts under `docs/iterations/f14-r10-*` / `docs/evaluation/f14-r10-competitive-benchmark-protocol.md` (verdict `F14_R10_BENCHMARK_READY_FOR_PROVISIONING`; competitor install/inference blocked pending approval).
 
 ## Repro
 

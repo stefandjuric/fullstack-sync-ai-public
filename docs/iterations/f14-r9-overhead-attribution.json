@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-R9",
-  "recordedAt": "2026-12-09T23:09:46.045Z",
-  "gitHead": "74ab71f13f145d06bf09f26f6bd41e63d6dc8e2c",
+  "recordedAt": "2026-12-08T23:33:55.926Z",
+  "gitHead": "ed76ff79f8d909ce1e912b5ea0617e58368dfcd9",
   "hardware": {
     "nodeVersion": "v24.14.1",
     "cpus": 12,

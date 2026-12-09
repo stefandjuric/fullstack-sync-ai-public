@@ -3,7 +3,7 @@
 - **Date:** 2026-12-08
 - **Worktree:** `/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization`
 - **Branch:** `feature/f14-retrieval-optimization`
-- **Starting HEAD:** `e3db364` (verified `74ab71f13f145d06bf09f26f6bd41e63d6dc8e2c`)
+- **Starting HEAD:** `e3db364` (verified `e3db3642daf2f33cfe0a2befcec00ccb14a3919f`)
 - **Verdict:** `F14_R8_STORAGE_EVALUATION_COMPLETE`
 
 ## 1. Starting repository state
@@ -71,7 +71,7 @@ Representative bottleneck classification: **`pretty_stableStringify_serializatio
 
 - Pretty `stableStringify` (sorted keys, 2-space indent) amplifies write cost and disk size vs compact JSON.
 - Cold path cost is dominated by file read + `JSON.parse` + Map index initialization — not warm symbol lookup.
-- Selective/lazy edge loading reduces cold artifacts loaded when traversal is not required (improvement vs compact at 10k: 60.4%).
+- Selective/lazy edge loading reduces cold artifacts loaded when traversal is not required (improvement vs compact at 10k: 39.2%).
 - Compact vs pretty disk improvement at 10k: 29.9%.
 - Warm lookups/traversals on in-memory Maps remain sub-millisecond to low-ms at tested scales — **not** a SQLite-justifying bottleneck.
 
@@ -143,11 +143,14 @@ ADR: `docs/architecture/f14-r8-storage-architecture-decision.md`
 
 ## 16. F14-R9 proposed scope
 
-See `docs/specifications/f14-r9-compact-mcp-interface-specification.md` (specification only — not implemented).
+See `docs/specifications/f14-r9-compact-mcp-interface-specification.md`. Evaluated in F14-R9 (library/harness only); production 19-tool inventory unchanged.
 
 ## 17. Commits
 
-Recorded after local commits in follow-up.
+| Change | SHA |
+| --- | --- |
+| Storage evaluation harness | `a09f71a` |
+| Documentation / artifacts / ADR / R9 spec | `8d4581b` |
 
 ## Fixture baseline snapshot
 

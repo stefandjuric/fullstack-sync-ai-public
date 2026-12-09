@@ -43,20 +43,22 @@
   },
   "researchTargets": {
     "metadataHeavy20pct": true,
-    "multiCall15pct": false,
+    "multiCall15pct": true,
     "measuredMetadataHeavySavingsFraction": 0.23945738720141552,
-    "measuredMultiCallSavingsFraction": 0.00393652854997768
+    "measuredMultiCallSavingsFraction": 0.1505620713445071,
+    "multiCallArm": "B_compact_json_sequence"
   },
   "acceptedConfigurations": [
     "C_optimized_refs (experimental library)",
     "B_compact_json experimental representation (already exists)",
-    "D_text_packet as alternate model-facing form (experimental)"
+    "D_text_packet as alternate model-facing form (experimental)",
+    "B_compact_json sequence (~15% cumulative vs full)"
   ],
   "rejectedConfigurations": [
-    "H_combined as proven multi-call size win (target missed on this fixture)",
     "new production MCP tools / schema changes",
     "unsafe history-only session suppression",
-    "claiming code-aware tokens equal LLM tokens"
+    "claiming code-aware tokens equal LLM tokens",
+    "H_combined as stronger-than-B multi-call win on this fixture (combined \u22480.4% only)"
   ],
   "hypotheses": {
     "H1_metadata_refs_reduce_model_facing_size": true,

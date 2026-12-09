@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-R8",
-  "recordedAt": "2026-12-09T22:59:38.838Z",
-  "gitHead": "74ab71f13f145d06bf09f26f6bd41e63d6dc8e2c",
+  "recordedAt": "2026-12-08T22:57:53.387Z",
+  "gitHead": "e3db3642daf2f33cfe0a2befcec00ccb14a3919f",
   "hardware": {
     "platform": "linux",
     "arch": "x64",
     "nodeVersion": "v24.14.1",
     "cpus": 12,
     "totalMemBytes": 33420034048,
-    "freeMemBytes": 12470820864,
+    "freeMemBytes": 13827706880,
     "model": "Intel(R) Core(TM) i7-9850H CPU @ 2.60GHz"
   },
   "fixtureArtifacts": [
@@ -53,7 +53,7 @@
     "H6_sqlite_measurable_benefit_justifies_complexity": false
   },
   "representativeBottleneck": "pretty_stableStringify_serialization",
-  "coldLoadImprovementSelectiveVsCompactAt10k": 0.6037748546651288,
+  "coldLoadImprovementSelectiveVsCompactAt10k": 0.3919268725170674,
   "diskImprovementCompactVsPrettyAt10k": 0.298723431794576,
   "recommendation": {
     "decision": "Optimize existing JSON and in-memory loading",

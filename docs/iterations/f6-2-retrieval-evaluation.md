@@ -23,7 +23,7 @@ All six tasks are frozen against:
 
 - Synprivx commit: `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` (verified match: `true`)
 - FullStack Sync AI base commit: `445a6971e7fd63b607e34f547b9b59529122a408`
-- OpenAPI artifact: `/tmp/example-eval-app-z27-openapi.json` (OpenAPI `3.1.1`, 37 operations, SHA-256 `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`, verified match: `true`)
+- OpenAPI artifact: `/tmp/example-eval-openapi.json` (OpenAPI `3.1.1`, 37 operations, SHA-256 `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`, verified match: `true`)
 
 Labels are derived independently from Synprivx source files, Vitest suites, and the Z2.7 OpenAPI contract—not from retrieval output. Every label carries an explicit provenance kind:
 
@@ -38,8 +38,8 @@ Labels are derived independently from Synprivx source files, Vitest suites, and 
 pnpm fssync-eval -- \
   --project /path/to/synprivx \
   --config /tmp/example-eval-app-z27-fssync.config.json \
-  --output-json /tmp/f6-2-synprivx-benchmark.json \
-  --output-md /tmp/f6-2-synprivx-benchmark.md \
+  --output-json /tmp/example-eval-app \
+  --output-md /tmp/example-eval-app \
   --warmup 3 \
   --runs 20
 ```

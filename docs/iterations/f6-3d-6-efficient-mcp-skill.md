@@ -78,7 +78,7 @@ Inspected `/home/devuser/.cursor/skills/api-contract-validation/SKILL.md` (`SHA-
 | Check | Status | Verified value |
 | --- | --- | --- |
 | Synprivx frozen commit | PASS | `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` |
-| OpenAPI snapshot (`/tmp/example-eval-app-z27-openapi.json`) | PASS | SHA-256 `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` (unchanged) |
+| OpenAPI snapshot (`/tmp/example-eval-openapi.json`) | PASS | SHA-256 `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` (unchanged) |
 | Benchmark config (`/tmp/example-eval-app-z27-fssync.config.json`) | PASS | Valid, SHA-256 `f4029318064e375015c07420ab7d8a036167fa13583c3eedac19f9aa2ca36f1d` |
 | Telemetry hooks (`/home/devuser/Desktop/example-eval-app/.cursor/hooks.json`) | PASS | Unchanged; SHA-256 `9cf774d20030aaac25c38e62ad82b971bdf64bca10aece25d70a24a7d7a3d3b9` (identical to `synprivx.hooks.example.json`) |
 | Compiled MCP binary (`apps/mcp-server/dist/main.js`) | PASS | Up-to-date (0 newer `src/` files), SHA-256 `ebf50e48993e785bd3d094f5edd4111e32134d9d2431b47bafa37c73cf66aa14`, live compact+snippets verified |

@@ -2,7 +2,7 @@
 
 - **Status**: Phase F6.3d closed (offline & live pilot evaluation complete; no production code, Skill, MCP, or telemetry changes made in F6.3d.7c)
 - **Frozen target repository**: Synprivx at commit `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`
-- **Pinned OpenAPI snapshot**: `/tmp/example-eval-app-z27-openapi.json` (OpenAPI `3.1.1`, `37` operations, `SHA-256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`)
+- **Pinned OpenAPI snapshot**: `/tmp/example-eval-openapi.json` (OpenAPI `3.1.1`, `37` operations, `SHA-256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`)
 - **Telemetry source**: `/home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl`
 - **Accounting rules**:
   - `Total tokens = input_tokens (inclusive) + output_tokens` (cache read tokens are **not** added twice)

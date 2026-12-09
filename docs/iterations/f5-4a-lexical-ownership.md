@@ -2,7 +2,7 @@
 
 Graph schema `1.1.0`. This slice adds `ENCLOSED_BY` and a `relation` argument on `get_change_impact`. It does not infer that a framework runs a callback, and it does not change `CALLS`.
 
-The reference consumer is Synprivx `a08abb2`, read through `/tmp/example-eval-app-z33-fssync.config.json` and `/tmp/example-eval-app-z27-openapi.json`. Synprivx was not modified.
+The reference consumer is Synprivx `a08abb2`, read through `/tmp/example-eval-app-z33-fssync.config.json` and `/tmp/example-eval-openapi.json`. Synprivx was not modified.
 
 ## Root cause
 

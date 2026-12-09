@@ -2,7 +2,7 @@
 
 Graph schema stays `1.1.0`. No edge type was added. A Zustand store hook uses `USES_HOOK`. A direct action selector uses `REFERENCES`. A named `useCallback` binding uses the existing function node, `CALLS`, and `ENCLOSED_BY`.
 
-The reference consumer is Synprivx `a08abb2`, read through `/tmp/example-eval-app-z33-fssync.config.json` and `/tmp/example-eval-app-z27-openapi.json`. Synprivx was not modified.
+The reference consumer is Synprivx `a08abb2`, read through `/tmp/example-eval-app-z33-fssync.config.json` and `/tmp/example-eval-openapi.json`. Synprivx was not modified.
 
 ## What was missing
 

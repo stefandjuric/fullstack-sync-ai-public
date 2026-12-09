@@ -2,7 +2,7 @@
 
 Graph schema stays `1.1.0`. `GraphJson` is still exactly `schemaVersion`, `nodes`, and `edges`. `fromJSON` accepts an existing 1.1.0 document that has none of the diagnostic fields. Each structural diagnostic keeps its original `reason` and `detail` and gains `classification` and `classificationEvidence` on the snapshot and on the MCP page. Those fields are not part of the graph document. The graph page gains `diagnosticCounts` for the whole snapshot, including diagnostics outside the current page. The output character cap is applied to the serialized page after those fields are added. No edge was added or removed, and no diagnostic was dropped.
 
-The reference consumer is Synprivx `a08abb2`, read through `/tmp/example-eval-app-z33-fssync.config.json` and `/tmp/example-eval-app-z27-openapi.json`. Synprivx was not modified.
+The reference consumer is Synprivx `a08abb2`, read through `/tmp/example-eval-app-z33-fssync.config.json` and `/tmp/example-eval-openapi.json`. Synprivx was not modified.
 
 ## What the 81 diagnostics were
 

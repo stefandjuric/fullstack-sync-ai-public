@@ -48,7 +48,7 @@
   - Operations: `37`
   - SHA-256: `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`
 - **Recovery method:**
-  - Checked permitted artifact directories first; the shared `/tmp/example-eval-app-z27-openapi.json` had been overwritten by parallel Z3.6a development (`38` operations including `/api/example/change-password`) and was rejected.
+  - Checked permitted artifact directories first; the shared `/tmp/example-eval-openapi.json` had been overwritten by parallel Z3.6a development (`38` operations including `/api/example/change-password`) and was rejected.
   - Started an ephemeral isolated Docker container (`postgres:17-alpine`, name `f66c-ephemeral-pg-20261128`, bound to `127.0.0.1:15439`, destroyed immediately after capture; zero access to development or production databases).
   - Ran the frozen `Synprivx.Api` project using `/home/devuser/.dotnet/dotnet` (`.NET 10.0.404`) with `SYNPRIVX_TESTING=1`, `--no-launch-profile`, bound to `127.0.0.1:15089`, fetched `/openapi/v1.json` with `Host: 127.0.0.1:5080`.
 - **Recovered frozen artifact identity:**

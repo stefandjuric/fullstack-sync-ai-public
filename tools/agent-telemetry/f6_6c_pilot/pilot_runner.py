@@ -38,7 +38,7 @@ TASKS_PATH = PILOT_DIR / "tasks.json"
 RUBRIC_P1_PATH = PILOT_DIR / "rubric_p1.json"
 P2_ACCEPTANCE_PATH = PILOT_DIR / "p2_acceptance.test.tsx"
 DEFAULT_SYNPRIVX_REPO = Path("/home/devuser/Desktop/example-eval-app")
-DEFAULT_OPENAPI_PATH = Path("/tmp/example-eval-app-z27-openapi.json")
+DEFAULT_OPENAPI_PATH = Path("/tmp/example-eval-openapi.json")
 DEFAULT_MCP_BUNDLE = REPO_ROOT / "apps" / "mcp-server" / "dist" / "main.js"
 DEFAULT_MODEL = "grok-4.7-high"
 

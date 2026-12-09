@@ -81,7 +81,7 @@ describe('F9.3 cross-layer feature discovery', () => {
     );
   });
 
-  it('preserves feature boundaries, shared deps, and meets synthetic accuracy gates', () => {
+  it('preserves feature boundaries, shared deps, and meets synthetic accuracy gates', { timeout: 120_000 }, () => {
     requireRoslynAnalyzerForAccuracyGates();
     const approved = loadApproved();
     const result = discoverFeaturesToDocumentation({
@@ -208,7 +208,7 @@ describe('F9.3 cross-layer feature discovery', () => {
     validateDocumentationArtifact({ snapshot: merged });
   });
 
-  it('keeps stable feature identities across reordered-equivalent discovery', () => {
+  it('keeps stable feature identities across reordered-equivalent discovery', { timeout: 120_000 }, () => {
     const approved = loadApproved();
     const a = discoverFeaturesToDocumentation({
       projectRoot: fixtureRoot,

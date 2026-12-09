@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-R10",
-  "recordedAt": "2026-12-09T00:10:09.628Z",
-  "gitHead": "8b7ce7a1668310b35a8117af64d0cf3068baf4d5",
+  "recordedAt": "2026-12-09T00:46:32.887Z",
+  "gitHead": "0902995a982ee7b3468a65d001972c05947322d9",
   "hardware": {
     "nodeVersion": "v24.14.1",
     "cpus": 12,
@@ -20,8 +20,8 @@
     "optimizedRefsLibraryOnly": true,
     "productionMcpUnchanged": true,
     "note": "Selected from R2/R8/R9 accepted evidence on tuning fixtures only; frozen before held-out public-repo campaign.",
-    "frozenAt": "2026-12-09T00:10:09.628Z",
-    "gitHead": "8b7ce7a1668310b35a8117af64d0cf3068baf4d5"
+    "frozenAt": "2026-12-09T00:46:32.887Z",
+    "gitHead": "0902995a982ee7b3468a65d001972c05947322d9"
   },
   "normalizationNote": "Results are symbol/operation/file unit ids from FSSync graph. Competitor file-level hits require documented mapping before cross-tool comparison.",
   "results": [
@@ -30,64 +30,64 @@
       "label": "Current private development production-like defaults (full + adaptive-combined)",
       "fixtureId": "valid-project",
       "taskCount": 18,
-      "coldIndexMs": 1532.8880559999998,
-      "warmQueryP50Ms": 3.237,
-      "warmQueryP95Ms": 30.642,
+      "coldIndexMs": 1520.8395980000005,
+      "warmQueryP50Ms": 4.494,
+      "warmQueryP95Ms": 38.042,
       "meanPrecisionAt5": 0.15555555555555556,
       "meanRecallAt5": 0.7777777777777778,
       "meanMrr": 0.7620611111111112,
       "meanSerializedChars": 4628.944444444444,
       "meanPayloadTokensO200k": 1720.5555555555557,
       "integrityViolations": 0,
-      "peakRssBytes": 546279424
+      "peakRssBytes": 547319808
     },
     {
       "armId": "D_dev_candidate_compact_adaptive",
       "label": "Frozen F14 candidate (compact + adaptive-combined, embeddings off)",
       "fixtureId": "valid-project",
       "taskCount": 8,
-      "coldIndexMs": 1505.0696989999997,
-      "warmQueryP50Ms": 5.962,
-      "warmQueryP95Ms": 7.073,
+      "coldIndexMs": 1579.491951,
+      "warmQueryP50Ms": 3.725,
+      "warmQueryP95Ms": 4.519,
       "meanPrecisionAt5": 0.1,
       "meanRecallAt5": 0.5,
       "meanMrr": 0.4646375,
       "meanSerializedChars": 4345.875,
       "meanPayloadTokensO200k": 1472.625,
       "integrityViolations": 0,
-      "peakRssBytes": 675254272
+      "peakRssBytes": 676818944
     },
     {
       "armId": "C_dev_production_defaults",
       "label": "Current private development production-like defaults (full + adaptive-combined)",
       "fixtureId": "react-aspnet-preview",
       "taskCount": 17,
-      "coldIndexMs": 2080.2381829999995,
-      "warmQueryP50Ms": 1.916,
-      "warmQueryP95Ms": 2.64,
+      "coldIndexMs": 1744.019909999999,
+      "warmQueryP50Ms": 1.597,
+      "warmQueryP95Ms": 2.21,
       "meanPrecisionAt5": 0.12941176470588234,
       "meanRecallAt5": 0.6470588235294118,
       "meanMrr": 0.6911764705882353,
       "meanSerializedChars": 2834.5882352941176,
       "meanPayloadTokensO200k": 1034.2941176470588,
       "integrityViolations": 0,
-      "peakRssBytes": 788369408
+      "peakRssBytes": 790327296
     },
     {
       "armId": "D_dev_candidate_compact_adaptive",
       "label": "Frozen F14 candidate (compact + adaptive-combined, embeddings off)",
       "fixtureId": "react-aspnet-preview",
       "taskCount": 7,
-      "coldIndexMs": 1861.2481209999987,
-      "warmQueryP50Ms": 3.091,
-      "warmQueryP95Ms": 3.579,
+      "coldIndexMs": 1720.714437999999,
+      "warmQueryP50Ms": 1.485,
+      "warmQueryP95Ms": 2.593,
       "meanPrecisionAt5": 0.19999999999999998,
       "meanRecallAt5": 1,
       "meanMrr": 1,
       "meanSerializedChars": 2530.285714285714,
       "meanPayloadTokensO200k": 845.5714285714286,
       "integrityViolations": 0,
-      "peakRssBytes": 863645696
+      "peakRssBytes": 861323264
     }
   ],
   "competitorResults": "not-run — awaiting provisioning approval",

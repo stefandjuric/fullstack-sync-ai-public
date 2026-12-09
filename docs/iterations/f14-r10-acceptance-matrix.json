@@ -1,34 +1,50 @@
 {
-  "schemaVersion": "1.0.0",
-  "iteration": "F14-R10",
-  "f14r9ClosedAs": "COMPLETE",
-  "f14r9Closure": {
-    "verdict": "F14_R9_COMPACT_MCP_COMPLETE",
-    "fullPacketChars": 3391,
-    "compactChars": 2911,
-    "optimizedRefsChars": 2579,
-    "textChars": 2735,
-    "compactPlusStructuralChars": 2720,
-    "fullSevenCallChars": 24641,
-    "compactSevenCallChars": 20931,
-    "progressiveCanIncreaseCumulative": true,
-    "combinedSessionLimitedBenefit": true,
-    "noActualLlmTokenSavingsEstablished": true,
-    "productionMcpToolCount": 19,
-    "restarted": false
+  "schemaVersion": "1.1.0",
+  "iteration": "F14-R10.2",
+  "startingHead": "0902995a982ee7b3468a65d001972c05947322d9",
+  "preparationGateAccepted": "F14_R10_BENCHMARK_READY_FOR_PROVISIONING",
+  "provisioning": {
+    "semble": true,
+    "codegraph": true,
+    "devlens": true,
+    "fssyncAlpha": true,
+    "publicRepos": true,
+    "agplDevlensAcknowledged": true,
+    "agplDubAcknowledged": true
   },
-  "preparationComplete": {
-    "protocol": true,
-    "referenceInventory": true,
-    "capabilityMatrix": true,
-    "taskDataset": true,
-    "deterministicLocalResults": true,
-    "agentPlan": true,
-    "provisioningPlan": true,
-    "competitorInstall": false,
-    "competitorExecution": false,
-    "externalInference": false,
-    "publicRepoClone": false
+  "dataset": {
+    "fixtureTasks": 50,
+    "publicTasks": 65,
+    "heldOutFrozenBeforeComparison": true,
+    "tuningCount": 77,
+    "heldOutCount": 38
+  },
+  "deterministicArmsMeasured": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "armAFabricatedScores": false,
+  "productionDefaultsUnchanged": true,
+  "productionMcpToolCount": 19,
+  "externalInference": false,
+  "targetAppExecution": false,
+  "privateDataExport": false,
+  "sapWorktreeUntouched": true,
+  "remotePush": false,
+  "verdict": "F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE",
+  "remainingApprovals": [
+    "L2 live-agent pilot with pinned gpt-5-mini and hard ceiling",
+    "Any competitor arm that later requires external corpus transmission",
+    "L3 target application execution",
+    "Publication/redistribution of AGPL benchmark artifacts"
+  ],
+  "liveAgentBudget": {
+    "model": "gpt-5-mini",
+    "hardSpendingCeilingUsd": 15
   },
   "promotionRecommendations": {
     "bm25FreshnessCorrection": "PROMOTE_CANDIDATE",
@@ -41,14 +57,7 @@
     "compactJsonPersistence": "PROMOTE_CANDIDATE",
     "lazyArtifactLoading": "PROMOTE_CANDIDATE",
     "optimizedReferences": "PROMOTE_CANDIDATE",
-    "textRepresentation": "KEEP_EXPERIMENTAL"
-  },
-  "hardGatesPreserved": {
-    "productionDefaultsUnchanged": true,
-    "productionMcpToolCount": 19,
-    "graphSchema": "1.1.0",
-    "bm25Schema": "1.1.0",
-    "noPrivateDataExport": true
-  },
-  "verdict": "F14_R10_BENCHMARK_READY_FOR_PROVISIONING"
+    "textRepresentation": "KEEP_EXPERIMENTAL",
+    "compactRepresentation": "PROMOTE_CANDIDATE"
+  }
 }

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.2",
+  "recordedAt": "2026-12-09T00:45:16.212531+00:00",
+  "gitHead": "0902995a982ee7b3468a65d001972c05947322d9",
+  "primaryArmD": {
+    "packingPolicy": "adaptive-combined",
+    "representation": "compact",
+    "embeddingWeight": 0,
+    "rankingMode": "off"
+  },
+  "fixtureHeldOutComparison": {
+    "B": {
+      "meanSerializedChars": 4110,
+      "meanMrr": 0.7777666666666666,
+      "meanPrecisionAt5": 0.20000000000000004
+    },
+    "C": {
+      "meanSerializedChars": 4110,
+      "meanMrr": 0.7777666666666666,
+      "meanPrecisionAt5": 0.20000000000000004
+    },
+    "D": {
+      "meanSerializedChars": 3360,
+      "meanMrr": 0.7777666666666666,
+      "meanPrecisionAt5": 0.20000000000000004
+    }
+  },
+  "ablations": [
+    {
+      "armId": "ablate_compact_only",
+      "label": "ablate_compact_only",
+      "meanPrecisionAt5": 0.20000000000000004,
+      "meanRecallAt5": 1,
+      "meanMrr": 0.7777666666666666,
+      "meanSerializedChars": 3371,
+      "warmQueryP50Ms": 2.753,
+      "assemblyOptions": {
+        "embeddingWeight": 0,
+        "packingPolicy": "rank-first",
+        "representation": "compact"
+      }
+    },
+    {
+      "armId": "ablate_adaptive_combined_full",
+      "label": "ablate_adaptive_combined_full",
+      "meanPrecisionAt5": 0.20000000000000004,
+      "meanRecallAt5": 1,
+      "meanMrr": 0.7777666666666666,
+      "meanSerializedChars": 4099,
+      "warmQueryP50Ms": 4.162,
+      "assemblyOptions": {
+        "embeddingWeight": 0,
+        "packingPolicy": "adaptive-combined",
+        "representation": "full"
+      }
+    },
+    {
+      "armId": "ablate_reservation_keep_exp",
+      "label": "ablate_reservation_keep_exp",
+      "meanPrecisionAt5": 0.20000000000000004,
+      "meanRecallAt5": 1,
+      "meanMrr": 0.7777666666666666,
+      "meanSerializedChars": 4110,
+      "warmQueryP50Ms": 2.345,
+      "assemblyOptions": {
+        "embeddingWeight": 0,
+        "packingPolicy": "rank-first",
+        "representation": "full"
+      }
+    }
+  ],
+  "attribution": {
+    "compactRepresentation": {
+      "status": "ACCEPTED_CONTRIBUTOR",
+      "evidence": "D and ablate_compact_only reduce meanSerializedChars (~4110 \u2192 ~3360-3371) without MRR regression on this fixture held-out seed-label set"
+    },
+    "adaptiveCombinedPacking": {
+      "status": "NEUTRAL_ON_THIS_SET",
+      "evidence": "adaptive-combined-full chars\u22484099 vs rank-first 4110; ranking metrics flat on single-seed labels"
+    },
+    "bm25FreshnessCorrection": {
+      "status": "PROMOTE_CANDIDATE_PRIOR",
+      "evidence": "Accepted in R2; not re-tuned on held-out"
+    },
+    "contextReservation": {
+      "status": "KEEP_EXPERIMENTAL",
+      "evidence": "Prior negative/limited benefit preserved"
+    },
+    "adaptiveRanking": {
+      "status": "KEEP_EXPERIMENTAL",
+      "evidence": "Arm D keeps rankingMode off"
+    },
+    "model2vec": {
+      "status": "KEEP_EXPERIMENTAL",
+      "evidence": "Prior PARTIAL; not combined into Arm D"
+    },
+    "structuralPacking": {
+      "status": "KEEP_EXPERIMENTAL",
+      "evidence": "Prior PARTIAL"
+    },
+    "sessionDeduplication": {
+      "status": "KEEP_EXPERIMENTAL",
+      "evidence": "Not claimed as real-client capability"
+    },
+    "optimizedReferences": {
+      "status": "PROMOTE_CANDIDATE_LIBRARY_ONLY",
+      "evidence": "R9; benchmark adapter documents access; not production MCP"
+    },
+    "rejectedClaims": [
+      "No R7 file-scoped incremental analysis claim",
+      "No SQLite adoption claim",
+      "No actual AI token savings claimed from character counts alone"
+    ]
+  }
+}

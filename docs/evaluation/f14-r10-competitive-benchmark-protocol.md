@@ -1,6 +1,6 @@
 # F14-R10 — Competitive Benchmark Protocol
 
-- **Status:** Preparation / approval gate
+- **Status:** F14-R10.2 deterministic L0/L1 complete; L2 inference gated
 - **Date:** 2026-12-09
 - **Reuse:** `@fssync/eval` (`runProjectBenchmark`, hybrid strategies, MCP benchmark harness, gpt-tokenizer payload counters)
 
@@ -45,3 +45,8 @@
 ## Stop condition
 
 Stop at consolidated competitor provisioning + live-agent budget approval. Do not claim a completed competitive benchmark before competitor measurements.
+
+
+## F14-R10.2 update
+
+Competitor provisioning and L0/L1 executed under `.local/competitive-benchmark/`. See `docs/iterations/f14-r10-competitive-benchmark-report.md`. External inference remains blocked on `f14-r10-live-agent-pilot-approval.md`.

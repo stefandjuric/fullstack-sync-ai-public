@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.2",
+  "recordedAt": "2026-12-09T00:45:16.212531+00:00",
+  "gitHead": "0902995a982ee7b3468a65d001972c05947322d9",
+  "normalizationPolicy": {
+    "primaryComparisonUnit": "file-path",
+    "nativeUnitsPreserved": true,
+    "fileVsChunk": "Semble returns chunks; CodeGraph symbols; DevLens nodes \u2014 all normalized to file paths for Precision/Recall/MRR. Symbol-native ranks retained in hits.",
+    "relevantLabel": "definition file from independent source inspection"
+  },
+  "fixtureHeldOut": {
+    "B": {
+      "meanPrecisionAt5": 0.20000000000000004,
+      "meanRecallAt5": 1,
+      "meanPrecisionAt10": 0.12223333333333335,
+      "meanRecallAt10": 1,
+      "meanMrr": 0.7777666666666666,
+      "meanSerializedChars": 4110,
+      "meanPayloadTokensO200k": 1530.6666666666667,
+      "warmQueryP50Ms": 5.688,
+      "warmQueryP95Ms": 26.367,
+      "coldIndexMs": 1604.0308350000005,
+      "taskCount": 3
+    },
+    "C": {
+      "meanPrecisionAt5": 0.20000000000000004,
+      "meanRecallAt5": 1,
+      "meanPrecisionAt10": 0.12223333333333335,
+      "meanRecallAt10": 1,
+      "meanMrr": 0.7777666666666666,
+      "meanSerializedChars": 4110,
+      "meanPayloadTokensO200k": 1530.6666666666667,
+      "warmQueryP50Ms": 3.825,
+      "warmQueryP95Ms": 4.889,
+      "coldIndexMs": 1346.6983500000006,
+      "taskCount": 3
+    },
+    "D": {
+      "meanPrecisionAt5": 0.20000000000000004,
+      "meanRecallAt5": 1,
+      "meanPrecisionAt10": 0.12223333333333335,
+      "meanRecallAt10": 1,
+      "meanMrr": 0.7777666666666666,
+      "meanSerializedChars": 3360,
+      "meanPayloadTokensO200k": 1132,
+      "warmQueryP50Ms": 4.344,
+      "warmQueryP95Ms": 4.851,
+      "coldIndexMs": 1111.5372390000011,
+      "taskCount": 3
+    }
+  },
+  "publicReposCommonCapabilityFileNormalized": {
+    "E": {
+      "taskCount": 65,
+      "heldOutCount": 23,
+      "meanPrecisionAt5": 0.17230769230769233,
+      "meanRecallAt5": 0.8615384615384616,
+      "meanPrecisionAt10": 0.09230769230769231,
+      "meanRecallAt10": 0.9230769230769231,
+      "meanMrr": 0.75,
+      "heldOutMeanPrecisionAt5": 0.16521739130434784,
+      "heldOutMeanRecallAt5": 0.8260869565217391,
+      "heldOutMeanMrr": 0.6847826086956522,
+      "warmLatencyP50Ms": 2342.983660986647,
+      "warmLatencyP95Ms": 3480.276894988492
+    },
+    "F": {
+      "taskCount": 65,
+      "heldOutCount": 23,
+      "meanPrecisionAt5": 0.1323076923076923,
+      "meanRecallAt5": 0.6615384615384615,
+      "meanPrecisionAt10": 0.07230769230769231,
+      "meanRecallAt10": 0.7230769230769231,
+      "meanMrr": 0.6235897435897435,
+      "heldOutMeanPrecisionAt5": 0.1391304347826087,
+      "heldOutMeanRecallAt5": 0.6956521739130435,
+      "heldOutMeanMrr": 0.6318840579710144,
+      "warmLatencyP50Ms": 263.6948569561355,
+      "warmLatencyP95Ms": 345.49706301186234
+    },
+    "G": {
+      "taskCount": 51,
+      "heldOutCount": 18,
+      "meanPrecisionAt5": 0.09803921568627451,
+      "meanRecallAt5": 0.49019607843137253,
+      "meanPrecisionAt10": 0.058823529411764705,
+      "meanRecallAt10": 0.5882352941176471,
+      "meanMrr": 0.36666666666666664,
+      "heldOutMeanPrecisionAt5": 0.07777777777777778,
+      "heldOutMeanRecallAt5": 0.3888888888888889,
+      "heldOutMeanMrr": 0.25,
+      "warmLatencyP50Ms": 951.5770480502397,
+      "warmLatencyP95Ms": 1533.0314570455812
+    }
+  },
+  "leaderboardHeldOutFileMRR": [
+    {
+      "arm": "E",
+      "metric": "heldOutMeanMrr",
+      "value": 0.6847826086956522
+    },
+    {
+      "arm": "F",
+      "metric": "heldOutMeanMrr",
+      "value": 0.6318840579710144
+    },
+    {
+      "arm": "G",
+      "metric": "heldOutMeanMrr",
+      "value": 0.25
+    }
+  ],
+  "leaderboardHeldOutRecallAt5": [
+    {
+      "arm": "E",
+      "value": 0.8260869565217391
+    },
+    {
+      "arm": "F",
+      "value": 0.6956521739130435
+    },
+    {
+      "arm": "G",
+      "value": 0.3888888888888889
+    }
+  ],
+  "rawArtifact": ".local/competitive-benchmark/results/competitor-l1-raw.json",
+  "fssyncArtifact": ".local/competitive-benchmark/results/fssync-l1-arms.json",
+  "armA": {
+    "deterministicScores": null,
+    "note": "No fabricated deterministic retrieval scores for Arm A"
+  }
+}

@@ -1,48 +1,55 @@
 {
-  "schemaVersion": "1.0.0",
-  "iteration": "F14-R10",
+  "schemaVersion": "1.1.0",
+  "iteration": "F14-R10.2",
   "note": "Unsupported capabilities are not scored as retrieval failures in the common-capability benchmark.",
   "capabilities": [
     {
       "id": "exact-symbol-lookup",
-      "fssync": "supported",
-      "semble": "supported-expected",
-      "codegraph": "supported-expected",
-      "devlens": "supported-expected"
+      "fssync": "supported-measured",
+      "semble": "supported-measured",
+      "codegraph": "supported-measured",
+      "devlens": "supported-measured"
     },
     {
       "id": "nl-feature-discovery",
       "fssync": "supported-hybrid-bm25",
-      "semble": "supported-expected",
-      "codegraph": "supported-expected",
-      "devlens": "supported-expected"
+      "semble": "supported-measured",
+      "codegraph": "supported-measured",
+      "devlens": "supported-measured"
     },
     {
       "id": "react-dotnet-cross-layer",
       "fssync": "supported-specialized",
       "semble": "unsupported-or-generic",
       "codegraph": "unsupported-or-generic",
-      "devlens": "partial-unknown"
+      "devlens": "unsupported-or-generic"
     },
     {
       "id": "openapi-contract-tracing",
       "fssync": "supported-specialized",
       "semble": "unsupported",
       "codegraph": "unsupported",
-      "devlens": "partial-unknown"
+      "devlens": "unsupported"
     },
     {
       "id": "change-impact-static",
       "fssync": "supported",
-      "semble": "partial-unknown",
-      "codegraph": "supported-expected",
-      "devlens": "supported-expected"
+      "semble": "partial-find-related",
+      "codegraph": "supported-measured-impact-cli",
+      "devlens": "supported-blast-radius"
+    },
+    {
+      "id": "csharp-indexing",
+      "fssync": "partial-roslyn",
+      "semble": "partial-generic",
+      "codegraph": "supported-measured",
+      "devlens": "unsupported-misdetect"
     },
     {
       "id": "test-intelligence",
       "fssync": "supported-specialized",
       "semble": "unsupported",
-      "codegraph": "unsupported",
+      "codegraph": "partial-affected-tests",
       "devlens": "unsupported"
     },
     {

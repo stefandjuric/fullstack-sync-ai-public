@@ -1,10 +1,19 @@
 {
-  "schemaVersion": "1.0.0",
-  "iteration": "F14-R10",
-  "datasetId": "f14-r10-public-fixtures-v1",
-  "taskCount": 50,
-  "tuningCount": 35,
-  "heldOutCount": 15,
+  "schemaVersion": "1.1.0",
+  "iteration": "F14-R10.2",
+  "datasetId": "f14-r10-combined-v2",
+  "recordedAt": "2026-12-09T00:47:12.308665+00:00",
+  "gitHeadAtFreeze": "0902995a982ee7b3468a65d001972c05947322d9",
+  "fixtureTaskCount": 50,
+  "publicTaskCount": 65,
+  "taskCount": 115,
+  "tuningCount": 77,
+  "heldOutCount": 38,
+  "heldOutFrozenBeforeFinalComparison": true,
+  "labelPolicy": {
+    "fixture": "verified-graph seed units; adjacency candidates unverified",
+    "public": "independent-source-inspection of definition files; FSSync retrieval NOT used as ground truth"
+  },
   "tasks": [
     {
       "id": "valid-project-nl-feature-UserLoader-0",
@@ -24,7 +33,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-exact-symbol-loadContent-1",
@@ -44,7 +56,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-dependency-trace-loadContentFromConstant-2",
@@ -64,7 +79,10 @@
         "maxDepth": 3,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-change-impact-createContent-3",
@@ -84,7 +102,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-architecture-loadEditors-4",
@@ -104,7 +125,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-nl-feature-loadUsers-5",
@@ -124,7 +148,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-api-GET-_api_content_slug_-6",
@@ -144,7 +171,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "valid-project",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-api-GET-_api_users-7",
@@ -164,7 +194,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "valid-project",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-api-POST-_api_content_slug_-8",
@@ -184,7 +217,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "valid-project",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_api_ts-9",
@@ -201,7 +237,10 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_components_View_tsx-10",
@@ -218,7 +257,10 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_routes_ts-11",
@@ -235,7 +277,10 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_types_ts-12",
@@ -252,7 +297,10 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-nl-feature-OrderService-0",
@@ -272,7 +320,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-exact-symbol-MapGroup(/api/v2/orders).MapGet:82-1",
@@ -292,7 +343,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-dependency-trace-MapGroup(/api/v2/orders).MapPost:83-2",
@@ -312,7 +366,10 @@
         "maxDepth": 3,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-change-impact-OrdersController.Create-3",
@@ -332,7 +389,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-architecture-OrdersController.Delete-4",
@@ -352,7 +412,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-nl-feature-OrdersController.Get-5",
@@ -372,7 +435,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-exact-symbol-mutationFn-6",
@@ -392,7 +458,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-dependency-trace-onSuccess-7",
@@ -412,7 +481,10 @@
         "maxDepth": 3,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-change-impact-queryFn-8",
@@ -432,7 +504,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-architecture-useCreateOrder-9",
@@ -452,7 +527,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-nl-feature-useOrder-10",
@@ -472,7 +550,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-api-DELETE-_api_orders_id_-11",
@@ -492,7 +573,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-api-GET-_api_orders_id_-12",
@@ -512,7 +596,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-api-GET-_api_v2_orders_id_-13",
@@ -532,7 +619,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-api-POST-_api_orders-14",
@@ -552,7 +642,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-api-POST-_api_v2_orders-15",
@@ -572,7 +665,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-file-apps_web_src_orders_ts-16",
@@ -589,7 +685,10 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-nl-feature-UserLoader-0-paraphrase-0",
@@ -609,7 +708,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-exact-symbol-loadContent-1-paraphrase-1",
@@ -629,7 +731,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-dependency-trace-loadContentFromConstant-2-paraphrase-2",
@@ -649,7 +754,10 @@
         "maxDepth": 3,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-change-impact-createContent-3-paraphrase-3",
@@ -669,7 +777,10 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-architecture-loadEditors-4-paraphrase-4",
@@ -689,13 +800,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-nl-feature-loadUsers-5-paraphrase-5",
       "title": "nl-feature: loadUsers (paraphrase)",
       "categoryHint": "nl-feature",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Find the loadUsers feature implementation and related helpers",
@@ -709,13 +823,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-api-GET-_api_content_slug_-6-paraphrase-6",
       "title": "API contract GET /api/content/{slug} (paraphrase)",
       "categoryHint": "api-contract",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: OpenAPI GET /api/content/{slug} contract and callers",
@@ -729,13 +846,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "valid-project",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-api-GET-_api_users-7-paraphrase-7",
       "title": "API contract GET /api/users (paraphrase)",
       "categoryHint": "api-contract",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: OpenAPI GET /api/users contract and callers",
@@ -749,13 +869,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "valid-project",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-api-POST-_api_content_slug_-8-paraphrase-8",
       "title": "API contract POST /api/content/{slug} (paraphrase)",
       "categoryHint": "api-contract",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: OpenAPI POST /api/content/{slug} contract and callers",
@@ -769,13 +892,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled."
+      "incompleteLabelsNote": "Operation label is graph-verified; caller set not exhaustively labeled.",
+      "corpusId": "valid-project",
+      "capabilityClass": "specialized-fssync",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_api_ts-9-paraphrase-9",
       "title": "File lookup apps/web/src/api.ts (paraphrase)",
       "categoryHint": "file-lookup",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Inspect module apps/web/src/api.ts",
@@ -786,13 +912,16 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_components_View_tsx-10-paraphrase-10",
       "title": "File lookup apps/web/src/components/View.tsx (paraphrase)",
       "categoryHint": "file-lookup",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Inspect module apps/web/src/components/View.tsx",
@@ -803,13 +932,16 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_routes_ts-11-paraphrase-11",
       "title": "File lookup apps/web/src/routes.ts (paraphrase)",
       "categoryHint": "file-lookup",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Inspect module apps/web/src/routes.ts",
@@ -820,13 +952,16 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "valid-project-file-apps_web_src_types_ts-12-paraphrase-12",
       "title": "File lookup apps/web/src/types.ts (paraphrase)",
       "categoryHint": "file-lookup",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Inspect module apps/web/src/types.ts",
@@ -837,13 +972,16 @@
         "maxDepth": 1,
         "relation": "all"
       },
-      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant."
+      "incompleteLabelsNote": "File unit labeled; contained symbols not fully enumerated as relevant.",
+      "corpusId": "valid-project",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-nl-feature-OrderService-0-paraphrase-13",
       "title": "nl-feature: OrderService (paraphrase)",
       "categoryHint": "nl-feature",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Find the OrderService feature implementation and related helpers",
@@ -857,13 +995,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-exact-symbol-MapGroup(/api/v2/orders).MapGet:82-1-paraphrase-14",
       "title": "exact-symbol: MapGroup(/api/v2/orders).MapGet:82 (paraphrase)",
       "categoryHint": "exact-symbol",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Locate symbol MapGroup(/api/v2/orders).MapGet:82",
@@ -877,13 +1018,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-dependency-trace-MapGroup(/api/v2/orders).MapPost:83-2-paraphrase-15",
       "title": "dependency-trace: MapGroup(/api/v2/orders).MapPost:83 (paraphrase)",
       "categoryHint": "dependency-trace",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Locate symbol MapGroup(/api/v2/orders).MapPost:83",
@@ -897,13 +1041,16 @@
         "maxDepth": 3,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-change-impact-OrdersController.Create-3-paraphrase-16",
       "title": "change-impact: OrdersController.Create (paraphrase)",
       "categoryHint": "change-impact",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: What depends on OrdersController.Create?",
@@ -917,13 +1064,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-architecture-OrdersController.Delete-4-paraphrase-17",
       "title": "architecture: OrdersController.Delete (paraphrase)",
       "categoryHint": "architecture",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Locate symbol OrdersController.Delete",
@@ -937,13 +1087,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-nl-feature-OrdersController.Get-5-paraphrase-18",
       "title": "nl-feature: OrdersController.Get (paraphrase)",
       "categoryHint": "nl-feature",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Find the OrdersController.Get feature implementation and related helpers",
@@ -957,13 +1110,16 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
       "id": "react-aspnet-preview-exact-symbol-mutationFn-6-paraphrase-19",
       "title": "exact-symbol: mutationFn (paraphrase)",
       "categoryHint": "exact-symbol",
-      "split": "held-out-fixture",
+      "split": "held-out",
       "relevantCount": 1,
       "query": {
         "description": "Semantic paraphrase: Locate symbol mutationFn",
@@ -977,53 +1133,1415 @@
         "maxDepth": 2,
         "relation": "semantic"
       },
-      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified."
-    }
-  ],
-  "privateCorpora": {
-    "synprivx": "authorized local only; never export",
-    "synprivy": "authorized local only; never export",
-    "sap": "deferred until SAP intelligence implemented"
-  },
-  "publicReposPendingApproval": [
-    {
-      "id": "excalidraw",
-      "kind": "benchmark-repo",
-      "repository": "https://github.com/excalidraw/excalidraw",
-      "license": "MIT",
-      "pinnedRef": "master@f50332d53b64180fa3907308a477120cf9559632",
-      "pinnedSha": "f50332d53b64180fa3907308a477120cf9559632",
-      "language": "TypeScript",
-      "installMethodProposed": "Shallow clone --branch/--commit into .local/competitive-benchmark/repos/excalidraw after approval",
-      "notes": "Large TS monorepo candidate; verify practical corpus size before indexing",
-      "installed": false,
-      "executed": false
+      "incompleteLabelsNote": "Fixture auto-labels are verified-graph for the seed unit only; adjacency candidates are unverified.",
+      "corpusId": "react-aspnet-preview",
+      "capabilityClass": "common-capability",
+      "labelProvenance": "fixture-graph-verified-seed"
     },
     {
-      "id": "dub",
-      "kind": "benchmark-repo",
-      "repository": "https://github.com/dubinc/dub",
-      "license": "NOASSERTION (verify LICENSE file before use)",
-      "pinnedRef": "main@d491d094ff6d0285916338ce9df27a21690df4e8",
-      "pinnedSha": "d491d094ff6d0285916338ce9df27a21690df4e8",
-      "language": "TypeScript",
-      "installMethodProposed": "Shallow clone pinned commit after license verification + approval",
-      "notes": "React/Next candidate; license file must be inspected before clone",
-      "installed": false,
-      "executed": false
+      "id": "excalidraw-exact-WorkerPool",
+      "title": "exact-symbol: WorkerPool",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "workers.ts"
+      ],
+      "query": {
+        "description": "WorkerPool",
+        "symbols": [
+          {
+            "name": "WorkerPool",
+            "file": "workers.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export class WorkerPool",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
     },
     {
-      "id": "dotnet-eshop",
-      "kind": "benchmark-repo",
-      "repository": "https://github.com/dotnet/eShop",
-      "license": "MIT",
-      "pinnedRef": "main@f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
-      "pinnedSha": "f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
-      "language": "C#",
-      "installMethodProposed": "Shallow clone pinned commit after approval; .NET SDK required for L3 only",
-      "notes": "C#/.NET backend category; FSSync OpenAPI/Roslyn path may be PARTIAL without published OpenAPI",
-      "installed": false,
-      "executed": false
+      "id": "excalidraw-exact-textWysiwyg",
+      "title": "exact-symbol: textWysiwyg",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "wysiwyg/textWysiwyg.tsx"
+      ],
+      "query": {
+        "description": "textWysiwyg",
+        "symbols": [
+          {
+            "name": "textWysiwyg",
+            "file": "wysiwyg/textWysiwyg.tsx"
+          }
+        ]
+      },
+      "labelEvidence": "export const textWysiwyg",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-exact-getCenter",
+      "title": "exact-symbol: getCenter",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "gesture.ts"
+      ],
+      "query": {
+        "description": "getCenter",
+        "symbols": [
+          {
+            "name": "getCenter",
+            "file": "gesture.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const getCenter",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-exact-getDistance",
+      "title": "exact-symbol: getDistance",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "gesture.ts"
+      ],
+      "query": {
+        "description": "getDistance",
+        "symbols": [
+          {
+            "name": "getDistance",
+            "file": "gesture.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const getDistance",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-exact-LaserTrails",
+      "title": "exact-symbol: LaserTrails",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "laserTrails.ts"
+      ],
+      "query": {
+        "description": "LaserTrails",
+        "symbols": [
+          {
+            "name": "LaserTrails",
+            "file": "laserTrails.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export class LaserTrails",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-exact-useTunnels",
+      "title": "exact-symbol: useTunnels",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "context/tunnels.ts"
+      ],
+      "query": {
+        "description": "useTunnels",
+        "symbols": [
+          {
+            "name": "useTunnels",
+            "file": "context/tunnels.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const useTunnels",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-exact-useUIAppState",
+      "title": "exact-symbol: useUIAppState",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "context/ui-appState.ts"
+      ],
+      "query": {
+        "description": "useUIAppState",
+        "symbols": [
+          {
+            "name": "useUIAppState",
+            "file": "context/ui-appState.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const useUIAppState",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-exact-actionLink",
+      "title": "exact-symbol: actionLink",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "actions/actionLink.tsx"
+      ],
+      "query": {
+        "description": "actionLink",
+        "symbols": [
+          {
+            "name": "actionLink",
+            "file": "actions/actionLink.tsx"
+          }
+        ]
+      },
+      "labelEvidence": "export const actionLink",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-exact-exportScene",
+      "title": "exact-symbol: exportScene",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "scene/export.ts"
+      ],
+      "query": {
+        "description": "exportScene",
+        "symbols": [
+          {
+            "name": "exportScene",
+            "file": "scene/export.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function exportScene",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-nl-pointer-gesture",
+      "title": "nl-feature: pointer gesture center distance helpers",
+      "categoryHint": "nl-feature",
+      "split": "held-out",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "gesture.ts"
+      ],
+      "query": {
+        "description": "pointer gesture center distance helpers",
+        "symbols": []
+      },
+      "labelEvidence": "gesture geometry helpers",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-nl-wysiwyg-editor",
+      "title": "nl-feature: inline text wysiwyg editing caret",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "wysiwyg/textWysiwyg.tsx"
+      ],
+      "query": {
+        "description": "inline text wysiwyg editing caret",
+        "symbols": []
+      },
+      "labelEvidence": "wysiwyg editor entry",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-nl-laser-trail",
+      "title": "nl-feature: laser pointer trail rendering class",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "laserTrails.ts"
+      ],
+      "query": {
+        "description": "laser pointer trail rendering class",
+        "symbols": []
+      },
+      "labelEvidence": "LaserTrails class",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-nl-worker-pool",
+      "title": "nl-feature: web worker pool queue jobs",
+      "categoryHint": "nl-feature",
+      "split": "held-out",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "workers.ts"
+      ],
+      "query": {
+        "description": "web worker pool queue jobs",
+        "symbols": []
+      },
+      "labelEvidence": "WorkerPool",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-para-WorkerPool",
+      "title": "semantic-paraphrase: reusable pool that schedules work onto background workers",
+      "categoryHint": "semantic-paraphrase",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "workers.ts"
+      ],
+      "query": {
+        "description": "reusable pool that schedules work onto background workers",
+        "symbols": []
+      },
+      "labelEvidence": "paraphrase of WorkerPool",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-para-exportScene",
+      "title": "semantic-paraphrase: serialize and export the current drawing scene",
+      "categoryHint": "semantic-paraphrase",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "scene/export.ts"
+      ],
+      "query": {
+        "description": "serialize and export the current drawing scene",
+        "symbols": []
+      },
+      "labelEvidence": "paraphrase of exportScene",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-arch-AppState",
+      "title": "architecture: AppState type definition for editor state",
+      "categoryHint": "architecture",
+      "split": "held-out",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "types.ts"
+      ],
+      "query": {
+        "description": "AppState type definition for editor state",
+        "symbols": []
+      },
+      "labelEvidence": "export interface AppState",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-arch-tunnels",
+      "title": "architecture: React tunnel context for portal-like UI slots",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "context/tunnels.ts"
+      ],
+      "query": {
+        "description": "React tunnel context for portal-like UI slots",
+        "symbols": []
+      },
+      "labelEvidence": "TunnelsContext",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-file-gesture",
+      "title": "file-lookup: Inspect module gesture.ts",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "gesture.ts"
+      ],
+      "query": {
+        "description": "Inspect module gesture.ts",
+        "symbols": []
+      },
+      "labelEvidence": "file path query",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-file-workers",
+      "title": "file-lookup: Inspect module workers.ts",
+      "categoryHint": "file-lookup",
+      "split": "held-out",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "workers.ts"
+      ],
+      "query": {
+        "description": "Inspect module workers.ts",
+        "symbols": []
+      },
+      "labelEvidence": "file path query",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "excalidraw-dep-withBatchedUpdates",
+      "title": "dependency-trace: withBatchedUpdates",
+      "categoryHint": "dependency-trace",
+      "split": "tuning",
+      "corpusId": "excalidraw-pkg",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "reactUtils.ts"
+      ],
+      "query": {
+        "description": "withBatchedUpdates",
+        "symbols": [
+          {
+            "name": "withBatchedUpdates",
+            "file": "reactUtils.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const withBatchedUpdates",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-sendEmail",
+      "title": "exact-symbol: sendEmail",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/index.ts"
+      ],
+      "query": {
+        "description": "sendEmail",
+        "symbols": [
+          {
+            "name": "sendEmail",
+            "file": "packages/email/src/index.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const sendEmail",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-sendEmailViaResend",
+      "title": "exact-symbol: sendEmailViaResend",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/send-via-resend.ts"
+      ],
+      "query": {
+        "description": "sendEmailViaResend",
+        "symbols": [
+          {
+            "name": "sendEmailViaResend",
+            "file": "packages/email/src/send-via-resend.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const sendEmailViaResend",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-sendViaNodeMailer",
+      "title": "exact-symbol: sendViaNodeMailer",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/send-via-nodemailer.ts"
+      ],
+      "query": {
+        "description": "sendViaNodeMailer",
+        "symbols": [
+          {
+            "name": "sendViaNodeMailer",
+            "file": "packages/email/src/send-via-nodemailer.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const sendViaNodeMailer",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-createLink",
+      "title": "exact-symbol: createLink",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/cli/src/api/links.ts"
+      ],
+      "query": {
+        "description": "createLink",
+        "symbols": [
+          {
+            "name": "createLink",
+            "file": "packages/cli/src/api/links.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export async function createLink",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-getDomains",
+      "title": "exact-symbol: getDomains",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/cli/src/api/domains.ts"
+      ],
+      "query": {
+        "description": "getDomains",
+        "symbols": [
+          {
+            "name": "getDomains",
+            "file": "packages/cli/src/api/domains.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export async function getDomains",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-oauthCallbackServer",
+      "title": "exact-symbol: oauthCallbackServer",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/cli/src/api/callback.ts"
+      ],
+      "query": {
+        "description": "oauthCallbackServer",
+        "symbols": [
+          {
+            "name": "oauthCallbackServer",
+            "file": "packages/cli/src/api/callback.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function oauthCallbackServer",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-useWorkspace",
+      "title": "exact-symbol: useWorkspace",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/stripe-app/src/hooks/use-workspace.ts"
+      ],
+      "query": {
+        "description": "useWorkspace",
+        "symbols": [
+          {
+            "name": "useWorkspace",
+            "file": "packages/stripe-app/src/hooks/use-workspace.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const useWorkspace",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-exact-Footer",
+      "title": "exact-symbol: Footer",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/components/footer.tsx"
+      ],
+      "query": {
+        "description": "Footer",
+        "symbols": [
+          {
+            "name": "Footer",
+            "file": "packages/email/src/components/footer.tsx"
+          }
+        ]
+      },
+      "labelEvidence": "export function Footer",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-nl-resend-email",
+      "title": "nl-feature: send transactional email through Resend API",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/send-via-resend.ts"
+      ],
+      "query": {
+        "description": "send transactional email through Resend API",
+        "symbols": []
+      },
+      "labelEvidence": "Resend sender",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-nl-nodemailer",
+      "title": "nl-feature: SMTP email sending via nodemailer",
+      "categoryHint": "nl-feature",
+      "split": "held-out",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/send-via-nodemailer.ts"
+      ],
+      "query": {
+        "description": "SMTP email sending via nodemailer",
+        "symbols": []
+      },
+      "labelEvidence": "nodemailer path",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-nl-create-short-link",
+      "title": "nl-feature: create a short link with url and key",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/cli/src/api/links.ts"
+      ],
+      "query": {
+        "description": "create a short link with url and key",
+        "symbols": []
+      },
+      "labelEvidence": "createLink CLI API",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-nl-oauth-callback",
+      "title": "nl-feature: local oauth callback HTTP server for CLI auth",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/cli/src/api/callback.ts"
+      ],
+      "query": {
+        "description": "local oauth callback HTTP server for CLI auth",
+        "symbols": []
+      },
+      "labelEvidence": "oauthCallbackServer",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-para-sendEmail",
+      "title": "semantic-paraphrase: dispatch an email message to the configured provider",
+      "categoryHint": "semantic-paraphrase",
+      "split": "held-out",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/index.ts"
+      ],
+      "query": {
+        "description": "dispatch an email message to the configured provider",
+        "symbols": []
+      },
+      "labelEvidence": "paraphrase sendEmail",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-para-createLink",
+      "title": "semantic-paraphrase: mint a branded short URL entry",
+      "categoryHint": "semantic-paraphrase",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/cli/src/api/links.ts"
+      ],
+      "query": {
+        "description": "mint a branded short URL entry",
+        "symbols": []
+      },
+      "labelEvidence": "paraphrase createLink",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-arch-email-package",
+      "title": "architecture: email package entrypoints and providers",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/index.ts"
+      ],
+      "query": {
+        "description": "email package entrypoints and providers",
+        "symbols": []
+      },
+      "labelEvidence": "email index",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-file-links-api",
+      "title": "file-lookup: Inspect packages/cli/src/api/links.ts",
+      "categoryHint": "file-lookup",
+      "split": "held-out",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/cli/src/api/links.ts"
+      ],
+      "query": {
+        "description": "Inspect packages/cli/src/api/links.ts",
+        "symbols": []
+      },
+      "labelEvidence": "file path",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-file-send-resend",
+      "title": "file-lookup: Inspect packages/email/src/send-via-resend.ts",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/send-via-resend.ts"
+      ],
+      "query": {
+        "description": "Inspect packages/email/src/send-via-resend.ts",
+        "symbols": []
+      },
+      "labelEvidence": "file path",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "dub-dep-sendBatchEmail",
+      "title": "dependency-trace: sendBatchEmail",
+      "categoryHint": "dependency-trace",
+      "split": "tuning",
+      "corpusId": "dub-packages",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/email/src/index.ts"
+      ],
+      "query": {
+        "description": "sendBatchEmail",
+        "symbols": [
+          {
+            "name": "sendBatchEmail",
+            "file": "packages/email/src/index.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export const sendBatchEmail",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-exact-OrderingContext",
+      "title": "exact-symbol: OrderingContext",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Ordering.Infrastructure/OrderingContext.cs"
+      ],
+      "query": {
+        "description": "OrderingContext",
+        "symbols": [
+          {
+            "name": "OrderingContext",
+            "file": "src/Ordering.Infrastructure/OrderingContext.cs"
+          }
+        ]
+      },
+      "labelEvidence": "public class OrderingContext",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-exact-WebhooksClient",
+      "title": "exact-symbol: WebhooksClient",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/WebhookClient/Services/WebHooksClient.cs"
+      ],
+      "query": {
+        "description": "WebhooksClient",
+        "symbols": [
+          {
+            "name": "WebhooksClient",
+            "file": "src/WebhookClient/Services/WebHooksClient.cs"
+          }
+        ]
+      },
+      "labelEvidence": "public class WebhooksClient",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-exact-HooksRepository",
+      "title": "exact-symbol: HooksRepository",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/WebhookClient/Services/HooksRepository.cs"
+      ],
+      "query": {
+        "description": "HooksRepository",
+        "symbols": [
+          {
+            "name": "HooksRepository",
+            "file": "src/WebhookClient/Services/HooksRepository.cs"
+          }
+        ]
+      },
+      "labelEvidence": "public class HooksRepository",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-exact-ProductImageUrlProvider",
+      "title": "exact-symbol: ProductImageUrlProvider",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/HybridApp/Services/ProductImageUrlProvider.cs"
+      ],
+      "query": {
+        "description": "ProductImageUrlProvider",
+        "symbols": [
+          {
+            "name": "ProductImageUrlProvider",
+            "file": "src/HybridApp/Services/ProductImageUrlProvider.cs"
+          }
+        ]
+      },
+      "labelEvidence": "public class ProductImageUrlProvider",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-exact-OrderStartedIntegrationEventHandler",
+      "title": "exact-symbol: OrderStartedIntegrationEventHandler",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Basket.API/IntegrationEvents/EventHandling/OrderStartedIntegrationEventHandler.cs"
+      ],
+      "query": {
+        "description": "OrderStartedIntegrationEventHandler",
+        "symbols": [
+          {
+            "name": "OrderStartedIntegrationEventHandler",
+            "file": "src/Basket.API/IntegrationEvents/EventHandling/OrderStartedIntegrationEventHandler.cs"
+          }
+        ]
+      },
+      "labelEvidence": "public class OrderStartedIntegrationEventHandler",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-exact-SetStockConfirmedOrderStatusCommandHandler",
+      "title": "exact-symbol: SetStockConfirmedOrderStatusCommandHandler",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Ordering.API/Application/Commands/SetStockConfirmedOrderStatusCommandHandler.cs"
+      ],
+      "query": {
+        "description": "SetStockConfirmedOrderStatusCommandHandler",
+        "symbols": [
+          {
+            "name": "SetStockConfirmedOrderStatusCommandHandler",
+            "file": "src/Ordering.API/Application/Commands/SetStockConfirmedOrderStatusCommandHandler.cs"
+          }
+        ]
+      },
+      "labelEvidence": "public class SetStockConfirmedOrderStatusCommandHandler",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-exact-CatalogItemEntityTypeConfiguration",
+      "title": "exact-symbol: CatalogItemEntityTypeConfiguration",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Catalog.API/Infrastructure/EntityConfigurations/CatalogItemEntityTypeConfiguration.cs"
+      ],
+      "query": {
+        "description": "CatalogItemEntityTypeConfiguration",
+        "symbols": [
+          {
+            "name": "CatalogItemEntityTypeConfiguration",
+            "file": "src/Catalog.API/Infrastructure/EntityConfigurations/CatalogItemEntityTypeConfiguration.cs"
+          }
+        ]
+      },
+      "labelEvidence": "class CatalogItemEntityTypeConfiguration",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-nl-ordering-dbcontext",
+      "title": "nl-feature: EF Core DbContext for ordering aggregate persistence",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Ordering.Infrastructure/OrderingContext.cs"
+      ],
+      "query": {
+        "description": "EF Core DbContext for ordering aggregate persistence",
+        "symbols": []
+      },
+      "labelEvidence": "OrderingContext",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-nl-webhook-http-client",
+      "title": "nl-feature: HTTP client wrapper for webhook subscriptions",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/WebhookClient/Services/WebHooksClient.cs"
+      ],
+      "query": {
+        "description": "HTTP client wrapper for webhook subscriptions",
+        "symbols": []
+      },
+      "labelEvidence": "WebhooksClient",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-nl-basket-order-started",
+      "title": "nl-feature: handle order started integration event in basket service",
+      "categoryHint": "nl-feature",
+      "split": "held-out",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Basket.API/IntegrationEvents/EventHandling/OrderStartedIntegrationEventHandler.cs"
+      ],
+      "query": {
+        "description": "handle order started integration event in basket service",
+        "symbols": []
+      },
+      "labelEvidence": "OrderStartedIntegrationEventHandler",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-para-OrderingContext",
+      "title": "semantic-paraphrase: unit of work database context for customer orders",
+      "categoryHint": "semantic-paraphrase",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Ordering.Infrastructure/OrderingContext.cs"
+      ],
+      "query": {
+        "description": "unit of work database context for customer orders",
+        "symbols": []
+      },
+      "labelEvidence": "paraphrase",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-arch-ordering-infra",
+      "title": "architecture: Ordering infrastructure persistence layer",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Ordering.Infrastructure/OrderingContext.cs"
+      ],
+      "query": {
+        "description": "Ordering infrastructure persistence layer",
+        "symbols": []
+      },
+      "labelEvidence": "infra",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-file-OrderingContext",
+      "title": "file-lookup: Inspect OrderingContext.cs",
+      "categoryHint": "file-lookup",
+      "split": "held-out",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Ordering.Infrastructure/OrderingContext.cs"
+      ],
+      "query": {
+        "description": "Inspect OrderingContext.cs",
+        "symbols": []
+      },
+      "labelEvidence": "file",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "eshop-impact-OrderStarted",
+      "title": "change-impact: What depends on OrderStartedIntegrationEventHandler?",
+      "categoryHint": "change-impact",
+      "split": "tuning",
+      "corpusId": "dotnet-eshop",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "src/Basket.API/IntegrationEvents/EventHandling/OrderStartedIntegrationEventHandler.cs"
+      ],
+      "query": {
+        "description": "What depends on OrderStartedIntegrationEventHandler?",
+        "symbols": [
+          {
+            "name": "What",
+            "file": "src/Basket.API/IntegrationEvents/EventHandling/OrderStartedIntegrationEventHandler.cs"
+          }
+        ]
+      },
+      "labelEvidence": "definition file labeled; dependents not exhaustively labeled",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-exact-buildProjectDependencyGraph",
+      "title": "exact-symbol: buildProjectDependencyGraph",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/project-graph.ts"
+      ],
+      "query": {
+        "description": "buildProjectDependencyGraph",
+        "symbols": [
+          {
+            "name": "buildProjectDependencyGraph",
+            "file": "packages/core/src/project-graph.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function buildProjectDependencyGraph",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-exact-scanProject",
+      "title": "exact-symbol: scanProject",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/scan.ts"
+      ],
+      "query": {
+        "description": "scanProject",
+        "symbols": [
+          {
+            "name": "scanProject",
+            "file": "packages/core/src/scan.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function scanProject",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-exact-evaluateCalls",
+      "title": "exact-symbol: evaluateCalls",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/compare.ts"
+      ],
+      "query": {
+        "description": "evaluateCalls",
+        "symbols": [
+          {
+            "name": "evaluateCalls",
+            "file": "packages/core/src/compare.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function evaluateCalls",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-exact-buildDependencyGraph",
+      "title": "exact-symbol: buildDependencyGraph",
+      "categoryHint": "exact-symbol",
+      "split": "held-out",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/api-graph.ts"
+      ],
+      "query": {
+        "description": "buildDependencyGraph",
+        "symbols": [
+          {
+            "name": "buildDependencyGraph",
+            "file": "packages/core/src/api-graph.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function buildDependencyGraph",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-exact-redactText",
+      "title": "exact-symbol: redactText",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/redact.ts"
+      ],
+      "query": {
+        "description": "redactText",
+        "symbols": [
+          {
+            "name": "redactText",
+            "file": "packages/core/src/redact.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function redactText",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-exact-pathsMatch",
+      "title": "exact-symbol: pathsMatch",
+      "categoryHint": "exact-symbol",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/paths.ts"
+      ],
+      "query": {
+        "description": "pathsMatch",
+        "symbols": [
+          {
+            "name": "pathsMatch",
+            "file": "packages/core/src/paths.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function pathsMatch",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-nl-project-graph",
+      "title": "nl-feature: build a project dependency graph snapshot from config",
+      "categoryHint": "nl-feature",
+      "split": "held-out",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/project-graph.ts"
+      ],
+      "query": {
+        "description": "build a project dependency graph snapshot from config",
+        "symbols": []
+      },
+      "labelEvidence": "buildProjectDependencyGraph",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-nl-scan-report",
+      "title": "nl-feature: run contract scan and produce findings report",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/scan.ts"
+      ],
+      "query": {
+        "description": "run contract scan and produce findings report",
+        "symbols": []
+      },
+      "labelEvidence": "scanProject",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-nl-redaction",
+      "title": "nl-feature: redact sensitive strings from scanner output",
+      "categoryHint": "nl-feature",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/redact.ts"
+      ],
+      "query": {
+        "description": "redact sensitive strings from scanner output",
+        "symbols": []
+      },
+      "labelEvidence": "redactText",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-para-scanProject",
+      "title": "semantic-paraphrase: execute frontend/backend contract comparison pipeline",
+      "categoryHint": "semantic-paraphrase",
+      "split": "held-out",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/scan.ts"
+      ],
+      "query": {
+        "description": "execute frontend/backend contract comparison pipeline",
+        "symbols": []
+      },
+      "labelEvidence": "paraphrase",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-arch-compare-module",
+      "title": "architecture: contract comparison and finding generation module",
+      "categoryHint": "architecture",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/compare.ts"
+      ],
+      "query": {
+        "description": "contract comparison and finding generation module",
+        "symbols": []
+      },
+      "labelEvidence": "compare.ts",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-file-project-graph",
+      "title": "file-lookup: Inspect packages/core/src/project-graph.ts",
+      "categoryHint": "file-lookup",
+      "split": "tuning",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/project-graph.ts"
+      ],
+      "query": {
+        "description": "Inspect packages/core/src/project-graph.ts",
+        "symbols": []
+      },
+      "labelEvidence": "file",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
+    },
+    {
+      "id": "alpha-api-compareContract",
+      "title": "api-contract: compareContract",
+      "categoryHint": "api-contract",
+      "split": "held-out",
+      "corpusId": "fssync-public-alpha",
+      "capabilityClass": "common-capability",
+      "relevantCount": 1,
+      "relevantFiles": [
+        "packages/core/src/compare.ts"
+      ],
+      "query": {
+        "description": "compareContract",
+        "symbols": [
+          {
+            "name": "compareContract",
+            "file": "packages/core/src/compare.ts"
+          }
+        ]
+      },
+      "labelEvidence": "export function compareContract",
+      "labelProvenance": "independent-source-inspection",
+      "incompleteLabelsNote": "Definition-file labels only; dependents/callers not exhaustively labeled."
     }
   ]
 }

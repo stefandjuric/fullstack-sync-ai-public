@@ -95,9 +95,9 @@ Model pin: **TBD by owner** (must be identical across arms).
     "availableViaProductionMcp": false,
     "availableViaLibraryHarness": true,
     "benchmarkOnlyAdapterDesigned": true,
-    "benchmarkOnlyAdapterImplemented": false,
-    "liveAgentArmStatus": "unavailable-until-benchmark-adapter-approved",
-    "note": "R9 optimized refs are library/harness only. A separate benchmark-only MCP entrypoint may wrap get_task_context without modifying the 19-tool registry — not implemented in R10 prep."
+    "benchmarkOnlyAdapterImplemented": true,
+    "liveAgentArmStatus": "available-via-benchmark-adapter-only-not-product-default",
+    "note": "R9 optimized refs are library/harness only. F14-R10.2 adds packages/eval/src/f14-r10-benchmark-mcp-adapter.ts documenting access channels without modifying the 19-tool registry."
   },
   "sessionDedup": {
     "availableViaProductionMcp": false,

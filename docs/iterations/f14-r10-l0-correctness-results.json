@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.2",
+  "recordedAt": "2026-12-09T00:45:16.212531+00:00",
+  "gitHead": "0902995a982ee7b3468a65d001972c05947322d9",
+  "normalizationPolicy": {
+    "primaryComparisonUnit": "file-path",
+    "nativeUnitsPreserved": true,
+    "fileVsChunk": "Semble returns chunks; CodeGraph symbols; DevLens nodes \u2014 all normalized to file paths for Precision/Recall/MRR. Symbol-native ranks retained in hits.",
+    "relevantLabel": "definition file from independent source inspection"
+  },
+  "fixtureProbes": {
+    "schemaVersion": "1.0.0",
+    "iteration": "F14-R10.2",
+    "corpus": "valid-web",
+    "probes": [
+      {
+        "id": "exact-symbol-UserLoader",
+        "query": "UserLoader",
+        "expectedFile": "src/components/View.tsx",
+        "arms": {
+          "E": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 1941.2419680156745,
+            "files": [
+              "src/components/View.tsx",
+              "src/api.ts",
+              "src/types.ts",
+              "generated/out.ts",
+              "src/routes.ts"
+            ]
+          },
+          "F": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 263.44838697696105,
+            "files": [
+              "src/components/View.tsx"
+            ],
+            "symbols": [
+              "UserLoader"
+            ]
+          },
+          "G": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 932.0517789456062,
+            "files": [
+              "src/components/View.tsx"
+            ],
+            "symbols": [
+              "UserLoader"
+            ],
+            "rawPreview": "{\n  \"total\": 1,\n  \"returned\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"src/components/View.tsx::UserLoader\",\n      \"name\": \"UserLoader\",\n      \"type\": \"COMPONENT\",\n      \"filePath\": \"src/components/View.tsx\",\n      \"lines\": \"4-7\",\n      \"score\": 1\n    }\n  ]\n}\n"
+          }
+        }
+      },
+      {
+        "id": "exact-symbol-loadContent",
+        "query": "loadContent",
+        "expectedFile": "src/api.ts",
+        "arms": {
+          "E": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 2423.2888279948384,
+            "files": [
+              "src/api.ts",
+              "src/routes.ts",
+              "src/types.ts",
+              "src/components/View.tsx",
+              "generated/out.ts"
+            ]
+          },
+          "F": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 254.4770169770345,
+            "files": [
+              "src/api.ts",
+              "src/api.ts"
+            ],
+            "symbols": [
+              "loadContent",
+              "loadContentFromConstant"
+            ]
+          },
+          "G": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 541.1734689841978,
+            "files": [
+              "src/api.ts",
+              "src/api.ts"
+            ],
+            "symbols": [
+              "loadContent",
+              "loadContentFromConstant"
+            ],
+            "rawPreview": "{\n  \"total\": 2,\n  \"returned\": 2,\n  \"nodes\": [\n    {\n      \"id\": \"src/api.ts::loadContent\",\n      \"name\": \"loadContent\",\n      \"type\": \"FUNCTION\",\n      \"filePath\": \"src/api.ts\",\n      \"lines\": \"11-14\",\n      \"score\": 2\n    },\n    {\n      \"id\": \"src/api.ts::loadContentFromConstant\",\n      \"name\": \"lo"
+          }
+        }
+      },
+      {
+        "id": "qualified-ambiguous",
+        "query": "loadUsers",
+        "expectedFile": "src/api.ts",
+        "arms": {
+          "E": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 2228.1149239861406,
+            "files": [
+              "src/api.ts",
+              "src/components/View.tsx",
+              "generated/out.ts",
+              "src/routes.ts",
+              "src/types.ts"
+            ]
+          },
+          "F": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 259.66838997555897,
+            "files": [
+              "src/api.ts"
+            ],
+            "symbols": [
+              "loadUsers"
+            ]
+          },
+          "G": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 709.657208994031,
+            "files": [
+              "src/api.ts"
+            ],
+            "symbols": [
+              "loadUsers"
+            ],
+            "rawPreview": "{\n  \"total\": 1,\n  \"returned\": 1,\n  \"nodes\": [\n    {\n      \"id\": \"src/api.ts::loadUsers\",\n      \"name\": \"loadUsers\",\n      \"type\": \"FUNCTION\",\n      \"filePath\": \"src/api.ts\",\n      \"lines\": \"35-38\",\n      \"score\": 1\n    }\n  ]\n}\n"
+          }
+        }
+      },
+      {
+        "id": "cross-file-CONTENT_COLLECTION",
+        "query": "CONTENT_COLLECTION",
+        "expectedFile": "src/routes.ts",
+        "arms": {
+          "E": {
+            "ok": true,
+            "rank": 2,
+            "latencyMs": 2429.7623629681766,
+            "files": [
+              "src/api.ts",
+              "src/routes.ts",
+              "src/types.ts",
+              "generated/out.ts",
+              "src/components/View.tsx"
+            ]
+          },
+          "F": {
+            "ok": true,
+            "rank": 1,
+            "latencyMs": 262.5756980269216,
+            "files": [
+              "src/routes.ts",
+              "src/api.ts"
+            ],
+            "symbols": [
+              "CONTENT_COLLECTION",
+              "./routes.js"
+            ]
+          },
+          "G": {
+            "ok": false,
+            "rank": null,
+            "latencyMs": 608.2442649640143,
+            "files": [],
+            "symbols": [],
+            "rawPreview": "{\n  \"total\": 0,\n  \"returned\": 0,\n  \"nodes\": []\n}\n"
+          }
+        }
+      }
+    ],
+    "dependencyProbes": [
+      {
+        "arm": "F",
+        "tool": "impact",
+        "query": "loadContent",
+        "ok": true,
+        "latencyMs": 195.05599199328572,
+        "preview": "{\n  \"symbol\": \"loadContent\",\n  \"depth\": 2,\n  \"targets\": [\n    {\n      \"name\": \"loadContent\",\n      \"kind\": \"function\",\n      \"filePath\": \"src/api.ts\",\n      \"startLine\": 11,\n      \"id\": \"function:d0d8c2924c396e83899b3d224f38d765\",\n      \"qualifiedName\": \"loadContent\",\n      \"language\": \"typescript\"\n    }\n  ],\n  \"ambiguous\": false,\n  \"aggregation\": \"definition\",\n  \"filteredOut\": false,\n  \"definitions\": [\n    {\n      \"definition\": {\n        \"name\": \"loadContent\",\n        \"kind\": \"function\",\n      "
+      },
+      {
+        "arm": "F",
+        "tool": "callers",
+        "query": "loadContent",
+        "ok": true,
+        "latencyMs": 179.71910897176713,
+        "preview": "{\n  \"symbol\": \"loadContent\",\n  \"targets\": [\n    {\n      \"name\": \"loadContent\",\n      \"kind\": \"function\",\n      \"filePath\": \"src/api.ts\",\n      \"startLine\": 11,\n      \"id\": \"function:d0d8c2924c396e83899b3d224f38d765\",\n      \"qualifiedName\": \"loadContent\",\n      \"language\": \"typescript\"\n    }\n  ],\n  \"ambiguous\": false,\n  \"aggregation\": \"definition\",\n  \"filteredOut\": false,\n  \"definitions\": [\n    {\n      \"definition\": {\n        \"name\": \"loadContent\",\n        \"kind\": \"function\",\n        \"filePath\": "
+      }
+    ]
+  },
+  "notes": [
+    "Capabilities inferred only from successful evidence-backed probes, not tool names alone.",
+    "Graph semantics differ across tools; dependency edges are not treated as identical.",
+    "DevLens on eShop misdetects language \u2014 recorded as unsupported for C# common tasks."
+  ],
+  "summary": {
+    "E": {
+      "exactSymbolHits": 4,
+      "probes": 4
+    },
+    "F": {
+      "exactSymbolHits": 4,
+      "probes": 4
+    },
+    "G": {
+      "exactSymbolHits": 3,
+      "probes": 4
+    }
+  }
+}

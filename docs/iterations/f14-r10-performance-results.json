@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.2",
+  "recordedAt": "2026-12-09T00:45:16.212531+00:00",
+  "gitHead": "0902995a982ee7b3468a65d001972c05947322d9",
+  "installFootprintApproxMiB": {
+    "semble": 299,
+    "codegraph": 303,
+    "devlens": 290,
+    "fssyncAlpha": 157
+  },
+  "modelArtifactApproxMiB": {
+    "sembleHfCache": 71,
+    "devlensGraphs": 69,
+    "codegraphIndexes": 68
+  },
+  "indexConstruction": {
+    "codegraph": {
+      "valid-web": {
+        "elapsedSec": 1.56,
+        "peakRssMiB": 162,
+        "files": 6,
+        "nodes": 32,
+        "diskMiB": 0.23
+      },
+      "excalidraw-pkg": {
+        "elapsedSec": 17.21,
+        "peakRssMiB": 943,
+        "files": 550,
+        "nodes": 11064,
+        "diskMiB": 44.76
+      },
+      "dub-packages": {
+        "elapsedSec": 7.1,
+        "peakRssMiB": 472,
+        "files": 661,
+        "nodes": 4211,
+        "diskMiB": 9.03
+      },
+      "dotnet-eshop": {
+        "elapsedSec": 6.31,
+        "peakRssMiB": 614,
+        "files": 642,
+        "nodes": 5247,
+        "diskMiB": 13.5
+      }
+    },
+    "devlens": {
+      "valid-web": {
+        "elapsedSec": 3.0,
+        "nodes": 13,
+        "note": "analyze without summarize"
+      },
+      "excalidraw-pkg": {
+        "elapsedSec": 23.36,
+        "peakRssMiB": 1019,
+        "nodes": 1999
+      },
+      "dub-packages": {
+        "elapsedSec": 10.86,
+        "peakRssMiB": 809,
+        "nodes": 1426
+      },
+      "fssync-public-alpha": {
+        "elapsedSec": 20.21,
+        "peakRssMiB": 1792,
+        "nodes": 2095
+      },
+      "dotnet-eshop": {
+        "status": "unsupported-misdetect"
+      }
+    },
+    "semble": {
+      "note": "Index built lazily on first search; model download separated from warm query",
+      "valid-projectFirstSearchSec": 7.06,
+      "valid-projectWarmSearchSec": 1.66,
+      "excalidrawWarmSearchSec": 6.6,
+      "firstSearchPeakRssMiB": 216
+    },
+    "fssync": {
+      "B_coldIndexMs": 1604.0308350000005,
+      "C_coldIndexMs": 1346.6983500000006,
+      "D_coldIndexMs": 1111.5372390000011
+    }
+  },
+  "warmQueryLatency": {
+    "E_p50Ms": 2342.983660986647,
+    "E_p95Ms": 3480.276894988492,
+    "F_p50Ms": 263.6948569561355,
+    "F_p95Ms": 345.49706301186234,
+    "G_p50Ms": 951.5770480502397,
+    "G_p95Ms": 1533.0314570455812,
+    "B_p50Ms": 5.688,
+    "C_p50Ms": 3.825,
+    "D_p50Ms": 4.344
+  },
+  "payloadChars": {
+    "B": 4110,
+    "C": 4110,
+    "D": 3360
+  },
+  "failedRunsRecorded": 26,
+  "separationsHonored": [
+    "model-download",
+    "dependency-install",
+    "process-startup",
+    "index-construction",
+    "query-embedding",
+    "retrieval"
+  ]
+}

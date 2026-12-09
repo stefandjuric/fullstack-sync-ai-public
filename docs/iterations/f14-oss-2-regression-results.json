@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-OSS.2",
+  "candidateHeadBeforeReport": "5ef528afa2b663c97a667ee08eb3c5ce3fc3ffdb",
+  "privateBackupHead": "2583da8d61c14df3977e7e23dd241de61fafb598",
+  "roslynBuild": "passed",
+  "typecheck": "passed",
+  "build": "passed",
+  "tests": {
+    "passed": 843,
+    "failed": 0,
+    "skipped": 1,
+    "total": 844,
+    "matchesOss1Baseline": true
+  },
+  "firstRunContentionTimeouts": [
+    "apps/mcp-server/src/hybrid-context.test.ts UTF-16 budget (30s)",
+    "packages/context/src/compact.test.ts exhaustive serialization (30s)"
+  ],
+  "timeoutRemediation": "per-test 120_000 without assertion changes",
+  "mcpTools": 19,
+  "graphSchema": "1.1.0",
+  "bm25Index": "1.1.0",
+  "releaseExportPlan": {
+    "status": "REVIEW_REQUIRED",
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "note": "Packaging export still reviews synprivx eval examples and absolute-path docs; git history candidate is separately READY"
+  }
+}

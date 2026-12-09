@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12.1",
+  "recordedAt": "2026-12-09T17:45:00.000Z",
+  "developBaseline": "a4548aeafb4f31c52da8431e87b4aabdeb5b54dd",
+  "sharedRootCause": {
+    "classification": "ENVIRONMENT_OR_ORDER_DEPENDENCY",
+    "summary": "Worktree lacked built Fssync.CSharpAnalyzer.dll; analyzeAspNetCore(auto) used static-subset-fallback; F9 frozen expectations require Roslyn businessRules.",
+    "evidence": [
+      "diag: backendAnalysisMode=static-subset-fallback before build; roslyn-semantic after dotnet build -c Release",
+      "backendMatched 0/6 before; 6/6 after",
+      "DLL absent under tools/csharp-analyzer/**/bin until local build; present in main worktree only (gitignored bin/)"
+    ],
+    "secondaryHygieneGap": "Accuracy tests did not assert roslyn-semantic, so missing DLL looked like product accuracy regression"
+  },
+  "failures": [
+    {
+      "id": 1,
+      "testFile": "packages/docs/src/extract/business-rules-extract.test.ts",
+      "testName": "F9.2 business-rule extraction > meets supported-pattern precision/recall gates and negative controls",
+      "expected": "supported recall >= 0.85; falseNegatives []; Roslyn BE rules present",
+      "actualBefore": "supportedMatched 6/12; falseNegatives be-title-guard, be-quantity-guard, be-owner-check, be-state-published, be-authorize-admin, be-dto-required-title; backendMatched 0",
+      "originalAcceptance": "docs/iterations/f9-2-business-rule-intelligence.md — precision/recall 12/12 with Roslyn",
+      "fixture": "fixtures/docs-business-rules-fixture",
+      "schema": "documentation 1.0.0",
+      "reproduction": "pnpm exec vitest run packages/docs/src/extract/business-rules-extract.test.ts -t 'meets supported-pattern'",
+      "deterministic": true,
+      "classification": "ENVIRONMENT_OR_ORDER_DEPENDENCY",
+      "supportingEvidence": "All six false negatives are backend Roslyn patterns; FE 6/6 matched under static-subset"
+    },
+    {
+      "id": 2,
+      "testFile": "packages/docs/src/extract/f9-9-remediation.test.ts",
+      "testName": "F9.9 targeted extraction remediation > generalization fixture recovers new patterns without collapsing Create vs Publish",
+      "expected": "hits for be-create-missing-category and sibling BE patterns; Create vs Publish not collapsed",
+      "actualBefore": "expected hit for be-create-missing-category; matched length 0",
+      "originalAcceptance": "docs/iterations/f9-9-living-documentation-remediation.md",
+      "fixture": "fixtures/docs-f9-9-extraction-fixture",
+      "schema": "documentation 1.0.0",
+      "reproduction": "pnpm exec vitest run packages/docs/src/extract/f9-9-remediation.test.ts -t 'generalization fixture'",
+      "deterministic": true,
+      "classification": "ENVIRONMENT_OR_ORDER_DEPENDENCY",
+      "supportingEvidence": "Same static-subset fallback; FE Zod/auth still emitted"
+    },
+    {
+      "id": 3,
+      "testFile": "packages/docs/src/features/feature-discovery.test.ts",
+      "testName": "F9.3 cross-layer feature discovery > preserves feature boundaries, shared deps, and meets synthetic accuracy gates",
+      "expected": "associationPrecision/Recall >= 0.9/0.85",
+      "actualBefore": "assocPrecision 0/3; falseNegatives assoc:ContentStatus.Published, assoc:OwnerId, assoc:Quantity <= 0",
+      "originalAcceptance": "docs/iterations/f9-3-cross-layer-feature-intelligence.md",
+      "fixture": "fixtures/docs-feature-discovery-fixture",
+      "schema": "documentation 1.0.0",
+      "reproduction": "pnpm exec vitest run packages/docs/src/features/feature-discovery.test.ts -t 'synthetic accuracy gates'",
+      "deterministic": true,
+      "classification": "ENVIRONMENT_OR_ORDER_DEPENDENCY",
+      "supportingEvidence": "Feature P/R stayed 5/5; only BE rule associations missing because rules never extracted"
+    },
+    {
+      "id": 4,
+      "testFile": "packages/docs/src/requirements/requirements.test.ts",
+      "testName": "F9.4 precise ownership and requirements lifecycle > associates distinct handlers in the same C# file by span ownership",
+      "expected": "business rule matching ContentStatus.Published exists and has direct feature association",
+      "actualBefore": "published === undefined",
+      "originalAcceptance": "docs/iterations/f9-4-approved-requirements-and-traceability.md",
+      "fixture": "fixtures/docs-feature-discovery-fixture",
+      "schema": "documentation 1.0.0",
+      "reproduction": "pnpm exec vitest run packages/docs/src/requirements/requirements.test.ts -t 'span ownership'",
+      "deterministic": true,
+      "classification": "ENVIRONMENT_OR_ORDER_DEPENDENCY",
+      "supportingEvidence": "Published guard is a Roslyn businessRules observation absent under static-subset"
+    },
+    {
+      "id": 5,
+      "testFile": "packages/docs/src/requirements/requirements.test.ts",
+      "testName": "F9.4 precise ownership and requirements lifecycle > keeps synthetic feature gates after precise association",
+      "expected": "meetsFeatureAccuracyGates precisionOk/recallOk/negativesOk",
+      "actualBefore": "precisionOk false (association gates fail for same three assoc:* expectations)",
+      "originalAcceptance": "F9.3/F9.4 synthetic gates after precise association",
+      "fixture": "fixtures/docs-feature-discovery-fixture",
+      "schema": "documentation 1.0.0",
+      "reproduction": "pnpm exec vitest run packages/docs/src/requirements/requirements.test.ts -t 'keeps synthetic feature gates'",
+      "deterministic": true,
+      "classification": "ENVIRONMENT_OR_ORDER_DEPENDENCY",
+      "supportingEvidence": "Downstream of missing BE rules; not a lifecycle merge defect"
+    }
+  ],
+  "ruledOut": {
+    "PRODUCT_LOGIC_DEFECT": "After building analyzer, original F9 gates pass without product algorithm changes",
+    "STALE_TEST_EXPECTATION": "Historical F9.2 evaluation recorded 12/12 with Roslyn; expectations match intended contract",
+    "FIXTURE_OR_GROUND_TRUTH_DEFECT": "Fixtures unchanged; C# sources still contain guards",
+    "ARTIFACT_LIFECYCLE_DEFECT": "Not causal for these five; R12 harness clobber addressed separately",
+    "EVALUATION_HARNESS_DEFECT": "Secondary only — missing mode assertion",
+    "UNRESOLVED": false
+  }
+}

@@ -162,6 +162,7 @@ export {
   experimentalMcpAvailability,
   loadFixtureConfig,
   runDeterministicFixtureArm,
+  shouldSkipCanonicalCompetitivePrepWrites,
   type BenchmarkArmId,
   type DeterministicArmResult,
   type FixtureCorpusSpec,

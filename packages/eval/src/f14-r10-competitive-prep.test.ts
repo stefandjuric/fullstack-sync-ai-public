@@ -15,6 +15,7 @@ import {
   experimentalMcpAvailability,
   loadFixtureConfig,
   runDeterministicFixtureArm,
+  shouldSkipCanonicalCompetitivePrepWrites,
 } from './f14-r10-competitive-prep.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -60,14 +61,7 @@ describe('F14-R10 competitive benchmark preparation', () => {
             verdict?: string;
             deterministicVerdict?: string;
           };
-          const verdict = existing.verdict ?? '';
-          const deterministic = existing.deterministicVerdict ?? '';
-          skipCanonicalWrites =
-            deterministic.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_') ||
-            verdict.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_') ||
-            verdict === 'F14_R10_LIVE_AGENT_PILOT_BLOCKED' ||
-            verdict.startsWith('F14_R11_') ||
-            verdict.startsWith('F14_R12_');
+          skipCanonicalWrites = shouldSkipCanonicalCompetitivePrepWrites(existing);
         } catch {
           skipCanonicalWrites = false;
         }

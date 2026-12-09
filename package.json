@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "pnpm -r build",
+    "build:csharp-analyzer": "dotnet build tools/csharp-analyzer/Fssync.CSharpAnalyzer.sln -c Release --nologo",
     "typecheck": "pnpm -r typecheck",
     "pretest": "pnpm build",
     "test": "vitest run",

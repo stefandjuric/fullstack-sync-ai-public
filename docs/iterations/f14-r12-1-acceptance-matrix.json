@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12.1",
+  "recordedAt": "2026-12-09T18:30:00.000Z",
+  "historicalR12VerdictPreserved": "F14_R12_DEVELOP_INTEGRATION_PARTIAL",
+  "gates": {
+    "fiveInheritedFailuresResolved": true,
+    "noNewFailingTestsOnVerifiedRuns": true,
+    "originalF9AcceptanceCriteriaSatisfied": true,
+    "noUnexplainedDocsAccuracyRegression": true,
+    "noUnintendedFrozenArtifactModification": true,
+    "approvedBusinessKnowledgePreserved": true,
+    "productionMcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactOptInOnly": true,
+    "productionDefaultsUnchanged": true,
+    "fullSuiteRepeatedPass": true,
+    "sapWorktreeUntouched": true,
+    "remotePush": false
+  },
+  "verdict": "F14_R12_1_DOCUMENTATION_REGRESSION_REPAIR_COMPLETE",
+  "verdictRationale": "All five inherited Documentation Intelligence failures resolved by restoring Roslyn-semantic analysis and fail-closed accuracy-gate prerequisites; full suite green twice; schemas/MCP/defaults unchanged."
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12.1",
+  "recordedAt": "2026-12-09T18:20:00.000Z",
+  "distinction": "New R12.1 measurements below; historical F9.2/F9.3 numbers preserved for comparison and not retuned",
+  "backendAnalysisMode": "roslyn-semantic",
+  "f92BusinessRules": {
+    "fixture": "fixtures/docs-business-rules-fixture",
+    "beforeRepair": {
+      "supportedExpected": 12,
+      "supportedMatched": 6,
+      "supportedRecall": 0.5,
+      "supportedPrecision": 1.0,
+      "backendMatched": 0,
+      "backendExpected": 6,
+      "frontendMatched": 6,
+      "frontendExpected": 6,
+      "negativeControlsPassed": 3,
+      "mode": "static-subset-fallback"
+    },
+    "afterRepair": {
+      "supportedExpected": 12,
+      "supportedMatched": 12,
+      "supportedRecall": 1.0,
+      "supportedPrecision": 1.0,
+      "backendMatched": 6,
+      "backendExpected": 6,
+      "frontendMatched": 6,
+      "frontendExpected": 6,
+      "falseNegatives": [],
+      "negativeControlsPassed": 3,
+      "mode": "roslyn-semantic"
+    },
+    "historicalF92": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "source": "docs/iterations/f9-2-business-rule-intelligence.md"
+    },
+    "gatesSatisfied": true
+  },
+  "f93FeatureDiscovery": {
+    "fixture": "fixtures/docs-feature-discovery-fixture",
+    "beforeRepair": {
+      "featurePrecision": 1.0,
+      "featureRecall": 1.0,
+      "associationPrecision": 0.0,
+      "associationRecall": 0.0,
+      "falseNegatives": [
+        "assoc:ContentStatus.Published",
+        "assoc:OwnerId",
+        "assoc:Quantity <= 0"
+      ]
+    },
+    "afterRepair": {
+      "featurePrecisionNumerator": 5,
+      "featurePrecisionDenominator": 5,
+      "featureRecallNumerator": 5,
+      "featureRecallDenominator": 5,
+      "associationPrecisionNumerator": 3,
+      "associationPrecisionDenominator": 3,
+      "associationRecallNumerator": 3,
+      "associationRecallDenominator": 3,
+      "incorrectMerges": 0,
+      "negativeControlsPassed": 6,
+      "falseNegatives": [],
+      "gates": {
+        "precisionOk": true,
+        "recallOk": true,
+        "negativesOk": true,
+        "noIncorrectMerges": true,
+        "deterministicOk": true
+      }
+    },
+    "gatesSatisfied": true
+  },
+  "f94SpanOwnership": {
+    "publishedRulePresent": true,
+    "directAssociation": true,
+    "syntheticGatesAfterPreciseAssociation": true
+  },
+  "f99Generalization": {
+    "createVsPublishCollapsed": false,
+    "beCreateMissingCategoryHit": true,
+    "gatesSatisfied": true
+  },
+  "humanApprovedKnowledge": {
+    "approvedRequirementsPreserved": true,
+    "note": "Existing F9.2/F9.4 lifecycle tests still pass; no auto-approval introduced"
+  },
+  "thresholdsChanged": false
+}

@@ -303,7 +303,9 @@ describe('F9.6 incremental documentation updates', () => {
     expect(partial.snapshot.businessRules.length).toBeGreaterThanOrEqual(snap.businessRules.length);
   });
 
-  it('executes incremental update with full-regeneration equivalence and requirement immutability', () => {
+  // Roslyn-semantic full regeneration + equivalence is heavier than the static-subset
+  // path; keep the contract assertions and allow headroom under parallel suite load.
+  it('executes incremental update with full-regeneration equivalence and requirement immutability', { timeout: 120_000 }, () => {
     const root = copyFixture();
     const approved = loadApproved();
     const inv = inventoryFor(root, 'snap-a');

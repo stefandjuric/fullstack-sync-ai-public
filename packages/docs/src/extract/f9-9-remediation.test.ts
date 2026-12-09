@@ -10,6 +10,10 @@ import {
   type BackendRawObservation,
 } from '../index.js';
 import type { BusinessRuleRecord, EvidenceReference } from '../types.js';
+import {
+  assertRoslynSemanticMode,
+  requireRoslynAnalyzerForAccuracyGates,
+} from '../test-support/require-roslyn-semantic.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const fixtureRoot = path.join(repoRoot, 'fixtures/docs-f9-9-extraction-fixture');
@@ -188,6 +192,7 @@ describe('F9.9 targeted extraction remediation', () => {
   });
 
   it('generalization fixture recovers new patterns without collapsing Create vs Publish', () => {
+    requireRoslynAnalyzerForAccuracyGates();
     const expected = JSON.parse(
       fs.readFileSync(path.join(fixtureRoot, 'expected-observations.json'), 'utf8'),
     ) as {
@@ -215,6 +220,7 @@ describe('F9.9 targeted extraction remediation', () => {
       openApiPath: 'openapi.json',
       csharpAnalyzer: 'auto',
     });
+    assertRoslynSemanticMode(result.backendAnalysisMode);
 
     const rules = result.artifact.snapshot.businessRules;
     const evidById = new Map(result.artifact.snapshot.evidence.map((e) => [e.id, e]));

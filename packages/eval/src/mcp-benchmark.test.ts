@@ -786,6 +786,9 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
       'utf8',
     );
 
+    // Ceiling must still kill the stalled finalizer, but needs headroom so the single
+    // MCP measured call can finish under parallel vitest worker contention (otherwise
+    // interruption lands in measured-cached and the finalization stall is never reached).
     const finStart = Date.now();
     const finRun = await runMcpBenchmark({
       projectRoot: root,
@@ -793,7 +796,7 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
       modes: ['production-compact-snippets'],
       measuredRepetitions: 1,
       warmupRunsPerMode: 0,
-      wallClockCeilingMs: 3_500,
+      wallClockCeilingMs: 8_000,
       callTimeoutMs: 60_000,
       serverEntry: builtServerEntry,
       setupWorkerEntry: fastSetupWorker,
@@ -801,7 +804,7 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
     });
     const finWallElapsed = Date.now() - finStart;
 
-    expect(finWallElapsed).toBeLessThan(8_000);
+    expect(finWallElapsed).toBeLessThan(15_000);
     expect(finRun.report.completed).toBe(false);
     expect(finRun.report.stoppedEarlyDueToCeiling).toBe(true);
     expect(finRun.report.finalizationCompleted).toBe(false);

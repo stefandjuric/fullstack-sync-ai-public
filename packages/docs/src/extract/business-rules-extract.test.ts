@@ -13,6 +13,10 @@ import {
   validateDocumentationArtifact,
   type FrozenExpectation,
 } from '../index.js';
+import {
+  assertRoslynSemanticMode,
+  requireRoslynAnalyzerForAccuracyGates,
+} from '../test-support/require-roslyn-semantic.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const fixtureRoot = path.join(repoRoot, 'fixtures/docs-business-rules-fixture');
@@ -74,6 +78,7 @@ describe('F9.2 business-rule extraction', () => {
   });
 
   it('meets supported-pattern precision/recall gates and negative controls', () => {
+    requireRoslynAnalyzerForAccuracyGates();
     const approved = loadApproved();
     const result = extractBusinessRulesToDocumentation({
       projectRoot: fixtureRoot,
@@ -84,6 +89,7 @@ describe('F9.2 business-rule extraction', () => {
       csharpAnalyzer: 'auto',
       approvedRequirements: [approved],
     });
+    assertRoslynSemanticMode(result.backendAnalysisMode);
 
     const metrics = evaluateExtractionAgainstFrozen(result.artifact, loadExpectations());
     const gates = meetsAccuracyGates(metrics);

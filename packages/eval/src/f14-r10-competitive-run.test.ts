@@ -10,6 +10,7 @@ import {
   F14_R10_BENCHMARK_ADAPTER_VERSION,
 } from './f14-r10-benchmark-mcp-adapter.js';
 import { F14_R10_PRIMARY_CANDIDATE } from './f14-r10-competitive-prep.js';
+import { shouldSkipCanonicalCompetitivePrepWrites } from './f14-r10-competitive-prep.js';
 import {
   buildRunManifest,
   competitiveArmCatalog,
@@ -121,5 +122,29 @@ describe('F14-R10.2 competitive run harness', () => {
     ) as { taskCount: number; heldOutFrozenBeforeFinalComparison: boolean };
     expect(dataset.taskCount).toBeGreaterThanOrEqual(100);
     expect(dataset.heldOutFrozenBeforeFinalComparison).toBe(true);
+  });
+
+  it('does not authorize canonical prep writes after frozen R10/R11/R12 acceptance tips', () => {
+    expect(
+      shouldSkipCanonicalCompetitivePrepWrites({
+        verdict: 'F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE',
+      }),
+    ).toBe(true);
+    expect(
+      shouldSkipCanonicalCompetitivePrepWrites({
+        deterministicVerdict: 'F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE',
+        verdict: 'F14_R11_CONSOLIDATION_COMPLETE',
+      }),
+    ).toBe(true);
+    expect(
+      shouldSkipCanonicalCompetitivePrepWrites({
+        verdict: 'F14_R12_DEVELOP_INTEGRATION_PARTIAL',
+      }),
+    ).toBe(true);
+    expect(
+      shouldSkipCanonicalCompetitivePrepWrites({
+        verdict: 'F14_R10_BENCHMARK_READY_FOR_PROVISIONING',
+      }),
+    ).toBe(false);
   });
 });

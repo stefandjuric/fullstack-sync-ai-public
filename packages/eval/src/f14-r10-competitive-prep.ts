@@ -583,6 +583,25 @@ export function experimentalMcpAvailability() {
   };
 }
 
+/**
+ * Frozen R10.2+ / R11 / R12 acceptance tips must not be rewritten by the prep harness.
+ */
+export function shouldSkipCanonicalCompetitivePrepWrites(acceptance: {
+  readonly iteration?: string;
+  readonly verdict?: string;
+  readonly deterministicVerdict?: string;
+}): boolean {
+  const verdict = acceptance.verdict ?? '';
+  const deterministic = acceptance.deterministicVerdict ?? '';
+  return (
+    deterministic.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_') ||
+    verdict.startsWith('F14_R10_DETERMINISTIC_BENCHMARK_') ||
+    verdict === 'F14_R10_LIVE_AGENT_PILOT_BLOCKED' ||
+    verdict.startsWith('F14_R11_') ||
+    verdict.startsWith('F14_R12_')
+  );
+}
+
 export function estimateLiveAgentBudget(options?: {
   readonly model?: string;
   readonly usdPerMInput?: number;

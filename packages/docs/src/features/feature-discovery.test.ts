@@ -14,6 +14,10 @@ import {
   validateDocumentationArtifact,
   type FrozenFeatureEvalSpec,
 } from '../index.js';
+import {
+  assertRoslynSemanticMode,
+  requireRoslynAnalyzerForAccuracyGates,
+} from '../test-support/require-roslyn-semantic.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const fixtureRoot = path.join(repoRoot, 'fixtures/docs-feature-discovery-fixture');
@@ -78,6 +82,7 @@ describe('F9.3 cross-layer feature discovery', () => {
   });
 
   it('preserves feature boundaries, shared deps, and meets synthetic accuracy gates', () => {
+    requireRoslynAnalyzerForAccuracyGates();
     const approved = loadApproved();
     const result = discoverFeaturesToDocumentation({
       projectRoot: fixtureRoot,
@@ -88,6 +93,7 @@ describe('F9.3 cross-layer feature discovery', () => {
       csharpAnalyzer: 'auto',
       approvedRequirements: [approved],
     });
+    assertRoslynSemanticMode(result.artifact.snapshot.identity.analyzerVersions.backend);
     const replay = discoverFeaturesToDocumentation({
       projectRoot: fixtureRoot,
       sourceSnapshotId: 'docs-feature-discovery-v1',

@@ -23,6 +23,10 @@ import {
   validateRequirementDraft,
   type FrozenFeatureEvalSpec,
 } from '../index.js';
+import {
+  assertRoslynSemanticMode,
+  requireRoslynAnalyzerForAccuracyGates,
+} from '../test-support/require-roslyn-semantic.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const fixtureRoot = path.join(repoRoot, 'fixtures/docs-feature-discovery-fixture');
@@ -35,6 +39,7 @@ function loadSpec(): FrozenFeatureEvalSpec {
 
 describe('F9.4 precise ownership and requirements lifecycle', () => {
   it('associates distinct handlers in the same C# file by span ownership', () => {
+    requireRoslynAnalyzerForAccuracyGates();
     const approved = JSON.parse(
       fs.readFileSync(path.join(fixtureRoot, 'approved-requirements/req-no-republish.json'), 'utf8'),
     );
@@ -47,6 +52,7 @@ describe('F9.4 precise ownership and requirements lifecycle', () => {
       csharpAnalyzer: 'auto',
       approvedRequirements: [approved],
     });
+    assertRoslynSemanticMode(result.artifact.snapshot.identity.analyzerVersions.backend);
 
     const published = result.artifact.snapshot.businessRules.find((r) =>
       /ContentStatus\.Published/.test(r.description),
@@ -77,6 +83,7 @@ describe('F9.4 precise ownership and requirements lifecycle', () => {
   });
 
   it('keeps synthetic feature gates after precise association', () => {
+    requireRoslynAnalyzerForAccuracyGates();
     const approved = JSON.parse(
       fs.readFileSync(path.join(fixtureRoot, 'approved-requirements/req-no-republish.json'), 'utf8'),
     );
@@ -89,6 +96,7 @@ describe('F9.4 precise ownership and requirements lifecycle', () => {
       csharpAnalyzer: 'auto',
       approvedRequirements: [approved],
     });
+    assertRoslynSemanticMode(result.artifact.snapshot.identity.analyzerVersions.backend);
     const metrics = evaluateFeatureDiscovery(result, loadSpec(), result);
     const gates = meetsFeatureAccuracyGates(metrics);
     expect(gates.precisionOk).toBe(true);

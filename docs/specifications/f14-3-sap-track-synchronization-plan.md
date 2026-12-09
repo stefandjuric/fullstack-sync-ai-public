@@ -1,10 +1,12 @@
-# F14.3 — SAP Track Synchronization Plan (Prepared in R12)
+# F14.3 — SAP Track Synchronization Plan (Prepared in R12; updated R12.1)
 
-- **Status:** Plan only — **do not synchronize or implement CSN in R12**
+- **Status:** Plan only — **do not synchronize or implement CSN in R12 / R12.1**
 - **Date:** 2026-12-09
-- **SAP branch:** `feature/f14-sap-csn` @ `ee5ca43` (matches pre-R12 develop)
-- **Post-R12 develop baseline (expected):** fast-forward of verified F14 retrieval candidate
+- **SAP branch:** `feature/f14-sap-csn` @ `ee5ca43` (unchanged; still behind post-R12 develop)
+- **Post-R12 develop tip (historical PARTIAL):** `a4548ae` — retrieval integrated; docs accuracy red without built Roslyn DLL
+- **Post-R12.1 verified develop baseline:** resolve via `git rev-parse develop` after R12.1 fast-forward (docs accuracy green with Roslyn built)
 - **CSN spec:** `docs/specifications/f14-3-sap-csn-implementation-specification.md`
+- **R12.1 note:** Rebase SAP onto the R12.1 develop tip (not `a4548ae`) so Documentation Intelligence accuracy gates and `build:csharp-analyzer` hygiene are present before CSN work.
 
 ## 1. Required baseline changes from integrated develop
 

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12.1",
+  "recordedAt": "2026-12-09T18:25:00.000Z",
+  "branch": "fix/f14-r12-documentation-regressions",
+  "commands": [
+    {
+      "command": "dotnet build tools/csharp-analyzer/Fssync.CSharpAnalyzer.sln -c Release",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm build",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm test (run 1, pre flake mitigations)",
+      "result": "FAIL",
+      "testFiles": "2 failed | 99 passed (101)",
+      "tests": "2 failed | 841 passed | 1 skipped (844)",
+      "note": "Inherited five docs failures resolved; exposed suite-load flakes: incremental 30s timeout under Roslyn + mcp-benchmark ceiling phase",
+      "log": ".local/r12-1-logs/test-full-1.txt"
+    },
+    {
+      "command": "pnpm test (run 2)",
+      "result": "PASS",
+      "testFiles": "101 passed (101)",
+      "tests": "843 passed | 1 skipped (844)",
+      "log": ".local/r12-1-logs/test-full-2.txt"
+    },
+    {
+      "command": "pnpm test (run 3)",
+      "result": "PASS",
+      "testFiles": "101 passed (101)",
+      "tests": "843 passed | 1 skipped (844)",
+      "log": ".local/r12-1-logs/test-full-3.txt"
+    }
+  ],
+  "comparedToR12Partial": {
+    "r12": "5 failed | 835 passed | 1 skipped (841)",
+    "r12_1": "0 failed | 843 passed | 1 skipped (844)",
+    "addedTests": 3,
+    "inheritedFiveResolved": true
+  },
+  "skippedTest": {
+    "id": "packages/retrieval/src/model2vec-eval.test.ts > F14-R4 Model2Vec evaluation (provisioned research runtime) > provisions offline, measures A–G ablations, and writes iteration artifacts",
+    "reason": "Research Model2Vec venv not provisioned; KEEP_EXPERIMENTAL / deferred — acceptable",
+    "statusRemainsAcceptable": true
+  },
+  "suiteCoverage": {
+    "documentationAccuracyGates": "PASS",
+    "graphRetrievalBm25": "PASS",
+    "compactOptIn": "PASS",
+    "roslynBridge": "PASS",
+    "testIntelligence": "PASS",
+    "sarifIntelligence": "PASS",
+    "mcp": "PASS",
+    "artifactLifecycle": "PASS",
+    "noExecute": "PASS"
+  },
+  "compatibility": {
+    "productionMcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactOptInOnly": true,
+    "productionDefaultsUnchanged": true
+  }
+}

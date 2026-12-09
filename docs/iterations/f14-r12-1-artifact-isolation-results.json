@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R12.1",
+  "recordedAt": "2026-12-09T18:20:00.000Z",
+  "preservedR12HarnessFixes": true,
+  "checks": [
+    {
+      "id": "skip-canonical-prep-writes",
+      "result": "PASS",
+      "detail": "shouldSkipCanonicalCompetitivePrepWrites covers R10 deterministic, R11, and R12 tips; unit coverage in f14-r10-competitive-run.test.ts"
+    },
+    {
+      "id": "frozen-acceptance-not-clobbered",
+      "result": "PASS",
+      "detail": "After full pnpm test, docs/iterations/f14-r10-acceptance-matrix.json retained verdict F14_R11_CONSOLIDATION_COMPLETE + deterministicVerdict F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE"
+    },
+    {
+      "id": "ti-example-restore-discipline",
+      "result": "PASS",
+      "detail": "discovery-assertion-snapshot.json restored when harness regenerated; not committed dirty"
+    },
+    {
+      "id": "repeat-suite-order-stability",
+      "result": "PASS",
+      "detail": "Full suite passed on consecutive runs 2 and 3 after flake mitigations"
+    }
+  ],
+  "frameworkRewrite": false
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.3",
+  "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
+  "startingHead": "ee5a8e2443c699accd86315b4b63776db731afe3",
+  "model": {
+    "id": "gpt-6.1-terra",
+    "defaultSnapshot": "gpt-6.1-terra",
+    "datedSnapshotId": null,
+    "api": "responses",
+    "frozenSettings": {
+      "reasoning.effort": "low",
+      "max_output_tokens": 4096,
+      "serviceTier": "standard",
+      "sequential": true
+    },
+    "accountAvailabilityVerified": false
+  },
+  "blockReason": "No authorized OpenAI API credentials available in environment; smoke test and all phases not started. Model was not silently substituted.",
+  "datasetSplitPreserved": {
+    "taskCount": 115,
+    "tuningCount": 77,
+    "heldOutCount": 38
+  },
+  "pilotTasksFrozen": [
+    {
+      "pilotIndex": 1,
+      "taskId": "excalidraw-exact-WorkerPool",
+      "category": "exact-symbol",
+      "corpusId": "excalidraw-pkg",
+      "prompt": "Locate the WorkerPool class definition. Report the defining file path and symbol name.",
+      "split": "held-out"
+    },
+    {
+      "pilotIndex": 2,
+      "taskId": "dub-nl-nodemailer",
+      "category": "nl-feature",
+      "corpusId": "dub-packages",
+      "prompt": "Where is SMTP email sending via nodemailer implemented? Report the primary file and exported function.",
+      "split": "held-out"
+    },
+    {
+      "pilotIndex": 3,
+      "taskId": "l2-multifile-sendEmail-providers",
+      "rootedInHeldOutTaskId": "dub-exact-sendEmail",
+      "category": "multi-file-dependency",
+      "corpusId": "dub-packages",
+      "prompt": "Trace how sendEmail chooses Resend vs nodemailer providers. List the entrypoint and provider implementation files.",
+      "split": "held-out-rooted",
+      "note": "Expected multi-file evidence independently inspected from source; does not alter 77/38 dataset split."
+    },
+    {
+      "pilotIndex": 4,
+      "taskId": "l2-impact-WorkerPool-callers",
+      "rootedInHeldOutTaskId": "excalidraw-exact-WorkerPool",
+      "category": "change-impact",
+      "corpusId": "excalidraw-pkg",
+      "prompt": "If WorkerPool.create's signature changed, which files would need review? Name the definition file and at least one direct caller file.",
+      "split": "held-out-rooted"
+    },
+    {
+      "pilotIndex": 5,
+      "taskId": "excalidraw-arch-AppState",
+      "category": "architecture",
+      "corpusId": "excalidraw-pkg",
+      "prompt": "Where is the AppState interface for the Excalidraw editor state defined?",
+      "split": "held-out"
+    }
+  ],
+  "arms": {
+    "A": { "label": "agent-only", "executedRuns": 0, "mcp": null },
+    "B": { "label": "fssync-public-alpha", "executedRuns": 0, "mcp": "alpha get_task_context production defaults" },
+    "C": { "label": "fssync-dev-defaults", "executedRuns": 0, "mcp": "current get_task_context production defaults" },
+    "D": { "label": "fssync-frozen-candidate", "executedRuns": 0, "mcp": "experimental-hybrid-combined / compact; embeddings off; no library-only optimized-refs as product claim" },
+    "E": { "label": "semble-0.9.0", "executedRuns": 0, "mcp": "CLI semble search only (no agent install wiring)" },
+    "F": { "label": "codegraph-1.6.7", "executedRuns": 0, "mcp": "CLI codegraph query/context (no codegraph install wiring)" },
+    "G": { "label": "devlens-1.0.3", "executedRuns": 0, "mcp": "CLI find-nodes/get-context; AGPL isolated process" }
+  },
+  "runs": [],
+  "phase1Complete": false,
+  "phase2Complete": false,
+  "phase3Complete": false
+}

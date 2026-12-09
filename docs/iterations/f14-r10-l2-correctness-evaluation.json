@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.3",
+  "frozenBeforeModelExecution": true,
+  "labelProvenance": "independent-source-inspection",
+  "notFromFssyncRetrieval": true,
+  "scoringRubric": {
+    "deterministicChecks": [
+      "requiredFilesPresent",
+      "requiredSymbolsPresent",
+      "forbiddenHallucinatedPathsAbsent"
+    ],
+    "humanReviewDimensions": [
+      "correctRelationships",
+      "factualExplanation",
+      "evidenceCitations",
+      "unsupportedClaims",
+      "missingCriticalEvidence"
+    ],
+    "agentSelfAssessmentNotGroundTruth": true,
+    "paidLlmJudge": "not used in blocked pilot; if used later must be booked in $15 ceiling"
+  },
+  "tasks": [
+    {
+      "pilotIndex": 1,
+      "taskId": "excalidraw-exact-WorkerPool",
+      "requiredFiles": ["workers.ts"],
+      "requiredSymbols": ["WorkerPool"],
+      "requiredRelationships": [],
+      "evidenceBasis": "export class WorkerPool in workers.ts (line ~23)",
+      "agentAnswers": [],
+      "manualJudgmentsPending": true
+    },
+    {
+      "pilotIndex": 2,
+      "taskId": "dub-nl-nodemailer",
+      "requiredFiles": ["packages/email/src/send-via-nodemailer.ts"],
+      "requiredSymbols": ["sendViaNodeMailer"],
+      "requiredRelationships": [],
+      "evidenceBasis": "export const sendViaNodeMailer in send-via-nodemailer.ts",
+      "agentAnswers": [],
+      "manualJudgmentsPending": true
+    },
+    {
+      "pilotIndex": 3,
+      "taskId": "l2-multifile-sendEmail-providers",
+      "requiredFiles": [
+        "packages/email/src/index.ts",
+        "packages/email/src/send-via-resend.ts",
+        "packages/email/src/send-via-nodemailer.ts"
+      ],
+      "requiredSymbols": ["sendEmail", "sendEmailViaResend", "sendViaNodeMailer"],
+      "requiredRelationships": [
+        "sendEmail branches to sendEmailViaResend or sendViaNodeMailer"
+      ],
+      "evidenceBasis": "index.ts imports both providers and selects based on configuration/environment",
+      "agentAnswers": [],
+      "manualJudgmentsPending": true
+    },
+    {
+      "pilotIndex": 4,
+      "taskId": "l2-impact-WorkerPool-callers",
+      "requiredFiles": ["workers.ts", "subset/subset-main.ts"],
+      "requiredSymbols": ["WorkerPool", "getOrCreateWorkerPool"],
+      "requiredRelationships": [
+        "subset-main.ts imports WorkerPool from ../workers and calls WorkerPool.create"
+      ],
+      "evidenceBasis": "rg WorkerPool across excalidraw-pkg; subset/subset-main.ts is a direct caller",
+      "agentAnswers": [],
+      "manualJudgmentsPending": true
+    },
+    {
+      "pilotIndex": 5,
+      "taskId": "excalidraw-arch-AppState",
+      "requiredFiles": ["types.ts"],
+      "requiredSymbols": ["AppState"],
+      "requiredRelationships": [],
+      "evidenceBasis": "export interface AppState extends ElementsState in types.ts (~line 304)",
+      "agentAnswers": [],
+      "manualJudgmentsPending": true
+    }
+  ],
+  "scores": [],
+  "pendingManualJudgments": "all — no agent outputs"
+}

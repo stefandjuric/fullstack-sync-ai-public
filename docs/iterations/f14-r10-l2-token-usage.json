@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.3",
+  "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
+  "model": "gpt-6.1-terra",
+  "totals": {
+    "requests": 0,
+    "inputTokens": 0,
+    "cachedInputTokens": 0,
+    "cacheWriteTokens": 0,
+    "uncachedInputTokens": 0,
+    "outputTokens": 0,
+    "reasoningTokens": 0,
+    "reasoningCountedTwice": false,
+    "note": "No provider usage recorded; character estimates were not substituted."
+  },
+  "perTask": [],
+  "unavailableFields": [
+    "provider_usage_until_first_successful_response"
+  ]
+}

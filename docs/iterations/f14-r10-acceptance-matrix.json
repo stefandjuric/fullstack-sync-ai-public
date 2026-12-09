@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "iteration": "F14-R10.2",
+  "iteration": "F14-R10.3",
   "startingHead": "0902995a982ee7b3468a65d001972c05947322d9",
   "preparationGateAccepted": "F14_R10_BENCHMARK_READY_FOR_PROVISIONING",
   "provisioning": {
@@ -15,9 +15,10 @@
   "dataset": {
     "fixtureTasks": 50,
     "publicTasks": 65,
-    "heldOutFrozenBeforeComparison": true,
+    "taskCount": 115,
     "tuningCount": 77,
-    "heldOutCount": 38
+    "heldOutCount": 38,
+    "heldOutFrozenBeforeComparison": true
   },
   "deterministicArmsMeasured": [
     "B",
@@ -35,12 +36,12 @@
   "privateDataExport": false,
   "sapWorktreeUntouched": true,
   "remotePush": false,
-  "verdict": "F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE",
+  "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
   "remainingApprovals": [
-    "L2 live-agent pilot with pinned gpt-5-mini and hard ceiling",
-    "Any competitor arm that later requires external corpus transmission",
-    "L3 target application execution",
-    "Publication/redistribution of AGPL benchmark artifacts"
+    "Provide authorized OPENAI_API_KEY in environment and re-run F14-R10.3",
+    "Confirm account access to gpt-6.1-terra via Responses API",
+    "L3 target application execution (separate approval)",
+    "AGPL publication/redistribution (separate approval)"
   ],
   "liveAgentBudget": {
     "model": "gpt-5-mini",
@@ -64,5 +65,36 @@
   "r10_2Commits": [
     "51287bd",
     "e45bbe2"
-  ]
+  ],
+  "deterministicVerdict": "F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE",
+  "l2Verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
+  "l2BlockReason": "No authorized OpenAI API credentials in environment; gpt-6.1-terra pricing verified but smoke call not possible; no silent model substitution.",
+  "l2Model": {
+    "id": "gpt-6.1-terra",
+    "defaultSnapshot": "gpt-6.1-terra",
+    "datedSnapshotId": null,
+    "pricingVerifiedAt": "2026-12-09",
+    "ratesUsdPerMTokens": {
+      "input": 1.0,
+      "cachedInput": 0.05,
+      "cacheWrite30m": 1.25,
+      "output": 5.0
+    },
+    "hardCeilingUsd": 15.0,
+    "actualSpendUsd": 0.0
+  },
+  "deterministicClosure": {
+    "sembleHeldOutFileMrr": 0.685,
+    "codegraphHeldOutFileMrr": 0.632,
+    "devlensHeldOutFileMrr": 0.25,
+    "fssyncBcdTiedFixtureSeedRanking": true,
+    "compactChars": {
+      "before": 4110,
+      "after": 3360,
+      "reductionPctApprox": 18.2
+    },
+    "productionMcpToolCount": 19
+  },
+  "l3Unauthorized": true,
+  "updatedAt": "2026-12-09T01:30:38.310171+00:00"
 }

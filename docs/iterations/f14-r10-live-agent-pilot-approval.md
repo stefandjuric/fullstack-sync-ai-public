@@ -1,4 +1,30 @@
-# F14-R10.2 — Live-Agent Pilot Approval Gate
+# F14-R10.3 — Live-Agent Pilot Approval / Execution Status
+
+**Status:** Owner authorized L2 under USD 15 ceiling with model `gpt-6.1-terra` — **BLOCKED on missing API credentials**  
+**Deterministic prerequisite:** `F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE` (accepted)
+
+## Model (updated from gpt-5-mini)
+
+| Field | Value |
+| --- | --- |
+| Model | `gpt-6.1-terra` |
+| Default snapshot | `gpt-6.1-terra` (no separate dated snapshot ID) |
+| Provider | OpenAI Responses API |
+| Pricing verified | 2026-12-09 |
+| Input / cached / cache-write 30m / output | $1.00 / $0.05 / $1.25 / $5.00 per 1M |
+| Hard ceiling | **USD 15** (authorized) |
+| Actual spend | **USD 0.00** |
+
+Reason for model change: `gpt-5-mini` scheduled shutdown 2026-12-11 (OpenAI deprecations).
+
+## Blocker
+
+No `OPENAI_API_KEY` (or equivalent) available in the agent environment. Smoke test not started. No silent model substitution.
+
+---
+
+## Historical R10.2 draft (superseded for model id)
+
 
 **Status:** Prepared — **NOT AUTHORIZED** until owner approval  
 **Prerequisite:** Deterministic L0/L1 complete (`F14_R10_DETERMINISTIC_BENCHMARK_COMPLETE`)

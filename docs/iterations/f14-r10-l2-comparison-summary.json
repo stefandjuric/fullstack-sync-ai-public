@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.3",
+  "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
+  "deterministicClosure": {
+    "taskCount": 115,
+    "sembleHeldOutFileMrr": 0.685,
+    "codegraphHeldOutFileMrr": 0.632,
+    "devlensHeldOutFileMrr": 0.250,
+    "fssyncBcdFixtureSeedRanking": "tied",
+    "compactCharsBefore": 4110,
+    "compactCharsAfter": 3360,
+    "compactCharReductionApproxPct": 18.2,
+    "productionMcpToolCount": 19,
+    "note": "Do not rank FSSync against competitors using non-equivalent task subsets. Character reduction is not established LLM token savings."
+  },
+  "pairedComparisons": {
+    "A_vs_B": null,
+    "B_vs_C": null,
+    "C_vs_D": null,
+    "D_vs_E": null,
+    "D_vs_F": null,
+    "D_vs_G": null,
+    "status": "not-run"
+  },
+  "distinguishOutcomes": {
+    "smallerToolResponses": "not-measured",
+    "lowerTotalModelTokenConsumption": "not-measured",
+    "lowerActualApiCost": "not-measured",
+    "higherAnswerAccuracy": "not-measured",
+    "fasterTaskCompletion": "not-measured"
+  },
+  "latencyAccountingPolicy": {
+    "separate": [
+      "internalRetrieval",
+      "serialization",
+      "transport",
+      "modelInference",
+      "totalTaskCompletion"
+    ],
+    "doNotCompareDirectly": "FSSync in-process retrieval latency vs competitor subprocess or end-to-end latency"
+  },
+  "statisticalClaim": "No statistical superiority claimed or computable (zero runs)."
+}

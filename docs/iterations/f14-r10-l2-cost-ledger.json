@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-R10.3",
+  "verdict": "F14_R10_LIVE_AGENT_PILOT_BLOCKED",
+  "currency": "USD",
+  "hardCeiling": 15.0,
+  "pricingVerifiedAt": "2026-12-09",
+  "pricingSource": "https://developers.openai.com/api/docs/pricing",
+  "model": "gpt-6.1-terra",
+  "ratesUsdPerMTokens": {
+    "input": 1.0,
+    "cachedInput": 0.05,
+    "cacheWrite30m": 1.25,
+    "output": 5.0
+  },
+  "reservationPolicy": {
+    "beforeEachRequest": "reserve conservative upper bound from known input size + max_output_tokens + applicable rates including cache writes",
+    "inFlight": "account reserved cost before starting additional work",
+    "execution": "prefer sequential",
+    "stopIf": [
+      "projected spend would exceed hardCeiling",
+      "usage accounting unavailable or irreconcilable",
+      "credentials missing"
+    ]
+  },
+  "entries": [
+    {
+      "id": "ledger-init",
+      "type": "meta",
+      "description": "Ledger opened; no API credentials available — no reservations or charges",
+      "reservedUsd": 0,
+      "actualUsd": 0,
+      "status": "blocked"
+    }
+  ],
+  "reservedInFlightUsd": 0,
+  "actualSpendUsd": 0,
+  "remainingCeilingUsd": 15.0,
+  "smokeTestsCountedSeparately": true,
+  "smokeTestSpendUsd": 0
+}

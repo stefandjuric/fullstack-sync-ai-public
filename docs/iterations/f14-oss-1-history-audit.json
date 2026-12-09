@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-OSS.1",
+  "recordedAt": "2026-12-09T21:50:00.000Z",
+  "privateRemote": {
+    "name": "stefandjuric/fullstack-sync-ai",
+    "visibility": "private",
+    "originDevelop": "ee5ca43a7da417d01d734ae21bdca24d3a01eed4",
+    "originMain": "b3eace83e92748ad48af969d8d34f731d618bbd2",
+    "localDevelop": "e52e51d0c62d4e537dccc772bc1513557467235f",
+    "localAheadOfOriginDevelop": 49
+  },
+  "publicRemote": {
+    "name": "stefandjuric/fullstack-sync-ai-public",
+    "visibility": "public",
+    "main": "e24308c09aa8a8bc2fe45269f33b09094f59bcef",
+    "tagV010Alpha1": "e24308c09aa8a8bc2fe45269f33b09094f59bcef"
+  },
+  "refsProposedForPublication": [
+    {
+      "ref": "sanitized develop tip tree",
+      "safeToPublishHistory": false,
+      "reason": "Private history contains private project markers, personal paths, and push-blocking secret-shaped fixtures"
+    },
+    {
+      "ref": "origin/* private branches/tags wholesale",
+      "safeToPublishHistory": false,
+      "reason": "Would expose unsanitized historical blobs"
+    },
+    {
+      "ref": "public main/tag v0.1.0-alpha.1",
+      "safeToPublishHistory": true,
+      "reason": "Already public; preserve"
+    }
+  ],
+  "workingTreeExposureClasses": {
+    "privateProjectTokensFilesApprox": 197,
+    "personalPathFiles": 75,
+    "credentialShapedSyntheticFixtures": true,
+    "liveApiKeysObserved": false
+  },
+  "recommendation": "Do not publish private Git history. Publish sanitized complete source as clean continuation commits on fullstack-sync-ai-public. Keep private repo as backup archive.",
+  "destructiveOps": false,
+  "visibilityChangesPerformed": false,
+  "privateHistoryRewritten": false
+}

@@ -1,0 +1,32 @@
+# Roadmap
+
+FullStack Sync AI is transitioning to **full open-source development**. Open-source availability is **not** the same as stable release maturity: the product remains a developer preview / pre-1.0 Application Knowledge Infrastructure.
+
+## Near-term public tracks
+
+| Track | Status | Notes |
+| --- | --- | --- |
+| F14 retrieval optimization integration | Integrated on local `develop` | BM25 1.1.0; compact opt-in; experimental modules flagged |
+| F14 Documentation Intelligence baseline | Green after R12.1 | Requires `pnpm build:csharp-analyzer` for F9 accuracy gates |
+| F14.3 SAP CAP CSN passive importer | Planned | Separate feature branch; do not confuse with OSS publication |
+| Full open-source repository transition (F14-OSS.1) | Preparation / owner approval gate | See `docs/iterations/f14-oss-1-publication-plan.md` |
+| npm public package | Not part of OSS.1 | Source repo may be public before a new npm version |
+
+## Compatibility invariants (until explicitly versioned)
+
+- Production MCP inventory: **19** tools
+- Graph schema: **1.1.0**
+- BM25 index: **1.1.0**
+- Compact / experimental hybrid modes: **opt-in**
+- Controlled target execution: **disabled by default**
+
+## Historical roadmap detail
+
+Long-form iteration history remains in [docs/roadmap.md](docs/roadmap.md) and under `docs/iterations/`. Some older documents reference private evaluation projects by name; those markers are inventoried for scrubbing before any private-history publish (see F14-OSS.1 audit).
+
+## Research honesty
+
+- L2/L3 agent benchmarks remain deferred.
+- Character-budget reductions ≠ proven LLM token savings.
+- SQLite was rejected for production persistence in F14-R8.
+- Incremental analysis remains limited; full-project analyzer runs are still the safe default when sources change.

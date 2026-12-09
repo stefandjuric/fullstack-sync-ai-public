@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-OSS.1",
+  "recordedAt": "2026-12-09T21:50:00.000Z",
+  "developTipAudited": "e52e51d0c62d4e537dccc772bc1513557467235f",
+  "approxWorkingTreeFilesExcludingIgnored": 1104,
+  "ownedProductSurface": {
+    "apps": ["cli", "mcp-server"],
+    "packages": [
+      "openapi",
+      "graph",
+      "react-analyzer",
+      "core",
+      "context",
+      "retrieval",
+      "reporter",
+      "docs",
+      "test-intelligence",
+      "test-execution",
+      "intelligence",
+      "eval"
+    ],
+    "tools": ["csharp-analyzer", "release-export", "research/model2vec_worker.py"],
+    "fixtures": true,
+    "examples": true,
+    "architectureAndSpecs": true,
+    "experimentalRetrievalModules": true,
+    "benchmarkInfrastructure": true
+  },
+  "presentInPrivateDevelopMissingFromPublicAlpha": [
+    "packages/intelligence",
+    "packages/eval",
+    "F14 retrieval experimental libraries and iteration evidence beyond alpha snapshot"
+  ],
+  "mustIncludeInFullOssCandidate": [
+    "All ownedProductSurface entries",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "AGENTS.md",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "CHANGELOG.md",
+    "ROADMAP.md",
+    ".github workflows and templates"
+  ],
+  "defaultExclusions": [
+    {
+      "path": ".local/",
+      "reason": "Local research, competitor installs, caches, logs"
+    },
+    {
+      "path": "node_modules/",
+      "reason": "Dependencies acquired at install"
+    },
+    {
+      "path": "**/dist/",
+      "reason": "Build outputs"
+    },
+    {
+      "path": "tools/csharp-analyzer/**/bin|obj/",
+      "reason": "Built Roslyn DLL; source-build only"
+    },
+    {
+      "path": ".env / .cursor/mcp.json",
+      "reason": "Local secrets and machine MCP config"
+    },
+    {
+      "path": ".fssync/",
+      "reason": "Generated project intelligence snapshots"
+    },
+    {
+      "path": "competitor checkouts / AGPL implementations",
+      "reason": "Not owned; not redistributable with product"
+    },
+    {
+      "path": "Private Synprivx/Synprivy corpora and ground truth",
+      "reason": "Private application evaluation material"
+    }
+  ],
+  "experimentalFlagsPreserved": true,
+  "productionDefaultsUnchanged": true
+}

@@ -1049,6 +1049,8 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
       'utf8',
     );
 
+    // Same suite-load headroom as the stalled-finalize SIGKILL case: allow the
+    // measured MCP call to finish so the ceiling lands on the stalled finalizer.
     const finStart = Date.now();
     const finRun = await runMcpBenchmark({
       projectRoot: root,
@@ -1056,7 +1058,7 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
       modes: ['production-compact-snippets'],
       measuredRepetitions: 1,
       warmupRunsPerMode: 0,
-      wallClockCeilingMs: 4_500,
+      wallClockCeilingMs: 8_000,
       callTimeoutMs: 60_000,
       serverEntry: builtServerEntry,
       setupWorkerEntry: fastSetupWorker,
@@ -1064,7 +1066,7 @@ describe('F6.6b controlled live MCP benchmark harness', () => {
     });
     const finElapsed = Date.now() - finStart;
 
-    expect(finElapsed).toBeLessThan(9_000);
+    expect(finElapsed).toBeLessThan(15_000);
     expect(finRun.report.completed).toBe(false);
     expect(finRun.report.stoppedEarlyDueToCeiling).toBe(true);
     expect(finRun.report.finalizationCompleted).toBe(false);

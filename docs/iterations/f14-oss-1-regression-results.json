@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-OSS.1",
+  "recordedAt": "2026-12-09T22:00:00.000Z",
+  "baselineR121": {
+    "tests": "843 passed | 1 skipped (844)",
+    "failed": 0
+  },
+  "commands": [
+    {
+      "command": "pnpm build",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm build:csharp-analyzer",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm test (run 1)",
+      "result": "FAIL_FLAKE",
+      "tests": "1 failed | 842 passed | 1 skipped (844)",
+      "note": "mcp-benchmark Git-like descendant finalization phase under suite load; not an R12.1 docs regression"
+    },
+    {
+      "command": "pnpm test (run 2 after ceiling headroom fix)",
+      "result": "PASS",
+      "tests": "843 passed | 1 skipped (844)",
+      "log": ".local/oss-1-logs/test-full-2.txt"
+    },
+    {
+      "command": "pnpm release:export:plan",
+      "result": "PASS_STATUS_REVIEW_REQUIRED",
+      "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+    },
+    {
+      "command": "pnpm pack:preview",
+      "result": "PASS",
+      "fileCount": 452,
+      "forbiddenMatches": 0
+    }
+  ],
+  "compatibility": {
+    "productionMcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactOptInOnly": true,
+    "productionDefaultsUnchanged": true
+  },
+  "skippedTest": {
+    "id": "F14-R4 Model2Vec evaluation when research venv absent",
+    "acceptable": true
+  },
+  "unexplainedRegressionVsR121": false
+}

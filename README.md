@@ -4,7 +4,7 @@
 
 FullStack Sync AI is a local-first Application Knowledge Infrastructure for developers and AI coding agents. It builds source-backed knowledge about frontend components, backend endpoints, API contracts, architecture, dependencies, business rules, requirements, tests, change impact, and potential test gaps — then exposes that knowledge through a CLI and an MCP server your coding agent can query.
 
-> **Status:** Local developer preview `0.1.0-preview.1`. Not published to npm. Public `v0.1.0-alpha` remains **NOT_READY_FOR_PUBLICATION**. License: **Apache-2.0** (owner Decision A). Package remains `private: true` until publication is separately authorized.
+> **Status:** Pre-1.0 developer preview. License: **Apache-2.0**. The project is moving to **full open-source development** (complete product source + active branches). That is **not** a claim of stable release maturity. npm package publication remains a **separate** owner-authorized step; the workspace package may still be `private: true` until then. See [ROADMAP.md](ROADMAP.md) and [docs/iterations/f14-oss-1-publication-plan.md](docs/iterations/f14-oss-1-publication-plan.md).
 
 It is **not** a replacement for coding agents, static analyzers, test runners, or observability systems. Analysis is static and incomplete by design: prefer a missed finding over a guessed one.
 

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-OSS.1",
+  "recordedAt": "2026-12-09T21:50:00.000Z",
+  "projectLicense": "Apache-2.0",
+  "licenseFile": "LICENSE",
+  "noticeFile": "NOTICE",
+  "thirdPartyNotices": "THIRD_PARTY_NOTICES.md",
+  "packageManifestLicenses": {
+    "firstPartyApache20": [
+      "fullstack-sync-ai",
+      "@fssync/cli",
+      "@fssync/mcp-server",
+      "@fssync/openapi",
+      "@fssync/graph",
+      "@fssync/react-analyzer",
+      "@fssync/core",
+      "@fssync/context",
+      "@fssync/retrieval",
+      "@fssync/reporter",
+      "@fssync/docs",
+      "@fssync/test-intelligence",
+      "@fssync/test-execution",
+      "@fssync/intelligence",
+      "@fssync/eval"
+    ],
+    "exampleFixturesOftenUnlicensedPrivateTrue": true
+  },
+  "lockfileForbiddenSignals": {
+    "agpl": false,
+    "gpl3": false,
+    "semble": false,
+    "codegraph": false,
+    "devlens": false,
+    "openaiSdk": false,
+    "sapCds": false
+  },
+  "agplCompetitorCodeInTree": false,
+  "modelArtifactsInTree": false,
+  "notes": [
+    "Model2Vec remains research-optional via tools/research worker + local venv; not a production dependency",
+    "Public benchmark methodology may be published; AGPL competitor implementations must not be vendored",
+    "NOTICE copyright holder language still references owner Decision B confirmation historically — review before marketing claims"
+  ],
+  "redistributionClearanceClaim": false
+}

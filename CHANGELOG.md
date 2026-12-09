@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to FullStack Sync AI are documented in this file.
+
+Format inspired by [Keep a Changelog](https://keepachangelog.com/). This project uses pre-1.0 versioning; public APIs may still change.
+
+## [Unreleased]
+
+### Added
+
+- Full open-source transition preparation (F14-OSS.1): publication audit, history/license inventories, public development workflow templates.
+- Documentation Intelligence accuracy-gate Roslyn prerequisite hygiene (F14-R12.1).
+- F14 retrieval optimization research stack on `develop` (BM25 1.1.0 freshness; compact context opt-in; experimental libraries preserved behind flags).
+
+### Changed
+
+- Local `develop` is the active integration tip for Application Intelligence v3 work.
+
+### Fixed
+
+- Inherited F9 Documentation Intelligence accuracy failures caused by missing Roslyn analyzer builds in fresh worktrees.
+
+### Research transparency
+
+- Deterministic F14 competitive methodology published in-tree; L2/L3 live-agent benchmarks remain deferred (zero API spend).
+- Serialized character reductions are **not** claimed as LLM token savings.
+- SQLite production migration rejected; incremental analysis remains limited.
+
+## [0.1.0-alpha.1] — 2026-12-06
+
+Public alpha snapshot on `stefandjuric/fullstack-sync-ai-public` (sanitized export; npm `@alpha` pending owner login at the time of F13.4b).
+
+Preserved compatibility:
+
+- 19 production MCP tools
+- Graph schema 1.1.0
+- Controlled execution disabled for public alpha

@@ -10,17 +10,22 @@ Prerequisites:
 
 - Node.js `>=22`
 - `pnpm`
-- Optional: .NET SDK ≥ 8 to build `tools/csharp-analyzer`
+- .NET SDK ≥ 8 when working on ASP.NET analysis, Documentation Intelligence accuracy gates, or Roslyn bridge paths (`pnpm build:csharp-analyzer`)
 
 ```bash
 pnpm install
+pnpm build:csharp-analyzer   # required for F9 docs accuracy / Roslyn-semantic fixtures
 pnpm build
 pnpm test
 pnpm lint
 pnpm typecheck
 ```
 
+`csharpAnalyzer: 'auto'` falls back to a labeled static subset when the analyzer DLL is missing. F9 synthetic accuracy gates **require** `roslyn-semantic` and will fail closed with an actionable message instead of silently reporting false recall regressions.
+
 CLI and MCP tests spawn built `apps/cli/dist/main.js` and `apps/mcp-server/dist/main.js` — rebuild after changing those apps.
+
+Branch conventions for the public development workflow: `main` (release-oriented), `develop` (integration), `feature/*`, `fix/*`, plus versioned tags.
 
 ## Repository structure
 

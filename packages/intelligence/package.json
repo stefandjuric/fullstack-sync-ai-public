@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Passive intelligence provider contracts, SARIF 2.1.0 importer, SAP CAP CSN passive importer, cross-provider correlation, provider discovery/lifecycle readiness, and OData V4 metadata importer. No scanner/cds execution, network, or plugin SDK.",
+  "description": "Passive intelligence provider contracts, SARIF 2.1.0 importer, SAP CAP CSN passive importer, cross-provider correlation, provider discovery/lifecycle readiness, OData V4 metadata importer, and fingerprint-driven incremental orchestration. No scanner/cds execution, network, or plugin SDK.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

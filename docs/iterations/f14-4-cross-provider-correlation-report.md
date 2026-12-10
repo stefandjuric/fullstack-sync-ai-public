@@ -4,6 +4,7 @@
 - **Branch:** `feature/f14-cross-provider-correlation`
 - **Base develop:** `3e9da5f6c02590b8ba05d34c4b4eb27eea09a0c5`
 - **Verdict:** `F14_4_CROSS_PROVIDER_CORRELATION_COMPLETE`
+- **Full regression:** 877 passed, 0 failed, 1 skipped (103 files); +14 vs 863 baseline
 - **OSS default branch:** remains `main` until manual `gh repo edit … --default-branch develop` (CLI unauthenticated)
 
 ## Extension points

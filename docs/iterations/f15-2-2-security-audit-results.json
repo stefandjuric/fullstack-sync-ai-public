@@ -1,0 +1,28 @@
+{
+  "iteration": "F15.2.2",
+  "measuredAt": "2026-12-10T22:54:01.554601Z",
+  "exportPlanStatus": "PLAN_READY",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+  "licenseStatus": {
+    "approved": true,
+    "preferredCandidate": "Apache-2.0",
+    "licenseFilePresent": true,
+    "incorrectMitStampDetected": false
+  },
+  "packageClosure": {
+    "requiredMissing": [],
+    "passiveImportPathPresent": true,
+    "packagingBlockersForF11_5": []
+  },
+  "blockingFindings": [],
+  "remediationsApplied": [
+    "Classify synthetic test/fixture/detector-definition heuristic hits as non-blocking audit signals",
+    "Allow .sarif text fixtures in export policy",
+    "Tighten bearer prose false-positive",
+    "Replace personal absolute paths in eval evidence/scripts with portable roots",
+    "Document publication hygiene in AGENTS.md"
+  ],
+  "detectionPreserved": true,
+  "ownerApprovalsFabricated": false,
+  "scannersDisabled": false
+}

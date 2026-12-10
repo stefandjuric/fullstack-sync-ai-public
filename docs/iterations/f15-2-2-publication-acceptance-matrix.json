@@ -1,0 +1,85 @@
+{
+  "iteration": "F15.2.2",
+  "measuredAt": "2026-12-10T22:54:01.554601Z",
+  "acceptance": [
+    {
+      "id": "E1",
+      "requirement": "Export security audit reconciled",
+      "status": "PASS",
+      "evidence": "f15-2-2-export-finding-reconciliation.json"
+    },
+    {
+      "id": "E2",
+      "requirement": "No genuine credentials blocking publication prep",
+      "status": "PASS",
+      "evidence": "security-audit-results genuineCredentialsDiscovered=false"
+    },
+    {
+      "id": "E3",
+      "requirement": "Synthetic heuristics remain detectable but non-blocking",
+      "status": "PASS",
+      "evidence": "release-export S10b + PLAN_READY"
+    },
+    {
+      "id": "E4",
+      "requirement": "Portable paths in public-bound eval evidence",
+      "status": "PASS",
+      "evidence": "AGENTS publication hygiene + path sanitization commits"
+    },
+    {
+      "id": "E5",
+      "requirement": "A21 correlation freshness after selective refresh",
+      "status": "PASS",
+      "evidence": "odata-multi A21 test; CLI/orchestration fix"
+    },
+    {
+      "id": "E6",
+      "requirement": "RC package build + checksum",
+      "status": "PASS",
+      "evidence": "package-verification-results.json"
+    },
+    {
+      "id": "E7",
+      "requirement": "Isolated clean-install CLI+MCP",
+      "status": "PASS",
+      "evidence": "installed verification harness ok"
+    },
+    {
+      "id": "E8",
+      "requirement": "Dual regression profiles",
+      "status": "PASS",
+      "evidence": "A 990/10 skip; B 999/1 skip"
+    },
+    {
+      "id": "E9",
+      "requirement": "Cursor IDE validation",
+      "status": "PENDING",
+      "evidence": "checklist prepared; IDE not executed"
+    },
+    {
+      "id": "E10",
+      "requirement": "Independent pilot",
+      "status": "PENDING",
+      "evidence": "protocol prepared; no participant evidence"
+    },
+    {
+      "id": "E11",
+      "requirement": "Owner publication authorization",
+      "status": "PENDING",
+      "evidence": "remaining-owner-gates.md"
+    },
+    {
+      "id": "E12",
+      "requirement": "npm publish / release tag / main merge",
+      "status": "NOT_PERFORMED",
+      "evidence": "explicitly stopped before final publication"
+    }
+  ],
+  "a21Update": {
+    "priorStatus": "PARTIALLY_VERIFIED",
+    "newStatus": "VERIFIED",
+    "defectOrExpected": "implementation defect (fixed)",
+    "promptReconstructionLimitationPreserved": true
+  },
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+}

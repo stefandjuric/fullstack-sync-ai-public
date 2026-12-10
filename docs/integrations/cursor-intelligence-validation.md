@@ -57,11 +57,13 @@ In Cursor tool inventory, confirm exactly these production tools (alphabetical):
 - After importing a SARIF file via CLI, request context with a rule id or file path seed and `includeIntelligence: true`
 - Expect: SARIF entries actionable=false; prompt-like text treated as data
 
-### Stale-evidence
+### Stale-evidence / correlation freshness (F15.2.2 A21)
 
-- Mutate one OData artifact; run selective `fssync intelligence refresh`; optionally skip correlate
-- Call `get_task_context` with `includeIntelligence: true`
-- Expect: freshness / `generationConsistencyRef` may be `partial` or correlation `stale`; must **not** claim coherent current generation without refresh/correlate
+- Mutate one OData artifact among ≥2 configured artifacts.
+- Run selective `fssync intelligence refresh` (**with** correlation, default): expect changed artifact re-imported, siblings reused, correlation freshness **current**, generation coherent.
+- Run refresh with `--skip-correlation` (or equivalent): expect `generationConsistency` incomplete / not labeled coherent current; MCP `includeIntelligence` must not present that generation as fully current.
+- Run explicit `fssync intelligence correlate` after a completed selective refresh: expect correlation availability current when providers are intrinsically fresh.
+- Do **not** treat scripted MCP stdio verification as a substitute for this IDE checklist.
 
 ## 6. Trust markers to confirm
 

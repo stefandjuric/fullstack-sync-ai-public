@@ -8,6 +8,7 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). This project
 
 ### Added
 
+- F15.2.2 release-candidate preparation: export finding reconciliation, RC package verification, dual regression profiles, draft `0.2.0-alpha.1` notes, independent pilot protocol, remaining owner gates. Publication eligibility remains `NOT_READY_FOR_PUBLICATION`. See `docs/iterations/f15-2-2-release-preparation-report.md`.
 - F15.2.1 verification closure: isolated preview-package CLI/MCP workflows, exit-code matrix, intelligence CLI quickstart, Cursor IDE checklist (manual pending), release-gate inventory. See `docs/iterations/f15-2-1-verification-closure-report.md` and `docs/integrations/intelligence-cli-quickstart.md`.
 - F15.2 intelligence CLI: `fssync intelligence {discover,status,import,refresh,correlate}` wraps existing passive `@fssync/intelligence` APIs (including F15.1 multi-artifact OData). Optional `fssync.intelligence.json`; dry-run planning; console/json output. No new MCP tools; no scanner/`cds`/`$metadata` execution. See `docs/specifications/f15-2-intelligence-cli-integration-specification.md`.
 - F15.1 multi-artifact / multi-service OData intelligence: inventory schema `1.1.0`, per-artifact snapshots, `importODataArtifacts`, selective fingerprint refresh, multi-snapshot CSN↔OData correlation with artifact provenance, and multi-service passive context loading. Legacy `sap-odata/current.json` remains readable. See `docs/integrations/odata-importer.md` and `docs/iterations/f15-1-multi-service-odata-report.md`.
@@ -29,6 +30,8 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). This project
 
 ### Fixed
 
+- F15.2.2: selective intelligence refresh / CLI correlate no longer pass inventory fingerprints as `expectedSourceSnapshotContentHash`, which falsely marked reused siblings `AVAILABLE_STALE` and left correlation freshness stale (A21).
+- F15.2.2: release-export heuristics classify synthetic test/fixture/detector-definition hits as non-blocking audit signals without disabling production detection; portable paths required in public-bound reports.
 - F15.2.1: `fssync intelligence import` for multi-artifact OData now exits non-zero when any artifact path fails, while retaining previous-valid current inventory entries.
 - F14.8: omit `includeIntelligence` section when even a fully shrunk intelligence payload would exceed `characterBudget`, so serialized envelopes stay within budget.
 

@@ -1,0 +1,52 @@
+{
+  "iteration": "F15.2.2",
+  "measuredAt": "2026-12-10T22:54:01.554601Z",
+  "candidate": {
+    "iteration": "F15.2.2",
+    "candidateVersionProposedPublic": "0.2.0-alpha.1",
+    "packPreviewVersion": "0.1.0-preview.1",
+    "packageName": "fullstack-sync-ai",
+    "private": true,
+    "license": "Apache-2.0",
+    "bin": {
+      "fullstack-sync-ai": "./dist/cli/main.js",
+      "fssync": "./dist/cli/main.js",
+      "fssync-mcp": "./dist/mcp/main.js"
+    },
+    "engines": {
+      "node": ">=22"
+    },
+    "tarball": ".local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz",
+    "sha256": "0043c8495f9a69f6142177679dc58eddb0a22787bdc80140d23185efae02714b",
+    "sizeBytes": 858824,
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "versioningNote": "Repository package.json is 0.1.0; pack-preview stamps 0.1.0-preview.1 (private). Proposed public npm/tag 0.2.0-alpha.1 requires owner approval before retagging/publishing."
+  },
+  "noticeAndLicense": {
+    "licenseFile": "LICENSE",
+    "noticeFile": "NOTICE",
+    "license": "Apache-2.0",
+    "private": true
+  },
+  "prerequisites": {
+    "node": ">=22",
+    "dotnet": "net8.0 for optional Roslyn analyzer source-build"
+  },
+  "binaries": {
+    "fullstack-sync-ai": "./dist/cli/main.js",
+    "fssync": "./dist/cli/main.js",
+    "fssync-mcp": "./dist/mcp/main.js"
+  },
+  "forbiddenFilesInTarball": 0,
+  "reproducibility": "Deterministic package contents aside from npm pack metadata timestamps; SHA-256 recorded for this candidate build.",
+  "isolatedInstall": {
+    "harness": "packages/eval/scripts/f15-2-1-installed-verification.mjs",
+    "ok": true,
+    "cliWorkflow": true,
+    "exitCodes": true,
+    "mcp": true,
+    "toolCount": 19,
+    "notes": "Re-ran harness against regenerated 0.1.0-preview.1 tarball; defectCount=0. Absolute install paths redacted from public artifacts."
+  },
+  "npmPublish": "NOT_PERFORMED"
+}

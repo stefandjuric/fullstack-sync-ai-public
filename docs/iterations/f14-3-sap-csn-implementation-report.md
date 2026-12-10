@@ -4,6 +4,8 @@
 - **Branch:** `feature/f14-sap-csn` (from public `develop` `e2d95b8b622ac3fb7af904422623ab89e602ea52`)
 - **Canonical remote:** `git@github.com:stefandjuric/fullstack-sync-ai-public.git`
 - **Verdict:** `CSN_SLICE_COMPLETE`
+- **Feature HEAD:** `f0f2806a694c23a42c6c13f7a03992c27b154b2a`
+- **Full regression:** 863 passed, 0 failed, 1 skipped (102 files); +20 vs 843 baseline
 - **Publication status (OSS default branch):** `F14_OSS_3_PUBLICATION_PARTIAL` — public `develop` published; default branch remains `main` until owner runs `gh repo edit stefandjuric/fullstack-sync-ai-public --default-branch develop` (CLI credentials unavailable in this environment)
 
 ## 1. Scope delivered

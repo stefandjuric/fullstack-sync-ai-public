@@ -55,6 +55,9 @@ export interface IntelligenceODataItem {
   readonly currency: EvidenceCurrency;
   readonly untrustedSourceData: true;
   readonly runtimeProven: false;
+  /** F15.1 provenance when loaded from a multi-artifact inventory. */
+  readonly artifactId?: string;
+  readonly artifactPath?: string;
 }
 
 export interface IntelligenceODataOperationItem {
@@ -65,6 +68,8 @@ export interface IntelligenceODataOperationItem {
   readonly currency: EvidenceCurrency;
   readonly untrustedSourceData: true;
   readonly runtimeProven: false;
+  readonly artifactId?: string;
+  readonly artifactPath?: string;
 }
 
 export interface IntelligenceSarifItem {

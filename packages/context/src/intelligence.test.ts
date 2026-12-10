@@ -8,6 +8,7 @@ import {
   correlateProviders,
   importCsnArtifact,
   importODataArtifact,
+  importODataArtifacts,
   importSarifArtifact,
   persistCorrelationSnapshot,
   persistCsnImportSnapshot,
@@ -372,5 +373,45 @@ describe('F14.7 load and assemble', () => {
     loadPassiveIntelligenceContribution({ projectRoot: root, projectId: 'ctx-1' });
     const after = fs.readdirSync(path.join(root, '.fssync/intelligence'), { recursive: true });
     expect(after).toEqual(before);
+  });
+
+  it('F15.1 — multi-service OData contribution retains artifact provenance', () => {
+    const root = tmp();
+    seedIntelligence(root);
+    fs.copyFileSync(
+      path.join(intelFixtures, 'odata/admin.edmx.xml'),
+      path.join(root, 'srv/odata/admin.xml'),
+    );
+    importODataArtifacts({
+      projectRoot: root,
+      projectId: 'ctx-1',
+      artifactPaths: ['srv/odata/metadata.xml', 'srv/odata/admin.xml'],
+      sourceSnapshotId: 'snap-1',
+      sourceSnapshotContentHash: 'inv-1',
+      nowIso: NOW,
+    });
+    const contribution = loadPassiveIntelligenceContribution({
+      projectRoot: root,
+      projectId: 'ctx-1',
+      sourceSnapshotContentHash: 'inv-1',
+    });
+    const books = contribution.odata.filter(
+      (d) => d.kind === 'entity-type' && d.qualifiedName.endsWith('.Books'),
+    );
+    expect(books.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(books.map((b) => b.artifactId)).size).toBeGreaterThanOrEqual(2);
+    expect(books.every((b) => typeof b.artifactPath === 'string')).toBe(true);
+
+    const tight = assembleTaskContext(
+      miniGraph(),
+      {
+        symbols: ['Books'],
+        description: 'Multi-service Books entities',
+        direction: 'dependencies',
+        characterBudget: 4_000,
+      },
+      { includeIntelligence: true, intelligence: contribution },
+    );
+    expect(JSON.stringify(tight).length).toBeLessThanOrEqual(4_000);
   });
 });

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:DataServices>
+    <Schema Namespace="AdminService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <EntityType Name="Books">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="200"/>
+        <Property Name="price" Type="Edm.Decimal" Precision="9" Scale="2"/>
+      </EntityType>
+      <EntityType Name="Users">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="email" Type="Edm.String"/>
+      </EntityType>
+      <Action Name="submitOrder" IsBound="false">
+        <Parameter Name="bookId" Type="Edm.Int32"/>
+        <ReturnType Type="Edm.Boolean"/>
+      </Action>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Books" EntityType="AdminService.Books"/>
+        <EntitySet Name="Users" EntityType="AdminService.Users"/>
+        <ActionImport Name="submitOrder" Action="AdminService.submitOrder"/>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

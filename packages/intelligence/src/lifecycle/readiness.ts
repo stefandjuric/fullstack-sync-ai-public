@@ -153,6 +153,16 @@ function deriveLifecycleState(input: {
   }
 
   if (presence === 'multiple' && snapshot.availability === 'MISSING') {
+    // F15.1: sap-odata may authorize multiple explicitly configured artifact paths.
+    // Discovered-only multiples still refuse silent selection.
+    if (
+      input.providerId === 'sap-odata' &&
+      configurationStatus === 'configured' &&
+      candidates.length > 0 &&
+      candidates.every((c) => c.origin === 'explicit-config')
+    ) {
+      return 'snapshot-missing';
+    }
     // Multiple candidates without an authoritative snapshot — do not silently choose.
     return 'multiple-candidates';
   }

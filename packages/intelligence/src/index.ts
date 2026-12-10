@@ -31,11 +31,21 @@ export {
   importODataArtifactDeterministic,
 } from './odata/import-odata.js';
 
+export { importODataArtifacts } from './odata/import-multi.js';
+
 export {
   abortODataPersistAfterTempWrite,
+  buildODataArtifactInventory,
+  deselectODataArtifactsNotIn,
+  isODataArtifactInventory,
+  loadODataArtifactInventory,
   loadODataImportSnapshot,
   odataArtifactDir,
+  odataArtifactIdForPath,
+  odataArtifactSnapshotPath,
   odataCurrentPath,
+  odataInventoryPath,
+  persistODataArtifactInventory,
   persistODataImportSnapshot,
 } from './odata/persist.js';
 
@@ -54,18 +64,25 @@ export { scanXmlSecurity } from './odata/security.js';
 export {
   DEFAULT_ODATA_IMPORT_LIMITS,
   ODATA_DEFINITION_KINDS,
+  ODATA_INVENTORY_PROVIDER_VERSION,
+  ODATA_INVENTORY_SCHEMA_VERSION,
   ODATA_METADATA_VERSIONS,
   ODATA_PROVIDER_ID,
   ODATA_PROVIDER_VERSION,
   ODATA_RELATIONSHIP_TYPES,
   ODATA_SCHEMA_VERSION,
+  type LoadODataInventoryResult,
   type LoadODataResult,
+  type ODataArtifactInventory,
+  type ODataArtifactInventoryEntry,
   type ODataDefinition,
   type ODataDefinitionKind,
   type ODataImportLimits,
   type ODataImportRequest,
   type ODataImportSnapshot,
   type ODataMetadataVersion,
+  type ODataMultiImportRequest,
+  type ODataMultiImportResult,
   type ODataOperation,
   type ODataProjection,
   type ODataRelationship,
@@ -262,6 +279,11 @@ export {
   refreshIncrementalIntelligence,
   refreshIncrementalIntelligenceDeterministic,
 } from './orchestration/execute.js';
+
+export {
+  resolveODataArtifacts,
+  resolveProviderArtifact,
+} from './orchestration/resolve-candidates.js';
 
 export {
   EXECUTABLE_PASSIVE_PROVIDERS,

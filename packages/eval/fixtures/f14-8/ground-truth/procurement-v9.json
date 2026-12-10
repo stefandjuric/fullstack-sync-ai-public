@@ -99,9 +99,18 @@
       "csn": "ProcurementAdminService.Contracts",
       "odataEntityType": "ProcurementAdminService.Contracts",
       "odataEntitySet": "Contracts",
+      "requiresODataArtifact": "ProcurementAdminService.edmx.xml"
+    },
+    {
+      "csn": "ProcurementAdminService.Suppliers",
+      "odataEntityType": "ProcurementAdminService.Suppliers",
+      "odataEntitySet": "Suppliers",
       "requiresODataArtifact": "ProcurementAdminService.edmx.xml",
-      "note": "Single OData snapshot persistence cannot hold Catalog+Admin simultaneously; evaluate Admin artifact separately"
+      "note": "Duplicate short name Suppliers across Catalog and Admin services — exact only via qualified identity"
     }
   ],
-  "persistenceLimitation": "Current sap-odata provider snapshot is singular; multi-service EDMX requires sequential correlation runs"
+  "multiServiceNotes": [
+    "F15.1 inventory persists Catalog and Admin EDMX simultaneously",
+    "Short-name Suppliers appears in both services and must not false-exact across artifacts"
+  ]
 }

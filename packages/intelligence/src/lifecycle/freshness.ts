@@ -1,6 +1,6 @@
 import { loadCsnImportSnapshot } from '../csn/persist.js';
 import { loadCorrelationSnapshot } from '../correlation/persist.js';
-import { loadODataImportSnapshot } from '../odata/persist.js';
+import { loadODataArtifactInventory, loadODataImportSnapshot } from '../odata/persist.js';
 import { loadSarifImportSnapshot } from '../persist.js';
 import type { ArtifactAvailability, FreshnessState } from '../types.js';
 import type {
@@ -97,6 +97,26 @@ export function loadODataSnapshotStatus(
   projectId: string,
   expectedContentHash?: string,
 ): ProviderSnapshotStatus {
+  const multi = loadODataArtifactInventory(projectRoot, {
+    expectedProjectId: projectId,
+    expectedSourceSnapshotContentHash: expectedContentHash,
+  });
+  if (multi.inventory || multi.snapshots.length > 0) {
+    return snapshotStatusFromLoad({
+      availability: multi.availability,
+      freshness: multi.inventory?.aggregateFreshness,
+      cacheKey: multi.inventory?.inventoryCacheKey ?? multi.snapshots[0]?.cacheKey,
+      sourceSnapshotId: multi.inventory?.sourceSnapshotId ?? multi.snapshots[0]?.sourceSnapshotId,
+      sourceSnapshotContentHash:
+        multi.inventory?.sourceSnapshotContentHash ??
+        multi.snapshots[0]?.sourceSnapshotContentHash,
+      artifactFingerprints: (multi.inventory?.entries ?? [])
+        .filter((e) => e.state === 'current' || e.state === 'stale')
+        .map((e) => e.contentFingerprint),
+      reason: multi.reason,
+      expectedContentHash,
+    });
+  }
   const loaded = loadODataImportSnapshot(projectRoot, {
     expectedProjectId: projectId,
     expectedSourceSnapshotContentHash: expectedContentHash,

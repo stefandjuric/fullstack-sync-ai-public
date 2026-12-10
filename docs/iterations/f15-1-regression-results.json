@@ -1,0 +1,29 @@
+{
+  "iteration": "F15.1",
+  "measuredAt": "2026-12-10",
+  "baseline": {
+    "passed": 973,
+    "failed": 0,
+    "skipped": 1,
+    "note": "F14.8 complete regression"
+  },
+  "final": {
+    "testFiles": 112,
+    "passed": 987,
+    "failed": 0,
+    "skipped": 1,
+    "total": 988,
+    "durationSeconds": 435.41,
+    "exitCode": 0
+  },
+  "gates": {
+    "roslynSourceBuild": "PASS",
+    "workspaceBuild": "PASS",
+    "typecheck": "PASS",
+    "completeTestSuite": "PASS",
+    "packPreview": "PASS",
+    "packPreviewPublicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "releaseExportVerify": "EXPORT_VALIDATION_FAILED (expected NOT_READY owner gates; not an F15.1 functional regression)"
+  },
+  "deltaTests": 14
+}

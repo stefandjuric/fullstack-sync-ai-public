@@ -1,0 +1,39 @@
+{
+  "iteration": "F15.1",
+  "measuredAt": "2026-12-10",
+  "identityScheme": {
+    "artifactId": "sha256(path\\0<relative-posix>).slice(0,16)",
+    "definitionId": "odata:<hash(kind,qualifiedName,signature)> within artifact",
+    "correlationTargetProvenance": "targetEvidenceId#<artifactId>",
+    "inventorySchema": "1.1.0",
+    "snapshotSchema": "1.0.0"
+  },
+  "procurementV9": {
+    "artifactCount": 2,
+    "artifactPaths": [
+      "odata/ProcurementAdminService.edmx.xml",
+      "odata/ProcurementCatalogService.edmx.xml"
+    ],
+    "duplicateShortNames": [
+      "CatalogItems",
+      "Categories",
+      "Categories_texts",
+      "Currencies",
+      "Currencies_texts",
+      "Materials",
+      "Suppliers"
+    ],
+    "namespaces": ["ProcurementAdminService", "ProcurementCatalogService"]
+  },
+  "bookshopV9": {
+    "artifactCount": 2,
+    "artifactPaths": ["odata/AdminService.edmx.xml", "odata/CatalogService.edmx.xml"],
+    "duplicateShortNames": ["Books", "Books_texts", "Currencies", "Currencies_texts"],
+    "namespaces": ["AdminService", "CatalogService"]
+  },
+  "legacyCompatibility": {
+    "currentJsonMirror": true,
+    "inventorySynthesizedFromLegacyCurrent": true,
+    "singleArtifactUpsertDoesNotWipeSiblings": true
+  }
+}

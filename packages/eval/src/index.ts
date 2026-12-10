@@ -210,3 +210,12 @@ export {
   type PerformanceSample,
   type SampleArtifactPaths,
 } from './f14-8-authentic-eval.js';
+
+export {
+  authenticArtifactsAvailable as f15_1AuthenticArtifactsAvailable,
+  evaluateMultiServiceCorrelation,
+  evaluateMultiServiceInventory,
+  evaluateMultiServiceSelectiveRefresh,
+  type MultiServiceIncrementalReport,
+  type MultiServiceInventoryReport,
+} from './f15-1-multi-service-eval.js';

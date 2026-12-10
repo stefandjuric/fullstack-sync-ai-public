@@ -1,0 +1,23 @@
+{
+  "iteration": "F15.1",
+  "measuredAt": "2026-12-10",
+  "xmlSecurity": {
+    "doctypeDtdRejected": true,
+    "xxeRejected": true,
+    "xincludeRejected": true,
+    "entityExpansionProtected": true,
+    "remoteReferenceFetch": false,
+    "parserConfigUnchanged": "fast-xml-parser processEntities:false + pre-scan"
+  },
+  "pathSafety": {
+    "projectRootContainment": true,
+    "symlinkEscapeRejected": true,
+    "crossProjectIsolation": true
+  },
+  "executionBoundaries": {
+    "noAutomaticImportFromDiscovery": true,
+    "noLiveMetadataFetch": true,
+    "noProductionCds": true,
+    "noNewMcpTools": true
+  }
+}

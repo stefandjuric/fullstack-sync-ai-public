@@ -100,7 +100,8 @@ export interface IncrementalRefreshRequest {
   readonly selectedArtifacts?: {
     readonly sarif?: readonly string[];
     readonly 'sap-csn'?: string;
-    readonly 'sap-odata'?: string;
+    /** F15.1: one path or many explicitly selected OData metadata artifacts. */
+    readonly 'sap-odata'?: string | readonly string[];
   };
   /** When true, assess + plan only — do not import, correlate, or persist. */
   readonly dryRun?: boolean;

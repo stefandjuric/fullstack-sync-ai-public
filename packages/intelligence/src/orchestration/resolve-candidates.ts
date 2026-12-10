@@ -10,6 +10,14 @@ function nonRejected(
   );
 }
 
+function normalizeODataSelection(
+  selected: string | readonly string[] | undefined,
+): string[] {
+  if (!selected) return [];
+  if (typeof selected === 'string') return [selected];
+  return [...selected];
+}
+
 /**
  * Resolve an explicit artifact path for a passive import.
  * Refuses silent multi-candidate selection.
@@ -63,18 +71,42 @@ export function resolveProviderArtifact(
     };
   }
 
-  // sap-odata
-  const selected = request.selectedArtifacts?.['sap-odata'];
-  if (selected) {
-    return { path: selected };
+  // sap-odata — prefer multi-path helper; single-path retained for callers.
+  const multi = resolveODataArtifacts(candidates, request);
+  if ('error' in multi) return { error: multi.error };
+  if (multi.paths.length === 0) {
+    return { error: 'No OData artifact candidate available for reimport' };
   }
-  const configured = request.config?.providers?.['sap-odata']?.artifactPaths?.[0];
-  if (configured) {
-    return { path: configured };
+  return { path: multi.paths[0]!, candidateId: multi.candidateIds[0] };
+}
+
+/**
+ * F15.1: resolve all explicitly selected / configured OData metadata paths.
+ * Does not silently import every discovered candidate when more than one exists
+ * without configuration.
+ */
+export function resolveODataArtifacts(
+  candidates: readonly ArtifactCandidate[],
+  request: IncrementalRefreshRequest,
+):
+  | { readonly paths: readonly string[]; readonly candidateIds: readonly (string | undefined)[] }
+  | { readonly error: string } {
+  const selected = normalizeODataSelection(request.selectedArtifacts?.['sap-odata']);
+  if (selected.length > 0) {
+    const paths = [...new Set(selected.map((p) => p.replace(/\\/g, '/')))].sort();
+    return { paths, candidateIds: paths.map(() => undefined) };
+  }
+  const configured = request.config?.providers?.['sap-odata']?.artifactPaths ?? [];
+  if (configured.length > 0) {
+    const paths = [...new Set(configured.map((p) => p.replace(/\\/g, '/')))].sort();
+    return { paths, candidateIds: paths.map(() => undefined) };
   }
   const hits = nonRejected(candidates, 'sap-odata');
   if (hits.length === 1) {
-    return { path: hits[0]!.relativePath, candidateId: hits[0]!.id };
+    return {
+      paths: [hits[0]!.relativePath],
+      candidateIds: [hits[0]!.id],
+    };
   }
   if (hits.length === 0) {
     return { error: 'No OData artifact candidate available for reimport' };

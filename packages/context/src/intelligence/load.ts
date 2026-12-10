@@ -1,6 +1,7 @@
 import {
   loadCorrelationSnapshot,
   loadCsnImportSnapshot,
+  loadODataArtifactInventory,
   loadODataImportSnapshot,
   loadProviderLifecycleStatus,
   loadSarifImportSnapshot,
@@ -58,7 +59,23 @@ export function loadPassiveIntelligenceContribution(
   const lifecycleLoad = loadProviderLifecycleStatus(projectRoot, loadOpts);
   const sarifLoad = loadSarifImportSnapshot(projectRoot, loadOpts);
   const csnLoad = loadCsnImportSnapshot(projectRoot, loadOpts);
-  const odataLoad = loadODataImportSnapshot(projectRoot, loadOpts);
+  const odataMulti = loadODataArtifactInventory(projectRoot, loadOpts);
+  const odataLoad =
+    odataMulti.snapshots.length > 0
+      ? {
+          availability: odataMulti.availability,
+          snapshot: null as ReturnType<typeof loadODataImportSnapshot>['snapshot'],
+          reason: odataMulti.reason,
+          snapshots: odataMulti.snapshots,
+          inventoryCacheKey: odataMulti.inventory?.inventoryCacheKey,
+          aggregateFreshness: odataMulti.inventory?.aggregateFreshness,
+        }
+      : {
+          ...loadODataImportSnapshot(projectRoot, loadOpts),
+          snapshots: [] as ReturnType<typeof loadODataArtifactInventory>['snapshots'],
+          inventoryCacheKey: undefined as string | undefined,
+          aggregateFreshness: undefined as string | undefined,
+        };
   const corrLoad = loadCorrelationSnapshot(projectRoot, loadOpts);
 
   if (lifecycleLoad.availability === 'AVAILABLE_CURRENT' && lifecycleLoad.status) {
@@ -110,9 +127,12 @@ export function loadPassiveIntelligenceContribution(
   pushProvider(
     'sap-odata',
     odataLoad.availability,
-    odataLoad.snapshot?.freshness ?? 'unknown',
+    odataLoad.aggregateFreshness ??
+      odataLoad.snapshots[0]?.freshness ??
+      odataLoad.snapshot?.freshness ??
+      'unknown',
     odataLoad.reason,
-    odataLoad.snapshot?.cacheKey,
+    odataLoad.inventoryCacheKey ?? odataLoad.snapshot?.cacheKey,
   );
   pushProvider(
     'correlation',
@@ -154,32 +174,51 @@ export function loadPassiveIntelligenceContribution(
 
   const odata: IntelligenceODataItem[] = [];
   const odataOperations: IntelligenceODataOperationItem[] = [];
-  if (odataLoad.snapshot && odataCurrency === 'current') {
-    // ODataProjection is summary-only; definitions come from the persisted snapshot.
-    for (const d of odataLoad.snapshot.definitions) {
-      if (d.kind === 'action' || d.kind === 'function') {
-        const opSig =
-          d.operations[0]?.signature ??
-          `${d.kind}:${d.qualifiedName}`;
-        odataOperations.push({
-          signature: opSig,
-          name: d.name,
+  // F15.1: project per-artifact current evidence even when aggregate freshness is mixed/stale.
+  const odataSources =
+    odataLoad.snapshots.length > 0
+      ? odataLoad.snapshots.filter((s) => s.freshness === 'current')
+      : odataLoad.snapshot && odataCurrency === 'current'
+        ? [odataLoad.snapshot]
+        : [];
+  if (odataSources.length > 0) {
+    for (const snap of odataSources) {
+      for (const d of snap.definitions) {
+        if (d.kind === 'action' || d.kind === 'function') {
+          const opSig =
+            d.operations[0]?.signature ??
+            `${d.kind}:${d.qualifiedName}`;
+          odataOperations.push({
+            signature: opSig,
+            name: d.name,
+            kind: d.kind,
+            claimClass: 'imported-tool-claim',
+            currency: 'current',
+            untrustedSourceData: true,
+            runtimeProven: false,
+            artifactId: d.artifactId,
+            artifactPath: d.artifactPath,
+          });
+          continue;
+        }
+        odata.push({
+          id: d.id,
+          qualifiedName: d.qualifiedName,
           kind: d.kind,
           claimClass: 'imported-tool-claim',
           currency: 'current',
           untrustedSourceData: true,
           runtimeProven: false,
+          artifactId: d.artifactId,
+          artifactPath: d.artifactPath,
         });
-        continue;
       }
-      odata.push({
-        id: d.id,
-        qualifiedName: d.qualifiedName,
-        kind: d.kind,
-        claimClass: 'imported-tool-claim',
-        currency: 'current',
-        untrustedSourceData: true,
-        runtimeProven: false,
+    }
+    if (odataCurrency !== 'current') {
+      diagnostics.push({
+        code: 'INTELLIGENCE_ODATA_PARTIAL_CURRENCY',
+        severity: 'info',
+        message: `OData aggregate currency=${odataCurrency}; included ${odataSources.length} current artifact snapshot(s)`,
       });
     }
   } else if (odataCurrency !== 'missing') {

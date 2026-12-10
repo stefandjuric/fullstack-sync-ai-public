@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Passive intelligence provider contracts and SARIF 2.1.0 artifact importer. No scanner execution, network, or plugin SDK.",
+  "description": "Passive intelligence provider contracts, SARIF 2.1.0 importer, and SAP CAP CSN passive importer. No scanner/cds execution, network, or plugin SDK.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

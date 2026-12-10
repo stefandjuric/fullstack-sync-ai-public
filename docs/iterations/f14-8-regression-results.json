@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "evaluatedAt": "2026-12-10T11:23:38Z",
+  "source": "executed pnpm test after Roslyn source build, workspace build, and typecheck",
+  "preEvaluationF147Closure": {
+    "passed": 965,
+    "failed": 0,
+    "skipped": 1,
+    "testFiles": 109,
+    "report": "docs/iterations/f14-7-regression-closure-report.md"
+  },
+  "final": {
+    "passed": 973,
+    "failed": 0,
+    "skipped": 1,
+    "total": 974,
+    "testFiles": 110,
+    "exitCode": 0,
+    "durationSecondsApprox": 843
+  },
+  "deltaFromF147Closure": {
+    "passed": 8,
+    "testFiles": 1,
+    "explanation": "F14.8 authentic eval tests (+7) and tight-budget intelligence omit regression (+1)"
+  },
+  "invariants": {
+    "mcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactOptIn": true,
+    "includeIntelligenceDefault": false
+  },
+  "packPreview": {
+    "note": "Verified during F14.7 closure; intelligence package remains mapped in scripts/pack-preview.mjs"
+  }
+}

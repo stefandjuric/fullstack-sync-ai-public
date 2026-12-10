@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:03:28.788Z"
+  },
+  "authentic": true,
+  "authenticMetadataVersion": "4.0",
+  "authenticV401Evaluated": false,
+  "results": [
+    {
+      "sampleId": "bookshop",
+      "compilerKey": "v9",
+      "imports": [
+        {
+          "path": "odata/AdminService.edmx.xml",
+          "metadataVersion": "4.0",
+          "runtimeProven": false,
+          "namespaces": [
+            "AdminService"
+          ],
+          "entityTypeCount": 7,
+          "entitySetNames": [
+            "Authors",
+            "Books",
+            "Books_texts",
+            "Currencies",
+            "Currencies_texts",
+            "Genres",
+            "Genres_texts"
+          ],
+          "operationNames": [],
+          "unsupported": [
+            {
+              "construct": "Annotation",
+              "detail": "Unsupported schema child construct \"Annotation\"",
+              "namespace": "AdminService"
+            }
+          ],
+          "completeness": "partial"
+        },
+        {
+          "path": "odata/CatalogService.edmx.xml",
+          "metadataVersion": "4.0",
+          "runtimeProven": false,
+          "namespaces": [
+            "CatalogService"
+          ],
+          "entityTypeCount": 5,
+          "entitySetNames": [
+            "Books",
+            "Books_texts",
+            "Currencies",
+            "Currencies_texts",
+            "ListOfBooks"
+          ],
+          "operationNames": [
+            "submitOrder"
+          ],
+          "unsupported": [
+            {
+              "construct": "Annotation",
+              "detail": "Unsupported schema child construct \"Annotation\"",
+              "namespace": "CatalogService"
+            }
+          ],
+          "completeness": "partial"
+        }
+      ]
+    },
+    {
+      "sampleId": "bookshop",
+      "compilerKey": "v10",
+      "imports": [
+        {
+          "path": "odata/AdminService.edmx.xml",
+          "metadataVersion": "4.0",
+          "runtimeProven": false,
+          "namespaces": [
+            "AdminService"
+          ],
+          "entityTypeCount": 7,
+          "entitySetNames": [
+            "Authors",
+            "Books",
+            "Books_texts",
+            "Currencies",
+            "Currencies_texts",
+            "Genres",
+            "Genres_texts"
+          ],
+          "operationNames": [],
+          "unsupported": [
+            {
+              "construct": "Annotation",
+              "detail": "Unsupported schema child construct \"Annotation\"",
+              "namespace": "AdminService"
+            }
+          ],
+          "completeness": "partial"
+        },
+        {
+          "path": "odata/CatalogService.edmx.xml",
+          "metadataVersion": "4.0",
+          "runtimeProven": false,
+          "namespaces": [
+            "CatalogService"
+          ],
+          "entityTypeCount": 5,
+          "entitySetNames": [
+            "Books",
+            "Books_texts",
+            "Currencies",
+            "Currencies_texts",
+            "ListOfBooks"
+          ],
+          "operationNames": [
+            "submitOrder"
+          ],
+          "unsupported": [
+            {
+              "construct": "Annotation",
+              "detail": "Unsupported schema child construct \"Annotation\"",
+              "namespace": "CatalogService"
+            }
+          ],
+          "completeness": "partial"
+        }
+      ]
+    },
+    {
+      "sampleId": "procurement",
+      "compilerKey": "v9",
+      "imports": [
+        {
+          "path": "odata/ProcurementAdminService.edmx.xml",
+          "metadataVersion": "4.0",
+          "runtimeProven": false,
+          "namespaces": [
+            "ProcurementAdminService"
+          ],
+          "entityTypeCount": 11,
+          "entitySetNames": [
+            "CatalogItems",
+            "Categories",
+            "Categories_texts",
+            "ContractLines",
+            "Contracts",
+            "Currencies",
+            "Currencies_texts",
+            "Materials",
+            "PurchaseRequisitionItems",
+            "PurchaseRequisitions",
+            "Suppliers"
+          ],
+          "operationNames": [
+            "approveRequisition",
+            "cancelContract"
+          ],
+          "unsupported": [
+            {
+              "construct": "Annotation",
+              "detail": "Unsupported schema child construct \"Annotation\"",
+              "namespace": "ProcurementAdminService"
+            }
+          ],
+          "completeness": "partial"
+        },
+        {
+          "path": "odata/ProcurementCatalogService.edmx.xml",
+          "metadataVersion": "4.0",
+          "runtimeProven": false,
+          "namespaces": [
+            "ProcurementCatalogService"
+          ],
+          "entityTypeCount": 7,
+          "entitySetNames": [
+            "CatalogItems",
+            "Categories",
+            "Categories_texts",
+            "Currencies",
+            "Currencies_texts",
+            "Materials",
+            "Suppliers"
+          ],
+          "operationNames": [
+            "findSuppliersByCountry"
+          ],
+          "unsupported": [
+            {
+              "construct": "Annotation",
+              "detail": "Unsupported schema child construct \"Annotation\"",
+              "namespace": "ProcurementCatalogService"
+            }
+          ],
+          "completeness": "partial"
+        }
+      ]
+    }
+  ],
+  "runtimeProvenAlwaysFalse": true,
+  "xmlDependency": {
+    "name": "fast-xml-parser",
+    "version": "5.12.1",
+    "note": "pinned; no unrelated upgrade in F14.8"
+  }
+}

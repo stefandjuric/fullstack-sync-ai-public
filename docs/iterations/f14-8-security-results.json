@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:04:07.349Z"
+  },
+  "promptInjectionImmunityClaim": false,
+  "checks": {
+    "untrustedSourceData": true,
+    "importedClaimsAreNotVerifiedFacts": true,
+    "runtimeProvenFalse": true,
+    "sarifActionableFalse": true,
+    "correlationVerifiedDependencyEdgeFalse": true,
+    "compactAlsoPreservesTrust": true,
+    "injectionTextMayAppearAsUntrustedData": false
+  },
+  "xmlParser": {
+    "dependency": "fast-xml-parser@5.12.1",
+    "adversarialFixturesCoveredInPackageTests": true
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:05:16.522Z"
+  },
+  "postBudgetFix": true,
+  "arms": [
+    {
+      "arm": "A-baseline-off",
+      "budget": 4000,
+      "serializedChars": 2562,
+      "withinBudget": true,
+      "format": "full",
+      "hasIntelligence": false,
+      "budgetTruncated": false
+    },
+    {
+      "arm": "B-intel-full",
+      "budget": 4000,
+      "serializedChars": 2672,
+      "withinBudget": true,
+      "format": "full",
+      "hasIntelligence": false,
+      "budgetTruncated": true
+    },
+    {
+      "arm": "C-intel-compact",
+      "budget": 4000,
+      "serializedChars": 2891,
+      "withinBudget": true,
+      "format": "compact",
+      "hasIntelligence": true,
+      "budgetTruncated": true
+    },
+    {
+      "arm": "A-baseline-off",
+      "budget": 12000,
+      "serializedChars": 2563,
+      "withinBudget": true,
+      "format": "full",
+      "hasIntelligence": false,
+      "budgetTruncated": false
+    },
+    {
+      "arm": "B-intel-full",
+      "budget": 12000,
+      "serializedChars": 5498,
+      "withinBudget": true,
+      "format": "full",
+      "hasIntelligence": true,
+      "budgetTruncated": true
+    },
+    {
+      "arm": "C-intel-compact",
+      "budget": 12000,
+      "serializedChars": 4019,
+      "withinBudget": true,
+      "format": "compact",
+      "hasIntelligence": true,
+      "budgetTruncated": true
+    },
+    {
+      "arm": "A-baseline-off",
+      "budget": 80000,
+      "serializedChars": 2563,
+      "withinBudget": true,
+      "format": "full",
+      "hasIntelligence": false,
+      "budgetTruncated": false
+    },
+    {
+      "arm": "B-intel-full",
+      "budget": 80000,
+      "serializedChars": 14252,
+      "withinBudget": true,
+      "format": "full",
+      "hasIntelligence": true,
+      "budgetTruncated": true
+    },
+    {
+      "arm": "C-intel-compact",
+      "budget": 80000,
+      "serializedChars": 12773,
+      "withinBudget": true,
+      "format": "compact",
+      "hasIntelligence": true,
+      "budgetTruncated": true
+    }
+  ],
+  "allWithinBudget": true,
+  "claim": "Character counts are serialized JSON characters, not LLM tokens"
+}

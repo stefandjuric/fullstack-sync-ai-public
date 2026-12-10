@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "evaluatedAt": "2026-12-10T11:05:00Z",
+  "toolCount": 19,
+  "transport": "MCP stdio (scripted client + vitest InMemoryTransport)",
+  "cursorClientVerified": false,
+  "optInParameter": "includeIntelligence",
+  "includeIntelligenceDefault": false,
+  "checks": {
+    "toolInventory19": "PASS",
+    "stdioTransport": "PASS",
+    "includeIntelligenceOptIn": "PASS",
+    "baselineOmitsIntelligence": "PASS",
+    "noAutomaticProviderRefresh": "PASS",
+    "noTargetExecution": "PASS",
+    "existingRequestCompatibility": "PASS"
+  },
+  "evidence": [
+    "apps/mcp-server/src/intelligence-context.test.ts",
+    "apps/mcp-server/src/server.test.ts (speaks MCP over stdio)",
+    "docs/integrations/unified-application-context.md"
+  ],
+  "cursorIntegrationGuide": "docs/integrations/f14-8-cursor-mcp-guide.md"
+}

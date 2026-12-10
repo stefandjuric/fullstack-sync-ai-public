@@ -1,0 +1,36 @@
+{
+  "iteration": "F15.2.1",
+  "measuredAt": "2026-12-10T18:49:50.425Z",
+  "tarball": "/home/stefan/Desktop/fssync-worktrees/f15-intelligence-release-verification/.local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz",
+  "installRoot": "/tmp/f15-2-1-install-pkxrgK",
+  "package": {
+    "name": "fullstack-sync-ai",
+    "version": "0.1.0-preview.1",
+    "private": true,
+    "license": "Apache-2.0",
+    "bins": [
+      "fullstack-sync-ai",
+      "fssync",
+      "fssync-mcp"
+    ],
+    "dependencies": [
+      "@modelcontextprotocol/server",
+      "fast-xml-parser",
+      "ts-morph",
+      "typescript",
+      "zod"
+    ],
+    "hasIntelligence": true,
+    "hasFastXmlParser": true,
+    "hasMcp": true,
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "mcpProductionTools": 19,
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA",
+    "resolvedPackageJson": "/tmp/f15-2-1-install-pkxrgK/node_modules/fullstack-sync-ai/package.json",
+    "helpExitCode": 0,
+    "isolationOk": true
+  },
+  "isolationOk": true,
+  "defects": [],
+  "ok": true
+}

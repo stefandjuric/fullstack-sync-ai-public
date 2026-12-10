@@ -1,0 +1,122 @@
+{
+  "iteration": "F15.2.1",
+  "measuredAt": "2026-12-10T18:49:50.425Z",
+  "projectRoot": "/tmp/f15-2-1-project-C24pSZ",
+  "steps": [
+    {
+      "name": "doctor",
+      "exitCode": 0,
+      "stdoutChars": 4163,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "discover",
+      "exitCode": 0,
+      "stdoutChars": 4085,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "import-sarif",
+      "exitCode": 0,
+      "stdoutChars": 499,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "import-csn",
+      "exitCode": 0,
+      "stdoutChars": 509,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "import-odata-multi",
+      "exitCode": 0,
+      "stdoutChars": 618,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "correlate",
+      "exitCode": 0,
+      "stdoutChars": 750,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "status-after-import",
+      "exitCode": 0,
+      "stdoutChars": 1846,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "refresh-dry-run",
+      "exitCode": 0,
+      "stdoutChars": 5367,
+      "stderrChars": 0,
+      "jsonParseable": true,
+      "before": {
+        "fssync.config.json": "f1ac717ab4ec791d44f7616838d35bf8c81b254ce1299096d858b3b2048a9587",
+        "fssync.intelligence.json": "b9f3283ed4c0fa59eba983c947dc356fb0e828620ed6ecb7ea7ce449390edce8",
+        ".fssync/intelligence/providers/sap-odata/inventory.json": "7189e7efe99374aaf2c737239e516729d24140a701b9e267c85b08475f5b4a31",
+        ".fssync/intelligence/providers/sap-csn/current.json": "b87329f58ee2dbf83b7f06e53622cd46efecfeb60aeac03e0f2cfd7c800be317",
+        ".fssync/intelligence/providers/sarif/current.json": "1db9cfbccaafd9262d8479a958c900941cecc39f0d27df7c08964e5e2e8501f0",
+        ".fssync/intelligence/providers/correlation/current.json": "16dc2048ce09785d8d22e5c0eaf8d3f59d298d608680f0cafbc726259066af02"
+      },
+      "after": {
+        "fssync.config.json": "f1ac717ab4ec791d44f7616838d35bf8c81b254ce1299096d858b3b2048a9587",
+        "fssync.intelligence.json": "b9f3283ed4c0fa59eba983c947dc356fb0e828620ed6ecb7ea7ce449390edce8",
+        ".fssync/intelligence/providers/sap-odata/inventory.json": "7189e7efe99374aaf2c737239e516729d24140a701b9e267c85b08475f5b4a31",
+        ".fssync/intelligence/providers/sap-csn/current.json": "b87329f58ee2dbf83b7f06e53622cd46efecfeb60aeac03e0f2cfd7c800be317",
+        ".fssync/intelligence/providers/sarif/current.json": "1db9cfbccaafd9262d8479a958c900941cecc39f0d27df7c08964e5e2e8501f0",
+        ".fssync/intelligence/providers/correlation/current.json": "16dc2048ce09785d8d22e5c0eaf8d3f59d298d608680f0cafbc726259066af02"
+      },
+      "filesystemInvariant": true
+    },
+    {
+      "name": "refresh-no-change",
+      "exitCode": 0,
+      "stdoutChars": 5370,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "refresh-selective",
+      "exitCode": 0,
+      "stdoutChars": 5035,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "status-after-selective",
+      "exitCode": 0,
+      "stdoutChars": 1834,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "correlate-after-selective",
+      "exitCode": 0,
+      "stdoutChars": 748,
+      "stderrChars": 0,
+      "jsonParseable": true
+    },
+    {
+      "name": "status-final",
+      "exitCode": 0,
+      "stdoutChars": 1834,
+      "stderrChars": 0,
+      "jsonParseable": true
+    }
+  ],
+  "ok": true,
+  "odataArtifactCount": 2,
+  "correlationCount": 246,
+  "correlationFreshness": "stale",
+  "noChangeOdataImports": 0,
+  "selectiveOdataImports": 1,
+  "defects": []
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.4",
+  "evaluatedAt": "2026-12-10",
+  "claimScope": "Synthetic fixtures only. Not real-world SAP/OpenAPI corpus accuracy.",
+  "pairs": {
+    "csn-sarif-finding": {
+      "exact": { "expected": 1, "observed": 1, "falseExact": 0 },
+      "inferred": { "note": "unique file without span" },
+      "ambiguous": { "note": "multi-entity same file without unique span" },
+      "unresolved": { "note": "missing SARIF location" }
+    },
+    "csn-openapi-operation": {
+      "exact": { "note": "unique operationId with service alignment" },
+      "inferred": { "note": "path-method heuristic" },
+      "ambiguous": { "note": "duplicate short-name operationIds" },
+      "falseExactShortName": 0
+    },
+    "csn-handler-candidate": {
+      "exact": 0,
+      "inferredOrAmbiguous": "name hints only",
+      "unresolved": "present when no handler"
+    },
+    "csn-documentation-proposal": {
+      "autoApproved": 0,
+      "proposalsSuggested": ">=1",
+      "claimsRequirementSatisfaction": false
+    },
+    "csn-test-subject-proposal": {
+      "satisfactionClaim": "unverified",
+      "falseVerified": 0
+    },
+    "csn-fiori-annotation-hook": {
+      "status": "hook-only",
+      "importer": "unavailable"
+    }
+  }
+}

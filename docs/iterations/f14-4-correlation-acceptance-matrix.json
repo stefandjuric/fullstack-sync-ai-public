@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.4",
+  "evaluatedAt": "2026-12-10",
+  "verdict": "F14_4_CROSS_PROVIDER_CORRELATION_COMPLETE",
+  "criteria": [
+    { "id": "A1", "criterion": "Deterministic correlation reports and stable record ids", "result": "PASS", "evidence": "correlation.test.ts idempotent ids/cacheKey" },
+    { "id": "A2", "criterion": "Preserved SARIF fingerprints and CSN qualified identities", "result": "PASS", "evidence": "exact CSN↔SARIF retains find:books + csn:…Books" },
+    { "id": "A3", "criterion": "Explicit ambiguous and unresolved results", "result": "PASS", "evidence": "multi-entity file ambiguous; missing SARIF loc unresolved" },
+    { "id": "A4", "criterion": "Zero false exact resolutions on adversarial fixtures", "result": "PASS", "evidence": "short-name Collision never exact; multi-file span not false-mass-exact" },
+    { "id": "A5", "criterion": "No automatic documentation approval", "result": "PASS", "evidence": "proposal.reviewStatus suggested; approved preserved diagnostic" },
+    { "id": "A6", "criterion": "Test satisfaction claims remain unverified", "result": "PASS", "evidence": "proposal.satisfactionClaim unverified" },
+    { "id": "A7", "criterion": "Stale provider evidence never presented as current", "result": "PASS", "evidence": "stale CSN ⇒ snapshot.freshness stale" },
+    { "id": "A8", "criterion": "Cross-project isolation", "result": "PASS", "evidence": "correlation-cross-project-rejected" },
+    { "id": "A9", "criterion": "Fail-closed oversized; prior-valid recovery", "result": "PASS", "evidence": "maxInputBytes fail; abortCorrelationPersistAfterTempWrite" },
+    { "id": "A10", "criterion": "Dependency graph node/edge counts unchanged", "result": "PASS", "evidence": "snapshot has no nodes/edges; engine never calls graph APIs" },
+    { "id": "A11", "criterion": "No target/cds execution", "result": "PASS", "evidence": "tests/no-execute.test.ts correlation case" },
+    { "id": "A12", "criterion": "Production MCP/schemas/defaults unchanged", "result": "PASS", "evidence": "no MCP/CLI wiring; inventory 19; graph 1.1.0; BM25 1.1.0" }
+  ]
+}

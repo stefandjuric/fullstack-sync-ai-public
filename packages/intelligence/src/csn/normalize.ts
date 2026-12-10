@@ -61,7 +61,29 @@ function locationFromRecord(
   if (!file) {
     return { resolution: 'unresolved', rejectionReason: 'location-without-file' };
   }
-  return projectRootRelativeResolver(file);
+  const resolved = projectRootRelativeResolver(file);
+  if (!resolved) return undefined;
+  const line = typeof loc.line === 'number' ? loc.line : undefined;
+  const col = typeof loc.col === 'number' ? loc.col : typeof loc.column === 'number' ? loc.column : 1;
+  const endLine = typeof loc.endLine === 'number' ? loc.endLine : line;
+  const endCol =
+    typeof loc.endCol === 'number'
+      ? loc.endCol
+      : typeof loc.endColumn === 'number'
+        ? loc.endColumn
+        : col;
+  if (line && endLine) {
+    return {
+      ...resolved,
+      span: {
+        startLine: line,
+        startColumn: col ?? 1,
+        endLine,
+        endColumn: endCol ?? col ?? 1,
+      },
+    };
+  }
+  return resolved;
 }
 
 function mapDefinitionKind(rawKind: unknown, record: Record<string, unknown>): CsnDefinitionKind {

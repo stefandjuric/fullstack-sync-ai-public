@@ -1,6 +1,6 @@
 /**
  * @fssync/intelligence — passive intelligence provider contracts, SARIF importer,
- * and SAP CAP CSN passive importer.
+ * SAP CAP CSN passive importer, and F14.4 cross-provider correlation.
  *
  * Dependency direction (no cycles):
  *   @fssync/intelligence → @fssync/docs → @fssync/core
@@ -75,6 +75,52 @@ export {
   annotationAllowed,
   defaultAnnotationAllowlist,
 } from './csn/annotations.js';
+
+export {
+  correlateProviders,
+  correlateProvidersDeterministic,
+} from './correlation/engine.js';
+
+export {
+  abortCorrelationPersistAfterTempWrite,
+  correlationArtifactDir,
+  correlationCurrentPath,
+  loadCorrelationSnapshot,
+  persistCorrelationSnapshot,
+} from './correlation/persist.js';
+
+export {
+  formatCorrelationProjectionReport,
+  projectCorrelation,
+} from './correlation/project.js';
+
+export {
+  isCorrelationSnapshot,
+  validateCorrelationSnapshot,
+} from './correlation/validate.js';
+
+export {
+  CORRELATION_MATCH_MECHANISMS,
+  CORRELATION_PROVIDER_ID,
+  CORRELATION_PROVIDER_VERSION,
+  CORRELATION_RELATIONSHIP_TYPES,
+  CORRELATION_SCHEMA_VERSION,
+  DEFAULT_CORRELATION_LIMITS,
+  type CorrelateProvidersRequest,
+  type CorrelationLimits,
+  type CorrelationMatchMechanism,
+  type CorrelationProjection,
+  type CorrelationRecord,
+  type CorrelationRelationshipType,
+  type CorrelationSnapshot,
+  type CorrelationStatistics,
+  type DocumentationTargetRef,
+  type HandlerSymbolCandidate,
+  type LoadCorrelationResult,
+  type OpenApiOperationRef,
+  type ProviderSnapshotRef,
+  type TestSubjectHint,
+} from './correlation/types.js';
 
 export {
   CSN_DEFINITION_KINDS,

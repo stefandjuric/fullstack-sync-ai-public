@@ -21,7 +21,11 @@ import {
   discoverTestsToIntelligence,
   validateTestIntelligenceArtifact,
 } from '@fssync/test-intelligence';
-import { importCsnArtifact, importSarifArtifact } from '@fssync/intelligence';
+import {
+  correlateProviders,
+  importCsnArtifact,
+  importSarifArtifact,
+} from '@fssync/intelligence';
 import { refreshLifecycleArtifacts } from '../apps/cli/src/lifecycle/index.js';
 import { describe, expect, it } from 'vitest';
 
@@ -193,6 +197,30 @@ describe('scanner execution boundary', () => {
       });
       expect(snap.findings.length).toBe(1);
       expect(snap.findings[0]?.locations[0]?.rejectionReason).toBe('remote-uri');
+      expect(fetches).toBe(0);
+      expect(fs.existsSync(sentinel)).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('correlation engine does not fetch, shell out, or invoke cds', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-corr-noexec-'));
+    const sentinel = path.join(root, 'executed.txt');
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+    try {
+      const snap = correlateProviders({
+        projectRoot: root,
+        projectId: 'noexec-corr',
+        loadPersistedProviders: true,
+        nowIso: '2026-12-10T00:00:00.000Z',
+      });
+      expect(snap.providerId).toBe('cross-provider-correlation');
       expect(fetches).toBe(0);
       expect(fs.existsSync(sentinel)).toBe(false);
     } finally {

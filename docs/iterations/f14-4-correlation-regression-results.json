@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.4",
+  "evaluatedAt": "2026-12-10",
+  "baselineBeforeF144": {
+    "passed": 863,
+    "failed": 0,
+    "skipped": 1
+  },
+  "afterF144": {
+    "passed": 877,
+    "failed": 0,
+    "skipped": 1,
+    "total": 878,
+    "testFilesPassed": 103
+  },
+  "deltaExplanation": "877 - 863 = +14 tests from packages/intelligence/src/correlation.test.ts (13) and tests/no-execute.test.ts correlation case (1).",
+  "compatibilityPreserved": {
+    "productionMcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactContext": "opt-in",
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA"
+  },
+  "status": "PASS"
+}

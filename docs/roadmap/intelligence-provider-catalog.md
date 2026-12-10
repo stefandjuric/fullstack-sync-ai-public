@@ -1,7 +1,7 @@
 # Intelligence Provider Catalog
 
-- **Catalog version:** `1.2.0`
-- **Date:** 2026-12-10 (updated F14.3)
+- **Catalog version:** `1.3.0`
+- **Date:** 2026-12-10 (updated F14.4)
 - **Status:** Proposed candidates only unless Implementation status says otherwise
 - **Rule:** Do **not** treat entries as implemented or license-cleared.
 
@@ -19,6 +19,7 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 | NestJS / TanStack Query adapters | routes / query keys (partial) | native | TS AST | partial |
 | Living Documentation | features, rules, requirements | native pipeline | `.fssync/documentation` | implemented |
 | Test Intelligence | suites, assertions, associations | native pipeline | `.fssync/test-intelligence` | implemented |
+| Cross-provider correlation | evidence links across providers | native (passive) | `.fssync/intelligence/providers/correlation` | implemented (F14.4 library slice) |
 | TRX ingest (passive/exec path) | xUnit results | artifact-import | TRX | partial (execution package) |
 
 ---
@@ -115,10 +116,10 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 | `terraform` / `k8s` / `docker` | infra | artifact | HCL/YAML | Runtime hosts | needed | not-started |
 | `resilience-policies` | retries/circuits | native | source patterns | Reliability | needed | not-started |
 
-## Priority recommendation (post F14.3)
+## Priority recommendation (post F14.4)
 
 1. SARIF (done in F14.2) → Semgrep/ESLint/CodeQL via SARIF  
-2. CSN (done in F14.3 passive slice) → F14.4 cross-provider correlation → OData metadata → Fiori manifests  
+2. CSN (F14.3) + correlation (F14.4) → F14.5 discovery/lifecycle → OData metadata importer → Fiori manifests  
 3. LCOV + JUnit/TRX alignment with TI execution refs  
 4. CycloneDX ingest (complement release SBOM emit)  
 5. Git ownership / CODEOWNERS  

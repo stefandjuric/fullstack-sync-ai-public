@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.4",
+  "evaluatedAt": "2026-12-10",
+  "baselineBeforeF144": {
+    "passed": 863,
+    "failed": 0,
+    "skipped": 1
+  },
+  "status": "PENDING_FULL_SUITE"
+}

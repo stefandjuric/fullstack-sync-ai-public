@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.4",
+  "evaluatedAt": "2026-12-10",
+  "hostNote": "Single-process Node synthetic scale on development workstation; not a CI SLA.",
+  "scales": [
+    {
+      "evidenceRecords": 100,
+      "correlateMs": 22.018,
+      "persistMs": 16.049,
+      "heapDeltaBytes": 3524240,
+      "artifactBytes": 135382,
+      "correlationTotal": 210,
+      "exact": 200
+    },
+    {
+      "evidenceRecords": 1000,
+      "correlateMs": 383.94,
+      "persistMs": 20.545,
+      "heapDeltaBytes": 19060528,
+      "artifactBytes": 1282886,
+      "correlationTotal": 2010,
+      "exact": 2000
+    },
+    {
+      "evidenceRecords": 10000,
+      "correlateMs": 8959.246,
+      "persistMs": 162.489,
+      "heapDeltaBytes": 15833352,
+      "artifactBytes": 12559892,
+      "correlationTotal": 20010,
+      "exact": 11000,
+      "note": "Includes CSN↔SARIF plus OpenAPI exacts; practical at 10k on workstation"
+    }
+  ],
+  "status": "MEASURED"
+}

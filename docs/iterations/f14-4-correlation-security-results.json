@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.4",
+  "evaluatedAt": "2026-12-10",
+  "results": [
+    { "id": "no-fetch-no-cds", "result": "PASS" },
+    { "id": "oversized-input", "result": "PASS" },
+    { "id": "cross-project-rejection", "result": "PASS" },
+    { "id": "corrupt-csn-diagnostic", "result": "PASS" },
+    { "id": "interrupted-persist-retains-prior", "result": "PASS" },
+    { "id": "untrusted-projection", "result": "PASS" },
+    { "id": "graph-untouched", "result": "PASS" }
+  ]
+}

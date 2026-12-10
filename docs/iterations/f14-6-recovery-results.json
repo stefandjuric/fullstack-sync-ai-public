@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.6",
+  "evaluatedAt": "2026-12-10",
+  "cases": [
+    {
+      "id": "R1",
+      "scenario": "Invalid CSN after valid snapshot",
+      "result": "PASS",
+      "observation": "previous-valid CSN cacheKey retained; action failed/blocked"
+    },
+    {
+      "id": "R2",
+      "scenario": "Oversized SARIF after valid snapshot",
+      "result": "PASS",
+      "observation": "previous-valid SARIF retained; unrelated CSN retained"
+    },
+    {
+      "id": "R3",
+      "scenario": "Interrupted CSN persistence (abort after temp write)",
+      "result": "PASS",
+      "observation": "current.json previous-valid; subsequent NO_CHANGE reuse"
+    },
+    {
+      "id": "R4",
+      "scenario": "Required correlation skipped by caller",
+      "result": "PASS",
+      "observation": "generationConsistency=incomplete; not presented as coherent current"
+    },
+    {
+      "id": "R5",
+      "scenario": "Correlation after CSN snapshot removed",
+      "result": "PASS",
+      "observation": "correlation completeness failed; generationConsistency not coherent"
+    }
+  ],
+  "concurrency": {
+    "distributedLock": false,
+    "supportedGuarantee": "fail-safe via reassessment fingerprints; overlapping writers unsupported",
+    "readerDuringPublication": "may observe partial multi-provider generations; generationConsistency must be consulted"
+  }
+}

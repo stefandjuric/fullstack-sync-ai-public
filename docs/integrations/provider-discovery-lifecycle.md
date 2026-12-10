@@ -26,7 +26,8 @@ Detection of an artifact **never** implies:
 | Persisted provider evidence | `.fssync/intelligence/providers/{sarif,sap-csn,correlation}/current.json` |
 | Correlation | F14.4 `correlateProviders` evidence links |
 | Current vs stale | Fingerprint / inventory hash comparison — not mtime-only |
-| Future capabilities | OData importer, Fiori importer, MCP/CLI wiring |
+| Incremental orchestration (F14.6) | Explicit `refreshIncrementalIntelligence` executes required imports from this plan |
+| Future capabilities | Fiori importer, MCP/CLI wiring, F14.7 agent context |
 
 ## Library API
 

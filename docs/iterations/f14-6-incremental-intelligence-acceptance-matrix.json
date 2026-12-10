@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.6",
+  "evaluatedAt": "2026-12-10",
+  "verdict": "F14_6_INCREMENTAL_INTELLIGENCE_COMPLETE",
+  "criteria": [
+    {
+      "id": "A1",
+      "criterion": "Explicit caller-requested refresh only",
+      "result": "PASS",
+      "evidence": "refreshIncrementalIntelligence; dryRun assesses without persist; ORCHESTRATION_EXPLICIT diagnostic"
+    },
+    {
+      "id": "A2",
+      "criterion": "Lifecycle plan remains non-executing projection",
+      "result": "PASS",
+      "evidence": "result.plan.executed === false; validateIncrementalRefreshResult enforces"
+    },
+    {
+      "id": "A3",
+      "criterion": "NO_CHANGE skips importer and correlation execution",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts A3; fingerprintValidations > 0; imports/correlationRuns = 0"
+    },
+    {
+      "id": "A4",
+      "criterion": "Selective SARIF change does not reimport CSN/OData",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts A4"
+    },
+    {
+      "id": "A5",
+      "criterion": "Selective CSN change does not reimport SARIF/OData",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts A5"
+    },
+    {
+      "id": "A6",
+      "criterion": "Selective OData change does not reimport SARIF/CSN",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts A6"
+    },
+    {
+      "id": "A7",
+      "criterion": "Multi-provider change refreshes only affected providers",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts A7"
+    },
+    {
+      "id": "A8",
+      "criterion": "Correlation recomputed only when plan requires",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts A8; monolithic scope diagnostic"
+    },
+    {
+      "id": "A9",
+      "criterion": "Unrelated provider freshness preserved",
+      "result": "PASS",
+      "evidence": "cacheKey retention across selective refreshes"
+    },
+    {
+      "id": "A10",
+      "criterion": "Failed import retains previous-valid snapshot",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts A10; oversized SARIF retention"
+    },
+    {
+      "id": "A11",
+      "criterion": "Provider success + correlation failure/skip → not current",
+      "result": "PASS",
+      "evidence": "skipCorrelation ⇒ generationConsistency=incomplete"
+    },
+    {
+      "id": "A12",
+      "criterion": "Generation consistency reported honestly",
+      "result": "PASS",
+      "evidence": "coherent|partial|incomplete|failed; ORCHESTRATION_GENERATION_INCONSISTENT"
+    },
+    {
+      "id": "A13",
+      "criterion": "Blocked / unsupported work explicit",
+      "result": "PASS",
+      "evidence": "multi-candidate blocked; blockedWork/unsupportedWork arrays"
+    },
+    {
+      "id": "A14",
+      "criterion": "Discovery-only / hook-only not auto-executed",
+      "result": "PASS",
+      "evidence": "openapi-cap and sap-fiori action=unsupported"
+    },
+    {
+      "id": "A15",
+      "criterion": "No network / cds / scanner / subprocess by default",
+      "result": "PASS",
+      "evidence": "tests/no-execute.test.ts incremental orchestration case"
+    },
+    {
+      "id": "A16",
+      "criterion": "Project-root containment",
+      "result": "PASS",
+      "evidence": "path escape selectedArtifacts rejected"
+    },
+    {
+      "id": "A17",
+      "criterion": "Dependency graph unchanged",
+      "result": "PASS",
+      "evidence": "no .fssync/graph created; provider deps not graph edges"
+    },
+    {
+      "id": "A18",
+      "criterion": "No new MCP tools; no CLI refresh wiring in this slice",
+      "result": "PASS",
+      "evidence": "library API only; MCP inventory remains 19"
+    },
+    {
+      "id": "A19",
+      "criterion": "Existing production defaults preserved",
+      "result": "PASS",
+      "evidence": "graph 1.1.0; BM25 1.1.0; compact opt-in; no production default change"
+    },
+    {
+      "id": "A20",
+      "criterion": "Public documentation of capabilities and limitations",
+      "result": "PASS",
+      "evidence": "docs/integrations/incremental-intelligence.md + README/ROADMAP/CHANGELOG/AGENTS"
+    }
+  ]
+}

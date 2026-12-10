@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.6",
+  "evaluatedAt": "2026-12-10",
+  "environment": {
+    "node": "v24.14.1",
+    "os": "linux",
+    "note": "Synthetic local timings; not cross-machine SLAs"
+  },
+  "historicalPreserved": {
+    "odataImportF1451": {
+      "definitions100Ms": 33,
+      "definitions1000Ms": 91,
+      "definitions10000Ms": 644
+    },
+    "correlationF144": {
+      "records100Ms": 22,
+      "records1000Ms": 384,
+      "records10000Ms": 9000
+    }
+  },
+  "orchestrationMeasurements": [
+    {
+      "arm": "B-NO_CHANGE",
+      "workload": "sarif+csn seed after initial refresh",
+      "initialMs": 24,
+      "noChangeMs": 3,
+      "initialImports": 2,
+      "noChangeImports": 0,
+      "avoidedCorrelationRuns": 1,
+      "fingerprintValidationsOnNoChange": 2
+    },
+    {
+      "arm": "C-selective-vs-forced",
+      "workload": "SARIF mutation after seed",
+      "selectiveMs": 5,
+      "forcedMs": 4,
+      "selectiveImports": 1,
+      "forcedImports": 2,
+      "selectiveCorrelationRuns": 1,
+      "forcedCorrelationRuns": 1
+    }
+  ],
+  "notes": [
+    "Validation/hashing overhead remains on NO_CHANGE and is counted separately from importer/correlation invocations.",
+    "Fixed speedup not mandatory when remaining correlation work dominates; correctness prioritized.",
+    "10k correlation optimization campaign deferred; F14.6 measures avoided vs executed correlation runs."
+  ]
+}

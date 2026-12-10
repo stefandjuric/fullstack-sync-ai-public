@@ -49,6 +49,7 @@ The tool stores a description of a task as metadata; production retrieval uses e
 | Cross-provider correlation (`correlateProviders`) | AVAILABLE (library API; evidence proposals/hooks; not dependency-graph edges; no MCP/CLI wiring) |
 | Provider discovery / lifecycle (`assessProviderLifecycle`) | AVAILABLE (library API; discovery ≠ import/analysis; no MCP/CLI wiring) |
 | Passive OData V4 metadata import (`importODataArtifact`) | AVAILABLE (library API; local EDMX only; imported-tool-claim; no runtime/CAP proof; no MCP/CLI wiring) |
+| Incremental intelligence orchestration (`refreshIncrementalIntelligence`) | AVAILABLE (library API; fingerprint-driven passive provider refresh + monolithic correlation when required; not analyzer file-scoped incrementality; no MCP/CLI wiring) |
 | Retrieval / MCP evaluation harness (`@fssync/eval`) | AVAILABLE (deterministic; no AI provider) |
 | Experimental test planning / generation | EXPERIMENTAL |
 | Passive execution-report inspection | AVAILABLE (persisted reports only) |

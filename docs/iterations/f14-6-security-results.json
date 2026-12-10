@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.6",
+  "evaluatedAt": "2026-12-10",
+  "cases": [
+    {
+      "id": "S1",
+      "scenario": "No fetch/network during orchestration",
+      "result": "PASS",
+      "evidence": "tests/no-execute.test.ts incremental intelligence case"
+    },
+    {
+      "id": "S2",
+      "scenario": "No cds/shell/sentinel execution from artifact text",
+      "result": "PASS",
+      "evidence": "same no-execute case"
+    },
+    {
+      "id": "S3",
+      "scenario": "Path escape rejected",
+      "result": "PASS",
+      "evidence": "orchestration.test.ts selectedArtifacts ../outside"
+    },
+    {
+      "id": "S4",
+      "scenario": "Cross-project snapshot isolation",
+      "result": "PASS",
+      "evidence": "orchestration-equivalence.test.ts project-a vs project-b"
+    },
+    {
+      "id": "S5",
+      "scenario": "Oversized artifact fail-closed",
+      "result": "PASS",
+      "evidence": "DEFAULT_IMPORT_LIMITS.maxBytesPerFile enforcement via importer"
+    },
+    {
+      "id": "S6",
+      "scenario": "Redacted projection omits absolute project root",
+      "result": "PASS",
+      "evidence": "projectIncrementalRefresh"
+    },
+    {
+      "id": "S7",
+      "scenario": "No new credentials / remote resolution",
+      "result": "PASS",
+      "evidence": "library API; local paths only"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+/**
+ * Context-facing passive intelligence contracts (F14.7).
+ * Evidence remains owned by @fssync/intelligence; these types are the packed envelope surface.
+ */
+
+export const INTELLIGENCE_CONTEXT_SECTION_VERSION = '1.0.0' as const;
+
+export const GENERATION_CONSISTENCY_REFS = [
+  'coherent',
+  'partial',
+  'incomplete',
+  'failed',
+  'unknown',
+] as const;
+export type GenerationConsistencyRef = (typeof GENERATION_CONSISTENCY_REFS)[number];
+
+export const EVIDENCE_CURRENCY = [
+  'current',
+  'stale',
+  'missing',
+  'corrupt',
+  'incompatible',
+  'unknown',
+  'excluded',
+] as const;
+export type EvidenceCurrency = (typeof EVIDENCE_CURRENCY)[number];
+
+export interface IntelligenceProviderAvailability {
+  readonly providerId: string;
+  readonly availability: string;
+  readonly freshness: string;
+  readonly currency: EvidenceCurrency;
+  readonly reason?: string;
+  readonly cacheKey?: string;
+}
+
+export interface IntelligenceCsnItem {
+  readonly id: string;
+  readonly qualifiedName: string;
+  readonly kind: string;
+  readonly elementCount: number;
+  readonly operationCount: number;
+  readonly annotationKeys: readonly string[];
+  readonly claimClass: 'imported-tool-claim';
+  readonly currency: EvidenceCurrency;
+  readonly untrustedSourceData: true;
+  readonly runtimeProven: false;
+}
+
+export interface IntelligenceODataItem {
+  readonly id: string;
+  readonly qualifiedName: string;
+  readonly kind: string;
+  readonly claimClass: 'imported-tool-claim';
+  readonly currency: EvidenceCurrency;
+  readonly untrustedSourceData: true;
+  readonly runtimeProven: false;
+}
+
+export interface IntelligenceODataOperationItem {
+  readonly signature: string;
+  readonly name: string;
+  readonly kind: string;
+  readonly claimClass: 'imported-tool-claim';
+  readonly currency: EvidenceCurrency;
+  readonly untrustedSourceData: true;
+  readonly runtimeProven: false;
+}
+
+export interface IntelligenceSarifItem {
+  readonly findingId: string;
+  readonly ruleId: string;
+  readonly normalizedSeverity: string;
+  readonly message: string;
+  readonly file?: string;
+  readonly claimClass: 'imported-tool-claim';
+  readonly currency: EvidenceCurrency;
+  readonly untrustedSourceData: true;
+  readonly actionable: false;
+}
+
+export interface IntelligenceCorrelationItem {
+  readonly id: string;
+  readonly relationshipType: string;
+  readonly resolution: string;
+  readonly matchMechanism: string;
+  readonly sourceEvidenceId: string;
+  readonly targetEvidenceId: string;
+  readonly reason: string;
+  readonly claimClass: 'imported-tool-claim' | 'inferred';
+  readonly currency: EvidenceCurrency;
+  readonly untrustedSourceData: true;
+  readonly verifiedDependencyEdge: false;
+  readonly satisfactionClaim?: 'unverified';
+  readonly documentationApproved: false;
+}
+
+export interface IntelligenceDiagnostic {
+  readonly code: string;
+  readonly severity: 'info' | 'warning' | 'error';
+  readonly message: string;
+}
+
+export interface IntelligenceContextSection {
+  readonly sectionVersion: typeof INTELLIGENCE_CONTEXT_SECTION_VERSION;
+  readonly enabled: true;
+  readonly projectId?: string;
+  readonly generationConsistencyRef: GenerationConsistencyRef;
+  readonly providers: readonly IntelligenceProviderAvailability[];
+  readonly csn: readonly IntelligenceCsnItem[];
+  readonly odata: readonly IntelligenceODataItem[];
+  readonly odataOperations: readonly IntelligenceODataOperationItem[];
+  readonly sarif: readonly IntelligenceSarifItem[];
+  readonly correlations: readonly IntelligenceCorrelationItem[];
+  readonly diagnostics: readonly IntelligenceDiagnostic[];
+  readonly notes: readonly string[];
+  readonly omittedByBudget: {
+    readonly csn: number;
+    readonly odata: number;
+    readonly odataOperations: number;
+    readonly sarif: number;
+    readonly correlations: number;
+  };
+  readonly limits: {
+    readonly maxCsn: number;
+    readonly maxOData: number;
+    readonly maxODataOperations: number;
+    readonly maxSarif: number;
+    readonly maxCorrelations: number;
+    readonly maxCorrelationDepth: number;
+  };
+  readonly untrustedSourceData: true;
+  readonly analysisCompleted: false;
+  readonly importedClaimsAreNotVerifiedFacts: true;
+}
+
+/** Raw loaded contribution before task selection / packing. */
+export interface PassiveIntelligenceContribution {
+  readonly projectId?: string;
+  readonly generationConsistencyRef: GenerationConsistencyRef;
+  readonly providers: readonly IntelligenceProviderAvailability[];
+  readonly csn: readonly IntelligenceCsnItem[];
+  readonly odata: readonly IntelligenceODataItem[];
+  readonly odataOperations: readonly IntelligenceODataOperationItem[];
+  readonly sarif: readonly IntelligenceSarifItem[];
+  readonly correlations: readonly IntelligenceCorrelationItem[];
+  readonly diagnostics: readonly IntelligenceDiagnostic[];
+  readonly notes: readonly string[];
+  readonly untrustedSourceData: true;
+}
+
+export interface IntelligenceSelectionLimits {
+  readonly maxCsn?: number;
+  readonly maxOData?: number;
+  readonly maxODataOperations?: number;
+  readonly maxSarif?: number;
+  readonly maxCorrelations?: number;
+  readonly maxCorrelationDepth?: number;
+  /** Max characters for the intelligence JSON object (UTF-16). */
+  readonly characterBudget?: number;
+}
+
+export interface IntelligenceSelectionCap {
+  maxCsn: number;
+  maxOData: number;
+  maxODataOperations: number;
+  maxSarif: number;
+  maxCorrelations: number;
+  maxCorrelationDepth: number;
+}
+
+export const DEFAULT_INTELLIGENCE_SELECTION_LIMITS: IntelligenceSelectionCap = {
+  maxCsn: 24,
+  maxOData: 24,
+  maxODataOperations: 16,
+  maxSarif: 16,
+  maxCorrelations: 32,
+  maxCorrelationDepth: 2,
+};
+
+/** Default share of the task characterBudget reserved for intelligence when enabled. */
+export const DEFAULT_INTELLIGENCE_BUDGET_SHARE = 0.25;
+export const DEFAULT_INTELLIGENCE_BUDGET_CAP = 12_000;
+export const DEFAULT_INTELLIGENCE_BUDGET_FLOOR = 1_200;

@@ -1,0 +1,253 @@
+import type {
+  IntelligenceCorrelationItem,
+  IntelligenceSelectionCap,
+  IntelligenceSelectionLimits,
+  PassiveIntelligenceContribution,
+} from './types.js';
+import { DEFAULT_INTELLIGENCE_SELECTION_LIMITS } from './types.js';
+
+export interface IntelligenceSelectionSeeds {
+  readonly nodeIds?: readonly string[];
+  readonly symbols?: readonly string[];
+  readonly files?: readonly string[];
+  readonly operations?: readonly string[];
+  readonly description?: string | null;
+}
+
+function normalizeToken(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+function shortName(qualified: string): string {
+  const parts = qualified.split('.');
+  return parts[parts.length - 1] ?? qualified;
+}
+
+function collectNeedles(seeds: IntelligenceSelectionSeeds): {
+  readonly exactQualified: Set<string>;
+  readonly tokens: Set<string>;
+  readonly files: Set<string>;
+} {
+  const exactQualified = new Set<string>();
+  const tokens = new Set<string>();
+  const files = new Set<string>();
+
+  for (const id of seeds.nodeIds ?? []) {
+    tokens.add(normalizeToken(id));
+    exactQualified.add(id);
+  }
+  for (const sym of seeds.symbols ?? []) {
+    const n = normalizeToken(sym);
+    tokens.add(n);
+    tokens.add(normalizeToken(shortName(sym)));
+    if (sym.includes('.')) exactQualified.add(sym);
+  }
+  for (const file of seeds.files ?? []) {
+    files.add(file.replace(/\\/g, '/'));
+    tokens.add(normalizeToken(file));
+  }
+  for (const op of seeds.operations ?? []) {
+    tokens.add(normalizeToken(op));
+  }
+  if (seeds.description) {
+    for (const part of seeds.description.split(/[^A-Za-z0-9_.-]+/)) {
+      if (part.length >= 3) tokens.add(normalizeToken(part));
+    }
+  }
+  return { exactQualified, tokens, files };
+}
+
+function scoreName(qualified: string, needles: ReturnType<typeof collectNeedles>): number {
+  const q = normalizeToken(qualified);
+  const short = normalizeToken(shortName(qualified));
+  if (needles.exactQualified.has(qualified) || needles.exactQualified.has(q)) return 100;
+  if (needles.tokens.has(q)) return 80;
+  if (needles.tokens.has(short) && short.length >= 4) return 40;
+  for (const t of needles.tokens) {
+    if (t.length >= 4 && (q.includes(t) || short.includes(t))) return 20;
+  }
+  return 0;
+}
+
+function mergeLimits(limits?: IntelligenceSelectionLimits): IntelligenceSelectionCap {
+  return {
+    maxCsn: limits?.maxCsn ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxCsn,
+    maxOData: limits?.maxOData ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxOData,
+    maxODataOperations:
+      limits?.maxODataOperations ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxODataOperations,
+    maxSarif: limits?.maxSarif ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxSarif,
+    maxCorrelations:
+      limits?.maxCorrelations ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxCorrelations,
+    maxCorrelationDepth:
+      limits?.maxCorrelationDepth ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxCorrelationDepth,
+  };
+}
+
+/**
+ * Task-aware bounded selection. Prefers exact qualified identities over short-name matches.
+ * Does not treat inferred correlations as verified graph edges.
+ */
+export function selectTaskRelevantIntelligence(
+  contribution: PassiveIntelligenceContribution,
+  seeds: IntelligenceSelectionSeeds,
+  limits?: IntelligenceSelectionLimits,
+): PassiveIntelligenceContribution {
+  const capped = mergeLimits(limits);
+  const needles = collectNeedles(seeds);
+  const hasNeedles =
+    needles.exactQualified.size > 0 || needles.tokens.size > 0 || needles.files.size > 0;
+
+  let scoredCsn = contribution.csn
+    .map((item) => ({ item, score: scoreName(item.qualifiedName, needles) }))
+    .filter((x) => (hasNeedles ? x.score > 0 : true))
+    .sort((a, b) => b.score - a.score || a.item.qualifiedName.localeCompare(b.item.qualifiedName));
+  // Prefer exact qualified hits over ambiguous short-name matches.
+  if (scoredCsn.some((x) => x.score >= 80)) {
+    scoredCsn = scoredCsn.filter((x) => x.score >= 80);
+  }
+
+  let csn = scoredCsn.slice(0, capped.maxCsn).map((x) => x.item);
+  if (csn.length === 0 && contribution.csn.length > 0 && !hasNeedles) {
+    csn = contribution.csn.slice(0, Math.min(8, capped.maxCsn));
+  }
+
+  const scoredOData = contribution.odata
+    .map((item) => ({ item, score: scoreName(item.qualifiedName, needles) }))
+    .filter((x) => (hasNeedles ? x.score > 0 : true))
+    .sort((a, b) => b.score - a.score || a.item.qualifiedName.localeCompare(b.item.qualifiedName));
+  let odata = scoredOData.slice(0, capped.maxOData).map((x) => x.item);
+  if (odata.length === 0 && !hasNeedles) {
+    odata = contribution.odata.slice(0, Math.min(8, capped.maxOData));
+  }
+
+  const scoredOps = contribution.odataOperations
+    .map((item) => ({
+      item,
+      score: Math.max(scoreName(item.signature, needles), scoreName(item.name, needles)),
+    }))
+    .filter((x) => (hasNeedles ? x.score > 0 : true))
+    .sort((a, b) => b.score - a.score || a.item.signature.localeCompare(b.item.signature));
+  let odataOperations = scoredOps.slice(0, capped.maxODataOperations).map((x) => x.item);
+  if (odataOperations.length === 0 && !hasNeedles) {
+    odataOperations = contribution.odataOperations.slice(
+      0,
+      Math.min(8, capped.maxODataOperations),
+    );
+  }
+
+  const scoredSarif = contribution.sarif
+    .map((item) => {
+      let score = 0;
+      if (item.file) {
+        const norm = item.file.replace(/\\/g, '/');
+        if (needles.files.has(norm)) score += 90;
+        for (const f of needles.files) {
+          if (norm.endsWith(f) || f.endsWith(norm)) score += 70;
+        }
+      }
+      score += scoreName(item.ruleId ?? '', needles);
+      score += scoreName(item.message.slice(0, 80), needles) > 0 ? 10 : 0;
+      return { item, score };
+    })
+    .filter((x) => (hasNeedles ? x.score > 0 : true))
+    .sort((a, b) => b.score - a.score || a.item.findingId.localeCompare(b.item.findingId));
+  let sarif = scoredSarif.slice(0, capped.maxSarif).map((x) => x.item);
+  if (sarif.length === 0 && !hasNeedles) {
+    sarif = contribution.sarif.slice(0, Math.min(8, capped.maxSarif));
+  }
+
+  const selectedIds = new Set<string>([
+    ...csn.map((c) => c.id),
+    ...csn.map((c) => c.qualifiedName),
+    ...odata.map((o) => o.id),
+    ...odata.map((o) => o.qualifiedName),
+    ...odataOperations.map((o) => o.signature),
+    ...sarif.map((s) => s.findingId),
+  ]);
+
+  const correlations = expandCorrelations(
+    contribution.correlations,
+    selectedIds,
+    capped.maxCorrelations,
+    capped.maxCorrelationDepth,
+  );
+
+  const diagnostics = [...contribution.diagnostics];
+  if (hasNeedles && csn.length === 0 && contribution.csn.length > 0) {
+    diagnostics.push({
+      code: 'INTELLIGENCE_NO_CSN_MATCH',
+      severity: 'info',
+      message: 'No CSN definitions matched task seeds (avoided short-name false associations).',
+    });
+  }
+
+  return {
+    ...contribution,
+    csn,
+    odata,
+    odataOperations,
+    sarif,
+    correlations,
+    diagnostics,
+  };
+}
+
+function expandCorrelations(
+  all: readonly IntelligenceCorrelationItem[],
+  seedIds: Set<string>,
+  maxRecords: number,
+  maxDepth: number,
+): IntelligenceCorrelationItem[] {
+  const byId = new Map(all.map((c) => [c.id, c]));
+  const selected: IntelligenceCorrelationItem[] = [];
+  const seen = new Set<string>();
+  const queue: { id: string; depth: number }[] = [];
+
+  for (const c of all) {
+    if (
+      seedIds.has(c.sourceEvidenceId) ||
+      seedIds.has(c.targetEvidenceId) ||
+      [...seedIds].some(
+        (s) =>
+          c.sourceEvidenceId.includes(s) ||
+          c.targetEvidenceId.includes(s) ||
+          c.reason.toLowerCase().includes(s.toLowerCase()),
+      )
+    ) {
+      queue.push({ id: c.id, depth: 0 });
+    }
+  }
+
+  // Deterministic order
+  queue.sort((a, b) => a.id.localeCompare(b.id));
+
+  while (queue.length > 0 && selected.length < maxRecords) {
+    const next = queue.shift()!;
+    if (seen.has(next.id)) continue;
+    seen.add(next.id);
+    const item = byId.get(next.id);
+    if (!item) continue;
+    selected.push(item);
+    if (next.depth >= maxDepth) continue;
+    for (const c of all) {
+      if (seen.has(c.id)) continue;
+      if (
+        c.sourceEvidenceId === item.sourceEvidenceId ||
+        c.sourceEvidenceId === item.targetEvidenceId ||
+        c.targetEvidenceId === item.sourceEvidenceId ||
+        c.targetEvidenceId === item.targetEvidenceId
+      ) {
+        queue.push({ id: c.id, depth: next.depth + 1 });
+      }
+    }
+    queue.sort((a, b) => a.id.localeCompare(b.id));
+  }
+
+  if (selected.length === 0 && seedIds.size === 0) {
+    return [...all]
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .slice(0, Math.min(8, maxRecords));
+  }
+
+  return selected.sort((a, b) => a.id.localeCompare(b.id));
+}

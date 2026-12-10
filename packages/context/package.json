@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Deterministic task-context assembly for FullStack Sync AI.",
+  "description": "Deterministic task-context assembly for FullStack Sync AI, including opt-in F14.7 passive intelligence packing.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -23,7 +23,8 @@
   },
   "dependencies": {
     "@fssync/core": "workspace:*",
-    "@fssync/graph": "workspace:*"
+    "@fssync/graph": "workspace:*",
+    "@fssync/intelligence": "workspace:*"
   },
   "devDependencies": {
     "typescript": "5.9.3"

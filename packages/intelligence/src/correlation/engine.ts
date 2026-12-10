@@ -2,6 +2,8 @@ import type { EvidenceReference } from '@fssync/docs';
 import { cacheKey, configHash } from '../identity.js';
 import { loadCsnImportSnapshot } from '../csn/persist.js';
 import type { CsnImportSnapshot } from '../csn/types.js';
+import { loadODataImportSnapshot } from '../odata/persist.js';
+import type { ODataImportSnapshot } from '../odata/types.js';
 import { loadSarifImportSnapshot } from '../persist.js';
 import type {
   AnalysisCompleteness,
@@ -11,6 +13,7 @@ import type {
 } from '../types.js';
 import { emitFioriHooks, matchCsnDocumentation, matchCsnTestSubjects } from './match-csn-docs-tests.js';
 import { matchCsnHandlers } from './match-csn-handlers.js';
+import { matchCsnOData } from './match-csn-odata.js';
 import { matchCsnOpenApi } from './match-csn-openapi.js';
 import { matchCsnSarif } from './match-csn-sarif.js';
 import type {
@@ -121,6 +124,7 @@ export function correlateProviders(request: CorrelateProvidersRequest): Correlat
 
   let csn: CsnImportSnapshot | null = request.csnSnapshot ?? null;
   let sarif: SarifImportSnapshot | null = request.sarifSnapshot ?? null;
+  let odata: ODataImportSnapshot | null = request.odataSnapshot ?? null;
   const participating: ProviderSnapshotRef[] = [];
 
   if (!csn && loadPersisted) {
@@ -243,10 +247,78 @@ export function correlateProviders(request: CorrelateProvidersRequest): Correlat
     participating.push(providerRef('sarif', 'MISSING'));
   }
 
+  if (!odata && loadPersisted) {
+    const loaded = loadODataImportSnapshot(request.projectRoot, {
+      expectedProjectId: request.projectId,
+      expectedSourceSnapshotContentHash: request.expectedSourceSnapshotContentHash,
+    });
+    if (loaded.availability === 'CORRUPT' || loaded.availability === 'INCOMPATIBLE') {
+      diagnostics.push({
+        code: 'correlation-odata-unavailable',
+        severity: 'error',
+        message: loaded.reason ?? loaded.availability,
+        stage: 'collect',
+      });
+      participating.push(providerRef('sap-odata', loaded.availability));
+    } else if (loaded.availability === 'MISSING') {
+      diagnostics.push({
+        code: 'correlation-odata-missing',
+        severity: 'info',
+        message: 'OData provider snapshot missing',
+        stage: 'collect',
+      });
+      participating.push(providerRef('sap-odata', 'MISSING'));
+    } else {
+      odata = loaded.snapshot;
+      participating.push(
+        providerRef('sap-odata', loaded.availability, odata ?? undefined),
+      );
+      if (loaded.availability === 'AVAILABLE_STALE' || odata?.freshness === 'stale') {
+        diagnostics.push({
+          code: 'correlation-odata-stale',
+          severity: 'warning',
+          message: 'OData snapshot is stale; correlations must not be treated as current',
+          stage: 'correlate',
+        });
+      }
+    }
+  } else if (odata) {
+    if (odata.projectId !== request.projectId) {
+      return failedSnapshot(request, limits, [
+        {
+          code: 'correlation-cross-project-rejected',
+          severity: 'error',
+          message: `OData projectId ${odata.projectId} != request projectId ${request.projectId}`,
+          stage: 'validate',
+        },
+      ]);
+    }
+    participating.push(
+      providerRef(
+        'sap-odata',
+        odata.freshness === 'stale' ? 'AVAILABLE_STALE' : 'AVAILABLE_CURRENT',
+        odata,
+      ),
+    );
+  } else {
+    participating.push(providerRef('sap-odata', 'MISSING'));
+  }
+
   const records: CorrelationRecord[] = [];
 
   if (!csn) {
-    unsupportedCapabilities.push('csn-openapi-operation', 'csn-sarif-finding', 'csn-handler-candidate', 'csn-documentation-proposal', 'csn-test-subject-proposal', 'csn-fiori-annotation-hook');
+    unsupportedCapabilities.push(
+      'csn-openapi-operation',
+      'csn-sarif-finding',
+      'csn-handler-candidate',
+      'csn-documentation-proposal',
+      'csn-test-subject-proposal',
+      'csn-fiori-annotation-hook',
+      'csn-odata-entity-set',
+      'csn-odata-entity-type',
+      'csn-odata-operation',
+      'csn-odata-navigation',
+    );
     return assemble(request, limits, participating, records, diagnostics, unsupportedCapabilities, 'failed');
   }
 
@@ -294,6 +366,19 @@ export function correlateProviders(request: CorrelateProvidersRequest): Correlat
     diagnostics.push(...m.diagnostics);
   } else {
     unsupportedCapabilities.push('csn-test-subject-proposal');
+  }
+
+  if (odata) {
+    const m = matchCsnOData(request.projectId, csn, odata, limits);
+    records.push(...m.records);
+    diagnostics.push(...m.diagnostics);
+  } else {
+    unsupportedCapabilities.push(
+      'csn-odata-entity-set',
+      'csn-odata-entity-type',
+      'csn-odata-operation',
+      'csn-odata-navigation',
+    );
   }
 
   const fiori = emitFioriHooks(request.projectId, csn);
@@ -352,6 +437,7 @@ function assemble(
       'csn-handler',
       'csn-docs',
       'csn-test',
+      'csn-odata',
       'fiori-hooks',
     ],
   });

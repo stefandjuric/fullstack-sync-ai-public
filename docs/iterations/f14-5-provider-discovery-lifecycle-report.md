@@ -112,3 +112,16 @@ Discovery synthetic trees: 100 files ≈ 22 ms; 1,000 ≈ 26 ms; 10,000 ≈ 172 
 | `e01d105e044ce6713bba1695dbc3c6073f1b67c2` | feat(intelligence): persist provider lifecycle status |
 | `d808a83a2e4a4bf6024b84a5b888f461160ae168` | test(intelligence): verify discovery and lifecycle security |
 | `a5aaaaaf91b8c5c07cacc3c8fc012907d0304127` | docs(intelligence): document F14.5 results and OData roadmap |
+| `21e7c99dc16f30e8ab450c2abc97e6fed0a0758c` | docs(intelligence): pin F14.5 feature commit SHA table |
+
+## 15. Publication
+
+| Ref | SHA |
+| --- | --- |
+| Remote feature HEAD | `21e7c99dc16f30e8ab450c2abc97e6fed0a0758c` |
+| Merge into develop | `0775fa24dfce58d3a060539d992efdf52e30c37d` |
+| Verified public `develop` | `0775fa24dfce58d3a060539d992efdf52e30c37d` |
+| Feature URL | https://github.com/stefandjuric/fullstack-sync-ai-public/tree/feature/f14-provider-discovery-lifecycle |
+| Develop URL | https://github.com/stefandjuric/fullstack-sync-ai-public/tree/develop |
+
+Publication status: **PUBLISHED** to public feature + develop (non-squash merge). No `main` merge. No npm publish. Default branch remains `main`.

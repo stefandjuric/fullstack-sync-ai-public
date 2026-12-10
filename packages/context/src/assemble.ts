@@ -208,7 +208,7 @@ function attachIntelligenceToResult<T extends TaskContextEnvelope | CompactTaskC
   let guard = 0;
   while (text.length > totalBudget && guard < 64) {
     guard += 1;
-    const shrinkBudget = Math.max(400, Math.floor(JSON.stringify(section).length * 0.85));
+    const shrinkBudget = Math.max(200, Math.floor(JSON.stringify(section).length * 0.7));
     section = packIntelligenceSection(
       contribution,
       {
@@ -226,26 +226,46 @@ function attachIntelligenceToResult<T extends TaskContextEnvelope | CompactTaskC
     next = { ...envelope, intelligence: section } as T;
     text = JSON.stringify(next);
   }
+
+  // Hard budget: if an empty/minimal intelligence section still overflows, omit it.
+  // Prefer a correct under-budget envelope over returning oversized untrusted evidence.
+  let omittedEntireSection = false;
+  if (text.length > totalBudget) {
+    omittedEntireSection = true;
+    next = { ...envelope } as T;
+    text = JSON.stringify(next);
+    if ('intelligence' in next) {
+      delete (next as { intelligence?: IntelligenceContextSection }).intelligence;
+    }
+  }
+
   const omittedIntel =
-    section.omittedByBudget.csn +
-    section.omittedByBudget.odata +
-    section.omittedByBudget.sarif +
-    section.omittedByBudget.correlations;
+    (section.omittedByBudget.csn +
+      section.omittedByBudget.odata +
+      section.omittedByBudget.sarif +
+      section.omittedByBudget.correlations) ||
+    (omittedEntireSection ? 1 : 0);
   if (!('format' in envelope)) {
     const v2 = next as TaskContextEnvelope;
     v2.retrieval = {
       ...v2.retrieval,
       characterBudget: totalBudget,
       serializedCharacters: text.length,
-      budgetTruncated: v2.retrieval.budgetTruncated || omittedIntel > 0,
+      budgetTruncated: v2.retrieval.budgetTruncated || omittedIntel > 0 || omittedEntireSection,
     };
+    if (omittedEntireSection) {
+      v2.limitations = [
+        ...v2.limitations,
+        'includeIntelligence section omitted to satisfy characterBudget (metadata alone exceeded remaining capacity).',
+      ];
+    }
   } else {
     const compact = next as CompactTaskContextEnvelope;
     compact.retrieval = {
       ...compact.retrieval,
       characterBudget: totalBudget,
       serializedCharacters: text.length,
-      budgetTruncated: compact.retrieval.budgetTruncated || omittedIntel > 0,
+      budgetTruncated: compact.retrieval.budgetTruncated || omittedIntel > 0 || omittedEntireSection,
     };
   }
   return next;

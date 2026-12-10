@@ -122,11 +122,13 @@ export interface ImportAccuracyReport {
 }
 
 function loadGroundTruth(sampleId: string, compilerKey: string): Record<string, unknown> {
-  const file = path.join(
+  const primary = path.join(
     F14_8_FIXTURES,
     'ground-truth',
     `${sampleId}-${compilerKey}.json`,
   );
+  const fallback = path.join(F14_8_FIXTURES, 'ground-truth', `${sampleId}-v9.json`);
+  const file = fs.existsSync(primary) ? primary : fallback;
   return JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
 }
 

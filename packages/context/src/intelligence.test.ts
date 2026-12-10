@@ -342,6 +342,29 @@ describe('F14.7 load and assemble', () => {
     expect(result.intelligence?.enabled).toBe(true);
   });
 
+  it('F14.8 — constrained characterBudget never returns oversized envelope with intelligence', () => {
+    const root = tmp();
+    seedIntelligence(root);
+    const contribution = loadPassiveIntelligenceContribution({
+      projectRoot: root,
+      projectId: 'ctx-1',
+    });
+    const budget = 4_000;
+    const result = assembleTaskContext(
+      miniGraph(),
+      {
+        symbols: ['ExplorePage'],
+        description: 'CatalogService Books submitOrder SAP intelligence',
+        direction: 'dependencies',
+        characterBudget: budget,
+      },
+      { includeIntelligence: true, intelligence: contribution },
+    );
+    expect(JSON.stringify(result).length).toBeLessThanOrEqual(budget);
+    expect(result.retrieval.characterBudget).toBe(budget);
+    expect(result.retrieval.serializedCharacters).toBeLessThanOrEqual(budget);
+  });
+
   it('A20 — loading does not create refresh/orchestration artifacts beyond reads', () => {
     const root = tmp();
     seedIntelligence(root);

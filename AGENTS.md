@@ -87,6 +87,18 @@ Use Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `perf`, `bu
 
 Every iteration completion report must include: (1) starting HEAD, (2) changed files and implementation summary, (3) test results, (4) commit messages and SHAs, (5) final local HEAD, (6) remote branch, (7) verified push status, (8) remaining uncommitted changes. Do not claim an iteration was published unless the remote commit has been verified.
 
+### Publication hygiene (mandatory for public-bound docs/evals)
+
+Do **not** reintroduce publication blockers into committed docs, iteration reports, embedded evaluation Markdown, or public fixtures:
+
+1. Use **portable paths** only (`<repo-root>`, `<repo-worktree>/…`, `import.meta.url` / `path.resolve` from the script file). Never commit personal absolute paths (`/home/<user>/…`, `/Users/<user>/…`, `C:\Users\…`).
+2. Keep **generated** evaluation outputs, tarballs, SBOMs, and checksum sidecars under ignored `.local/` (or equivalent). Do not commit machine-local report dumps that embed workstation paths.
+3. Preserve **authentic benchmark measurements**, but redact host diagnostics (absolute cache dirs, local usernames) before any public-bound summary is committed.
+4. Synthetic secret/path sentinels in tests and fixtures are allowed and must remain detectable by `tools/release-export` heuristics; do **not** weaken production detection or invent owner approvals to clear export findings.
+5. Before claiming export readiness, run `pnpm release:export:plan` and reconcile any new `blocksPublication=true` findings. Heuristic hits in `*.test.*` / `fixtures/` / detector-definition files are expected audit noise when non-blocking.
+6. Distinguish **public source-tree eligibility** from **npm runtime-package contents**. Excluding private eval corpora from the source export must not strip required runtime packages (`@fssync/intelligence`, etc.) from pack-preview.
+
+
 ## Rules for findings
 
 Prefer a missed issue over a guessed one.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -21,10 +22,10 @@ import {
 } from '../packages/eval/dist/index.js';
 import { buildBm25Index } from '../packages/retrieval/dist/index.js';
 
-const PROJECT_ROOT = '/home/devuser/Desktop/fullstack-sync-ai/.local/example-fixture-snapshot';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PROJECT_ROOT = path.join(ROOT, '.local/example-fixture-snapshot');
 const CONFIG_PATH = path.join(PROJECT_ROOT, 'fssync.config.json');
-const OUTPUT_PATH =
-  '/home/devuser/Desktop/fullstack-sync-ai/docs/iterations/f8-17-cross-layer-retrieval-evaluation.json';
+const OUTPUT_PATH = path.join(ROOT, 'docs/iterations/f8-17-cross-layer-retrieval-evaluation.json');
 
 const budgets = [8_000, 16_000, 32_000, 262_144];
 

@@ -1057,7 +1057,7 @@ function writeReport(args: Record<string, unknown>): void {
   const md = `# F14-R9 — Compact MCP Interface & Progressive Evidence Disclosure
 
 - **Date:** 2026-12-09
-- **Worktree:** \`/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization\`
+- **Worktree:** \`<repo-worktree>/f14-retrieval-optimization\`
 - **Branch:** \`feature/f14-retrieval-optimization\`
 - **Starting HEAD:** \`ed76ff7\` (verified \`${args.head}\`)
 - **Verdict:** \`${verdict}\`

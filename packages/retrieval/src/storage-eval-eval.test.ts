@@ -697,7 +697,7 @@ function writeReport(args: {
   const md = `# F14-R8 — Storage, Cache Integrity & Index Scalability Evaluation
 
 - **Date:** 2026-12-08
-- **Worktree:** \`/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization\`
+- **Worktree:** \`<repo-worktree>/f14-retrieval-optimization\`
 - **Branch:** \`feature/f14-retrieval-optimization\`
 - **Starting HEAD:** \`e3db364\` (verified \`${args.head}\`)
 - **Verdict:** \`${args.verdict}\`

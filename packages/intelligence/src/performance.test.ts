@@ -3,7 +3,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { afterEach, describe, expect, it } from 'vitest';
-import { importSarifArtifact, persistSarifImportSnapshot } from './index.js';
+import {
+  assessProviderLifecycleDeterministic,
+  discoverProviderArtifacts,
+  importSarifArtifact,
+  persistSarifImportSnapshot,
+} from './index.js';
 
 const tempDirs: string[] = [];
 afterEach(() => {
@@ -109,6 +114,85 @@ describe('F14.2 SARIF performance (synthetic)', () => {
           reimportMs: Math.round(reimportMs),
           artifactBytes,
           peakMemoryHintRss: process.memoryUsage().rss,
+        })}\n`,
+      );
+    },
+    120_000,
+  );
+});
+
+function seedSyntheticTree(root: string, fileCount: number): void {
+  fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'noise'), { recursive: true });
+  for (let i = 0; i < fileCount; i += 1) {
+    const dir = path.join(root, 'noise', `bucket-${i % 50}`);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, `file-${i}.txt`), `noise ${i}\n`);
+  }
+  fs.writeFileSync(
+    path.join(root, 'reports/example.sarif'),
+    JSON.stringify({ version: '2.1.0', runs: [] }),
+  );
+  fs.writeFileSync(
+    path.join(root, 'model/demo.csn.json'),
+    JSON.stringify({ definitions: { 'demo.A': { kind: 'entity', elements: {} } } }),
+  );
+}
+
+describe('F14.5 discovery performance (synthetic)', () => {
+  it.each([100, 1000, 10_000])(
+    'discovers in a %s-file tree within soft bounds',
+    (fileCount) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-lifecycle-perf-'));
+      tempDirs.push(dir);
+      seedSyntheticTree(dir, fileCount);
+
+      const memBefore = process.memoryUsage().rss;
+      const t0 = performance.now();
+      const discovery = discoverProviderArtifacts({
+        projectRoot: dir,
+        config: {
+          limits: {
+            maxDepth: 12,
+            maxExaminedPaths: fileCount + 500,
+            maxCandidates: 64,
+          },
+        },
+      });
+      const discoverMs = performance.now() - t0;
+
+      const t1 = performance.now();
+      const status = assessProviderLifecycleDeterministic({
+        projectRoot: dir,
+        projectId: 'perf-lifecycle',
+        nowIso: '2026-12-10T12:00:00.000Z',
+        config: {
+          limits: {
+            maxDepth: 12,
+            maxExaminedPaths: fileCount + 500,
+            maxCandidates: 64,
+          },
+        },
+      });
+      const assessMs = performance.now() - t1;
+      const memAfter = process.memoryUsage().rss;
+
+      expect(discovery.candidates.length).toBeGreaterThan(0);
+      expect(status.analysisCompleted).toBe(false);
+
+      const softLimitMs = fileCount <= 100 ? 5_000 : fileCount <= 1000 ? 15_000 : 60_000;
+      expect(discoverMs).toBeLessThan(softLimitMs);
+
+      process.stdout.write(
+        `${JSON.stringify({
+          fileCount,
+          discoverMs: Math.round(discoverMs),
+          assessMs: Math.round(assessMs),
+          examinedPaths: discovery.stats.examinedPaths,
+          candidateCount: discovery.stats.candidateCount,
+          rssBefore: memBefore,
+          rssAfter: memAfter,
         })}\n`,
       );
     },

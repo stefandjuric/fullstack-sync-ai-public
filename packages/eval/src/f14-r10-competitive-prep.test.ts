@@ -548,7 +548,7 @@ function writeReport(args: {
   const md = `# F14-R10 — Competitive Benchmark Campaign (Preparation Report)
 
 - **Date:** 2026-12-09
-- **Worktree:** \`/home/devuser/Desktop/fssync-worktrees/f14-retrieval-optimization\`
+- **Worktree:** \`<repo-worktree>/f14-retrieval-optimization\`
 - **Branch:** \`feature/f14-retrieval-optimization\`
 - **Starting HEAD:** \`8b7ce7a\` (verified \`${args.head}\`)
 - **Verdict:** \`F14_R10_BENCHMARK_READY_FOR_PROVISIONING\`

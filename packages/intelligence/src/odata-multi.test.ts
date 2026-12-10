@@ -9,6 +9,7 @@ import {
   importCsnArtifact,
   importODataArtifact,
   importODataArtifacts,
+  loadCorrelationSnapshot,
   loadODataArtifactInventory,
   loadODataImportSnapshot,
   odataArtifactIdForPath,
@@ -380,5 +381,131 @@ describe('F15.1 selective refresh', () => {
     expect(third.invocations.odataImports).toBe(1);
     const after = loadODataArtifactInventory(root, { expectedProjectId: 'orch' });
     expect(after.snapshots.length).toBe(2);
+  });
+
+  it('A21 — selective OData refresh keeps correlation current; skipCorrelation stays incomplete', () => {
+    const root = tmpProject();
+    copy('bookshop.edmx.xml', 'srv/odata/catalog.xml', root);
+    copy('admin.edmx.xml', 'srv/odata/admin.xml', root);
+    fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
+    fs.copyFileSync(path.join(csnDir, 'bookshop.csn.json'), path.join(root, 'model/bookshop.csn.json'));
+    fs.writeFileSync(
+      path.join(root, 'reports/example.sarif'),
+      JSON.stringify({
+        version: '2.1.0',
+        runs: [{ tool: { driver: { name: 'x', rules: [] } }, results: [] }],
+      }),
+    );
+
+    const providers = {
+      sarif: { artifactPaths: ['reports/example.sarif'] },
+      'sap-csn': { artifactPath: 'model/bookshop.csn.json' },
+      'sap-odata': {
+        artifactPaths: ['srv/odata/catalog.xml', 'srv/odata/admin.xml'],
+      },
+    };
+
+    const first = refreshIncrementalIntelligenceDeterministic({
+      projectRoot: root,
+      projectId: 'orch-a21',
+      sourceSnapshotId: 's1',
+      sourceSnapshotContentHash: 'h1',
+      nowIso: NOW,
+      enableAutomaticDiscovery: false,
+      selectedArtifacts: {
+        'sap-odata': ['srv/odata/catalog.xml', 'srv/odata/admin.xml'],
+      },
+      config: { providers },
+    });
+    expect(first.generationConsistency).toBe('coherent');
+    expect(first.correlationSnapshot?.freshness).toBe('current');
+    const invBefore = loadODataArtifactInventory(root, { expectedProjectId: 'orch-a21' });
+    const adminKeyBefore = invBefore.inventory?.entries.find(
+      (e) => e.relativePath === 'srv/odata/admin.xml',
+    )?.cacheKey;
+    const catalogKeyBefore = invBefore.inventory?.entries.find(
+      (e) => e.relativePath === 'srv/odata/catalog.xml',
+    )?.cacheKey;
+    expect(adminKeyBefore).toBeTruthy();
+    expect(catalogKeyBefore).toBeTruthy();
+
+    const catalogPath = path.join(root, 'srv/odata/catalog.xml');
+    const xml = fs.readFileSync(catalogPath, 'utf8');
+    fs.writeFileSync(catalogPath, xml.replace('MaxLength="111"', 'MaxLength="121"'));
+
+    const selective = refreshIncrementalIntelligenceDeterministic({
+      projectRoot: root,
+      projectId: 'orch-a21',
+      sourceSnapshotId: 's2',
+      // Keep the same inventory hash so sibling providers remain reusable; only
+      // the mutated OData artifact fingerprint should force a selective import.
+      sourceSnapshotContentHash: 'h1',
+      nowIso: NOW,
+      enableAutomaticDiscovery: false,
+      selectedArtifacts: {
+        'sap-odata': ['srv/odata/catalog.xml', 'srv/odata/admin.xml'],
+      },
+      config: { providers },
+    });
+    expect(selective.invocations.odataImports).toBe(1);
+    expect(selective.invocations.sarifImports).toBe(0);
+    expect(selective.invocations.csnImports).toBe(0);
+    expect(selective.invocations.correlationRuns).toBe(1);
+    expect(selective.generationConsistency).toBe('coherent');
+    expect(selective.correlationSnapshot?.freshness).toBe('current');
+    const invAfter = loadODataArtifactInventory(root, { expectedProjectId: 'orch-a21' });
+    const adminKeyAfter = invAfter.inventory?.entries.find(
+      (e) => e.relativePath === 'srv/odata/admin.xml',
+    )?.cacheKey;
+    const catalogKeyAfter = invAfter.inventory?.entries.find(
+      (e) => e.relativePath === 'srv/odata/catalog.xml',
+    )?.cacheKey;
+    expect(adminKeyAfter).toBe(adminKeyBefore);
+    expect(catalogKeyAfter).not.toBe(catalogKeyBefore);
+
+    const loaded = loadCorrelationSnapshot(root, { expectedProjectId: 'orch-a21' });
+    expect(loaded.availability).toBe('AVAILABLE_CURRENT');
+    expect(loaded.snapshot?.freshness).toBe('current');
+
+    // Explicit correlate (intrinsic freshness) remains current after selective refresh.
+    // Passing a drifted inventory fingerprint as expectedSourceSnapshotContentHash would
+    // falsely mark reused siblings AVAILABLE_STALE — that CLI/orchestration bug is fixed.
+    const drifted = correlateProviders({
+      projectRoot: root,
+      projectId: 'orch-a21',
+      loadPersistedProviders: true,
+      expectedSourceSnapshotContentHash: 'h-drifted-fingerprint',
+      nowIso: NOW,
+    });
+    expect(drifted.freshness).toBe('stale');
+
+    const explicit = correlateProviders({
+      projectRoot: root,
+      projectId: 'orch-a21',
+      loadPersistedProviders: true,
+      nowIso: NOW,
+    });
+    expect(explicit.freshness).toBe('current');
+    expect(explicit.completeness).not.toBe('failed');
+
+    // Incomplete refresh must not claim a coherent current generation.
+    fs.writeFileSync(catalogPath, xml.replace('MaxLength="111"', 'MaxLength="122"'));
+    const incomplete = refreshIncrementalIntelligenceDeterministic({
+      projectRoot: root,
+      projectId: 'orch-a21',
+      sourceSnapshotId: 's3',
+      sourceSnapshotContentHash: 'h1',
+      nowIso: NOW,
+      enableAutomaticDiscovery: false,
+      skipCorrelation: true,
+      selectedArtifacts: {
+        'sap-odata': ['srv/odata/catalog.xml', 'srv/odata/admin.xml'],
+      },
+      config: { providers },
+    });
+    expect(incomplete.invocations.odataImports).toBe(1);
+    expect(incomplete.invocations.correlationRuns).toBe(0);
+    expect(incomplete.generationConsistency).toBe('incomplete');
   });
 });

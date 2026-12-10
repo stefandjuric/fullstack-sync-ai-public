@@ -231,6 +231,42 @@ describe('F11.2 frozen verification S01–S24', () => {
     expect(findings.some((f) => f.category === 'ABSOLUTE_DEVELOPER_PATH')).toBe(true);
   });
 
+  it('S10b synthetic fixtures and detector docs do not block; live paths still do', () => {
+    const fixture = scanSensitiveContent({
+      relativePath: 'packages/intelligence/fixtures/sarif-project/reports/multi-run.sarif',
+      text: 'token sk_test_EXAMPLEONLY00000000000000000000 found\n',
+      isBinary: false,
+    });
+    expect(fixture.some((f) => f.category === 'HEURISTIC_SECRET_INDICATOR')).toBe(true);
+    expect(fixture.every((f) => !f.blocksPublication)).toBe(true);
+
+    const prose = scanSensitiveContent({
+      relativePath: 'docs/guide.md',
+      text: 'exercising redaction / bearer / PEM / credential-assignment detectors.\n',
+      isBinary: false,
+    });
+    expect(prose.some((f) => f.category === 'HEURISTIC_SECRET_INDICATOR')).toBe(false);
+
+    const live = scanSensitiveContent({
+      relativePath: 'apps/cli/src/config.ts',
+      text: 'const token = "sk_live_THIS_WOULD_BE_A_REAL_LOOKING_VALUE_001";\n',
+      isBinary: false,
+    });
+    expect(live.some((f) => f.category === 'HEURISTIC_SECRET_INDICATOR' && f.blocksPublication)).toBe(
+      true,
+    );
+    expect(JSON.stringify(live)).not.toContain('sk_live_THIS_WOULD_BE_A_REAL_LOOKING_VALUE_001');
+
+    const personal = scanSensitiveContent({
+      relativePath: 'docs/iterations/example-report.md',
+      text: 'Worktree: /home/devuser/Desktop/fssync-worktrees/example\n',
+      isBinary: false,
+    });
+    expect(
+      personal.some((f) => f.category === 'ABSOLUTE_DEVELOPER_PATH' && f.blocksPublication),
+    ).toBe(true);
+  });
+
   it('S11 private project material excluded', () => {
     const { policy } = initSyntheticRepo();
     const c = classifyPath('packages/docs/examples/f9-3-synprivx-feature-discovery.json', 'TRACKED_COMMITTED', policy);

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * F8.21 — Local semantic embedding retrieval experiment harness.
  *
@@ -19,7 +20,7 @@ import {
 import { frozenTasks, syntheticTasks } from './f8-synprivx-eval-tasks.mjs';
 import { paraphrasedTasks } from './f8-21-paraphrased-queries.mjs';
 
-const ROOT = '/home/devuser/Desktop/fullstack-sync-ai';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT_ROOT = path.join(ROOT, '.local/example-fixture-snapshot');
 const CONFIG_PATH = path.join(PROJECT_ROOT, 'fssync.config.json');
 const OUTPUT_PATH = path.join(ROOT, 'docs/iterations/f8-21-semantic-retrieval-evaluation.json');

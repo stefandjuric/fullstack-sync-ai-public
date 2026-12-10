@@ -665,12 +665,15 @@ export function refreshIncrementalIntelligence(
     });
     invocations.correlationRuns += 1;
     try {
+      // Use intrinsic provider freshness after selective import/reuse. Passing the
+      // orchestration inventory hash as expectedSourceSnapshotContentHash falsely marks
+      // reused current siblings AVAILABLE_STALE when only one artifact's generation hash
+      // advanced (F15.2.1 A21 / F15.2.2).
       correlationSnapshot = correlateProviders({
         projectRoot: request.projectRoot,
         projectId: request.projectId,
         loadPersistedProviders: true,
         expectedProjectId: request.projectId,
-        expectedSourceSnapshotContentHash: request.sourceSnapshotContentHash,
         openApiOperations: request.openApiOperations,
         handlerCandidates: request.handlerCandidates,
         documentationTargets: request.documentationTargets,

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * F8.20 — Adaptive cross-layer context packing ablation.
  *
@@ -27,7 +28,7 @@ import { assembleHybridContextWithReceipt } from '../packages/retrieval/dist/ind
 import { buildBm25Index } from '../packages/retrieval/dist/index.js';
 import { frozenTasks, syntheticTasks } from './f8-synprivx-eval-tasks.mjs';
 
-const ROOT = '/home/devuser/Desktop/fullstack-sync-ai';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT_ROOT = path.join(ROOT, '.local/example-fixture-snapshot');
 const CONFIG_PATH = path.join(PROJECT_ROOT, 'fssync.config.json');
 const OUTPUT_PATH = path.join(ROOT, 'docs/iterations/f8-20-context-packing-evaluation.json');

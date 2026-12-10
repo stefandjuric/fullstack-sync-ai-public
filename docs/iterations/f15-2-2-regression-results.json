@@ -1,0 +1,67 @@
+{
+  "iteration": "F15.2.2",
+  "measuredAt": "2026-12-10T22:54:01.554601Z",
+  "totalRegisteredTests": 1000,
+  "testFiles": 115,
+  "profiles": {
+    "A_standardPublicWithoutAuthenticCorpus": {
+      "id": "Profile-A",
+      "description": "Standard public profile without optional authentic CAP corpus",
+      "passed": 990,
+      "failed": 0,
+      "skipped": 10,
+      "exitCode": 0,
+      "durationSeconds": 282.25,
+      "maxWorkers": 4,
+      "skips": [
+        {
+          "suite": "packages/eval/src/f14-8-authentic-eval.test.ts",
+          "tests": 6,
+          "condition": "describe.skipIf(!authenticArtifactsAvailable())"
+        },
+        {
+          "suite": "packages/eval/src/f15-1-multi-service-eval.test.ts",
+          "tests": 3,
+          "condition": "describe.skipIf(!authenticArtifactsAvailable())"
+        },
+        {
+          "suite": "packages/retrieval/src/model2vec-eval.test.ts",
+          "tests": 1,
+          "condition": "Model2Vec research venv absent"
+        }
+      ],
+      "note": "Initial full-worker run hit 2 timeout flakes under load; clean re-run with --maxWorkers=4 passed. Flake tests pass in isolation."
+    },
+    "B_provisionedAuthenticCap": {
+      "id": "Profile-B",
+      "description": "Provisioned authentic CAP evaluation profile",
+      "passed": 999,
+      "failed": 0,
+      "skipped": 1,
+      "exitCode": 0,
+      "durationSeconds": 467.46,
+      "remainingOptionalSkip": {
+        "suite": "packages/retrieval/src/model2vec-eval.test.ts",
+        "tests": 1,
+        "condition": "Model2Vec research venv absent"
+      }
+    }
+  },
+  "gates": {
+    "typecheck": "PASS",
+    "roslynSourceBuild": "PASS",
+    "noExecute": "PASS (17)",
+    "packPreview": "PASS",
+    "isolatedInstall": "PASS",
+    "releaseExportPlan": "PLAN_READY"
+  },
+  "invariantsPreserved": {
+    "mcpToolInventory": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "odataInventorySchema": "1.1.0",
+    "odataArtifactSchema": "1.0.0",
+    "compactRepresentation": "opt-in",
+    "includeIntelligenceDefault": false
+  }
+}

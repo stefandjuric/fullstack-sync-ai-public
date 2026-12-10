@@ -319,7 +319,8 @@
     ".svg",
     ".xml",
     ".trx",
-    ".http"
+    ".http",
+    ".sarif"
   ],
   "allowedExtensionlessBasenames": [
     "LICENSE",

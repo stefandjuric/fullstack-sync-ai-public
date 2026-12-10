@@ -3,91 +3,91 @@
   "hooks": {
     "sessionStart": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event sessionStart",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event sessionStart",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "sessionEnd": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event sessionEnd",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event sessionEnd",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "beforeSubmitPrompt": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event beforeSubmitPrompt",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event beforeSubmitPrompt",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "postToolUse": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event postToolUse",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event postToolUse",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "postToolUseFailure": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event postToolUseFailure",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event postToolUseFailure",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "afterMCPExecution": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event afterMCPExecution",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event afterMCPExecution",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "beforeReadFile": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event beforeReadFile",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event beforeReadFile",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "afterShellExecution": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event afterShellExecution",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event afterShellExecution",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "preCompact": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event preCompact",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event preCompact",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "subagentStart": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event subagentStart",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event subagentStart",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "subagentStop": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event subagentStop",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event subagentStop",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "stop": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event stop",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event stop",
         "timeout": 5,
         "failClosed": false
       }
     ],
     "afterAgentResponse": [
       {
-        "command": "/usr/bin/python3 /home/devuser/Desktop/fullstack-sync-ai/tools/agent-telemetry/collect.py --output /home/devuser/Desktop/example-eval-app/.cursor/agent-telemetry/events.jsonl --project-root /home/devuser/Desktop/example-eval-app --event afterAgentResponse",
+        "command": "/usr/bin/python3 <repo-root>/tools/agent-telemetry/collect.py --output <eval-app-root>/.cursor/agent-telemetry/events.jsonl --project-root <eval-app-root> --event afterAgentResponse",
         "timeout": 5,
         "failClosed": false
       }

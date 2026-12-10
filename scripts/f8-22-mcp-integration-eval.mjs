@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * F8.22 — Bounded built-stdio MCP integration smoke for experimental-hybrid-combined.
  * Writes: docs/iterations/f8-22-mcp-integration-evaluation.json
@@ -7,7 +8,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
-const ROOT = '/home/devuser/Desktop/fullstack-sync-ai';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireFromMcp = createRequire(
   path.join(ROOT, 'apps/mcp-server/package.json'),
 );

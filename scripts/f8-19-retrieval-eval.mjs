@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * F8.19 — Budget-aware seed selection + API operation anchoring ablation.
  *
@@ -27,7 +28,7 @@ import {
 } from '../packages/eval/dist/index.js';
 import { buildBm25Index, discoverSeeds } from '../packages/retrieval/dist/index.js';
 
-const ROOT = '/home/devuser/Desktop/fullstack-sync-ai';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT_ROOT = path.join(ROOT, '.local/example-fixture-snapshot');
 const CONFIG_PATH = path.join(PROJECT_ROOT, 'fssync.config.json');
 const OUTPUT_PATH = path.join(ROOT, 'docs/iterations/f8-19-retrieval-evaluation.json');

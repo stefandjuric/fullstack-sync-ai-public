@@ -9,8 +9,12 @@ import type {
 } from '../types.js';
 
 export const ODATA_PROVIDER_ID = 'sap-odata' as const;
+/** Per-artifact snapshot contract version (unchanged for backward compatibility). */
 export const ODATA_PROVIDER_VERSION = '0.1.0' as const;
 export const ODATA_SCHEMA_VERSION = '1.0.0' as const;
+/** Authoritative multi-artifact inventory (F15.1). */
+export const ODATA_INVENTORY_SCHEMA_VERSION = '1.1.0' as const;
+export const ODATA_INVENTORY_PROVIDER_VERSION = '0.2.0' as const;
 
 export const ODATA_METADATA_VERSIONS = ['4.0', '4.01'] as const;
 export type ODataMetadataVersion = (typeof ODATA_METADATA_VERSIONS)[number];
@@ -141,6 +145,9 @@ export interface ODataDefinition {
   readonly xmlLocation?: ODataXmlLocation;
   readonly annotationKeys: readonly string[];
   readonly unsupportedNotes: readonly string[];
+  /** F15.1 optional provenance when projected from a multi-artifact inventory. */
+  readonly artifactId?: string;
+  readonly artifactPath?: string;
 }
 
 export interface ODataRelationship {
@@ -221,4 +228,80 @@ export interface LoadODataResult {
   readonly availability: ArtifactAvailability;
   readonly snapshot: ODataImportSnapshot | null;
   readonly reason?: string;
+  /** When inventory-backed, number of current artifact snapshots considered. */
+  readonly artifactCount?: number;
+}
+
+export const ODATA_ARTIFACT_ENTRY_STATES = [
+  'current',
+  'stale',
+  'missing',
+  'corrupt',
+  'incompatible',
+  'failed',
+  'deselected',
+] as const;
+export type ODataArtifactEntryState = (typeof ODATA_ARTIFACT_ENTRY_STATES)[number];
+
+export interface ODataArtifactInventoryEntry {
+  readonly artifactId: string;
+  readonly relativePath: string;
+  readonly contentFingerprint: string;
+  readonly byteLength: number;
+  readonly cacheKey: string;
+  readonly snapshotRelativePath: string;
+  readonly namespaces: readonly string[];
+  readonly metadataVersion?: ODataImportSnapshot['metadataVersion'];
+  readonly definitionCount: number;
+  readonly completeness: AnalysisCompleteness;
+  readonly freshness: FreshnessState;
+  readonly state: ODataArtifactEntryState;
+  readonly sourceSnapshotId: string;
+  readonly sourceSnapshotContentHash?: string;
+  readonly importedAt: string;
+  readonly diagnostics: readonly ProviderDiagnostic[];
+}
+
+export interface ODataArtifactInventory {
+  readonly schemaVersion: typeof ODATA_INVENTORY_SCHEMA_VERSION;
+  readonly providerId: typeof ODATA_PROVIDER_ID;
+  readonly providerVersion: typeof ODATA_INVENTORY_PROVIDER_VERSION;
+  readonly projectId: string;
+  readonly sourceSnapshotId: string;
+  readonly sourceSnapshotContentHash?: string;
+  readonly generationId: string;
+  readonly publishedAt: string;
+  readonly entries: readonly ODataArtifactInventoryEntry[];
+  readonly aggregateFreshness: FreshnessState;
+  readonly aggregateCompleteness: AnalysisCompleteness;
+  readonly inventoryCacheKey: string;
+  readonly legacySingleArtifactCompatible: boolean;
+  readonly notes: readonly string[];
+}
+
+export interface LoadODataInventoryResult {
+  readonly availability: ArtifactAvailability;
+  readonly inventory: ODataArtifactInventory | null;
+  readonly snapshots: readonly ODataImportSnapshot[];
+  readonly reason?: string;
+}
+
+export interface ODataMultiImportRequest {
+  readonly projectRoot: string;
+  readonly projectId: string;
+  readonly artifactPaths: readonly string[];
+  readonly sourceSnapshotId: string;
+  readonly sourceSnapshotContentHash?: string;
+  readonly maxBytes?: number;
+  readonly limits?: Partial<ODataImportLimits>;
+  readonly nowIso?: string;
+  /** When true, inventory entries not in artifactPaths are marked deselected/removed. */
+  readonly replaceInventorySelection?: boolean;
+}
+
+export interface ODataMultiImportResult {
+  readonly inventory: ODataArtifactInventory;
+  readonly imported: readonly ODataImportSnapshot[];
+  readonly failedPaths: readonly { readonly path: string; readonly reason: string }[];
+  readonly reusedPaths: readonly string[];
 }

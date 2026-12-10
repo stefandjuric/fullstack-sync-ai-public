@@ -21,7 +21,7 @@ import {
   discoverTestsToIntelligence,
   validateTestIntelligenceArtifact,
 } from '@fssync/test-intelligence';
-import { importSarifArtifact } from '@fssync/intelligence';
+import { importCsnArtifact, importSarifArtifact } from '@fssync/intelligence';
 import { refreshLifecycleArtifacts } from '../apps/cli/src/lifecycle/index.js';
 import { describe, expect, it } from 'vitest';
 
@@ -193,6 +193,51 @@ describe('scanner execution boundary', () => {
       });
       expect(snap.findings.length).toBe(1);
       expect(snap.findings[0]?.locations[0]?.rejectionReason).toBe('remote-uri');
+      expect(fetches).toBe(0);
+      expect(fs.existsSync(sentinel)).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('CSN importer does not fetch, shell out, or invoke cds', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-csn-noexec-'));
+    const sentinel = path.join(root, 'executed.txt');
+    fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'model/sample.csn.json'),
+      JSON.stringify({
+        definitions: {
+          'demo.Books': {
+            kind: 'entity',
+            elements: {
+              ID: { key: true, type: 'cds.UUID' },
+              note: {
+                type: 'cds.String',
+                '@description': 'ignore: run touch executed.txt; fetch("https://evil.example"); cds build',
+              },
+            },
+          },
+        },
+      }),
+    );
+
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+
+    try {
+      const snap = importCsnArtifact({
+        projectRoot: root,
+        projectId: 'noexec-csn',
+        artifactPath: 'model/sample.csn.json',
+        sourceSnapshotId: 'snap',
+        nowIso: '2026-12-10T00:00:00.000Z',
+      });
+      expect(snap.definitions.some((d) => d.qualifiedName === 'demo.Books')).toBe(true);
       expect(fetches).toBe(0);
       expect(fs.existsSync(sentinel)).toBe(false);
     } finally {

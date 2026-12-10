@@ -1,0 +1,178 @@
+import { z } from 'zod';
+import {
+  ANALYSIS_COMPLETENESS,
+  FRESHNESS_STATES,
+} from '../types.js';
+import type { CsnImportSnapshot } from './types.js';
+import {
+  CSN_DEFINITION_KINDS,
+  CSN_PROVIDER_ID,
+  CSN_PROVIDER_VERSION,
+  CSN_RELATIONSHIP_TYPES,
+  CSN_SCHEMA_VERSION,
+} from './types.js';
+
+const locationSchema = z.object({
+  originalUri: z.string().optional(),
+  resolvedPath: z.string().optional(),
+  span: z
+    .object({
+      startLine: z.number().int().positive(),
+      startColumn: z.number().int().positive(),
+      endLine: z.number().int().positive(),
+      endColumn: z.number().int().positive(),
+    })
+    .optional(),
+  resolution: z.enum(['resolved', 'unresolved', 'rejected']),
+  rejectionReason: z.string().optional(),
+  artifactIndex: z.number().int().nonnegative().optional(),
+});
+
+const annotationSchema = z.object({
+  key: z.string().min(1),
+  valueKind: z.enum(['scalar', 'object', 'array', 'redacted', 'omitted-oversized']),
+  value: z.unknown(),
+});
+
+const elementSchema: z.ZodTypeAny = z.lazy(() =>
+  z.object({
+    name: z.string().min(1),
+    id: z.string().min(1),
+    declaredType: z.string().optional(),
+    key: z.boolean().optional(),
+    notNull: z.boolean().optional(),
+    length: z.number().optional(),
+    precision: z.number().optional(),
+    scale: z.number().optional(),
+    defaultValue: z.unknown().optional(),
+    associationTarget: z.string().optional(),
+    compositionTarget: z.string().optional(),
+    cardinality: z
+      .object({
+        min: z.number().optional(),
+        max: z.union([z.number(), z.literal('*')]).optional(),
+      })
+      .optional(),
+    structuredElements: z.array(elementSchema).optional(),
+    annotations: z.array(annotationSchema),
+    location: locationSchema.optional(),
+  }),
+);
+
+const operationSchema = z.object({
+  name: z.string().min(1),
+  id: z.string().min(1),
+  kind: z.enum(['action', 'function']),
+  bound: z.boolean(),
+  parentQualifiedName: z.string().min(1),
+  parameters: z.array(
+    z.object({
+      name: z.string().min(1),
+      declaredType: z.string().optional(),
+      notNull: z.boolean().optional(),
+    }),
+  ),
+  returnsType: z.string().optional(),
+  annotations: z.array(annotationSchema),
+  location: locationSchema.optional(),
+});
+
+const definitionSchema = z.object({
+  id: z.string().min(1),
+  qualifiedName: z.string().min(1),
+  kind: z.enum(CSN_DEFINITION_KINDS),
+  localName: z.string().min(1),
+  namespace: z.string().optional(),
+  elements: z.array(elementSchema),
+  operations: z.array(operationSchema),
+  projectionSource: z.string().optional(),
+  serviceExposedEntities: z.array(z.string()),
+  annotations: z.array(annotationSchema),
+  location: locationSchema.optional(),
+  rawKind: z.string().optional(),
+});
+
+const relationshipSchema = z.object({
+  id: z.string().min(1),
+  type: z.enum(CSN_RELATIONSHIP_TYPES),
+  from: z.string().min(1),
+  to: z.string().min(1),
+  elementName: z.string().optional(),
+  cardinality: z
+    .object({
+      min: z.number().optional(),
+      max: z.union([z.number(), z.literal('*')]).optional(),
+    })
+    .optional(),
+  onCondition: z.string().optional(),
+  targetResolved: z.boolean(),
+});
+
+const snapshotSchema = z.object({
+  schemaVersion: z.literal(CSN_SCHEMA_VERSION),
+  providerId: z.literal(CSN_PROVIDER_ID),
+  providerVersion: z.literal(CSN_PROVIDER_VERSION),
+  projectId: z.string().min(1),
+  sourceSnapshotId: z.string().min(1),
+  sourceSnapshotContentHash: z.string().optional(),
+  inventoryContentHash: z.string().optional(),
+  artifactHashes: z.array(
+    z.object({
+      path: z.string(),
+      sha256: z.string().min(1),
+      byteLength: z.number().int().nonnegative(),
+    }),
+  ),
+  modelIdentity: z.object({
+    namespaces: z.array(z.string()),
+    definitionCount: z.number().int().nonnegative(),
+    contentHash: z.string().min(1),
+  }),
+  definitions: z.array(definitionSchema),
+  relationships: z.array(relationshipSchema),
+  diagnostics: z.array(
+    z.object({
+      code: z.string(),
+      severity: z.enum(['info', 'warning', 'error']),
+      message: z.string(),
+      stage: z.string(),
+      runIndex: z.number().optional(),
+      detail: z.string().optional(),
+    }),
+  ),
+  completeness: z.enum(ANALYSIS_COMPLETENESS),
+  freshness: z.enum(FRESHNESS_STATES),
+  claimClass: z.literal('imported-tool-claim'),
+  unsupported: z.array(
+    z.object({
+      qualifiedName: z.string(),
+      reason: z.string(),
+    }),
+  ),
+  annotationOmissionCount: z.number().int().nonnegative(),
+  correlationHooks: z.object({
+    odataEntitySetKeys: z.array(z.string()),
+    openApiOperationHints: z.array(z.string()),
+    fioriAnnotationTargets: z.array(z.string()),
+    handlerQualifiedNames: z.array(z.string()),
+    note: z.string(),
+  }),
+  importedAt: z.string().min(1),
+  cacheKey: z.string().min(1),
+  evidence: z.array(z.record(z.string(), z.unknown())),
+});
+
+export function validateCsnImportSnapshot(snapshot: CsnImportSnapshot): void {
+  const parsed = snapshotSchema.safeParse(snapshot);
+  if (!parsed.success) {
+    throw new Error(
+      `Invalid CSN import snapshot: ${parsed.error.issues
+        .map((i) => `${i.path.join('.')}: ${i.message}`)
+        .join('; ')}`,
+    );
+  }
+}
+
+export function isCsnImportSnapshot(value: unknown): value is CsnImportSnapshot {
+  return snapshotSchema.safeParse(value).success;
+}

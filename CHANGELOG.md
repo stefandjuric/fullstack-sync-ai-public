@@ -8,13 +8,15 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). This project
 
 ### Added
 
+- F14.3 SAP CAP CSN passive importer in `@fssync/intelligence` (`importCsnArtifact`, semantic-model persistence under `.fssync/intelligence/providers/sap-csn/`, redacted projection). Library API only; no `cds` execution, MCP tools, or CLI refresh wiring.
 - Full open-source transition preparation (F14-OSS.1): publication audit, history/license inventories, public development workflow templates.
 - Documentation Intelligence accuracy-gate Roslyn prerequisite hygiene (F14-R12.1).
 - F14 retrieval optimization research stack on `develop` (BM25 1.1.0 freshness; compact context opt-in; experimental libraries preserved behind flags).
 
 ### Changed
 
-- Local `develop` is the active integration tip for Application Intelligence v3 work.
+- Public `develop` remains the active integration tip for Application Intelligence v3 work.
+- Intelligence provider catalog marks `sap-csn` implemented for the bounded passive CSN slice.
 
 ### Fixed
 

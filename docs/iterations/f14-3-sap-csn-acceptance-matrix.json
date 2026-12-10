@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.3",
+  "source": "docs/specifications/f14-3-sap-csn-implementation-specification.md (C1–C10)",
+  "evaluatedAt": "2026-12-10",
+  "verdict": "CSN_SLICE_COMPLETE",
+  "criteria": [
+    {
+      "id": "C1",
+      "criterion": "Bookshop-like fixture extracts entities, elements and services with stable qualified identities",
+      "result": "PASS",
+      "evidence": "packages/intelligence/src/csn.test.ts C1; csn:sap.capire.bookshop.Books"
+    },
+    {
+      "id": "C2",
+      "criterion": "Associations and compositions remain semantic model relationships; dependency graph node/edge counts unchanged",
+      "result": "PASS",
+      "evidence": "C2 relationships use csn-rel: ids only; importer never calls graph APIs"
+    },
+    {
+      "id": "C3",
+      "criterion": "Annotation allowlist drops non-allowed annotations and records omission counts",
+      "result": "PASS",
+      "evidence": "C3 procurement @secret.token omitted; annotationOmissionCount >= 1"
+    },
+    {
+      "id": "C4",
+      "criterion": "Missing locations produce source-location-missing",
+      "result": "PASS",
+      "evidence": "C4 no-locations.csn.json"
+    },
+    {
+      "id": "C5",
+      "criterion": "Unsupported constructs produce explicit unsupported diagnostics",
+      "result": "PASS",
+      "evidence": "C5 aspect/event → csn-unsupported-definition"
+    },
+    {
+      "id": "C6",
+      "criterion": "Path escape, oversized input and invalid JSON fail closed; prior valid artifact retained",
+      "result": "PASS",
+      "evidence": "C6 + abortCsnPersistAfterTempWrite"
+    },
+    {
+      "id": "C7",
+      "criterion": "Idempotent reimport preserves cache key and definition identities",
+      "result": "PASS",
+      "evidence": "C7 identical cacheKey and definition ids"
+    },
+    {
+      "id": "C8",
+      "criterion": "No child_process, fetch or cds binary execution",
+      "result": "PASS",
+      "evidence": "C8 source scan + tests/no-execute.test.ts CSN case"
+    },
+    {
+      "id": "C9",
+      "criterion": "Typecheck and package tests pass",
+      "result": "PASS",
+      "evidence": "pnpm --filter @fssync/intelligence build; vitest csn.test.ts"
+    },
+    {
+      "id": "C10",
+      "criterion": "Catalog and AGENTS.md accurately identify the implemented passive SAP CSN importer",
+      "result": "PASS",
+      "evidence": "AGENTS.md; docs/roadmap/intelligence-provider-catalog.md sap-csn implemented; docs/integrations/csn-importer.md"
+    }
+  ]
+}

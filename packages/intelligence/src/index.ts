@@ -1,12 +1,13 @@
 /**
- * @fssync/intelligence — passive intelligence provider contracts and SARIF importer.
+ * @fssync/intelligence — passive intelligence provider contracts, SARIF importer,
+ * and SAP CAP CSN passive importer.
  *
  * Dependency direction (no cycles):
  *   @fssync/intelligence → @fssync/docs → @fssync/core
  *   @fssync/intelligence → @fssync/core (redaction)
  *
  * Does not own Living Documentation, Test Intelligence, dependency graph mutation,
- * MCP tools, or scanner execution. No public plugin SDK.
+ * MCP tools, or scanner execution. No public plugin SDK. Does not invoke cds.
  */
 
 export {
@@ -16,7 +17,9 @@ export {
 } from './limits.js';
 
 export {
+  assessCsnProviderReadiness,
   assessProviderReadiness,
+  CSN_PROVIDER_CAPABILITY,
   SARIF_PROVIDER_CAPABILITY,
 } from './readiness.js';
 
@@ -44,6 +47,62 @@ export {
   isSarifImportSnapshot,
   validateSarifImportSnapshot,
 } from './validate.js';
+
+export {
+  importCsnArtifact,
+  importCsnArtifactDeterministic,
+} from './csn/import-csn.js';
+
+export {
+  abortCsnPersistAfterTempWrite,
+  csnArtifactDir,
+  csnCurrentPath,
+  loadCsnImportSnapshot,
+  persistCsnImportSnapshot,
+} from './csn/persist.js';
+
+export {
+  formatCsnProjectionReport,
+  projectCsnModel,
+} from './csn/project.js';
+
+export {
+  isCsnImportSnapshot,
+  validateCsnImportSnapshot,
+} from './csn/validate.js';
+
+export {
+  annotationAllowed,
+  defaultAnnotationAllowlist,
+} from './csn/annotations.js';
+
+export {
+  CSN_DEFINITION_KINDS,
+  CSN_PROVIDER_ID,
+  CSN_PROVIDER_VERSION,
+  CSN_RELATIONSHIP_TYPES,
+  CSN_SCHEMA_VERSION,
+  DEFAULT_CSN_ANNOTATION_ALLOWLIST,
+  type CsnAnnotationValue,
+  type CsnCardinality,
+  type CsnCorrelationHooks,
+  type CsnDefinition,
+  type CsnDefinitionKind,
+  type CsnDefinitionProjection,
+  type CsnElement,
+  type CsnImportLimits,
+  type CsnImportRequest,
+  type CsnImportSnapshot,
+  type CsnModelIdentity,
+  type CsnOperation,
+  type CsnParameter,
+  type CsnProjection,
+  type CsnRelationship,
+  type CsnRelationshipProjection,
+  type CsnRelationshipType,
+  type CsnUnsupportedEntry,
+  type LoadCsnResult,
+} from './csn/types.js';
 
 export {
   ANALYSIS_COMPLETENESS,

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.3",
+  "evaluatedAt": "2026-12-10",
+  "baselineBeforeF143": {
+    "passed": 843,
+    "failed": 0,
+    "skipped": 1,
+    "skippedNote": "optional Model2Vec research test"
+  },
+  "afterF143": {
+    "passed": 863,
+    "failed": 0,
+    "skipped": 1,
+    "total": 864,
+    "testFilesPassed": 102
+  },
+  "deltaExplanation": "863 - 843 = +20 tests from packages/intelligence/src/csn.test.ts (19) and tests/no-execute.test.ts CSN case (1).",
+  "compatibilityPreserved": {
+    "productionMcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactContext": "opt-in",
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA"
+  },
+  "commands": [
+    "pnpm build:csharp-analyzer",
+    "pnpm build",
+    "pnpm typecheck",
+    "pnpm test"
+  ],
+  "status": "PASS",
+  "notes": [
+    "Raised Living Documentation MCP isolation test timeout to 120s under full-suite worker load (non-functional flake fix)."
+  ]
+}

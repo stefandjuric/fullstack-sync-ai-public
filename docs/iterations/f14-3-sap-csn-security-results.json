@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.3",
+  "evaluatedAt": "2026-12-10",
+  "results": [
+    {
+      "id": "path-escape",
+      "result": "PASS",
+      "detail": "artifactPath ../outside.json → completeness failed; csn-path-rejected; prior snapshot retained"
+    },
+    {
+      "id": "invalid-json",
+      "result": "PASS",
+      "detail": "malformed JSON → csn-invalid-json; no overwrite of prior valid current.json"
+    },
+    {
+      "id": "oversized",
+      "result": "PASS",
+      "detail": "maxBytes=10 → csn-oversized fail-closed"
+    },
+    {
+      "id": "interrupted-persist",
+      "result": "PASS",
+      "detail": "abortCsnPersistAfterTempWrite leaves previous valid current.json intact"
+    },
+    {
+      "id": "corrupt-load",
+      "result": "PASS",
+      "detail": "corrupt current.json → availability CORRUPT"
+    },
+    {
+      "id": "no-fetch-no-cds",
+      "result": "PASS",
+      "detail": "tests/no-execute.test.ts CSN case; csn source tree has no child_process/fetch/@sap/cds"
+    },
+    {
+      "id": "annotation-redaction-omit",
+      "result": "PASS",
+      "detail": "non-allowlisted @secret.token omitted with omission count; sensitive key patterns redacted when allowlisted"
+    }
+  ]
+}

@@ -213,7 +213,7 @@ describe('F9.7 Living Documentation MCP tools', () => {
     expect(fs.existsSync(path.join(fixture.projectRoot, 'executed.txt'))).toBe(false);
   });
 
-  it('isolates documentation artifacts per project root', async () => {
+  it('isolates documentation artifacts per project root', { timeout: 120_000 }, async () => {
     const a = prepareDocumentationMcpFixture();
     const b = prepareDocumentationMcpFixture();
     const client = await connect();

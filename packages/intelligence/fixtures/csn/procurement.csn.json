@@ -1,0 +1,92 @@
+{
+  "meta": { "flavor": "gensrc", "creator": "fssync-synthetic" },
+  "definitions": {
+    "demo.procurement": { "kind": "namespace" },
+    "demo.procurement.PurchaseOrder": {
+      "kind": "entity",
+      "$location": { "file": "db/procurement.cds", "line": 3, "col": 1 },
+      "@title": "Purchase Order",
+      "@Common.Label": "Purchase Order",
+      "@secret.token": "should-omit",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "orderNumber": { "key": true, "type": "cds.String", "length": 32 },
+        "status": { "type": "cds.String", "length": 20, "@assert.range": ["NEW", "APPROVED"] },
+        "supplier": {
+          "type": "cds.Association",
+          "target": "demo.procurement.Supplier",
+          "cardinality": { "max": 1 }
+        },
+        "items": {
+          "type": "cds.Composition",
+          "target": "demo.procurement.PurchaseOrderItem",
+          "cardinality": { "max": "*" }
+        },
+        "address": {
+          "elements": {
+            "street": { "type": "cds.String" },
+            "city": { "type": "cds.String" }
+          }
+        },
+        "approve": {
+          "kind": "action",
+          "params": { "comment": { "type": "cds.String" } }
+        }
+      }
+    },
+    "demo.procurement.PurchaseOrderItem": {
+      "kind": "entity",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "quantity": { "type": "cds.Decimal", "precision": 10, "scale": 2 },
+        "material": {
+          "type": "cds.Association",
+          "target": "demo.procurement.Material",
+          "cardinality": { "max": 1 }
+        },
+        "up_": {
+          "type": "cds.Association",
+          "target": "demo.procurement.PurchaseOrder",
+          "cardinality": { "max": 1 }
+        }
+      }
+    },
+    "demo.procurement.Supplier": {
+      "kind": "entity",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "name": { "type": "cds.String", "length": 120 },
+        "partner": {
+          "type": "cds.Association",
+          "target": "demo.procurement.MissingPartner",
+          "cardinality": { "max": 1 }
+        }
+      }
+    },
+    "demo.procurement.Material": {
+      "kind": "entity",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "sku": { "type": "cds.String", "length": 40 }
+      }
+    },
+    "demo.procurement.ProcurementService": {
+      "kind": "service",
+      "@requires": "authenticated-user",
+      "entities": { "PurchaseOrder": {}, "Supplier": {} },
+      "actions": {
+        "releaseOrder": {
+          "params": { "id": { "type": "cds.UUID" } }
+        }
+      }
+    },
+    "demo.other.Collision": {
+      "kind": "entity",
+      "elements": { "ID": { "key": true, "type": "cds.UUID" } }
+    },
+    "demo.procurement.Collision": {
+      "kind": "entity",
+      "elements": { "ID": { "key": true, "type": "cds.UUID" } }
+    }
+  }
+}

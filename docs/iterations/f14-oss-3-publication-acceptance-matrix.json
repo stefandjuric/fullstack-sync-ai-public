@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14-OSS.3",
+  "verdict": "F14_OSS_3_PUBLICATION_PARTIAL",
+  "gates": {
+    "privacySanitization": "PASS",
+    "historyPreservingPublish": "PASS",
+    "packageParity": "PASS",
+    "regression843_1skip": "PASS",
+    "developPushVerified": "PASS",
+    "publicAccessibility": "PASS",
+    "mainAndAlphaTagPreserved": "PASS",
+    "privateBackupPreserved": "PASS",
+    "defaultBranchDevelop": "MANUAL_REQUIRED",
+    "npmPublish": "NOT_IN_SCOPE",
+    "releaseExportPlanNpmPackaging": "NOT_READY_DOCUMENTED_NON_BLOCKING_FOR_GIT"
+  },
+  "invariants": {
+    "mcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactContext": "opt-in",
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA"
+  },
+  "history": {
+    "originalPrivateDevelopCommits": 71,
+    "publishedDevelopCommits": 82,
+    "originalCommitsRewrittenPreserved": 71,
+    "originalCommitsPruned": 0,
+    "preservationPercentOriginal": 100
+  }
+}

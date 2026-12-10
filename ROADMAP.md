@@ -13,7 +13,8 @@ FullStack Sync AI is transitioning to **full open-source development**. Open-sou
 | F14.5 Provider discovery / lifecycle | Implemented (library slice) | `assessProviderLifecycle`; `.fssync/intelligence/lifecycle/`; see `docs/integrations/provider-discovery-lifecycle.md` |
 | F14.5.1 Passive OData metadata importer | Implemented (library slice) | `importODataArtifact` + CSN correlation; see `docs/integrations/odata-importer.md` |
 | F14.6 Incremental intelligence orchestration | Implemented (library slice) | `refreshIncrementalIntelligence`; see `docs/integrations/incremental-intelligence.md` |
-| F14.7 Unified application context | Specified only | `docs/specifications/f14-7-unified-application-context-specification.md` — not implemented |
+| F14.7 Unified application context | Implemented (library + MCP opt-in) | `includeIntelligence` on `get_task_context`; see `docs/integrations/unified-application-context.md` |
+| F14.8 Real-world evaluation | Specified only | `docs/specifications/f14-8-real-world-evaluation-specification.md` — not implemented |
 | Full open-source repository transition (F14-OSS.1–OSS.3) | Public `develop` publication + workflow | History-preserving sanitized source on `fullstack-sync-ai-public`; see `docs/development-workflow.md` |
 | npm public package | Not part of OSS.1 | Source repo may be public before a new npm version |
 

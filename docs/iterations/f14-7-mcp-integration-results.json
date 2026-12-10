@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "optInParameter": "includeIntelligence",
+  "defaultBehavior": "omitted/false — no intelligence section",
+  "mcpTools": 19,
+  "transport": "InMemoryTransport (same infrastructure as server.test.ts)",
+  "stdioSpawnCoveredElsewhere": true,
+  "cases": [
+    {
+      "id": "MCP1",
+      "scenario": "listTools remains 19",
+      "result": "PASS"
+    },
+    {
+      "id": "MCP2",
+      "scenario": "get_task_context without flag unchanged",
+      "result": "PASS"
+    },
+    {
+      "id": "MCP3",
+      "scenario": "includeIntelligence returns SAP CSN Books evidence",
+      "result": "PASS"
+    },
+    {
+      "id": "MCP4",
+      "scenario": "untrusted/actionable/runtimeProven flags preserved",
+      "result": "PASS"
+    },
+    {
+      "id": "MCP5",
+      "scenario": "response within characterBudget",
+      "result": "PASS"
+    }
+  ]
+}

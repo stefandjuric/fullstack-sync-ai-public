@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "baseline": { "passed": 955, "failed": 0, "skipped": 1 },
+  "final": {
+    "passed": "PENDING_FULL_SUITE",
+    "failed": "PENDING_FULL_SUITE",
+    "skipped": "PENDING_FULL_SUITE"
+  },
+  "invariants": {
+    "mcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactOptIn": true,
+    "includeIntelligenceDefault": false
+  }
+}

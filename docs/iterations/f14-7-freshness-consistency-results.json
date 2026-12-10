@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "persistedGenerationConsistency": "derived generationConsistencyRef from load availability/freshness (not fabricated F14.6 transient field)",
+  "cases": [
+    { "id": "F1", "scenario": "AVAILABLE_CURRENT usable as current", "result": "PASS" },
+    { "id": "F2", "scenario": "inventory hash drift → stale excluded", "result": "PASS" },
+    { "id": "F3", "scenario": "cross-project mismatch → incompatible", "result": "PASS" },
+    { "id": "F4", "scenario": "non-coherent ref emits diagnostic", "result": "PASS" }
+  ]
+}

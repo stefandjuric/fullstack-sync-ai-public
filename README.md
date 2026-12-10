@@ -50,6 +50,7 @@ The tool stores a description of a task as metadata; production retrieval uses e
 | Provider discovery / lifecycle (`assessProviderLifecycle`) | AVAILABLE (library API; discovery ≠ import/analysis; no MCP/CLI wiring) |
 | Passive OData V4 metadata import (`importODataArtifact`) | AVAILABLE (library API; local EDMX only; imported-tool-claim; no runtime/CAP proof; no MCP/CLI wiring) |
 | Incremental intelligence orchestration (`refreshIncrementalIntelligence`) | AVAILABLE (library API; fingerprint-driven passive provider refresh + monolithic correlation when required; not analyzer file-scoped incrementality; no MCP/CLI wiring) |
+| Unified application context intelligence (`includeIntelligence`) | AVAILABLE (opt-in on existing `get_task_context`; library packing in `@fssync/context`; default off; MCP inventory still 19) |
 | Retrieval / MCP evaluation harness (`@fssync/eval`) | AVAILABLE (deterministic; no AI provider) |
 | Experimental test planning / generation | EXPERIMENTAL |
 | Passive execution-report inspection | AVAILABLE (persisted reports only) |

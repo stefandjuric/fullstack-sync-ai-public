@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "policy": {
+    "share": 0.25,
+    "cap": 12000,
+    "floor": 1200,
+    "productionBudgetIncreased": false
+  },
+  "observations": [
+    {
+      "characterBudget": 80000,
+      "resultSerializedCharsMax": 80000,
+      "result": "PASS"
+    }
+  ]
+}

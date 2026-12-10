@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "comparisons": [
+    {
+      "arm": "A-baseline",
+      "includeIntelligence": false,
+      "notes": "Existing graph context only; no provider section"
+    },
+    {
+      "arm": "B-full-intel",
+      "includeIntelligence": true,
+      "format": "v2",
+      "observed": "Books CSN entity retrieved for bookshop task; claim flags preserved"
+    },
+    {
+      "arm": "C-compact-intel",
+      "includeIntelligence": true,
+      "format": "compact",
+      "observed": "intelligence section attached; budget respected"
+    }
+  ],
+  "qualifiedIdentityPreference": "PASS — exact qualified match preferred over ambiguous Orders short-name"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:03:28.788Z"
+  },
+  "evalWorkspace": ".local/f14-8-eval (gitignored)",
+  "samples": [
+    {
+      "id": "bookshop",
+      "role": "A-official-public-sample",
+      "url": "https://github.com/capire/bookshop",
+      "commit": "1807533b3c40f16e92e7b1e26b37e94d346188a8",
+      "license": "Apache-2.0 (upstream README)",
+      "redistributedInRepo": false,
+      "generation": "packages/eval/scripts/f14-8-provision-corpus.mjs",
+      "artifactCounts": {
+        "csn": 1,
+        "edmx": 2
+      }
+    },
+    {
+      "id": "procurement",
+      "role": "B-independently-authored",
+      "source": "packages/eval/fixtures/f14-8/samples/procurement",
+      "license": "Apache-2.0",
+      "redistributedInRepo": true,
+      "authorship": "independently-authored-for-fssync-eval",
+      "notDerivedFrom": [
+        "enterprise-procurement",
+        "Zrnce",
+        "Rivio"
+      ],
+      "artifactCounts": {
+        "csn": 1,
+        "edmx": 2
+      }
+    }
+  ],
+  "taskCorpus": 32
+}

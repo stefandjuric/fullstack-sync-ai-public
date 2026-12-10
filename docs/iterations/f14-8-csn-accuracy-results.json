@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:03:28.788Z"
+  },
+  "authentic": true,
+  "results": [
+    {
+      "sampleId": "bookshop",
+      "compilerKey": "v9",
+      "artifactFingerprints": {
+        "generated/bookshop/v9/model.csn.json": "f351e07dbc8880e10f431c189edc956771a2d7e39c8c5768b14db2851a789e6f",
+        "generated/bookshop/v9/AdminService.edmx.xml": "61686dbee853102eb4f57dba7126dfee523ff87528afcce5f693b6e6fff83629",
+        "generated/bookshop/v9/CatalogService.edmx.xml": "4ff7055db3c2d5bfcf4291033b015781a78e9a9d02f73027a2d0c3dbe6841aa0"
+      },
+      "csn": {
+        "definitionCount": 42,
+        "relationshipCount": 37,
+        "unsupportedCount": 6,
+        "entitiesFound": [
+          "sap.capire.bookshop.Authors",
+          "sap.capire.bookshop.Books",
+          "sap.capire.bookshop.Genres"
+        ],
+        "missingEntities": [],
+        "servicesFound": [
+          "AdminService",
+          "CatalogService"
+        ],
+        "missingServices": [],
+        "projectionsFound": [
+          "AdminService.Authors",
+          "AdminService.Books",
+          "AdminService.Genres",
+          "CatalogService.Books",
+          "CatalogService.ListOfBooks"
+        ],
+        "missingProjections": [],
+        "operationsFound": [
+          "CatalogService.submitOrder"
+        ],
+        "missingOperations": [],
+        "associationOrCompositionCount": 37,
+        "definitionsWithSourceLocation": 0,
+        "sourceLocationMissingDiagnostics": 42,
+        "completeness": "partial",
+        "claimClass": "imported-tool-claim"
+      },
+      "odata": {
+        "imports": [
+          {
+            "path": "odata/AdminService.edmx.xml",
+            "metadataVersion": "4.0",
+            "runtimeProven": false,
+            "namespaces": [
+              "AdminService"
+            ],
+            "entityTypeCount": 7,
+            "entitySetNames": [
+              "Authors",
+              "Books",
+              "Books_texts",
+              "Currencies",
+              "Currencies_texts",
+              "Genres",
+              "Genres_texts"
+            ],
+            "operationNames": [],
+            "unsupported": [
+              {
+                "construct": "Annotation",
+                "detail": "Unsupported schema child construct \"Annotation\"",
+                "namespace": "AdminService"
+              }
+            ],
+            "completeness": "partial"
+          },
+          {
+            "path": "odata/CatalogService.edmx.xml",
+            "metadataVersion": "4.0",
+            "runtimeProven": false,
+            "namespaces": [
+              "CatalogService"
+            ],
+            "entityTypeCount": 5,
+            "entitySetNames": [
+              "Books",
+              "Books_texts",
+              "Currencies",
+              "Currencies_texts",
+              "ListOfBooks"
+            ],
+            "operationNames": [
+              "submitOrder"
+            ],
+            "unsupported": [
+              {
+                "construct": "Annotation",
+                "detail": "Unsupported schema child construct \"Annotation\"",
+                "namespace": "CatalogService"
+              }
+            ],
+            "completeness": "partial"
+          }
+        ]
+      }
+    },
+    {
+      "sampleId": "bookshop",
+      "compilerKey": "v10",
+      "artifactFingerprints": {
+        "generated/bookshop/v10/model.csn.json": "66b88745a20f9969023fbf79c2bdaee0bf410d408b06c361fa899da92a7d5d22",
+        "generated/bookshop/v10/AdminService.edmx.xml": "61686dbee853102eb4f57dba7126dfee523ff87528afcce5f693b6e6fff83629",
+        "generated/bookshop/v10/CatalogService.edmx.xml": "4ff7055db3c2d5bfcf4291033b015781a78e9a9d02f73027a2d0c3dbe6841aa0"
+      },
+      "csn": {
+        "definitionCount": 42,
+        "relationshipCount": 37,
+        "unsupportedCount": 6,
+        "entitiesFound": [
+          "sap.capire.bookshop.Authors",
+          "sap.capire.bookshop.Books",
+          "sap.capire.bookshop.Genres"
+        ],
+        "missingEntities": [],
+        "servicesFound": [
+          "AdminService",
+          "CatalogService"
+        ],
+        "missingServices": [],
+        "projectionsFound": [
+          "AdminService.Authors",
+          "AdminService.Books",
+          "AdminService.Genres",
+          "CatalogService.Books",
+          "CatalogService.ListOfBooks"
+        ],
+        "missingProjections": [],
+        "operationsFound": [
+          "CatalogService.submitOrder"
+        ],
+        "missingOperations": [],
+        "associationOrCompositionCount": 37,
+        "definitionsWithSourceLocation": 0,
+        "sourceLocationMissingDiagnostics": 42,
+        "completeness": "partial",
+        "claimClass": "imported-tool-claim"
+      },
+      "odata": {
+        "imports": [
+          {
+            "path": "odata/AdminService.edmx.xml",
+            "metadataVersion": "4.0",
+            "runtimeProven": false,
+            "namespaces": [
+              "AdminService"
+            ],
+            "entityTypeCount": 7,
+            "entitySetNames": [
+              "Authors",
+              "Books",
+              "Books_texts",
+              "Currencies",
+              "Currencies_texts",
+              "Genres",
+              "Genres_texts"
+            ],
+            "operationNames": [],
+            "unsupported": [
+              {
+                "construct": "Annotation",
+                "detail": "Unsupported schema child construct \"Annotation\"",
+                "namespace": "AdminService"
+              }
+            ],
+            "completeness": "partial"
+          },
+          {
+            "path": "odata/CatalogService.edmx.xml",
+            "metadataVersion": "4.0",
+            "runtimeProven": false,
+            "namespaces": [
+              "CatalogService"
+            ],
+            "entityTypeCount": 5,
+            "entitySetNames": [
+              "Books",
+              "Books_texts",
+              "Currencies",
+              "Currencies_texts",
+              "ListOfBooks"
+            ],
+            "operationNames": [
+              "submitOrder"
+            ],
+            "unsupported": [
+              {
+                "construct": "Annotation",
+                "detail": "Unsupported schema child construct \"Annotation\"",
+                "namespace": "CatalogService"
+              }
+            ],
+            "completeness": "partial"
+          }
+        ]
+      }
+    },
+    {
+      "sampleId": "procurement",
+      "compilerKey": "v9",
+      "artifactFingerprints": {
+        "generated/procurement/v9/model.csn.json": "30c9c156e63cafbb7f7b5e8248e833878dfb2b629552597f4beabe12327f3f3f",
+        "generated/procurement/v9/ProcurementAdminService.edmx.xml": "0d2d9970ecc76e9c4575d159f3ae88425baf51a6ae005335b2176a5fda5e4489",
+        "generated/procurement/v9/ProcurementCatalogService.edmx.xml": "866a8dd335baf30d7da7e2f0e1a6cb29cef5c0a5f16137db3d1b9ec15f06b5ab"
+      },
+      "csn": {
+        "definitionCount": 54,
+        "relationshipCount": 63,
+        "unsupportedCount": 6,
+        "entitiesFound": [
+          "fssync.eval.procurement.Categories",
+          "fssync.eval.procurement.Contracts",
+          "fssync.eval.procurement.Materials",
+          "fssync.eval.procurement.PurchaseRequisitions",
+          "fssync.eval.procurement.Suppliers"
+        ],
+        "missingEntities": [],
+        "servicesFound": [
+          "ProcurementAdminService",
+          "ProcurementCatalogService"
+        ],
+        "missingServices": [],
+        "projectionsFound": [
+          "ProcurementAdminService.Contracts",
+          "ProcurementAdminService.PurchaseRequisitions",
+          "ProcurementAdminService.Suppliers",
+          "ProcurementCatalogService.CatalogItems",
+          "ProcurementCatalogService.Materials",
+          "ProcurementCatalogService.Suppliers"
+        ],
+        "missingProjections": [],
+        "operationsFound": [
+          "ProcurementAdminService.approveRequisition",
+          "ProcurementAdminService.cancelContract",
+          "ProcurementCatalogService.findSuppliersByCountry"
+        ],
+        "missingOperations": [],
+        "associationOrCompositionCount": 63,
+        "definitionsWithSourceLocation": 0,
+        "sourceLocationMissingDiagnostics": 54,
+        "completeness": "partial",
+        "claimClass": "imported-tool-claim"
+      },
+      "odata": {
+        "imports": [
+          {
+            "path": "odata/ProcurementAdminService.edmx.xml",
+            "metadataVersion": "4.0",
+            "runtimeProven": false,
+            "namespaces": [
+              "ProcurementAdminService"
+            ],
+            "entityTypeCount": 11,
+            "entitySetNames": [
+              "CatalogItems",
+              "Categories",
+              "Categories_texts",
+              "ContractLines",
+              "Contracts",
+              "Currencies",
+              "Currencies_texts",
+              "Materials",
+              "PurchaseRequisitionItems",
+              "PurchaseRequisitions",
+              "Suppliers"
+            ],
+            "operationNames": [
+              "approveRequisition",
+              "cancelContract"
+            ],
+            "unsupported": [
+              {
+                "construct": "Annotation",
+                "detail": "Unsupported schema child construct \"Annotation\"",
+                "namespace": "ProcurementAdminService"
+              }
+            ],
+            "completeness": "partial"
+          },
+          {
+            "path": "odata/ProcurementCatalogService.edmx.xml",
+            "metadataVersion": "4.0",
+            "runtimeProven": false,
+            "namespaces": [
+              "ProcurementCatalogService"
+            ],
+            "entityTypeCount": 7,
+            "entitySetNames": [
+              "CatalogItems",
+              "Categories",
+              "Categories_texts",
+              "Currencies",
+              "Currencies_texts",
+              "Materials",
+              "Suppliers"
+            ],
+            "operationNames": [
+              "findSuppliersByCountry"
+            ],
+            "unsupported": [
+              {
+                "construct": "Annotation",
+                "detail": "Unsupported schema child construct \"Annotation\"",
+                "namespace": "ProcurementCatalogService"
+              }
+            ],
+            "completeness": "partial"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "allExpectedEntitiesFound": true,
+    "sourceLocationsInInferredCsn": 0,
+    "unsupportedAspectsObserved": true
+  }
+}

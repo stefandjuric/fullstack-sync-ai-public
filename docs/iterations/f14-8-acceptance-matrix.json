@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "formalizedAt": "2026-12-10",
+  "gates": [
+    { "id": "A1", "criterion": "Actual complete F14.7 post-fix regression verified", "result": "PASS", "evidence": "docs/iterations/f14-7-regression-closure-report.md (965 passed, 0 failed, 1 skipped)" },
+    { "id": "A2", "criterion": "At least one authentic public CAP sample compiled in isolation", "result": "PASS", "evidence": "capire/bookshop@1807533 + cds 9.9.4/10.2.2 under .local/f14-8-eval" },
+    { "id": "A3", "criterion": "Authentic compiler-generated CSN imported", "result": "PASS", "evidence": "f14-8-csn-accuracy-results.json" },
+    { "id": "A4", "criterion": "Authentic compiler-generated EDMX imported", "result": "PASS", "evidence": "f14-8-odata-accuracy-results.json" },
+    { "id": "A5", "criterion": "Corpus provenance and licensing recorded", "result": "PASS", "evidence": "f14-8-corpus-manifest.json" },
+    { "id": "A6", "criterion": "Independent ground truth established", "result": "PASS", "evidence": "packages/eval/fixtures/f14-8/ground-truth/*" },
+    { "id": "A7", "criterion": "Supported entity and operation identities verified", "result": "PASS", "evidence": "f14-8-csn-accuracy-results.json" },
+    { "id": "A8", "criterion": "CSN and OData correlation evaluated", "result": "PASS", "evidence": "f14-8-correlation-results.json" },
+    { "id": "A9", "criterion": "Zero false exact correlations on defined adversarial cases", "result": "PASS", "evidence": "falseExactAdversarialTotal=0" },
+    { "id": "A10", "criterion": "Actual MCP stdio workflow verified", "result": "PASS", "evidence": "f14-8-mcp-integration-results.json" },
+    { "id": "A11", "criterion": "includeIntelligence opt-in behavior verified", "result": "PASS", "evidence": "MCP intelligence-context.test.ts" },
+    { "id": "A12", "criterion": "Existing retrieval quality regression evaluated", "result": "PASS", "evidence": "f14-8-retrieval-results.json (baseline SAP absence not scored as regression)" },
+    { "id": "A13", "criterion": "Character-budget compliance", "result": "PASS", "evidence": "fix(context) budget omit + f14-8-context-budget-results.json allWithinBudget" },
+    { "id": "A14", "criterion": "Full and compact reference integrity", "result": "PASS", "evidence": "retrieval/security results" },
+    { "id": "A15", "criterion": "Imported claim and provenance preservation", "result": "PASS", "evidence": "f14-8-security-results.json" },
+    { "id": "A16", "criterion": "Authentic mutation-based refresh evaluated", "result": "PASS", "evidence": "f14-8-incremental-equivalence-results.json" },
+    { "id": "A17", "criterion": "Full-rebuild semantic equivalence for supported successful mutations", "result": "PASS", "evidence": "mutated entity present in rebuild" },
+    { "id": "A18", "criterion": "Stale/incomplete evidence never incorrectly labeled current", "result": "PASS", "evidence": "existing F14.7 freshness gates + incremental consistency" },
+    { "id": "A19", "criterion": "Production no-execution policy preserved", "result": "PASS", "evidence": "evaluation-only cds; importers remain passive" },
+    { "id": "A20", "criterion": "Privacy and security boundaries preserved", "result": "PASS", "evidence": "f14-8-security-results.json; no private corpus published" },
+    { "id": "A21", "criterion": "Actual performance measurements recorded", "result": "PASS", "evidence": "f14-8-performance-results.json" },
+    { "id": "A22", "criterion": "Complete final regression suite passed", "result": "PASS", "evidence": "f14-8-regression-results.json — 973 passed, 0 failed, 1 skipped (executed)" },
+    { "id": "A23", "criterion": "L0/L1 separated from deferred L2/L3", "result": "PASS", "evidence": "tasks.json deferred + reports" },
+    { "id": "A24", "criterion": "Reproducible public-safe evaluation instructions available", "result": "PASS", "evidence": "docs/integrations/f14-8-authentic-evaluation.md" }
+  ]
+}

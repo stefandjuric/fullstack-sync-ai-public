@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:03:28.788Z"
+  },
+  "results": [
+    {
+      "sampleId": "bookshop",
+      "compilerKey": "v9",
+      "statistics": {
+        "total": 76,
+        "exact": 7,
+        "inferred": 24,
+        "ambiguous": 0,
+        "unresolved": 45,
+        "byRelationshipType": {
+          "csn-odata-navigation": 17,
+          "csn-odata-entity-type": 7,
+          "csn-fiori-annotation-hook": 27,
+          "csn-odata-entity-set": 25
+        }
+      },
+      "exactPairs": [
+        {
+          "sourceEvidenceId": "csn-rel:CatalogService.Books.currency->CatalogService.Currencies",
+          "targetEvidenceId": "odata:7a3a45941ff2193f",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:CatalogService.Currencies",
+          "targetEvidenceId": "odata:b186fda00dbd3e84",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:CatalogService.Books",
+          "targetEvidenceId": "odata:2f79c191e8c277c0",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:CatalogService.ListOfBooks",
+          "targetEvidenceId": "odata:fdb121989a3a8875",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:CatalogService.Currencies",
+          "targetEvidenceId": "odata:6340c4f0b4363801",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:CatalogService.ListOfBooks",
+          "targetEvidenceId": "odata:8f6afd3097647985",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:CatalogService.Books",
+          "targetEvidenceId": "odata:821f42631142d7b5",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        }
+      ],
+      "falseExactCount": 0,
+      "expectedExactSatisfied": [
+        "CatalogService.Books",
+        "CatalogService.ListOfBooks"
+      ],
+      "expectedExactMissing": [],
+      "adversarialFalseExact": 0
+    },
+    {
+      "sampleId": "procurement",
+      "compilerKey": "v9",
+      "statistics": {
+        "total": 130,
+        "exact": 15,
+        "inferred": 56,
+        "ambiguous": 2,
+        "unresolved": 57,
+        "byRelationshipType": {
+          "csn-fiori-annotation-hook": 37,
+          "csn-odata-entity-set": 35,
+          "csn-odata-entity-type": 15,
+          "csn-odata-navigation": 43
+        }
+      },
+      "exactPairs": [
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Suppliers",
+          "targetEvidenceId": "odata:f3c26c5742ac24d5",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementCatalogService.Materials.category->ProcurementCatalogService.Categories",
+          "targetEvidenceId": "odata:0cc79fe615fc81d9",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Categories",
+          "targetEvidenceId": "odata:f437a192825839f5",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.CatalogItems",
+          "targetEvidenceId": "odata:44a135cf0fedfd12",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Materials",
+          "targetEvidenceId": "odata:80c4762c76b6c728",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Suppliers",
+          "targetEvidenceId": "odata:d17998786ae78c30",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Categories",
+          "targetEvidenceId": "odata:d48106efc75f88f3",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.CatalogItems",
+          "targetEvidenceId": "odata:fa64ab390dc0f764",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Currencies",
+          "targetEvidenceId": "odata:cc1784d4daf53457",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementCatalogService.CatalogItems.supplier->ProcurementCatalogService.Suppliers",
+          "targetEvidenceId": "odata:f1117c95702a3b25",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementCatalogService.CatalogItems.currency->ProcurementCatalogService.Currencies",
+          "targetEvidenceId": "odata:78439358e223804e",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementCatalogService.CatalogItems.material->ProcurementCatalogService.Materials",
+          "targetEvidenceId": "odata:d6eb1af342deeef9",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Currencies",
+          "targetEvidenceId": "odata:649007527701e6a4",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementCatalogService.Materials.catalogItems->ProcurementCatalogService.CatalogItems",
+          "targetEvidenceId": "odata:29729721b6c807b4",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementCatalogService.Materials",
+          "targetEvidenceId": "odata:7b3b102831455199",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        }
+      ],
+      "falseExactCount": 0,
+      "expectedExactSatisfied": [
+        "ProcurementCatalogService.Suppliers"
+      ],
+      "expectedExactMissing": [],
+      "adversarialFalseExact": 0
+    },
+    {
+      "sampleId": "procurement",
+      "compilerKey": "v9",
+      "statistics": {
+        "total": 152,
+        "exact": 35,
+        "inferred": 66,
+        "ambiguous": 2,
+        "unresolved": 49,
+        "byRelationshipType": {
+          "csn-fiori-annotation-hook": 37,
+          "csn-odata-navigation": 57,
+          "csn-odata-entity-set": 35,
+          "csn-odata-entity-type": 23
+        }
+      },
+      "exactPairs": [
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.PurchaseRequisitionItems",
+          "targetEvidenceId": "odata:01a322f2fe090c8d",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Suppliers",
+          "targetEvidenceId": "odata:07ed11258c1ad580",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.PurchaseRequisitions",
+          "targetEvidenceId": "odata:20b1248948af5099",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.CatalogItems.currency->ProcurementAdminService.Currencies",
+          "targetEvidenceId": "odata:8f65aa7347721ea6",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.PurchaseRequisitionItems.preferredSupplier->ProcurementAdminService.Suppliers",
+          "targetEvidenceId": "odata:a1a9ba8fd59d889f",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.CatalogItems",
+          "targetEvidenceId": "odata:eb04d1d8123d36c0",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.Suppliers.contracts->ProcurementAdminService.Contracts",
+          "targetEvidenceId": "odata:374950b3ace1421c",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.PurchaseRequisitions",
+          "targetEvidenceId": "odata:66512e6a3f721d4c",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.ContractLines.contract->ProcurementAdminService.Contracts",
+          "targetEvidenceId": "odata:292dc74865127b4f",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.CatalogItems.supplier->ProcurementAdminService.Suppliers",
+          "targetEvidenceId": "odata:25889b3fd64ab020",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.PurchaseRequisitions.items->ProcurementAdminService.PurchaseRequisitionItems",
+          "targetEvidenceId": "odata:e3973b9ee513de1e",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.Contracts.supplier->ProcurementAdminService.Suppliers",
+          "targetEvidenceId": "odata:4ede2a528d8bc5e0",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.Materials.category->ProcurementAdminService.Categories",
+          "targetEvidenceId": "odata:6456d160ca5b52c9",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.ContractLines",
+          "targetEvidenceId": "odata:28c8915196f167ea",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.Suppliers.catalogItems->ProcurementAdminService.CatalogItems",
+          "targetEvidenceId": "odata:8c07ee2d1cd83ced",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.Contracts.currency->ProcurementAdminService.Currencies",
+          "targetEvidenceId": "odata:2c53359025664e77",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Materials",
+          "targetEvidenceId": "odata:af58109111d82d0c",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.ContractLines",
+          "targetEvidenceId": "odata:4fd85b9b5ba97111",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.CatalogItems",
+          "targetEvidenceId": "odata:d022bc31e845a3f5",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.PurchaseRequisitionItems.material->ProcurementAdminService.Materials",
+          "targetEvidenceId": "odata:53c558bd0577023c",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Contracts",
+          "targetEvidenceId": "odata:9c2ba4a597b4dea6",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Contracts",
+          "targetEvidenceId": "odata:41bf8c78afeb407f",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.CatalogItems.material->ProcurementAdminService.Materials",
+          "targetEvidenceId": "odata:31095fa273426fe2",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.Materials.catalogItems->ProcurementAdminService.CatalogItems",
+          "targetEvidenceId": "odata:09bf745d48c06700",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Suppliers",
+          "targetEvidenceId": "odata:f0372e8e16cff3aa",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.Contracts.lines->ProcurementAdminService.ContractLines",
+          "targetEvidenceId": "odata:b753ffff0b03c51b",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Categories",
+          "targetEvidenceId": "odata:65a28fc6a99caa12",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Categories",
+          "targetEvidenceId": "odata:1d4104e36883a0d6",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Materials",
+          "targetEvidenceId": "odata:c145da1b85095f6b",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Currencies",
+          "targetEvidenceId": "odata:626469d87dc39f5c",
+          "reason": "csn-qualified-name-matches-odata-entity-type-on-unique-entity-set"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.PurchaseRequisitionItems",
+          "targetEvidenceId": "odata:64b33e60b29c919e",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn:ProcurementAdminService.Currencies",
+          "targetEvidenceId": "odata:4b601a2037eb7444",
+          "reason": "csn-qualified-name-matches-odata-entity-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.PurchaseRequisitionItems.requisition->ProcurementAdminService.PurchaseRequisitions",
+          "targetEvidenceId": "odata:7449f544ed18b33e",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.ContractLines.material->ProcurementAdminService.Materials",
+          "targetEvidenceId": "odata:4a7a08549d93b05a",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        },
+        {
+          "sourceEvidenceId": "csn-rel:ProcurementAdminService.PurchaseRequisitions.currency->ProcurementAdminService.Currencies",
+          "targetEvidenceId": "odata:831ce6e4788f853f",
+          "reason": "csn-association-target-matches-odata-navigation-type"
+        }
+      ],
+      "falseExactCount": 0,
+      "expectedExactSatisfied": [
+        "ProcurementAdminService.Contracts"
+      ],
+      "expectedExactMissing": [],
+      "adversarialFalseExact": 0
+    }
+  ],
+  "falseExactAdversarialTotal": 0,
+  "singleODataSnapshotLimitation": true,
+  "summary": {
+    "bookshopExact": 7,
+    "bookshopInferred": 24,
+    "bookshopUnresolved": 45,
+    "bookshopAmbiguous": 0
+  }
+}

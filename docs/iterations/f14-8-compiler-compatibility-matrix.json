@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:03:28.788Z"
+  },
+  "compilers": [
+    {
+      "key": "v9",
+      "cds": "9.9.4",
+      "cdsDk": "9.9.8",
+      "cdsCompiler": "6.9.6",
+      "csnFlavor": "inferred",
+      "edmxVersionObserved": "4.0",
+      "authenticV401": false,
+      "importStatus": "PASS"
+    },
+    {
+      "key": "v10",
+      "cds": "10.2.2",
+      "cdsDk": "10.2.1",
+      "cdsCompiler": "7.2.1",
+      "csnFlavor": "inferred",
+      "edmxVersionObserved": "4.0",
+      "authenticV401": false,
+      "importStatus": "PASS",
+      "notes": [
+        "EDMX byte-identical to v9 for evaluated bookshop services"
+      ]
+    }
+  ],
+  "universalCompatibilityClaim": false
+}

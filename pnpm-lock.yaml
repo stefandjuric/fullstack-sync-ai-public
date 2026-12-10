@@ -315,6 +315,9 @@ importers:
       '@fssync/core':
         specifier: workspace:*
         version: link:../core
+      '@fssync/intelligence':
+        specifier: workspace:*
+        version: link:../intelligence
       '@fssync/openapi':
         specifier: workspace:*
         version: link:../openapi

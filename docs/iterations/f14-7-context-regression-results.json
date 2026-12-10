@@ -12,7 +12,8 @@
     "failed": 0,
     "skipped": 1,
     "testFiles": 109,
-    "note": "After pack-preview intelligence closure fix; prior run 964 pass + 1 fail on pack-preview"
+    "note": "Measured complete pnpm test on 2026-12-10 (F14.7 regression closure). Prior incomplete post-fix state: 964 pass + 1 pack-preview fail, then targeted 28/28 after e477bf9.",
+    "closureReport": "docs/iterations/f14-7-regression-closure-report.md"
   },
   "invariants": {
     "mcpTools": 19,

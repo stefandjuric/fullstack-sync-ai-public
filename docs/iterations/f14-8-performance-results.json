@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:03:28.788Z"
+  },
+  "hardware": {
+    "arch": "x64",
+    "platform": "linux"
+  },
+  "note": "Compiler generation time excluded from production importer timings",
+  "compilerGenerationSetupOnly": {
+    "bookshopCsnV9SecApprox": 0.32
+  },
+  "samples": [
+    {
+      "label": "csn-import",
+      "repetitions": 7,
+      "timesMs": [
+        4.065,
+        4.667,
+        3.801,
+        5.171,
+        4.061,
+        6.994,
+        5.014
+      ],
+      "p50Ms": 4.667,
+      "p95Ms": 6.994,
+      "inputBytes": 57452
+    },
+    {
+      "label": "odata-import-first",
+      "repetitions": 7,
+      "timesMs": [
+        8.017,
+        4.44,
+        5.921,
+        8.055,
+        10.036,
+        10.075,
+        6.932
+      ],
+      "p50Ms": 8.017,
+      "p95Ms": 10.075,
+      "inputBytes": 19224
+    },
+    {
+      "label": "correlation",
+      "repetitions": 7,
+      "timesMs": [
+        4.789,
+        6.702,
+        6.387,
+        4.213,
+        5.807,
+        5.368,
+        5.127
+      ],
+      "p50Ms": 5.368,
+      "p95Ms": 6.702,
+      "inputBytes": 92547
+    },
+    {
+      "label": "procurement:csn-import",
+      "repetitions": 5,
+      "timesMs": [
+        5.176,
+        4.228,
+        3.695,
+        3.899,
+        6.272
+      ],
+      "p50Ms": 4.228,
+      "p95Ms": 6.272,
+      "inputBytes": 80283
+    },
+    {
+      "label": "procurement:odata-import-first",
+      "repetitions": 5,
+      "timesMs": [
+        18.226,
+        18.588,
+        15.52,
+        13,
+        12.732
+      ],
+      "p50Ms": 15.52,
+      "p95Ms": 18.588,
+      "inputBytes": 40158
+    },
+    {
+      "label": "procurement:correlation",
+      "repetitions": 5,
+      "timesMs": [
+        6.745,
+        6.961,
+        5.708,
+        13.984,
+        6.604
+      ],
+      "p50Ms": 6.745,
+      "p95Ms": 13.984,
+      "inputBytes": 144844
+    }
+  ],
+  "historical10kCorrelation": {
+    "status": "not-reproduced-on-authentic-corpus",
+    "recommendation": "Bounded follow-up: profile correlateProviders on synthetic 10k-record fixture only if productized; authentic workloads measured here are sub-second."
+  }
+}

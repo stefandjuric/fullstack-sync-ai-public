@@ -8,6 +8,7 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). This project
 
 ### Added
 
+- F14.8 authentic SAP CAP evaluation harness: public-safe bookshop/procurement corpus provisioning, independent ground truth, L0/L1 accuracy/correlation/incremental/MCP/context measurements (`packages/eval` + `docs/iterations/f14-8-*`). Evaluation-only `cds` compile; production importers remain passive.
 - F14.7 unified application context: `@fssync/context` loads/gates/packs persisted passive intelligence into an optional envelope `intelligence` section; MCP `get_task_context` accepts opt-in `includeIntelligence` (default off). Preserves untrusted claim labeling, freshness gating, budgets, and MCP inventory **19**. Does not auto-refresh providers or recompute correlation during context.
 - F14.6 fingerprint-driven incremental intelligence orchestration in `@fssync/intelligence` (`refreshIncrementalIntelligence`). Reuses the F14.5 lifecycle plan as a non-executing required-work projection; selective SARIF/CSN/OData reimport; NO_CHANGE reuse with measured invocation counts; monolithic correlation recomputation when required; generationConsistency signaling. Does **not** claim React/Roslyn file-scoped analyzer incrementality. Library API only — no MCP/CLI wiring, watchers, or automatic tool execution.
 - F14.5.1 passive OData V4 metadata importer in `@fssync/intelligence` (`importODataArtifact`, CSN↔OData correlation, persistence under `.fssync/intelligence/providers/sap-odata/`). Local EDMX only; XXE/DTD fail-closed via `fast-xml-parser` + pre-scan. Does not prove runtime endpoints or CAP execution. Library API only.
@@ -24,6 +25,8 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). This project
 - Intelligence provider catalog marks `sap-csn` implemented for the bounded passive CSN slice.
 
 ### Fixed
+
+- F14.8: omit `includeIntelligence` section when even a fully shrunk intelligence payload would exceed `characterBudget`, so serialized envelopes stay within budget.
 
 - Inherited F9 Documentation Intelligence accuracy failures caused by missing Roslyn analyzer builds in fresh worktrees.
 

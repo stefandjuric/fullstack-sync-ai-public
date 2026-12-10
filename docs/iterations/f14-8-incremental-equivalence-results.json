@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.8",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "evaluatedAt": "2026-12-10T11:03:28.788Z"
+  },
+  "results": [
+    {
+      "sampleId": "procurement",
+      "mutation": "add-entity-to-csn-artifact",
+      "invocationCounts": {
+        "lifecycleAssessments": 2,
+        "sarifImports": 0,
+        "csnImports": 1,
+        "odataImports": 1,
+        "correlationRuns": 1,
+        "providerPersists": 2,
+        "correlationPersists": 1,
+        "lifecyclePersists": 1,
+        "fingerprintValidations": 2
+      },
+      "outcome": "correlation:recorrelate|openapi-cap:unsupported|sap-csn:reimport|sap-fiori:unsupported|sap-odata:reimport|sarif:skipped",
+      "generationConsistency": "coherent",
+      "fullRebuildEquivalent": true,
+      "notes": [
+        "firstActions=correlation:recorrelate,openapi-cap:unsupported,sap-csn:reimport,sap-fiori:unsupported,sap-odata:reimport,sarif:skipped",
+        "secondActions=correlation:no-change,openapi-cap:unsupported,sap-csn:no-change,sap-fiori:unsupported,sap-odata:no-change,sarif:skipped",
+        "secondCsnImports=0",
+        "secondOdataImports=0",
+        "afterMutationActions=correlation:recorrelate,openapi-cap:unsupported,sap-csn:reimport,sap-fiori:unsupported,sap-odata:reimport,sarif:skipped",
+        "afterMutationCsnImports=1",
+        "afterMutationOdataImports=1",
+        "afterMutationCorrRuns=1",
+        "noChangeReuse=true",
+        "mutatedEntityPresentInRebuild=true",
+        "odataPrimary=odata/ProcurementAdminService.edmx.xml",
+        "extraOdataArtifactsNotSelected=1"
+      ]
+    }
+  ],
+  "claims": {
+    "pairLevelCorrelationIncrementality": false,
+    "fileScopedReactRoslynIncrementality": false,
+    "fingerprintDrivenProviderReuse": true
+  }
+}

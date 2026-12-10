@@ -13,7 +13,7 @@
 
 | ID | Severity | Item |
 | --- | --- | --- |
-| L1 | P2 | Singular `sap-odata` snapshot persistence — multi-service EDMX requires sequential correlation |
+| L1 | P2 | ~~Singular `sap-odata` snapshot persistence~~ — **repaired in F15.1** (`inventory.json` + per-artifact snapshots) |
 | L2 | P2 | Inferred compiler CSN lacks `$location` — `source-location-missing` diagnostics expected |
 | L3 | P2 | CDS aspects (`cuid`, `managed`, …) intentionally unsupported |
 | L4 | P3 | No authentic OData V4.01 artifact observed for pinned compilers (V4.0 only) |

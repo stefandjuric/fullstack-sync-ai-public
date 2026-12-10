@@ -48,7 +48,7 @@ The tool stores a description of a task as metadata; production retrieval uses e
 | Passive SAP CAP CSN import (`importCsnArtifact`) | AVAILABLE (library API; imported-tool-claim semantic model only; no cds/MCP/CLI wiring) |
 | Cross-provider correlation (`correlateProviders`) | AVAILABLE (library API; evidence proposals/hooks; not dependency-graph edges; no MCP/CLI wiring) |
 | Provider discovery / lifecycle (`assessProviderLifecycle`) | AVAILABLE (library API; discovery ≠ import/analysis; no MCP/CLI wiring) |
-| Passive OData V4 metadata import (`importODataArtifact`) | AVAILABLE (library API; local EDMX only; imported-tool-claim; no runtime/CAP proof; no MCP/CLI wiring) |
+| Passive OData V4 metadata import (`importODataArtifact` / `importODataArtifacts`) | AVAILABLE (library API; multi-artifact inventory F15.1; local EDMX only; imported-tool-claim; no runtime/CAP proof; no MCP/CLI wiring) |
 | Incremental intelligence orchestration (`refreshIncrementalIntelligence`) | AVAILABLE (library API; fingerprint-driven passive provider refresh + monolithic correlation when required; not analyzer file-scoped incrementality; no MCP/CLI wiring) |
 | Unified application context intelligence (`includeIntelligence`) | AVAILABLE (opt-in on existing `get_task_context`; library packing in `@fssync/context`; default off; MCP inventory still 19) |
 | Authentic SAP CAP evaluation (F14.8 L0/L1) | AVAILABLE (eval harness + isolated provisioner; no production `cds`; see `docs/integrations/f14-8-authentic-evaluation.md`) |

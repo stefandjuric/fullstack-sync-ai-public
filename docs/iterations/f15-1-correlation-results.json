@@ -1,0 +1,24 @@
+{
+  "iteration": "F15.1",
+  "measuredAt": "2026-12-10",
+  "sample": "procurement/v9",
+  "odataArtifactCount": 2,
+  "statistics": {
+    "exact": 50,
+    "ambiguous": 4,
+    "unresolved": 69
+  },
+  "falseExactAdversarial": 0,
+  "expectedExactSatisfied": [
+    "ProcurementCatalogService.Suppliers",
+    "ProcurementAdminService.Contracts",
+    "ProcurementAdminService.Suppliers"
+  ],
+  "expectedExactMissing": [],
+  "exactTargetsWithArtifactProvenance": 50,
+  "notes": [
+    "Correlation remains monolithic across participating OData snapshots",
+    "Short-name Suppliers across Catalog and Admin does not produce false exact via name-hint",
+    "Pair-level incremental correlation is not claimed"
+  ]
+}

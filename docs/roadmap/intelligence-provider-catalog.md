@@ -31,7 +31,7 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `sap-csn` | CDS entities, elements, assocs, services, actions | artifact-import | Compiler CSN JSON | Model-aware CAP intelligence | `@fssync/intelligence` | Path containment; no module load / no cds | needed (format vs compiler) | implemented (F14.3 passive subset; synthetic fixtures only) | Authentic compiler corpus still required; no cds exec |
 | `sap-cds-source` | Source locations for CDS | native/managed later | `.cds` files | Better spans | Parser choice | No eval | needed | not-started | Parser license |
-| `sap-odata` | Entity sets, operations | artifact-import | local OData V4 EDMX | API/model correlation | `fast-xml-parser` (MIT) | No remote $metadata fetch; XXE/DTD rejected | needed | implemented (F14.5.1 passive V4 subset; synthetic fixtures) | Authentic compiler corpus still required; V2 rejected |
+| `sap-odata` | Entity sets, operations | artifact-import | local OData V4 EDMX (multi-artifact inventory F15.1) | API/model correlation | `fast-xml-parser` (MIT) | No remote $metadata fetch; XXE/DTD rejected | needed | implemented (F14.5.1 + F15.1 multi-service inventory; authentic CAP EDMX evaluated) | V2 rejected; no live `$metadata`; CLI wiring deferred to F15.2 |
 | `sap-fiori` | UI annotations, app descriptors | artifact-import | `manifest.json`, annotations | UI↔service links | JSON | Path allowlist | needed | not-started | Ambiguous apps |
 | `sap-ui5` | Controls/modules | artifact-import / native | UI5 manifests, JS | Frontend graph enrichment | — | No eval | needed | not-started | — |
 | `sap-cap-java` | Java handlers | native later | Java sources | Parity with Node CAP | Parser | No build exec | needed | not-started | — |
@@ -120,7 +120,7 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 ## Priority recommendation (post F14.7)
 
 1. SARIF (done in F14.2) → Semgrep/ESLint/CodeQL via SARIF  
-2. CSN + correlation + lifecycle + OData + incremental orchestration + **unified agent context (F14.7)** → **F14.8 real-world evaluation** → Fiori manifests  
+2. CSN + correlation + lifecycle + OData + incremental orchestration + **unified agent context (F14.7)** → **F14.8 real-world evaluation** → **F15.1 multi-service OData** → F15.2 CLI → Fiori manifests  
 3. LCOV + JUnit/TRX alignment with TI execution refs  
 4. CycloneDX ingest (complement release SBOM emit)  
 5. Git ownership / CODEOWNERS  

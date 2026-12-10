@@ -1,0 +1,16 @@
+{
+  "iteration": "F15.1",
+  "measuredAt": "2026-12-10",
+  "workload": "procurement authentic multi-service selective refresh",
+  "artifactCount": 2,
+  "invocationCounts": {
+    "fullMultiImportOdataImports": 2,
+    "noChangeOdataImports": 0,
+    "selectiveSingleArtifactOdataImports": 1,
+    "correlationRunsAfterSelective": 1
+  },
+  "notes": [
+    "Latency p50/p95 for authentic imports remain covered by F14.8 measureImportPerformance",
+    "Does not claim resolution of historical F14.4 correlation scalability limits"
+  ]
+}

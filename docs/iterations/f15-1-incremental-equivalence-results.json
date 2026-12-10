@@ -1,0 +1,17 @@
+{
+  "iteration": "F15.1",
+  "measuredAt": "2026-12-10",
+  "sample": "procurement/v9",
+  "selectedArtifactCount": 2,
+  "firstOdataImports": 2,
+  "noChangeOdataImports": 0,
+  "selectiveOdataImports": 1,
+  "correlationRunsAfterSelective": 1,
+  "remainingArtifactCount": 2,
+  "fullRebuildEquivalent": true,
+  "correlationScope": "monolithic-recompute-when-any-odata-participant-changes",
+  "notes": [
+    "Unchanged sibling OData artifact reused by fingerprint",
+    "CSN/SARIF untouched during OData-only selective refresh when fingerprints match"
+  ]
+}

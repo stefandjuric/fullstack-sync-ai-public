@@ -1,0 +1,31 @@
+{
+  "iteration": "F15.1",
+  "measuredAt": "2026-12-10",
+  "compilerVersions": {
+    "v9": "9.9.4 (pinned F14.8)",
+    "v10": "10.2.2 (pinned F14.8; not re-measured this iteration for multi-service)"
+  },
+  "samples": {
+    "bookshop": {
+      "artifactCount": 2,
+      "services": ["AdminService", "CatalogService"],
+      "duplicateShortNames": ["Books", "Books_texts", "Currencies", "Currencies_texts"]
+    },
+    "procurement": {
+      "artifactCount": 2,
+      "services": ["ProcurementAdminService", "ProcurementCatalogService"],
+      "duplicateShortNames": [
+        "CatalogItems",
+        "Categories",
+        "Categories_texts",
+        "Currencies",
+        "Currencies_texts",
+        "Materials",
+        "Suppliers"
+      ]
+    }
+  },
+  "preservedF14_8Tasks": 32,
+  "addedMultiServiceTasks": 8,
+  "productionCdsExecution": false
+}

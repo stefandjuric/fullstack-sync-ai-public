@@ -25,6 +25,7 @@ import {
   assessProviderLifecycle,
   correlateProviders,
   importCsnArtifact,
+  importODataArtifact,
   importSarifArtifact,
 } from '@fssync/intelligence';
 import { refreshLifecycleArtifacts } from '../apps/cli/src/lifecycle/index.js';
@@ -222,6 +223,49 @@ describe('scanner execution boundary', () => {
         nowIso: '2026-12-10T00:00:00.000Z',
       });
       expect(snap.providerId).toBe('cross-provider-correlation');
+      expect(fetches).toBe(0);
+      expect(fs.existsSync(sentinel)).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('OData importer does not fetch, shell out, or invoke cds', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-odata-noexec-'));
+    const sentinel = path.join(root, 'executed.txt');
+    fs.mkdirSync(path.join(root, 'srv/odata'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'srv/odata/metadata.xml'),
+      `<?xml version="1.0"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:DataServices>
+    <Schema Namespace="Demo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <EntityType Name="Books"><Key><PropertyRef Name="ID"/></Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+      </EntityType>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Books" EntityType="Demo.Books"/>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>`,
+    );
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+    try {
+      const snap = importODataArtifact({
+        projectRoot: root,
+        projectId: 'noexec-odata',
+        artifactPath: 'srv/odata/metadata.xml',
+        sourceSnapshotId: 'snap',
+        nowIso: '2026-12-10T00:00:00.000Z',
+      });
+      expect(snap.providerId).toBe('sap-odata');
+      expect(snap.runtimeProven).toBe(false);
       expect(fetches).toBe(0);
       expect(fs.existsSync(sentinel)).toBe(false);
     } finally {

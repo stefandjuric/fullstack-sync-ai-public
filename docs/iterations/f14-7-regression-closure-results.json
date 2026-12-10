@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7-regression-closure",
+  "evaluatedAt": "2026-12-10T10:54:14Z",
+  "baseDevelopHead": "cabd5ac4dcd413a6775e70504065bcf00e4c04ca",
+  "priorFeatureHead": "e439a410d3570b713610d64c7ef6c95e8bec04eb",
+  "branch": "feature/f14-real-world-evaluation",
+  "status": "CLOSED_MEASURED",
+  "environment": {
+    "node": "v24.14.1",
+    "os": "linux-7.0.0-44-generic-x86_64"
+  },
+  "checks": {
+    "roslynSourceBuild": "PASS",
+    "workspaceBuild": "PASS",
+    "typecheck": "PASS",
+    "completeTestSuite": "PASS",
+    "packPreview": "PASS",
+    "previewTarballRuntimeResolve": "PASS",
+    "mcpToolInventory": "PASS",
+    "includeIntelligenceTaskContext": "PASS"
+  },
+  "completeSuite": {
+    "testFilesPassed": 109,
+    "passed": 965,
+    "failed": 0,
+    "skipped": 1,
+    "total": 966,
+    "durationSecondsApprox": 554,
+    "exitCode": 0,
+    "source": "executed pnpm test (not expected placeholder)"
+  },
+  "packPreview": {
+    "tarball": "fullstack-sync-ai-0.1.0-preview.1.tgz",
+    "includesIntelligence": true,
+    "fastXmlParserDeclared": true,
+    "cleanInstallResolvedRuntimeDeps": true,
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+  },
+  "mcp": {
+    "toolCount": 19,
+    "includeIntelligenceDefault": false,
+    "includeIntelligenceOptInVerified": true,
+    "verificationTestsPassed": 23
+  },
+  "invariants": {
+    "mcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactOptIn": true,
+    "includeIntelligenceDefault": false
+  }
+}

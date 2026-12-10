@@ -1,0 +1,104 @@
+{
+  "iteration": "F15.2.1",
+  "measuredAt": "2026-12-10T18:49:50.425Z",
+  "cases": [
+    {
+      "id": "invalid-subcommand",
+      "exitCode": 2,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": "Unknown intelligence subcommand \"nope\". Expected discover, status, import, refresh, or correlate.\n"
+    },
+    {
+      "id": "missing-provider",
+      "exitCode": 2,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": "Missing --provider (expected sarif, sap-csn, or sap-odata).\n"
+    },
+    {
+      "id": "unsupported-provider",
+      "exitCode": 2,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": "Unknown --provider \"telepathy\". Expected sarif, sap-csn, or sap-odata.\n"
+    },
+    {
+      "id": "missing-artifact",
+      "exitCode": 1,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    },
+    {
+      "id": "path-traversal",
+      "exitCode": 1,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    },
+    {
+      "id": "malformed-csn",
+      "exitCode": 1,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    },
+    {
+      "id": "invalid-edmx",
+      "exitCode": 1,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    },
+    {
+      "id": "unsafe-xml-xxe",
+      "exitCode": 1,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    },
+    {
+      "id": "symlink-escape",
+      "exitCode": 1,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    },
+    {
+      "id": "ambiguous-multi-artifact-csn",
+      "exitCode": 2,
+      "expectedNonZero": true,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": "sap-csn import accepts exactly one --artifact path (received 2).\n"
+    },
+    {
+      "id": "successful-no-change",
+      "exitCode": 0,
+      "expectedNonZero": false,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    },
+    {
+      "id": "missing-project",
+      "exitCode": 0,
+      "expectedNonZero": false,
+      "jsonParseable": true,
+      "pass": true,
+      "stderrPreview": ""
+    }
+  ],
+  "ok": true,
+  "failed": []
+}

@@ -1,0 +1,193 @@
+{
+  "iteration": "F15.2.1",
+  "measuredAt": "2026-12-10",
+  "commands": {
+    "releaseExportPlan": {
+      "command": "pnpm release:export:plan",
+      "status": "REVIEW_REQUIRED",
+      "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+      "includeCount": 796,
+      "findingCount": 106,
+      "reviewRequiredCount": 122,
+      "packageClosureMissing": [],
+      "passivePresent": true,
+      "licenseApproved": true,
+      "mitStamp": false,
+      "findingCategories": {
+        "HEURISTIC_SECRET_INDICATOR": 55,
+        "PRIVATE_PROJECT_MATERIAL": 25,
+        "ABSOLUTE_DEVELOPER_PATH": 14,
+        "HUMAN_REVIEW_REQUIRED": 9,
+        "LOCAL_SNAPSHOT": 1,
+        "UNKNOWN_CONTENT": 1,
+        "GIT_HISTORY": 1
+      }
+    },
+    "packPreview": {
+      "command": "pnpm pack:preview",
+      "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+      "version": "0.1.0-preview.1",
+      "private": true,
+      "license": "Apache-2.0",
+      "forbiddenMatches": 0,
+      "mcpProductionTools": 19,
+      "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA"
+    }
+  },
+  "blockers": [
+    {
+      "id": "EXPORT_HEURISTIC_SECRET_INDICATORS",
+      "category": "B",
+      "gate": "HEURISTIC_SECRET_INDICATOR ×55",
+      "status": "OPEN_FOR_PUBLICATION",
+      "classification": "security_requirement",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "release:export:plan findings (test fixtures with token heuristics; 0 confirmed live secrets claimed by prior Decision D)",
+      "remediation": "Owner re-review / accept residual heuristics or sanitize flagged fixtures for export candidate"
+    },
+    {
+      "id": "EXPORT_PRIVATE_PROJECT_MATERIAL",
+      "category": "B",
+      "gate": "PRIVATE_PROJECT_MATERIAL ×25",
+      "status": "OPEN_FOR_PUBLICATION",
+      "classification": "security_requirement",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "release:export:plan",
+      "remediation": "Confirm exclusions or sanitize references before npm export candidate"
+    },
+    {
+      "id": "EXPORT_ABSOLUTE_DEVELOPER_PATHS",
+      "category": "B",
+      "gate": "ABSOLUTE_DEVELOPER_PATH ×14",
+      "status": "OPEN_FOR_PUBLICATION",
+      "classification": "security_requirement",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "release:export:plan",
+      "remediation": "Remove absolute developer paths from exportable docs/examples"
+    },
+    {
+      "id": "EXPORT_HUMAN_REVIEW_REQUIRED",
+      "category": "A",
+      "gate": "HUMAN_REVIEW_REQUIRED ×9 + REVIEW_REQUIRED status",
+      "status": "OPEN_FOR_PUBLICATION",
+      "classification": "publication_prerequisite",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "plan status=REVIEW_REQUIRED",
+      "remediation": "Complete human review of unsupported/unreviewed file types"
+    },
+    {
+      "id": "LICENSE_APACHE_APPROVED",
+      "category": "C",
+      "gate": "licenseApproved=true",
+      "status": "CLEARED",
+      "classification": "licensing",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": false,
+      "evidence": "Apache-2.0 LICENSE/NOTICE; mitStamp=false",
+      "remediation": "none"
+    },
+    {
+      "id": "PACKAGE_CLOSURE",
+      "category": "A",
+      "gate": "packageClosureMissing=(none)",
+      "status": "CLEARED",
+      "classification": "technical_package_readiness",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": false,
+      "evidence": "passivePresent=true; intelligence included in pack-preview",
+      "remediation": "none"
+    },
+    {
+      "id": "CONTROLLED_EXECUTION_DISABLED",
+      "category": "A",
+      "gate": "DISABLED_FOR_PUBLIC_ALPHA",
+      "status": "ACCEPTED_CONSTRAINT",
+      "classification": "intentionally_deferred_capability",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": false,
+      "evidence": "pack-preview fssyncDistribution.controlledExecution",
+      "remediation": "Do not enable; not an implementation defect",
+      "policyNote": "If a future release policy required controlled execution COMPLETE, that would conflict with public-alpha policy — owner review only; do not enable here."
+    },
+    {
+      "id": "INTELLIGENCE_CLI_ONBOARDING",
+      "category": "D",
+      "gate": "Developer quickstart",
+      "status": "CLEARED_BY_F15_2_1",
+      "classification": "documentation_onboarding",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": false,
+      "evidence": "docs/integrations/intelligence-cli-quickstart.md",
+      "remediation": "none"
+    },
+    {
+      "id": "CURSOR_IDE_MANUAL_VALIDATION",
+      "category": "D",
+      "gate": "Real Cursor workflow",
+      "status": "PENDING",
+      "classification": "publication_prerequisite",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "docs/integrations/cursor-intelligence-validation.md",
+      "remediation": "Owner executes checklist in Cursor IDE"
+    },
+    {
+      "id": "INDEPENDENT_USER_PILOT",
+      "category": "E",
+      "gate": "Independent pilot",
+      "status": "DEFERRED",
+      "classification": "owner_approval",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "prior F13/F14 release readiness docs",
+      "remediation": "Schedule independent pilot"
+    },
+    {
+      "id": "OWNER_DECISION_PUBLICATION",
+      "category": "F",
+      "gate": "Owner Decision J / publication authorization",
+      "status": "NOT_AUTHORIZED",
+      "classification": "owner_approval",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "docs/roadmap/open-source-release-blockers.json",
+      "remediation": "Explicit owner authorization"
+    },
+    {
+      "id": "NPM_AUTHENTICATION",
+      "category": "G",
+      "gate": "npm login / publish",
+      "status": "PENDING",
+      "classification": "publication_prerequisite",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "AGENTS.md / F13.4b notes — interactive npm login pending",
+      "remediation": "Owner npm login; absence is not a technical package defect"
+    },
+    {
+      "id": "VERSION_SELECTION",
+      "category": "H",
+      "gate": "Version / tag selection for next publish",
+      "status": "PENDING",
+      "classification": "publication_prerequisite",
+      "blocksReleasePreparation": false,
+      "blocksFinalPublication": true,
+      "evidence": "preview 0.1.0-preview.1 vs published 0.1.0-alpha.1 drift (intelligence CLI only on develop/preview)",
+      "remediation": "Owner chooses next semver including F15.2 CLI before npm publish"
+    }
+  ],
+  "categorySummary": {
+    "A_technical_package_readiness": "Technically ready for a dedicated release-preparation iteration (closure complete; export still REVIEW_REQUIRED for publication)",
+    "B_security_privacy": "Heuristic/private-path findings remain publication blockers; not cleared without content review",
+    "C_licensing": "Apache-2.0 approved",
+    "D_documentation_onboarding": "CLI quickstart verified; Cursor IDE pending",
+    "E_independent_pilot": "Deferred",
+    "F_owner_approval": "Publication not authorized",
+    "G_npm_auth": "Pending interactive login",
+    "H_version_selection": "Pending — preview ≠ published alpha"
+  }
+}

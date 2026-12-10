@@ -201,6 +201,8 @@ Owner Decision A selected **Apache License 2.0**. See [LICENSE](LICENSE), [NOTIC
 | --- | --- |
 | [docs/quickstart.md](docs/quickstart.md) | Verified installation and first useful result |
 | [docs/cli-reference.md](docs/cli-reference.md) | CLI commands including F15.2 `intelligence` |
+| [docs/integrations/intelligence-cli-quickstart.md](docs/integrations/intelligence-cli-quickstart.md) | Verified preview-package intelligence CLI + MCP quickstart (F15.2.1) |
+| [docs/integrations/cursor-intelligence-validation.md](docs/integrations/cursor-intelligence-validation.md) | Owner Cursor IDE checklist (manual pending) |
 | [docs/mcp-integration.md](docs/mcp-integration.md) | MCP tools, trust model, budgets |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Recovery guidance |
 | [docs/capability-matrix.md](docs/capability-matrix.md) | Capability and limitation matrix |

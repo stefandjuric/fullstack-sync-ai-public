@@ -1,0 +1,124 @@
+{
+  "iteration": "F15.2.1",
+  "measuredAt": "2026-12-10T18:49:50.425Z",
+  "toolCount": 19,
+  "toolNames": [
+    "detect_documentation_drift",
+    "detect_test_gaps",
+    "generate_tests",
+    "get_affected_tests",
+    "get_business_rules",
+    "get_change_impact",
+    "get_contract_operation",
+    "get_dependency_graph",
+    "get_documentation_status",
+    "get_feature_context",
+    "get_findings",
+    "get_requirements",
+    "get_scan_summary",
+    "get_task_context",
+    "get_test_context",
+    "get_test_quality",
+    "list_features",
+    "plan_tests",
+    "scan_project"
+  ],
+  "baselineHasIntelligence": false,
+  "includeIntelligenceDefaultOff": true,
+  "budgets": {
+    "4000": {
+      "chars": 83,
+      "withinBudget": true,
+      "isError": true,
+      "enabled": false,
+      "hasCsn": false,
+      "hasOdata": false,
+      "hasSarif": false,
+      "hasCorrelations": false,
+      "generationConsistencyRef": null,
+      "untrustedSourceData": false,
+      "omittedByBudget": null,
+      "providerCurrencies": {},
+      "sampleCsn": [],
+      "sampleOdata": [],
+      "compact": false
+    },
+    "12000": {
+      "chars": 5854,
+      "withinBudget": true,
+      "isError": false,
+      "enabled": true,
+      "hasCsn": true,
+      "hasOdata": false,
+      "hasSarif": false,
+      "hasCorrelations": false,
+      "generationConsistencyRef": "partial",
+      "untrustedSourceData": true,
+      "omittedByBudget": {
+        "csn": 0,
+        "odata": 7,
+        "odataOperations": 2,
+        "sarif": 0,
+        "correlations": 0
+      },
+      "providerCurrencies": {
+        "sarif": "current",
+        "sap-csn": "current",
+        "sap-odata": "current",
+        "correlation": "stale"
+      },
+      "sampleCsn": [
+        "fssync.eval.procurement.Suppliers",
+        "ProcurementAdminService.Contracts",
+        "ProcurementCatalogService.Suppliers"
+      ],
+      "sampleOdata": [],
+      "compact": false
+    },
+    "80000": {
+      "chars": 8720,
+      "withinBudget": true,
+      "isError": false,
+      "enabled": true,
+      "hasCsn": true,
+      "hasOdata": true,
+      "hasSarif": false,
+      "hasCorrelations": false,
+      "generationConsistencyRef": "partial",
+      "untrustedSourceData": true,
+      "omittedByBudget": {
+        "csn": 0,
+        "odata": 0,
+        "odataOperations": 0,
+        "sarif": 0,
+        "correlations": 0
+      },
+      "providerCurrencies": {
+        "sarif": "current",
+        "sap-csn": "current",
+        "sap-odata": "current",
+        "correlation": "stale"
+      },
+      "sampleCsn": [
+        "fssync.eval.procurement.Suppliers",
+        "ProcurementAdminService.Contracts",
+        "ProcurementCatalogService.Suppliers"
+      ],
+      "sampleOdata": [
+        "ProcurementAdminService.Contracts",
+        "ProcurementCatalogService.Suppliers",
+        "ProcurementAdminService.Suppliers"
+      ],
+      "compact": false
+    }
+  },
+  "compact": {
+    "chars": 4093,
+    "withinBudget": true,
+    "enabled": true,
+    "hasCsn": true
+  },
+  "inventoryUnchangedByMcp": true,
+  "budgetFloorOmitsIntelligence": true,
+  "ok": true
+}

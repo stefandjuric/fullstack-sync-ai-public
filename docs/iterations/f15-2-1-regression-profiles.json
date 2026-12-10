@@ -1,0 +1,89 @@
+{
+  "iteration": "F15.2.1",
+  "measuredAt": "2026-12-10",
+  "totalRegisteredTests": 998,
+  "testFiles": 115,
+  "note": "F15.2.1 added exit-code and installed-MCP handoff tests (+6 vs F15.2's 992).",
+  "profiles": {
+    "standardPublicRepository": {
+      "id": "Profile-B",
+      "description": "Clean checkout without local evaluation corpora or research runtimes",
+      "passed": 982,
+      "failed": 0,
+      "skipped": 10,
+      "evidence": "Complete suite terminal 191132 (F15.2 post-merge clean-tree run)",
+      "skips": [
+        {
+          "suite": "packages/eval/src/f14-8-authentic-eval.test.ts",
+          "describe": "F14.8 authentic compiler artifact evaluation",
+          "condition": "describe.skipIf(!authenticArtifactsAvailable()) — missing .local/f14-8-eval/generated/{bookshop,procurement}/v9/model.csn.json",
+          "tests": [
+            "imports authentic bookshop CSN/EDMX against independent ground truth",
+            "imports authentic procurement CSN/EDMX against independent ground truth",
+            "correlates authentic CSN↔OData with zero adversarial false exact short-name hits",
+            "verifies incremental refresh reuse and mutation reimport on authentic artifacts",
+            "records reproducible authentic import/correlation timings",
+            "resolves both compiler pins when provisioned"
+          ]
+        },
+        {
+          "suite": "packages/eval/src/f15-1-multi-service-eval.test.ts",
+          "describe": "F15.1 authentic multi-service evaluation",
+          "condition": "describe.skipIf(!authenticArtifactsAvailable()) — same F14.8 generated corpus probes",
+          "tests": [
+            "imports multiple authentic EDMX artifacts into one inventory",
+            "correlates across multi-service artifacts with zero false exact short-name hits",
+            "selectively refreshes one changed OData artifact and reuses others"
+          ]
+        },
+        {
+          "suite": "packages/retrieval/src/model2vec-eval.test.ts",
+          "describe": "F14-R4 Model2Vec evaluation (provisioned research runtime)",
+          "condition": "describe.runIf(provisioned) where provisioned = exists(.local/f14-r4-model2vec/venv/bin/python)",
+          "tests": [
+            "provisions offline, measures A–G ablations, and writes iteration artifacts"
+          ]
+        }
+      ],
+      "alwaysRunFixtureProbes": [
+        "F14.8 authentic corpus provisioning fixtures / ships independently authored procurement CDS and frozen ground truth",
+        "F15.1 multi-service ground truth fixtures / preserves F14.8 32-task corpus and adds multi-service tasks",
+        "F14-R4 Model2Vec eval gate when unprovisioned / documents skip when research venv absent"
+      ]
+    },
+    "provisionedAuthenticCap": {
+      "id": "Profile-A",
+      "description": "Public-safe F14.8/F15.1 compiler artifacts present under .local/f14-8-eval (gitignored; not CI-mandatory)",
+      "passed": 997,
+      "failed": 0,
+      "skipped": 1,
+      "testFiles": 115,
+      "durationSeconds": 360.54,
+      "exitCode": 0,
+      "measuredAt": "2026-12-10T18:57:10Z",
+      "gates": {
+        "roslynSourceBuild": "PASS",
+        "typecheck": "PASS",
+        "completeTestSuite": "PASS"
+      },
+      "enablesAdditionalTests": 9,
+      "remainingOptionalSkip": {
+        "suite": "packages/retrieval/src/model2vec-eval.test.ts",
+        "condition": "Model2Vec research venv absent",
+        "tests": 1
+      }
+    },
+    "optionalModel2VecResearch": {
+      "description": "Owner-approved offline Model2Vec research runtime under .local/f14-r4-model2vec",
+      "mandatoryInCi": false,
+      "testsWhenProvisioned": 1
+    }
+  },
+  "reconciliation": {
+    "nineAdditionalSkipsWithoutCorpus": [
+      "6 × F14.8 authentic compiler artifact evaluation",
+      "3 × F15.1 authentic multi-service evaluation"
+    ],
+    "arithmetic": "982 + 9 = 991 passed; skipped 10 → 1 when corpus present and Model2Vec absent"
+  }
+}

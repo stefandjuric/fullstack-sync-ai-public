@@ -1,0 +1,45 @@
+{
+  "iteration": "F15.2.1",
+  "measuredAt": "2026-12-10",
+  "provenance": {
+    "note": "Original F15.2 owner prompt was truncated mid-delivery in the agent transcript (~2919 chars). A1–A31 below are reconstructed from that truncated objective, the published C1–C18 matrix, F15.2 specification/command surface, and the F15.2.1 verification attention list so requirements do not silently disappear.",
+    "publishedGates": "docs/iterations/f15-2-acceptance-matrix.json (C1–C18)",
+    "f15_2_verdict_preserved": "F15_2_INTELLIGENCE_CLI_INTEGRATION_COMPLETE"
+  },
+  "requirements": [
+    { "id": "A1", "requirement": "Provider discovery is read-only (never auto-imports)", "mappedGates": ["C1"], "status": "VERIFIED", "evidence": "intelligence.test.ts discover; installed CLI workflow discover step" },
+    { "id": "A2", "requirement": "Explicit SARIF import via CLI", "mappedGates": ["C2"], "status": "VERIFIED", "evidence": "installed import-sarif exit 0" },
+    { "id": "A3", "requirement": "Explicit SAP CSN import via CLI", "mappedGates": ["C2"], "status": "VERIFIED", "evidence": "installed import-csn exit 0" },
+    { "id": "A4", "requirement": "Explicit multi-artifact OData import via CLI", "mappedGates": ["C2", "C3"], "status": "VERIFIED", "evidence": "installed import-odata-multi artifactCount=2" },
+    { "id": "A5", "requirement": "Multi-artifact selection semantics preserved (F15.1)", "mappedGates": ["C3", "C6"], "status": "VERIFIED", "evidence": "selective refresh odataImports=1; status retains 2 artifacts" },
+    { "id": "A6", "requirement": "Intelligence status without refresh/analyzers", "mappedGates": ["C4"], "status": "VERIFIED", "evidence": "status command; notes analysisCompleted=false" },
+    { "id": "A7", "requirement": "Dry-run refresh plans without persisting imports", "mappedGates": ["C5"], "status": "VERIFIED", "evidence": "dryRun true; invocations.odataImports=0" },
+    { "id": "A8", "requirement": "Dry-run filesystem invariance", "mappedGates": ["C5"], "status": "VERIFIED", "evidence": "fingerprint before/after identical; f15-2-1-exit-codes dry-run test" },
+    { "id": "A9", "requirement": "NO_CHANGE refresh zero unnecessary OData imports", "mappedGates": ["C6"], "status": "VERIFIED", "evidence": "refresh-no-change odataImports=0" },
+    { "id": "A10", "requirement": "Selective refresh reuses unchanged artifacts", "mappedGates": ["C6"], "status": "VERIFIED", "evidence": "selectiveOdataImports=1 with 2 configured artifacts" },
+    { "id": "A11", "requirement": "Correlation preparation via CLI", "mappedGates": ["C7"], "status": "VERIFIED", "evidence": "correlate exit 0; correlationCount>0" },
+    { "id": "A12", "requirement": "Readiness/blocked diagnostics via discover plan", "mappedGates": ["C8"], "status": "VERIFIED", "evidence": "discover plan.blockedOperations / items" },
+    { "id": "A13", "requirement": "Human-readable console output", "mappedGates": ["C9"], "status": "VERIFIED", "evidence": "render.ts + --help; default format console" },
+    { "id": "A14", "requirement": "Machine-readable JSON without mixed progress logs", "mappedGates": ["C9"], "status": "VERIFIED", "evidence": "installed steps jsonParseable; stderr empty on success path" },
+    { "id": "A15", "requirement": "Distinct exit codes for success vs failed execution", "mappedGates": ["C10"], "status": "VERIFIED", "evidence": "f15-2-1-cli-exit-code-results.json; exit 0/1/2 matrix" },
+    { "id": "A16", "requirement": "Invalid arguments / unsupported provider rejected", "mappedGates": ["C10"], "status": "VERIFIED", "evidence": "exit 2 cases" },
+    { "id": "A17", "requirement": "Missing artifact / path traversal / symlink escape rejected", "mappedGates": ["C11"], "status": "VERIFIED", "evidence": "exit-code results + intelligence security test" },
+    { "id": "A18", "requirement": "Malformed CSN / invalid EDMX / unsafe XML rejected", "mappedGates": ["C11", "C17"], "status": "VERIFIED", "evidence": "malformed-csn, invalid-edmx, unsafe-xml-xxe non-zero" },
+    { "id": "A19", "requirement": "Ambiguous artifact selection rejected for single-artifact providers", "mappedGates": ["C10"], "status": "VERIFIED", "evidence": "ambiguous-multi-artifact-csn exit 2" },
+    { "id": "A20", "requirement": "Partial failure / previous-valid OData recovery", "mappedGates": [], "status": "VERIFIED", "evidence": "CLI fix: failedPaths ⇒ exit 1 while retaining current catalog entry; f15-2-1-exit-codes test" },
+    { "id": "A21", "requirement": "Stale/incomplete generations not labeled coherent current", "mappedGates": ["C4"], "status": "PARTIALLY_VERIFIED", "evidence": "status/MCP expose freshness + generationConsistencyRef=partial; selective refresh can leave correlation freshness stale by design when generation hashes diverge" },
+    { "id": "A22", "requirement": "Actual installed-package CLI execution", "mappedGates": ["C14"], "status": "VERIFIED", "evidence": "f15-2-1-installed-package-results.json + cli-workflow-results.json" },
+    { "id": "A23", "requirement": "Actual installed MCP stdio (19 tools)", "mappedGates": ["C12"], "status": "VERIFIED", "evidence": "f15-2-1-mcp-workflow-results.json toolCount=19" },
+    { "id": "A24", "requirement": "includeIntelligence default off; opt-in returns CLI-prepared evidence", "mappedGates": ["C13"], "status": "VERIFIED", "evidence": "baselineHasIntelligence false; 80k hasCsn+hasOdata" },
+    { "id": "A25", "requirement": "Context budget compliance at 4k/12k/80k", "mappedGates": [], "status": "VERIFIED", "evidence": "all withinBudget; 4k omits/errors per F14.8 floor repair without overrun" },
+    { "id": "A26", "requirement": "Authentic multi-service CAP workflow via installed CLI", "mappedGates": ["C3", "C14"], "status": "VERIFIED", "evidence": "procurement v9 authentic EDMX/CSN through installed fssync" },
+    { "id": "A27", "requirement": "No scanner/cds/$metadata; schemas preserved", "mappedGates": ["C17", "C18"], "status": "VERIFIED", "evidence": "notes + pack markers; graph 1.1.0 / OData 1.1.0 / snapshot 1.0.0 unchanged" },
+    { "id": "A28", "requirement": "Pack-preview includes intelligence + MCP", "mappedGates": ["C14"], "status": "VERIFIED", "evidence": "pack-preview summary; hasIntelligence/hasMcp/fast-xml-parser" },
+    { "id": "A29", "requirement": "Public docs describe supported CLI behavior", "mappedGates": ["C16"], "status": "VERIFIED", "evidence": "intelligence-cli-quickstart.md + cli-reference (F15.2)" },
+    { "id": "A30", "requirement": "Complete regression suite executed with measured totals", "mappedGates": ["C15"], "status": "VERIFIED", "evidence": "Provisioned profile 997 passed / 0 failed / 1 skipped (115 files); standard skip profile documented separately" },
+    { "id": "A31", "requirement": "Cursor IDE manual validation of CLI-prepared intelligence", "mappedGates": [], "status": "NOT_VERIFIED", "evidence": "cursor-intelligence-validation.md checklist prepared; IDE execution PENDING" }
+  ],
+  "cGateCoverage": {
+    "C1-C18": "All published PASS gates retained; F15.2.1 adds installed-package depth without rewriting historical F15.2 evidence files"
+  }
+}

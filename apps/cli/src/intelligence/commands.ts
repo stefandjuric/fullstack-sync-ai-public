@@ -335,8 +335,13 @@ export function runIntelligenceImport(options: IntelligenceCommandOptions): numb
     imported.artifactCount = result.inventory.entries.filter(
       (e: { state: string }) => e.state === 'current',
     ).length;
-    if (result.imported.length === 0 && result.failedPaths.length > 0) {
-      writeImportResult(options, imported, 'failed');
+    if (result.failedPaths.length > 0) {
+      // Preserve successful/previous-valid artifacts, but fail the requested import.
+      writeImportResult(
+        options,
+        imported,
+        result.imported.length === 0 ? 'failed' : 'ok',
+      );
       return 1;
     }
   }

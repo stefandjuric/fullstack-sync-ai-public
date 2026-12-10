@@ -1,4 +1,4 @@
-import { cacheKey, configHash } from '../identity.js';
+import { cacheKey, configHash, sha256OfFileBytes } from '../identity.js';
 import { correlateProviders } from '../correlation/engine.js';
 import { persistCorrelationSnapshot } from '../correlation/persist.js';
 import type { CorrelationSnapshot } from '../correlation/types.js';
@@ -11,13 +11,19 @@ import type {
   ProviderLifecyclePlan,
   ProviderLifecycleStatus,
 } from '../lifecycle/types.js';
+import fs from 'node:fs';
 import { importODataArtifact } from '../odata/import-odata.js';
-import { persistODataImportSnapshot } from '../odata/persist.js';
+import {
+  deselectODataArtifactsNotIn,
+  loadODataArtifactInventory,
+  persistODataImportSnapshot,
+} from '../odata/persist.js';
+import { resolveContainedPath } from '../path-safety.js';
 import { persistSarifImportSnapshot } from '../persist.js';
 import { importSarifArtifact } from '../sarif/import-sarif.js';
 import type { ProviderDiagnostic } from '../types.js';
 import { isExecutablePassiveProvider } from './dependencies.js';
-import { resolveProviderArtifact } from './resolve-candidates.js';
+import { resolveODataArtifacts, resolveProviderArtifact } from './resolve-candidates.js';
 import type {
   GenerationConsistency,
   IncrementalRefreshRequest,
@@ -389,30 +395,138 @@ export function refreshIncrementalIntelligence(
           participatingCacheKeys['sap-csn'] = snap.cacheKey;
         }
       } else {
-        invocations.odataImports += 1;
-        const snap = importODataArtifact({
-          projectRoot: request.projectRoot,
-          projectId: request.projectId,
-          artifactPath: resolved.path,
-          sourceSnapshotId: request.sourceSnapshotId,
-          sourceSnapshotContentHash: request.sourceSnapshotContentHash,
-          nowIso: refreshedAt,
-        });
-        completeness = snap.completeness;
-        resultCacheKey = snap.cacheKey;
-        stageDiagnostics.push(...snap.diagnostics);
-        if (snap.completeness !== 'failed' && persist) {
-          persistODataImportSnapshot(request.projectRoot, snap);
-          invocations.providerPersists += 1;
-          status = 'executed';
-          participatingCacheKeys['sap-odata'] = snap.cacheKey;
-        } else if (snap.completeness === 'failed') {
-          status = 'failed';
-          reason = 'OData import failed — previous-valid snapshot retained';
+        const multi = resolveODataArtifacts(preLifecycle.candidates, request);
+        if ('error' in multi) {
+          status = 'blocked';
           action = 'blocked';
+          reason = multi.error;
+          stageDiagnostics.push({
+            code: 'ORCHESTRATION_CANDIDATE_UNRESOLVED',
+            severity: 'error',
+            message: multi.error,
+            stage: 'collect',
+          });
         } else {
-          status = 'executed';
-          participatingCacheKeys['sap-odata'] = snap.cacheKey;
+          const inventoryBefore = loadODataArtifactInventory(request.projectRoot, {
+            expectedProjectId: request.projectId,
+          });
+          const priorByPath = new Map(
+            (inventoryBefore.inventory?.entries ?? [])
+              .filter((e) => e.state === 'current' || e.state === 'stale')
+              .map((e) => [e.relativePath, e]),
+          );
+          let anyFailed = false;
+          let anyImported = false;
+          let lastCacheKey: string | undefined;
+          const reused: string[] = [];
+          const importedPaths: string[] = [];
+
+          for (const artifactPath of multi.paths) {
+            invocations.fingerprintValidations += 1;
+            const contained = resolveContainedPath(request.projectRoot, artifactPath);
+            if (!contained) {
+              anyFailed = true;
+              stageDiagnostics.push({
+                code: 'ORCHESTRATION_ODATA_PATH_REJECTED',
+                severity: 'error',
+                message: `OData path rejected: ${artifactPath}`,
+                stage: 'collect',
+              });
+              continue;
+            }
+            let fileFp: string | undefined;
+            try {
+              fileFp = sha256OfFileBytes(fs.readFileSync(contained.absolute));
+            } catch (error) {
+              anyFailed = true;
+              stageDiagnostics.push({
+                code: 'ORCHESTRATION_ODATA_READ_FAILED',
+                severity: 'error',
+                message: error instanceof Error ? error.message : String(error),
+                stage: 'collect',
+              });
+              continue;
+            }
+            const prior = priorByPath.get(artifactPath);
+            const force = forceSet.has('sap-odata');
+            if (
+              !force &&
+              prior &&
+              prior.contentFingerprint === fileFp &&
+              prior.state === 'current'
+            ) {
+              reused.push(artifactPath);
+              lastCacheKey = prior.cacheKey;
+              continue;
+            }
+
+            invocations.odataImports += 1;
+            const snap = importODataArtifact({
+              projectRoot: request.projectRoot,
+              projectId: request.projectId,
+              artifactPath,
+              sourceSnapshotId: request.sourceSnapshotId,
+              sourceSnapshotContentHash: request.sourceSnapshotContentHash,
+              nowIso: refreshedAt,
+            });
+            stageDiagnostics.push(...snap.diagnostics);
+            if (snap.completeness === 'failed') {
+              anyFailed = true;
+              continue;
+            }
+            if (persist) {
+              persistODataImportSnapshot(request.projectRoot, snap);
+              invocations.providerPersists += 1;
+            }
+            anyImported = true;
+            importedPaths.push(artifactPath);
+            lastCacheKey = snap.cacheKey;
+          }
+
+          if (persist) {
+            deselectODataArtifactsNotIn(request.projectRoot, multi.paths, {
+              projectId: request.projectId,
+              sourceSnapshotId: request.sourceSnapshotId,
+              sourceSnapshotContentHash: request.sourceSnapshotContentHash,
+              nowIso: refreshedAt,
+            });
+          }
+
+          const inventoryAfter = loadODataArtifactInventory(request.projectRoot, {
+            expectedProjectId: request.projectId,
+          });
+          resultCacheKey =
+            inventoryAfter.inventory?.inventoryCacheKey ?? lastCacheKey ?? previousCacheKey;
+          completeness =
+            inventoryAfter.inventory?.aggregateCompleteness ??
+            (anyFailed ? 'partial' : 'complete');
+
+          if (anyImported && !anyFailed) {
+            status = 'executed';
+            action = 'reimport';
+            reason = `OData selective import: imported=${importedPaths.length} reused=${reused.length}`;
+          } else if (anyImported && anyFailed) {
+            status = 'executed';
+            action = 'reimport';
+            reason = `OData partial import: imported=${importedPaths.length} failed-others reused=${reused.length}`;
+            completeness = 'partial';
+          } else if (!anyImported && reused.length === multi.paths.length && multi.paths.length > 0) {
+            status = 'reused';
+            action = 'reuse';
+            reason = `OData fingerprints unchanged for ${reused.length} artifact(s)`;
+            completeness = 'complete';
+          } else if (anyFailed && !anyImported) {
+            status = 'failed';
+            action = 'blocked';
+            reason = 'OData import failed — previous-valid artifact snapshots retained';
+          } else {
+            status = 'executed';
+            action = 'reimport';
+            reason = 'OData multi-artifact refresh completed';
+          }
+          if (resultCacheKey) {
+            participatingCacheKeys['sap-odata'] = resultCacheKey;
+          }
         }
       }
     } catch (error) {

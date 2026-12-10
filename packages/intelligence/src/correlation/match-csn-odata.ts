@@ -17,6 +17,20 @@ function capServiceQualifiedMatch(csnQualified: string, odataQualified: string):
   return false;
 }
 
+function artifactProvenanceSuffix(odata: ODataImportSnapshot): string {
+  const fromDef = odata.definitions.find((d) => d.artifactId)?.artifactId;
+  if (fromDef) return `#${fromDef}`;
+  const pathHint = odata.artifactHashes[0]?.path;
+  if (pathHint) return `#path:${pathHint}`;
+  return '';
+}
+
+function withArtifactProvenance(targetId: string, odata: ODataImportSnapshot): string {
+  const suffix = artifactProvenanceSuffix(odata);
+  if (!suffix || targetId.includes(suffix)) return targetId;
+  return `${targetId}${suffix}`;
+}
+
 function build(input: {
   readonly projectId: string;
   readonly csn: CsnImportSnapshot;
@@ -36,12 +50,16 @@ function build(input: {
 }): CorrelationRecord {
   const freshness =
     input.csn.freshness === 'stale' || input.odata.freshness === 'stale' ? 'stale' : 'current';
+  const targetEvidenceId = withArtifactProvenance(input.targetId, input.odata);
+  const candidateTargetIds = input.candidateTargetIds?.map((id) =>
+    withArtifactProvenance(id, input.odata),
+  );
   return {
     id: correlationRecordId({
       projectId: input.projectId,
       relationshipType: input.relationshipType,
       sourceEvidenceId: input.sourceId,
-      targetEvidenceId: input.targetId,
+      targetEvidenceId,
       resolution: input.resolution,
       matchMechanism: input.matchMechanism,
     }),
@@ -52,7 +70,7 @@ function build(input: {
     sourceProviderId: 'sap-csn',
     sourceEvidenceId: input.sourceId,
     targetProviderId: 'sap-odata',
-    targetEvidenceId: input.targetId,
+    targetEvidenceId,
     supportingEvidenceIds: [],
     reason: input.reason,
     confidence: input.confidence,
@@ -60,7 +78,7 @@ function build(input: {
     sourceSnapshotId: input.csn.sourceSnapshotId,
     targetSnapshotId: input.odata.sourceSnapshotId,
     freshness,
-    candidateTargetIds: input.candidateTargetIds,
+    candidateTargetIds,
     evidence: [],
   };
 }

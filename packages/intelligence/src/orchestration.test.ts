@@ -13,6 +13,7 @@ import {
   importSarifArtifact,
   loadCsnImportSnapshot,
   loadCorrelationSnapshot,
+  loadODataArtifactInventory,
   loadODataImportSnapshot,
   loadSarifImportSnapshot,
   persistCsnImportSnapshot,
@@ -195,7 +196,8 @@ describe('F14.6 selective provider refresh', () => {
       loadCsnImportSnapshot(root, { expectedProjectId: 'orch-1' }).snapshot?.cacheKey,
     ).toBe(csnKey);
     expect(
-      loadODataImportSnapshot(root, { expectedProjectId: 'orch-1' }).snapshot?.cacheKey,
+      loadODataArtifactInventory(root, { expectedProjectId: 'orch-1' }).inventory
+        ?.inventoryCacheKey,
     ).toBe(odataKey);
     expect(second.invocations.correlationRuns).toBe(1);
   });
@@ -223,7 +225,8 @@ describe('F14.6 selective provider refresh', () => {
       loadSarifImportSnapshot(root, { expectedProjectId: 'orch-1' }).snapshot?.cacheKey,
     ).toBe(sarifKey);
     expect(
-      loadODataImportSnapshot(root, { expectedProjectId: 'orch-1' }).snapshot?.cacheKey,
+      loadODataArtifactInventory(root, { expectedProjectId: 'orch-1' }).inventory
+        ?.inventoryCacheKey,
     ).toBe(odataKey);
     expect(second.invocations.correlationRuns).toBe(1);
   });

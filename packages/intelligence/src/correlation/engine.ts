@@ -2,7 +2,7 @@ import type { EvidenceReference } from '@fssync/docs';
 import { cacheKey, configHash } from '../identity.js';
 import { loadCsnImportSnapshot } from '../csn/persist.js';
 import type { CsnImportSnapshot } from '../csn/types.js';
-import { loadODataImportSnapshot } from '../odata/persist.js';
+import { loadODataArtifactInventory, loadODataImportSnapshot } from '../odata/persist.js';
 import type { ODataImportSnapshot } from '../odata/types.js';
 import { loadSarifImportSnapshot } from '../persist.js';
 import type {
@@ -124,7 +124,12 @@ export function correlateProviders(request: CorrelateProvidersRequest): Correlat
 
   let csn: CsnImportSnapshot | null = request.csnSnapshot ?? null;
   let sarif: SarifImportSnapshot | null = request.sarifSnapshot ?? null;
-  let odata: ODataImportSnapshot | null = request.odataSnapshot ?? null;
+  let odataSnapshots: ODataImportSnapshot[] = [
+    ...(request.odataSnapshots ?? []),
+    ...(request.odataSnapshot && !(request.odataSnapshots?.length)
+      ? [request.odataSnapshot]
+      : []),
+  ];
   const participating: ProviderSnapshotRef[] = [];
 
   if (!csn && loadPersisted) {
@@ -247,8 +252,8 @@ export function correlateProviders(request: CorrelateProvidersRequest): Correlat
     participating.push(providerRef('sarif', 'MISSING'));
   }
 
-  if (!odata && loadPersisted) {
-    const loaded = loadODataImportSnapshot(request.projectRoot, {
+  if (odataSnapshots.length === 0 && loadPersisted) {
+    const loaded = loadODataArtifactInventory(request.projectRoot, {
       expectedProjectId: request.projectId,
       expectedSourceSnapshotContentHash: request.expectedSourceSnapshotContentHash,
     });
@@ -260,44 +265,84 @@ export function correlateProviders(request: CorrelateProvidersRequest): Correlat
         stage: 'collect',
       });
       participating.push(providerRef('sap-odata', loaded.availability));
-    } else if (loaded.availability === 'MISSING') {
-      diagnostics.push({
-        code: 'correlation-odata-missing',
-        severity: 'info',
-        message: 'OData provider snapshot missing',
-        stage: 'collect',
+    } else if (loaded.availability === 'MISSING' || loaded.snapshots.length === 0) {
+      // Fallback to legacy single loader for environments without inventory.
+      const legacy = loadODataImportSnapshot(request.projectRoot, {
+        expectedProjectId: request.projectId,
+        expectedSourceSnapshotContentHash: request.expectedSourceSnapshotContentHash,
       });
-      participating.push(providerRef('sap-odata', 'MISSING'));
+      if (legacy.snapshot) {
+        odataSnapshots.push(legacy.snapshot);
+        participating.push(
+          providerRef('sap-odata', legacy.availability, legacy.snapshot),
+        );
+      } else {
+        diagnostics.push({
+          code: 'correlation-odata-missing',
+          severity: 'info',
+          message: 'OData provider snapshot missing',
+          stage: 'collect',
+        });
+        participating.push(providerRef('sap-odata', 'MISSING'));
+      }
     } else {
-      odata = loaded.snapshot;
+      odataSnapshots.push(...loaded.snapshots);
+      const representative = loaded.snapshots[0];
       participating.push(
-        providerRef('sap-odata', loaded.availability, odata ?? undefined),
+        providerRef('sap-odata', loaded.availability, {
+          cacheKey: loaded.inventory?.inventoryCacheKey ?? representative?.cacheKey,
+          sourceSnapshotId: representative?.sourceSnapshotId,
+          sourceSnapshotContentHash: representative?.sourceSnapshotContentHash,
+          freshness: loaded.inventory?.aggregateFreshness ?? representative?.freshness,
+          artifactHashes: loaded.snapshots.flatMap((s) => [...s.artifactHashes]),
+        }),
       );
-      if (loaded.availability === 'AVAILABLE_STALE' || odata?.freshness === 'stale') {
+      if (loaded.availability === 'AVAILABLE_STALE') {
         diagnostics.push({
           code: 'correlation-odata-stale',
           severity: 'warning',
-          message: 'OData snapshot is stale; correlations must not be treated as current',
+          message: 'One or more OData artifact snapshots are stale; correlations must not be treated as current',
+          stage: 'correlate',
+        });
+      }
+      if (loaded.snapshots.length > 1) {
+        diagnostics.push({
+          code: 'correlation-odata-multi-artifact',
+          severity: 'info',
+          message: `Correlating against ${loaded.snapshots.length} OData artifact snapshots`,
           stage: 'correlate',
         });
       }
     }
-  } else if (odata) {
-    if (odata.projectId !== request.projectId) {
-      return failedSnapshot(request, limits, [
-        {
-          code: 'correlation-cross-project-rejected',
-          severity: 'error',
-          message: `OData projectId ${odata.projectId} != request projectId ${request.projectId}`,
-          stage: 'validate',
-        },
-      ]);
+  } else if (odataSnapshots.length > 0) {
+    for (const odata of odataSnapshots) {
+      if (odata.projectId !== request.projectId) {
+        return failedSnapshot(request, limits, [
+          {
+            code: 'correlation-cross-project-rejected',
+            severity: 'error',
+            message: `OData projectId ${odata.projectId} != request projectId ${request.projectId}`,
+            stage: 'validate',
+          },
+        ]);
+      }
     }
+    const first = odataSnapshots[0]!;
     participating.push(
       providerRef(
         'sap-odata',
-        odata.freshness === 'stale' ? 'AVAILABLE_STALE' : 'AVAILABLE_CURRENT',
-        odata,
+        odataSnapshots.some((s) => s.freshness === 'stale')
+          ? 'AVAILABLE_STALE'
+          : 'AVAILABLE_CURRENT',
+        {
+          cacheKey: first.cacheKey,
+          sourceSnapshotId: first.sourceSnapshotId,
+          sourceSnapshotContentHash: first.sourceSnapshotContentHash,
+          freshness: odataSnapshots.some((s) => s.freshness === 'stale')
+            ? 'stale'
+            : first.freshness,
+          artifactHashes: odataSnapshots.flatMap((s) => [...s.artifactHashes]),
+        },
       ),
     );
   } else {
@@ -368,10 +413,12 @@ export function correlateProviders(request: CorrelateProvidersRequest): Correlat
     unsupportedCapabilities.push('csn-test-subject-proposal');
   }
 
-  if (odata) {
-    const m = matchCsnOData(request.projectId, csn, odata, limits);
-    records.push(...m.records);
-    diagnostics.push(...m.diagnostics);
+  if (odataSnapshots.length > 0) {
+    for (const odata of odataSnapshots) {
+      const m = matchCsnOData(request.projectId, csn, odata, limits);
+      records.push(...m.records);
+      diagnostics.push(...m.diagnostics);
+    }
   } else {
     unsupportedCapabilities.push(
       'csn-odata-entity-set',

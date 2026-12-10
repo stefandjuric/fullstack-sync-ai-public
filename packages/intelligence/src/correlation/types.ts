@@ -165,7 +165,10 @@ export interface CorrelateProvidersRequest {
   readonly loadPersistedProviders?: boolean;
   readonly csnSnapshot?: CsnImportSnapshot;
   readonly sarifSnapshot?: SarifImportSnapshot;
+  /** Single OData snapshot (legacy). Prefer odataSnapshots when multiple artifacts exist. */
   readonly odataSnapshot?: ODataImportSnapshot;
+  /** F15.1: correlate against multiple independent OData artifact snapshots. */
+  readonly odataSnapshots?: readonly ODataImportSnapshot[];
   readonly openApiOperations?: readonly OpenApiOperationRef[];
   readonly handlerCandidates?: readonly HandlerSymbolCandidate[];
   readonly documentationTargets?: readonly DocumentationTargetRef[];

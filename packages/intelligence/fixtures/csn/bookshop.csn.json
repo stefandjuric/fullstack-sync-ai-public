@@ -1,0 +1,87 @@
+{
+  "meta": { "flavor": "gensrc", "creator": "fssync-synthetic" },
+  "definitions": {
+    "sap.capire.bookshop": {
+      "kind": "namespace",
+      "$location": { "file": "db/schema.cds", "line": 1, "col": 1 }
+    },
+    "sap.capire.bookshop.Books": {
+      "kind": "entity",
+      "$location": { "file": "db/schema.cds", "line": 5, "col": 1 },
+      "@title": "Books",
+      "@UI.LineItem": [{ "Value": "title" }],
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID", "notNull": true },
+        "title": { "type": "cds.String", "length": 111, "@mandatory": true },
+        "stock": { "type": "cds.Integer", "default": 0 },
+        "author": {
+          "type": "cds.Association",
+          "target": "sap.capire.bookshop.Authors",
+          "cardinality": { "max": 1 }
+        },
+        "genre": {
+          "type": "cds.Association",
+          "target": "sap.capire.bookshop.Genres",
+          "cardinality": { "max": 1 }
+        }
+      }
+    },
+    "sap.capire.bookshop.Authors": {
+      "kind": "entity",
+      "$location": { "file": "db/schema.cds", "line": 20, "col": 1 },
+      "elements": {
+        "ID": { "key": true, "type": "cds.Integer" },
+        "name": { "type": "cds.String", "length": 111 },
+        "books": {
+          "type": "cds.Association",
+          "target": "sap.capire.bookshop.Books",
+          "cardinality": { "max": "*" }
+        }
+      }
+    },
+    "sap.capire.bookshop.Genres": {
+      "kind": "entity",
+      "elements": {
+        "ID": { "key": true, "type": "cds.Integer" },
+        "name": { "type": "cds.String" },
+        "parent": {
+          "type": "cds.Association",
+          "target": "sap.capire.bookshop.Genres",
+          "cardinality": { "max": 1 }
+        }
+      }
+    },
+    "sap.capire.bookshop.CatalogService": {
+      "kind": "service",
+      "$location": { "file": "srv/cat-service.cds", "line": 1, "col": 1 },
+      "@requires": "authenticated-user",
+      "entities": {
+        "Books": {},
+        "Authors": {}
+      },
+      "actions": {
+        "submitOrder": {
+          "params": {
+            "book": { "type": "cds.Integer" },
+            "quantity": { "type": "cds.Integer" }
+          },
+          "returns": { "type": "cds.Integer" }
+        }
+      },
+      "functions": {
+        "getStock": {
+          "params": { "book": { "type": "cds.Integer" } },
+          "returns": { "type": "cds.Integer" }
+        }
+      }
+    },
+    "sap.capire.bookshop.CatalogService.Books": {
+      "kind": "entity",
+      "projection": { "from": "sap.capire.bookshop.Books" },
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "title": { "type": "cds.String" }
+      }
+    }
+  }
+}

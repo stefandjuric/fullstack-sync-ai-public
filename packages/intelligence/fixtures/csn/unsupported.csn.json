@@ -1,0 +1,19 @@
+{
+  "definitions": {
+    "demo.ext.FooAspect": {
+      "kind": "aspect",
+      "elements": { "x": { "type": "cds.String" } }
+    },
+    "demo.ext.Weird": {
+      "kind": "event",
+      "elements": { "payload": { "type": "cds.LargeString" } }
+    },
+    "demo.ext.PlainEntity": {
+      "kind": "entity",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "ref": { "type": "demo.ext.MissingType" }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "definitions": {
+    "demo.noloc.Thing": {
+      "kind": "entity",
+      "elements": { "ID": { "key": true, "type": "cds.UUID" } }
+    }
+  }
+}

@@ -100,3 +100,15 @@ Discovery synthetic trees: 100 files ≈ 22 ms; 1,000 ≈ 26 ms; 10,000 ≈ 172 
 - CAP OpenAPI discovery does not parse via `@fssync/openapi` automatically
 - Correlation 10k-record ~9s scalability concern deferred
 - Default GitHub branch still `main` until owner auth applies `gh repo edit`
+
+## 14. Feature commits
+
+| SHA | Message |
+| --- | --- |
+| `c137e61e783f38c6c7a331f77485556b268976db` | feat(intelligence): add provider readiness projection |
+| `8b0abd18eeea659517f94d85c3513ceef1c0f6b7` | feat(intelligence): discover bounded local provider artifacts |
+| `841313069c4e05d282b37c9308562d94a19eee06` | feat(intelligence): add provider lifecycle planning |
+| `bff24e0cf707d0c914b9f1b2f9d054e57b843b06` | feat(intelligence): propagate provider correlation freshness |
+| `e01d105e044ce6713bba1695dbc3c6073f1b67c2` | feat(intelligence): persist provider lifecycle status |
+| `d808a83a2e4a4bf6024b84a5b888f461160ae168` | test(intelligence): verify discovery and lifecycle security |
+| `a5aaaaaf91b8c5c07cacc3c8fc012907d0304127` | docs(intelligence): document F14.5 results and OData roadmap |

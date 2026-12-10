@@ -25,9 +25,10 @@ Cursor IDE validation: **PENDING**. Independent pilot: **PENDING** (protocol onl
 5. **Isolated install** — Harness OK (CLI workflow, exit codes, MCP 19 tools, intelligence budgets). Evidence under `.local/f15-2-2-rc/` (not committed).
 6. **Regressions** — Profile A (no authentic corpus): **990 passed / 0 failed / 10 skipped**. Profile B (provisioned): **999 passed / 0 failed / 1 skipped** (Model2Vec). Typecheck, Roslyn source-build, no-execute, pack-preview PASS.
 
-## Commits (local)
+## Commits
 
 ```
+93f3098 docs(release): embed measured commit list in F15.2.2 report
 f4e7bde docs(release): record remaining owner approval gates
 1d22a8a docs(release): prepare next alpha release candidate materials
 6dc466d fix(reporting): use portable paths in public-bound eval evidence
@@ -35,7 +36,10 @@ f4e7bde docs(release): record remaining owner approval gates
 81eff29 fix(intelligence): keep correlation current after selective refresh
 ```
 
-See git log on the feature branch for SHAs; expected scopes include intelligence freshness, security classification, portable reporting, and release docs.
+Verified remotes (`public`):
+
+- `feature/f15-release-candidate-preparation` = `93f3098927dc450ff80fb6c4eff3284b7530f653`
+- `develop` merge tip = `e824759d2c59006e2958bbe52410dc69bd3e93d7` (non-squash merge from feature)
 ## Explicit non-actions
 
 - No npm publish, no release tag, no `main` merge, no force-push

@@ -11,8 +11,8 @@ FullStack Sync AI is transitioning to **full open-source development**. Open-sou
 | F14.3 SAP CAP CSN passive importer | Implemented (library slice) | `@fssync/intelligence` `importCsnArtifact`; no cds/MCP/CLI; see `docs/integrations/csn-importer.md` |
 | F14.4 Cross-provider correlation | Implemented (library slice) | `correlateProviders`; see `docs/integrations/cross-provider-correlation.md` |
 | F14.5 Provider discovery / lifecycle | Implemented (library slice) | `assessProviderLifecycle`; `.fssync/intelligence/lifecycle/`; see `docs/integrations/provider-discovery-lifecycle.md` |
-| F14.5.1 Passive OData metadata importer | Specified only | Follows F14.5 discovery; before F14.6 — `docs/specifications/f14-5x-odata-metadata-importer-specification.md` |
-| F14.6 Incremental intelligence orchestration | Not started | Broader incremental analysis; not provider lifecycle alone |
+| F14.5.1 Passive OData metadata importer | Implemented (library slice) | `importODataArtifact` + CSN correlation; see `docs/integrations/odata-importer.md` |
+| F14.6 Incremental intelligence orchestration | Specified only | `docs/specifications/f14-6-incremental-intelligence-specification.md` — not implemented |
 | Full open-source repository transition (F14-OSS.1–OSS.3) | Public `develop` publication + workflow | History-preserving sanitized source on `fullstack-sync-ai-public`; see `docs/development-workflow.md` |
 | npm public package | Not part of OSS.1 | Source repo may be public before a new npm version |
 

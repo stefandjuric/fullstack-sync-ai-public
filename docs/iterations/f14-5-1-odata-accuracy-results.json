@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5.1",
+  "evaluatedAt": "2026-12-10",
+  "fixtures": ["bookshop.edmx.xml", "procurement.edmx.xml"],
+  "notes": ["Synthetic public-safe fixtures only — no authentic SAP compiler corpus claim."],
+  "bookshop": {
+    "entityTypes": ["CatalogService.Books", "CatalogService.Authors"],
+    "entitySets": ["Books", "Authors"],
+    "keys": { "Books": ["ID"], "Authors": ["ID"] },
+    "navigation": ["Books.author", "Authors.books"],
+    "actions": ["submitOrder"],
+    "functions": ["getStock", "search"],
+    "operationImports": ["submitOrder", "search"]
+  },
+  "procurement": {
+    "aliases": { "PS": "ProcurementService" },
+    "compositeKeys": { "ProcurementService.Orders": ["ID", "item"] },
+    "collectionProperties": ["tags"],
+    "multipleSetsSameType": ["Orders", "AllOrders"],
+    "overloads": { "approve": 2 },
+    "duplicateShortNames": { "Orders": ["ProcurementService.Orders", "OtherService.Orders"] }
+  }
+}

@@ -5,6 +5,7 @@ import {
   assessCorrelationFreshness,
   loadCorrelationSnapshotStatus,
   loadCsnSnapshotStatus,
+  loadODataSnapshotStatus,
   loadSarifSnapshotStatus,
 } from './freshness.js';
 import { buildProviderLifecyclePlan } from './plan.js';
@@ -68,6 +69,11 @@ export function assessProviderLifecycle(
     request.projectId,
     request.sourceSnapshotContentHash,
   );
+  const odata = loadODataSnapshotStatus(
+    request.projectRoot,
+    request.projectId,
+    request.sourceSnapshotContentHash,
+  );
   const correlationSnap = correlationAsProviderSnapshot(
     request.projectRoot,
     request.projectId,
@@ -77,7 +83,7 @@ export function assessProviderLifecycle(
     sarif,
     'sap-csn': csn,
     'cross-provider-correlation': correlationSnap,
-    'sap-odata': emptySnapshot('OData importer not implemented — discovery-only'),
+    'sap-odata': odata,
     'openapi-cap': emptySnapshot('CAP OpenAPI discovery-only — reuse existing OpenAPI stack'),
     'sap-fiori': emptySnapshot('Fiori remains hook-only'),
   };
@@ -93,6 +99,7 @@ export function assessProviderLifecycle(
     projectId: request.projectId,
     sarif,
     csn,
+    odata,
     candidates: discovery.candidates,
   });
 

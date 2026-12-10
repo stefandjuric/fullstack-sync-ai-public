@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:DataServices>
+    <Schema Namespace="ProcurementService" Alias="PS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <EntityType Name="Orders">
+        <Key>
+          <PropertyRef Name="ID"/>
+          <PropertyRef Name="item"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="item" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="tags" Type="Collection(Edm.String)"/>
+        <Property Name="amount" Type="Edm.Decimal" Precision="16" Scale="2"/>
+        <NavigationProperty Name="supplier" Type="PS.Suppliers"/>
+      </EntityType>
+      <EntityType Name="Suppliers">
+        <Key><PropertyRef Name="ID"/></Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <ComplexType Name="Address">
+        <Property Name="city" Type="Edm.String"/>
+      </ComplexType>
+      <Action Name="approve">
+        <Parameter Name="orderId" Type="Edm.Guid"/>
+      </Action>
+      <Action Name="approve" IsBound="true">
+        <Parameter Name="in" Type="ProcurementService.Orders"/>
+        <Parameter Name="note" Type="Edm.String"/>
+      </Action>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Orders" EntityType="ProcurementService.Orders"/>
+        <EntitySet Name="AllOrders" EntityType="ProcurementService.Orders"/>
+        <EntitySet Name="Suppliers" EntityType="PS.Suppliers"/>
+        <Singleton Name="Config" Type="ProcurementService.Orders"/>
+      </EntityContainer>
+    </Schema>
+    <Schema Namespace="OtherService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <EntityType Name="Orders">
+        <Key><PropertyRef Name="ID"/></Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Orders" EntityType="OtherService.Orders"/>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

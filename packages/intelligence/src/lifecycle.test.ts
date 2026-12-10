@@ -64,8 +64,8 @@ describe('F14.5 provider readiness catalog', () => {
     expect(byId.sarif.passiveImportSupport).toBe(true);
     expect(byId['sap-csn'].implementationStatus).toBe('implemented');
     expect(byId['cross-provider-correlation'].implementationStatus).toBe('implemented');
-    expect(byId['sap-odata'].implementationStatus).toBe('discovery-only');
-    expect(byId['sap-odata'].passiveImportSupport).toBe(false);
+    expect(byId['sap-odata'].implementationStatus).toBe('implemented');
+    expect(byId['sap-odata'].passiveImportSupport).toBe(true);
     expect(byId['openapi-cap'].implementationStatus).toBe('discovery-only');
     expect(byId['sap-fiori'].implementationStatus).toBe('hook-only');
     expect(PROVIDER_READINESS_CATALOG.every((p) => p.implementationStatus !== 'planned')).toBe(
@@ -142,8 +142,10 @@ describe('F14.5 bounded discovery', () => {
     expect(status.candidates.some((c) => c.providerId === 'sap-odata')).toBe(true);
     expect(status.candidates.some((c) => c.providerId === 'openapi-cap')).toBe(true);
     const odata = status.providers.find((p) => p.providerId === 'sap-odata')!;
-    expect(odata.passiveImportSupport).toBe(false);
-    expect(odata.implementationStatus).toBe('discovery-only');
+    expect(odata.passiveImportSupport).toBe(true);
+    expect(odata.implementationStatus).toBe('implemented');
+    // Discovery still does not import
+    expect(status.analysisCompleted).toBe(false);
   });
 
   it('false-positive JSON filename is not a CSN candidate', () => {

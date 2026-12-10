@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "iteration": "F14-OSS.3",
-  "verdict": "F14_OSS_3_PUBLICATION_PARTIAL",
+  "verdict": "F14_OSS_3_PUBLICATION_COMPLETE",
   "gates": {
     "privacySanitization": "PASS",
     "historyPreservingPublish": "PASS",
@@ -11,7 +11,7 @@
     "publicAccessibility": "PASS",
     "mainAndAlphaTagPreserved": "PASS",
     "privateBackupPreserved": "PASS",
-    "defaultBranchDevelop": "MANUAL_REQUIRED",
+    "defaultBranchDevelop": "PASS",
     "npmPublish": "NOT_IN_SCOPE",
     "releaseExportPlanNpmPackaging": "NOT_READY_DOCUMENTED_NON_BLOCKING_FOR_GIT"
   },

@@ -1,7 +1,7 @@
 /**
  * @fssync/intelligence — passive intelligence provider contracts, SARIF importer,
- * SAP CAP CSN passive importer, F14.4 cross-provider correlation, and F14.5
- * provider discovery / lifecycle readiness.
+ * SAP CAP CSN passive importer, F14.4 cross-provider correlation, F14.5
+ * provider discovery / lifecycle readiness, and F14.5.1 OData metadata importer.
  *
  * Dependency direction (no cycles):
  *   @fssync/intelligence → @fssync/docs → @fssync/core
@@ -23,6 +23,53 @@ export {
   CSN_PROVIDER_CAPABILITY,
   SARIF_PROVIDER_CAPABILITY,
 } from './readiness.js';
+
+export {
+  importODataArtifact,
+  importODataArtifactDeterministic,
+} from './odata/import-odata.js';
+
+export {
+  abortODataPersistAfterTempWrite,
+  loadODataImportSnapshot,
+  odataArtifactDir,
+  odataCurrentPath,
+  persistODataImportSnapshot,
+} from './odata/persist.js';
+
+export {
+  formatODataProjectionReport,
+  projectODataModel,
+} from './odata/project.js';
+
+export {
+  isODataImportSnapshot,
+  validateODataImportSnapshot,
+} from './odata/validate.js';
+
+export { scanXmlSecurity } from './odata/security.js';
+
+export {
+  DEFAULT_ODATA_IMPORT_LIMITS,
+  ODATA_DEFINITION_KINDS,
+  ODATA_METADATA_VERSIONS,
+  ODATA_PROVIDER_ID,
+  ODATA_PROVIDER_VERSION,
+  ODATA_RELATIONSHIP_TYPES,
+  ODATA_SCHEMA_VERSION,
+  type LoadODataResult,
+  type ODataDefinition,
+  type ODataDefinitionKind,
+  type ODataImportLimits,
+  type ODataImportRequest,
+  type ODataImportSnapshot,
+  type ODataMetadataVersion,
+  type ODataOperation,
+  type ODataProjection,
+  type ODataRelationship,
+  type ODataRelationshipType,
+  type ODataUnsupportedEntry,
+} from './odata/types.js';
 
 export {
   importSarifArtifact,
@@ -143,6 +190,7 @@ export {
 export {
   assessCorrelationFreshness,
   loadCsnSnapshotStatus,
+  loadODataSnapshotStatus,
   loadSarifSnapshotStatus,
 } from './lifecycle/freshness.js';
 

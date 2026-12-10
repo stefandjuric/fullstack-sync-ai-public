@@ -43,8 +43,4 @@ Eventual canonical name `stefandjuric/fullstack-sync-ai` is deferred. A later co
 
 ## Default branch
 
-Preferred public default branch is `develop` so the repository landing page shows the complete current product. If API permissions block the change, run:
-
-```bash
-gh repo edit stefandjuric/fullstack-sync-ai-public --default-branch develop
-```
+Public default branch is **`develop`** (verified 2026-12-10). The earlier OSS.3 blocker requiring manual `gh repo edit --default-branch develop` is **closed**.

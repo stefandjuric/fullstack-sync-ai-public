@@ -74,12 +74,7 @@ https://github.com/stefandjuric/fullstack-sync-ai-public
 
 ## 9. Default branch
 
-Still `main` at push time (remote `HEAD` → `e24308c`). Manual action required:
-
-```bash
-gh auth login
-gh repo edit stefandjuric/fullstack-sync-ai-public --default-branch develop
-```
+**Closed (F14.5.1 verification):** GitHub default branch is now `develop` (confirmed via `gh repo view … --json defaultBranchRef`). The earlier OSS.3 manual `gh repo edit --default-branch develop` blocker is resolved independently of this agent session.
 
 ## 10. Verified public accessibility
 

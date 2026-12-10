@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5.1",
+  "evaluatedAt": "2026-12-10",
+  "parser": {
+    "name": "fast-xml-parser",
+    "version": "5.12.1",
+    "license": "MIT",
+    "processEntities": false,
+    "preScan": "DOCTYPE/ENTITY/SYSTEM/PUBLIC/XInclude/custom-entity-ref rejected"
+  },
+  "results": [
+    { "id": "S1", "check": "External XXE DOCTYPE", "result": "PASS" },
+    { "id": "S2", "check": "Billion Laughs / entity expansion", "result": "PASS" },
+    { "id": "S3", "check": "XInclude", "result": "PASS" },
+    { "id": "S4", "check": "Oversized input", "result": "PASS" },
+    { "id": "S5", "check": "Excessive nesting", "result": "PASS" },
+    { "id": "S6", "check": "Path traversal", "result": "PASS" },
+    { "id": "S7", "check": "No network fetch", "result": "PASS" },
+    { "id": "S8", "check": "V2 metadata rejected", "result": "PASS" }
+  ]
+}

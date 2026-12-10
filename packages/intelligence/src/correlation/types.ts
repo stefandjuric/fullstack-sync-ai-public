@@ -1,5 +1,6 @@
 import type { EvidenceReference } from '@fssync/docs';
 import type { CsnImportSnapshot } from '../csn/types.js';
+import type { ODataImportSnapshot } from '../odata/types.js';
 import type {
   AnalysisCompleteness,
   ArtifactAvailability,
@@ -20,6 +21,10 @@ export const CORRELATION_RELATIONSHIP_TYPES = [
   'csn-documentation-proposal',
   'csn-test-subject-proposal',
   'csn-fiori-annotation-hook',
+  'csn-odata-entity-set',
+  'csn-odata-entity-type',
+  'csn-odata-operation',
+  'csn-odata-navigation',
 ] as const;
 export type CorrelationRelationshipType = (typeof CORRELATION_RELATIONSHIP_TYPES)[number];
 
@@ -156,10 +161,11 @@ export interface CorrelationSnapshot {
 export interface CorrelateProvidersRequest {
   readonly projectRoot: string;
   readonly projectId: string;
-  /** When true (default), load `.fssync/intelligence/providers/{sap-csn,sarif}/current.json`. */
+  /** When true (default), load `.fssync/intelligence/providers/{sap-csn,sarif,sap-odata}/current.json`. */
   readonly loadPersistedProviders?: boolean;
   readonly csnSnapshot?: CsnImportSnapshot;
   readonly sarifSnapshot?: SarifImportSnapshot;
+  readonly odataSnapshot?: ODataImportSnapshot;
   readonly openApiOperations?: readonly OpenApiOperationRef[];
   readonly handlerCandidates?: readonly HandlerSymbolCandidate[];
   readonly documentationTargets?: readonly DocumentationTargetRef[];

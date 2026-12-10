@@ -27,8 +27,15 @@ Cursor IDE validation: **PENDING**. Independent pilot: **PENDING** (protocol onl
 
 ## Commits (local)
 
-See git log on the feature branch for SHAs; expected scopes include intelligence freshness, security classification, portable reporting, and release docs.
+```
+f4e7bde docs(release): record remaining owner approval gates
+1d22a8a docs(release): prepare next alpha release candidate materials
+6dc466d fix(reporting): use portable paths in public-bound eval evidence
+48d8e4e fix(security): classify synthetic export findings without weakening detection
+81eff29 fix(intelligence): keep correlation current after selective refresh
+```
 
+See git log on the feature branch for SHAs; expected scopes include intelligence freshness, security classification, portable reporting, and release docs.
 ## Explicit non-actions
 
 - No npm publish, no release tag, no `main` merge, no force-push

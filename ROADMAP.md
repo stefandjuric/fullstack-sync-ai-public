@@ -17,6 +17,7 @@ FullStack Sync AI is transitioning to **full open-source development**. Open-sou
 | F14.8 Real-world evaluation | Implemented (L0/L1 authentic CAP eval) | `docs/iterations/f14-8-real-world-evaluation-report.md`; repro `docs/integrations/f14-8-authentic-evaluation.md` |
 | F15.1 Multi-service OData | Implemented (library slice) | Multi-artifact inventory + selective refresh; `docs/iterations/f15-1-multi-service-odata-report.md` |
 | F15.2 Intelligence CLI | Implemented | `fssync intelligence …`; `docs/iterations/f15-2-intelligence-cli-report.md` |
+| F15.2.1 Verification closure | Implemented | Installed preview CLI/MCP verification; `docs/iterations/f15-2-1-verification-closure-report.md` |
 | Full open-source repository transition (F14-OSS.1–OSS.3) | Public `develop` publication + workflow | History-preserving sanitized source on `fullstack-sync-ai-public`; see `docs/development-workflow.md` |
 | npm public package | Not part of OSS.1 | Source repo may be public before a new npm version |
 

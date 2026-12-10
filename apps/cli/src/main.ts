@@ -23,6 +23,7 @@ import {
 import { renderJson, renderMarkdown, renderReport } from '@fssync/reporter';
 import { lookupExplanation, renderExplanationsConsole } from './explain.js';
 import { CLI_VERSION, DEFAULT_CONFIG, HELP } from './help.js';
+import { runIntelligenceCommand } from './intelligence/index.js';
 import {
   inspectLifecycleStatus,
   refreshLifecycleArtifacts,
@@ -65,6 +66,15 @@ export function run(argv: string[]): number {
         relation: { type: 'string' },
         depth: { type: 'string' },
         limit: { type: 'string' },
+        provider: { type: 'string', multiple: true },
+        artifact: { type: 'string', multiple: true },
+        sarif: { type: 'string', multiple: true },
+        csn: { type: 'string' },
+        odata: { type: 'string', multiple: true },
+        correlate: { type: 'boolean', default: false },
+        'skip-correlation': { type: 'boolean', default: false },
+        'enable-discovery': { type: 'boolean', default: false },
+        'intelligence-config': { type: 'string' },
         'experimental-tools': { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
         version: { type: 'boolean', short: 'v', default: false },
@@ -95,13 +105,22 @@ export function run(argv: string[]): number {
   }
 
   const extraPositionals = parsed.positionals.slice(1);
-  if (command !== 'explain' && extraPositionals.length > 0) {
+  if (command === 'intelligence') {
+    if (extraPositionals.length !== 1) {
+      console.error(
+        'intelligence requires exactly one subcommand: discover, status, import, refresh, or correlate.',
+      );
+      console.error(HELP);
+      return 2;
+    }
+  } else if (command === 'explain') {
+    if (extraPositionals.length > 1) {
+      console.error(`Unexpected argument "${extraPositionals[1]}".`);
+      console.error(HELP);
+      return 2;
+    }
+  } else if (extraPositionals.length > 0) {
     console.error(`Unexpected argument "${extraPositionals[0]}".`);
-    console.error(HELP);
-    return 2;
-  }
-  if (command === 'explain' && extraPositionals.length > 1) {
-    console.error(`Unexpected argument "${extraPositionals[1]}".`);
     console.error(HELP);
     return 2;
   }
@@ -158,6 +177,27 @@ export function run(argv: string[]): number {
         config: optionString(parsed.values.config),
         force: parsed.values.force === true,
         format: formatFlag,
+      });
+    }
+    if (command === 'intelligence') {
+      const format = parseSimpleFormat(formatFlag) ?? 'console';
+      const providers = optionStringList(parsed.values.provider);
+      return runIntelligenceCommand(extraPositionals[0]!, {
+        projectRoot,
+        config: optionString(parsed.values.config),
+        intelligenceConfig: optionString(parsed.values['intelligence-config']),
+        format,
+        enableDiscovery: parsed.values['enable-discovery'] === true,
+        dryRun: parsed.values['dry-run'] === true,
+        force: parsed.values.force === true,
+        provider: providers[0],
+        providers,
+        artifacts: optionStringList(parsed.values.artifact),
+        sarif: optionStringList(parsed.values.sarif),
+        csn: optionString(parsed.values.csn),
+        odata: optionStringList(parsed.values.odata),
+        correlate: parsed.values.correlate === true,
+        skipCorrelation: parsed.values['skip-correlation'] === true,
       });
     }
     if (command === 'mcp') {
@@ -591,6 +631,14 @@ function optionString(
   value: string | boolean | Array<string | boolean> | undefined,
 ): string | undefined {
   return typeof value === 'string' ? value : undefined;
+}
+
+function optionStringList(
+  value: string | boolean | Array<string | boolean> | undefined,
+): string[] {
+  if (value === undefined) return [];
+  const list = Array.isArray(value) ? value : [value];
+  return list.filter((v): v is string => typeof v === 'string');
 }
 
 function parsePositiveInt(flag: string, raw: string): number {

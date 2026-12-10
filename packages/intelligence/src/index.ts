@@ -1,7 +1,8 @@
 /**
  * @fssync/intelligence — passive intelligence provider contracts, SARIF importer,
  * SAP CAP CSN passive importer, F14.4 cross-provider correlation, F14.5
- * provider discovery / lifecycle readiness, and F14.5.1 OData metadata importer.
+ * provider discovery / lifecycle readiness, F14.5.1 OData metadata importer,
+ * and F14.6 incremental intelligence orchestration.
  *
  * Dependency direction (no cycles):
  *   @fssync/intelligence → @fssync/docs → @fssync/core
@@ -9,6 +10,7 @@
  *
  * Does not own Living Documentation, Test Intelligence, dependency graph mutation,
  * MCP tools, or scanner execution. No public plugin SDK. Does not invoke cds.
+ * F14.6 does not claim analyzer-level file-scoped incremental execution.
  */
 
 export {
@@ -188,6 +190,7 @@ export {
 } from './lifecycle/discover.js';
 
 export {
+  applyCandidateFingerprintDrift,
   assessCorrelationFreshness,
   loadCsnSnapshotStatus,
   loadODataSnapshotStatus,
@@ -254,6 +257,46 @@ export {
   type ProviderSnapshotStatus,
   type StageSignalStatus,
 } from './lifecycle/types.js';
+
+export {
+  refreshIncrementalIntelligence,
+  refreshIncrementalIntelligenceDeterministic,
+} from './orchestration/execute.js';
+
+export {
+  EXECUTABLE_PASSIVE_PROVIDERS,
+  PROVIDER_ORCHESTRATION_DEPENDENCIES,
+  dependenciesFor,
+  isExecutablePassiveProvider,
+} from './orchestration/dependencies.js';
+
+export {
+  formatIncrementalRefreshReport,
+  projectIncrementalRefresh,
+} from './orchestration/project.js';
+
+export {
+  isIncrementalRefreshResult,
+  validateIncrementalRefreshResult,
+} from './orchestration/validate.js';
+
+export {
+  GENERATION_CONSISTENCY,
+  ORCHESTRATION_ARTIFACT_ID,
+  ORCHESTRATION_ARTIFACT_VERSION,
+  ORCHESTRATION_SCHEMA_VERSION,
+  REFRESH_ACTIONS,
+  REFRESH_EXECUTION_STATUSES,
+  type GenerationConsistency,
+  type IncrementalRefreshProjection,
+  type IncrementalRefreshRequest,
+  type IncrementalRefreshResult,
+  type ProviderDependencyEdge,
+  type ProviderRefreshActionResult,
+  type RefreshAction,
+  type RefreshExecutionStatus,
+  type RefreshInvocationCounts,
+} from './orchestration/types.js';
 
 export {
   CSN_DEFINITION_KINDS,

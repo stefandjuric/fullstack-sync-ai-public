@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.6",
+  "evaluatedAt": "2026-12-10",
+  "methodology": "F14-R7-style compare of normalized evidence keys (not counts alone) between incremental orchestration and full passive rebuild",
+  "nondeterministicNormalized": ["refreshedAt", "assessedAt", "sourceSnapshotId when intentionally varied"],
+  "executedComparisons": [
+    {
+      "id": "EQ-SARIF",
+      "mutation": "SARIF finding added",
+      "result": "PASS",
+      "compared": [
+        "sarifFindingIds",
+        "csnDefinitionIds",
+        "odataDefinitionIds",
+        "odataOperationSignatures",
+        "correlationRecordKeys",
+        "proposal review/satisfaction claims"
+      ]
+    },
+    {
+      "id": "EQ-CSN",
+      "mutation": "CSN entity added",
+      "result": "PASS",
+      "compared": ["csnDefinitionIds", "correlationRecordKeys"]
+    },
+    {
+      "id": "EQ-ODATA-SELECTIVE",
+      "mutation": "OData content fingerprint drift",
+      "result": "PASS",
+      "compared": ["unrelated sarif/csn cacheKeys preserved; odata reimport"]
+    }
+  ],
+  "unexplainedSemanticDivergences": 0,
+  "correlationGranularity": "monolithic-snapshot",
+  "pairLevelIncrementalityClaimed": false
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.6",
+  "evaluatedAt": "2026-12-10",
+  "baseline": {
+    "passed": 924,
+    "failed": 0,
+    "skipped": 1,
+    "note": "F14.5.1 OData complete on public develop b0c6dd2; optional Model2Vec research skipped"
+  },
+  "final": {
+    "passed": 955,
+    "failed": 0,
+    "skipped": 1,
+    "testFiles": 107,
+    "durationSeconds": 587,
+    "note": "pnpm build:csharp-analyzer + pnpm build + pnpm typecheck + pnpm test"
+  },
+  "delta": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "explanation": "Added orchestration, equivalence/recovery/security, performance selective arm, and no-execute orchestration coverage"
+  },
+  "invariants": {
+    "mcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactContext": "opt-in",
+    "cliRefreshWiring": false,
+    "newMcpTools": false
+  }
+}

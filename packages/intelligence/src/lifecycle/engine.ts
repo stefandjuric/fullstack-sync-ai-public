@@ -2,6 +2,7 @@ import { cacheKey, configHash } from '../identity.js';
 import type { ProviderDiagnostic } from '../types.js';
 import { discoverProviderArtifacts } from './discover.js';
 import {
+  applyCandidateFingerprintDrift,
   assessCorrelationFreshness,
   loadCorrelationSnapshotStatus,
   loadCsnSnapshotStatus,
@@ -59,17 +60,17 @@ export function assessProviderLifecycle(
     enableAutomaticDiscovery: request.enableAutomaticDiscovery,
   });
 
-  const sarif = loadSarifSnapshotStatus(
+  const sarifRaw = loadSarifSnapshotStatus(
     request.projectRoot,
     request.projectId,
     request.sourceSnapshotContentHash,
   );
-  const csn = loadCsnSnapshotStatus(
+  const csnRaw = loadCsnSnapshotStatus(
     request.projectRoot,
     request.projectId,
     request.sourceSnapshotContentHash,
   );
-  const odata = loadODataSnapshotStatus(
+  const odataRaw = loadODataSnapshotStatus(
     request.projectRoot,
     request.projectId,
     request.sourceSnapshotContentHash,
@@ -78,6 +79,10 @@ export function assessProviderLifecycle(
     request.projectRoot,
     request.projectId,
   );
+
+  const sarif = applyCandidateFingerprintDrift(sarifRaw, discovery.candidates, 'sarif');
+  const csn = applyCandidateFingerprintDrift(csnRaw, discovery.candidates, 'sap-csn');
+  const odata = applyCandidateFingerprintDrift(odataRaw, discovery.candidates, 'sap-odata');
 
   const snapshots: Partial<Record<LifecycleProviderId, ProviderSnapshotStatus>> = {
     sarif,

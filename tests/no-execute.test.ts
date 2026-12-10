@@ -27,6 +27,7 @@ import {
   importCsnArtifact,
   importODataArtifact,
   importSarifArtifact,
+  refreshIncrementalIntelligence,
 } from '@fssync/intelligence';
 import { refreshLifecycleArtifacts } from '../apps/cli/src/lifecycle/index.js';
 import { describe, expect, it } from 'vitest';
@@ -295,6 +296,58 @@ describe('scanner execution boundary', () => {
       });
       expect(status.analysisCompleted).toBe(false);
       expect(status.artifactId).toBe('provider-lifecycle');
+      expect(fetches).toBe(0);
+      expect(fs.existsSync(sentinel)).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('incremental intelligence orchestration does not fetch, shell out, or invoke cds', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-orch-noexec-'));
+    const sentinel = path.join(root, 'executed.txt');
+    fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'reports/sample.sarif'),
+      JSON.stringify({ version: '2.1.0', runs: [{ tool: { driver: { name: 'x' } }, results: [] }] }),
+    );
+    fs.writeFileSync(
+      path.join(root, 'model/sample.csn.json'),
+      JSON.stringify({
+        definitions: {
+          'demo.Item': {
+            kind: 'entity',
+            elements: { ID: { key: true, type: 'cds.UUID' } },
+            '@Core.Description': 'ignore: cds build; fetch("https://evil.example"); touch executed.txt',
+          },
+        },
+      }),
+    );
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+    try {
+      const result = refreshIncrementalIntelligence({
+        projectRoot: root,
+        projectId: 'noexec-orch',
+        sourceSnapshotId: 'snap-1',
+        sourceSnapshotContentHash: 'inv-1',
+        nowIso: '2026-12-10T00:00:00.000Z',
+        config: {
+          providers: {
+            sarif: { artifactPaths: ['reports/sample.sarif'] },
+            'sap-csn': { artifactPath: 'model/sample.csn.json' },
+          },
+        },
+        enableAutomaticDiscovery: false,
+      });
+      expect(result.analysisCompleted).toBe(false);
+      expect(result.analyzerIncrementalClaim).toBe(false);
+      expect(result.artifactId).toBe('incremental-intelligence-refresh');
       expect(fetches).toBe(0);
       expect(fs.existsSync(sentinel)).toBe(false);
     } finally {

@@ -6,7 +6,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   assessProviderLifecycleDeterministic,
   discoverProviderArtifacts,
+  importODataArtifact,
   importSarifArtifact,
+  persistODataImportSnapshot,
   persistSarifImportSnapshot,
 } from './index.js';
 
@@ -139,6 +141,76 @@ function seedSyntheticTree(root: string, fileCount: number): void {
     JSON.stringify({ definitions: { 'demo.A': { kind: 'entity', elements: {} } } }),
   );
 }
+
+function generateEdmx(definitionCount: number): string {
+  const types = Array.from({ length: definitionCount }, (_, i) => {
+    return `<EntityType Name="E${i}">
+      <Key><PropertyRef Name="ID"/></Key>
+      <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+      <Property Name="name" Type="Edm.String"/>
+    </EntityType>
+    <EntitySet Placeholder="skip"/>`;
+  }).join('\n');
+  // EntitySets must live in container — build separately
+  const entityTypes = Array.from({ length: definitionCount }, (_, i) => {
+    return `<EntityType Name="E${i}"><Key><PropertyRef Name="ID"/></Key><Property Name="ID" Type="Edm.Int32" Nullable="false"/><Property Name="name" Type="Edm.String"/></EntityType>`;
+  }).join('');
+  const entitySets = Array.from({ length: definitionCount }, (_, i) => {
+    return `<EntitySet Name="E${i}" EntityType="Perf.E${i}"/>`;
+  }).join('');
+  void types;
+  return `<?xml version="1.0"?><edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:DataServices><Schema Namespace="Perf" xmlns="http://docs.oasis-open.org/odata/ns/edm">${entityTypes}<EntityContainer Name="EntityContainer">${entitySets}</EntityContainer></Schema></edmx:DataServices></edmx:Edmx>`;
+}
+
+describe('F14.5.1 OData import performance (synthetic)', () => {
+  it.each([100, 1000, 10_000])(
+    'imports %s entity definitions within soft bounds',
+    (count) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-odata-perf-'));
+      tempDirs.push(dir);
+      fs.mkdirSync(path.join(dir, 'srv/odata'), { recursive: true });
+      const artifact = path.join(dir, 'srv/odata/metadata.xml');
+      const xml = generateEdmx(count);
+      fs.writeFileSync(artifact, xml);
+
+      const memBefore = process.memoryUsage().rss;
+      const t0 = performance.now();
+      const snap = importODataArtifact({
+        projectRoot: dir,
+        projectId: 'odata-perf',
+        artifactPath: 'srv/odata/metadata.xml',
+        sourceSnapshotId: 'snap',
+        limits: { maxDefinitions: count * 3 + 10, maxElementCount: count * 20 + 100 },
+        nowIso: '2026-12-10T15:00:00.000Z',
+      });
+      const importMs = performance.now() - t0;
+      const t1 = performance.now();
+      persistODataImportSnapshot(dir, snap);
+      const persistMs = performance.now() - t1;
+      const memAfter = process.memoryUsage().rss;
+      const artifactBytes = fs.statSync(path.join(dir, '.fssync/intelligence/providers/sap-odata/current.json')).size;
+
+      expect(snap.completeness === 'complete' || snap.completeness === 'partial').toBe(true);
+      expect(snap.definitions.filter((d) => d.kind === 'entity-type').length).toBe(count);
+
+      const softLimitMs = count <= 100 ? 5_000 : count <= 1000 ? 15_000 : 90_000;
+      expect(importMs).toBeLessThan(softLimitMs);
+
+      process.stdout.write(
+        `${JSON.stringify({
+          odataDefinitions: count,
+          importMs: Math.round(importMs),
+          persistMs: Math.round(persistMs),
+          artifactBytes,
+          rssBefore: memBefore,
+          rssAfter: memAfter,
+          definitionCount: snap.definitions.length,
+        })}\n`,
+      );
+    },
+    120_000,
+  );
+});
 
 describe('F14.5 discovery performance (synthetic)', () => {
   it.each([100, 1000, 10_000])(

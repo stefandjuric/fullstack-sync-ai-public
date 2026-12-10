@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5.1",
+  "evaluatedAt": "2026-12-10",
+  "relationshipTypes": [
+    "csn-odata-entity-set",
+    "csn-odata-entity-type",
+    "csn-odata-operation",
+    "csn-odata-navigation"
+  ],
+  "outcomes": {
+    "exact": "qualified identity or CAP ns.Service.Entity ↔ Service.Entity convention",
+    "inferred": "unique short-name / name-hint only",
+    "ambiguous": "duplicate short names or multiple sets/types",
+    "unresolved": "no candidate"
+  },
+  "falseExactOnAdversarialShortName": 0,
+  "freshness": {
+    "odataFingerprintChangeInvalidatesCorrelation": true,
+    "unrelatedSarifNotMarkedCorrupt": true
+  }
+}

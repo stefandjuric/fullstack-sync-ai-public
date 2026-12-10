@@ -1,7 +1,7 @@
 # Intelligence Provider Catalog
 
-- **Catalog version:** `1.4.0`
-- **Date:** 2026-12-10 (updated F14.5)
+- **Catalog version:** `1.5.0`
+- **Date:** 2026-12-10 (updated F14.5.1)
 - **Status:** Proposed candidates only unless Implementation status says otherwise
 - **Rule:** Do **not** treat entries as implemented or license-cleared.
 
@@ -31,7 +31,7 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `sap-csn` | CDS entities, elements, assocs, services, actions | artifact-import | Compiler CSN JSON | Model-aware CAP intelligence | `@fssync/intelligence` | Path containment; no module load / no cds | needed (format vs compiler) | implemented (F14.3 passive subset; synthetic fixtures only) | Authentic compiler corpus still required; no cds exec |
 | `sap-cds-source` | Source locations for CDS | native/managed later | `.cds` files | Better spans | Parser choice | No eval | needed | not-started | Parser license |
-| `sap-odata` | Entity sets, operations | artifact-import | `$metadata` / OpenAPI from CAP | API correlation | XML/JSON parser | No remote $metadata fetch default | needed | partial (F14.5 discovery-only; importer = F14.5.1) | Multi-service roots; XXE-safe XML required for import |
+| `sap-odata` | Entity sets, operations | artifact-import | local OData V4 EDMX | API/model correlation | `fast-xml-parser` (MIT) | No remote $metadata fetch; XXE/DTD rejected | needed | implemented (F14.5.1 passive V4 subset; synthetic fixtures) | Authentic compiler corpus still required; V2 rejected |
 | `sap-fiori` | UI annotations, app descriptors | artifact-import | `manifest.json`, annotations | UI↔service links | JSON | Path allowlist | needed | not-started | Ambiguous apps |
 | `sap-ui5` | Controls/modules | artifact-import / native | UI5 manifests, JS | Frontend graph enrichment | — | No eval | needed | not-started | — |
 | `sap-cap-java` | Java handlers | native later | Java sources | Parity with Node CAP | Parser | No build exec | needed | not-started | — |
@@ -117,10 +117,10 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 | `terraform` / `k8s` / `docker` | infra | artifact | HCL/YAML | Runtime hosts | needed | not-started |
 | `resilience-policies` | retries/circuits | native | source patterns | Reliability | needed | not-started |
 
-## Priority recommendation (post F14.5)
+## Priority recommendation (post F14.5.1)
 
 1. SARIF (done in F14.2) → Semgrep/ESLint/CodeQL via SARIF  
-2. CSN (F14.3) + correlation (F14.4) + discovery/lifecycle (F14.5) → **F14.5.1 OData metadata importer** → F14.6 incremental orchestration → Fiori manifests  
+2. CSN (F14.3) + correlation (F14.4) + discovery/lifecycle (F14.5) + OData (F14.5.1) → **F14.6 incremental orchestration** → Fiori manifests  
 3. LCOV + JUnit/TRX alignment with TI execution refs  
 4. CycloneDX ingest (complement release SBOM emit)  
 5. Git ownership / CODEOWNERS  

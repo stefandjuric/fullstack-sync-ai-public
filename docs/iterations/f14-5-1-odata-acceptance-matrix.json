@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5.1",
+  "evaluatedAt": "2026-12-10",
+  "verdict": "F14_5_1_ODATA_METADATA_IMPORTER_COMPLETE",
+  "criteria": [
+    { "id": "A1", "criterion": "Explicit local artifact selection", "result": "PASS", "evidence": "importODataArtifact requires artifactPath; discovery does not write sap-odata/current.json" },
+    { "id": "A2", "criterion": "No automatic import during discovery", "result": "PASS", "evidence": "odata.test.ts discovery without auto-import; lifecycle analysisCompleted false" },
+    { "id": "A3", "criterion": "Supported metadata entities and operations normalized correctly", "result": "PASS", "evidence": "bookshop/procurement fixtures — entity types/sets/keys/ops/nav" },
+    { "id": "A4", "criterion": "Stable qualified identities", "result": "PASS", "evidence": "deterministic reimport equal ids/cacheKey" },
+    { "id": "A5", "criterion": "Explicit unsupported and unresolved diagnostics", "result": "PASS", "evidence": "V2 unsupported; unresolved type diagnostics; unsupported schema children" },
+    { "id": "A6", "criterion": "Safe namespace and alias handling", "result": "PASS", "evidence": "PS alias → ProcurementService.Suppliers" },
+    { "id": "A7", "criterion": "Invalid and oversized XML fail closed", "result": "PASS", "evidence": "invalid.xml; ODATA_OVERSIZED; depth budget" },
+    { "id": "A8", "criterion": "XXE and entity expansion attacks rejected", "result": "PASS", "evidence": "scanXmlSecurity on xxe-external and billion-laughs" },
+    { "id": "A9", "criterion": "No external metadata resolution or network requests", "result": "PASS", "evidence": "fetch stub; remote ref/XInclude rejected" },
+    { "id": "A10", "criterion": "Project-root containment", "result": "PASS", "evidence": "ODATA_PATH_REJECTED for ../outside.xml" },
+    { "id": "A11", "criterion": "Atomic publication and previous-valid retention", "result": "PASS", "evidence": "abortODataPersistAfterTempWrite" },
+    { "id": "A12", "criterion": "Correct provider readiness and lifecycle signaling", "result": "PASS", "evidence": "catalog sap-odata implemented + passiveImportSupport" },
+    { "id": "A13", "criterion": "Deterministic CSN correlation", "result": "PASS", "evidence": "matchCsnOData exact/inferred/ambiguous/unresolved" },
+    { "id": "A14", "criterion": "Zero false exact matches on defined adversarial fixtures", "result": "PASS", "evidence": "no exact via name-hint; multi-namespace Orders not false-exact" },
+    { "id": "A15", "criterion": "Correct correlation freshness invalidation", "result": "PASS", "evidence": "odata fingerprint change ⇒ recomputationRequired" },
+    { "id": "A16", "criterion": "Redacted projection", "result": "PASS", "evidence": "projectODataModel omits absolute paths; untrustedSourceData" },
+    { "id": "A17", "criterion": "Dependency graph unchanged", "result": "PASS", "evidence": "no .fssync/graph; no graph edges from OData nav" },
+    { "id": "A18", "criterion": "No CAP or target application execution", "result": "PASS", "evidence": "tests/no-execute.test.ts OData case" },
+    { "id": "A19", "criterion": "Existing production behavior preserved", "result": "PASS", "evidence": "MCP 19; graph 1.1.0; no CLI/MCP wiring" },
+    { "id": "A20", "criterion": "Accurate public documentation of capabilities and limitations", "result": "PASS", "evidence": "docs/integrations/odata-importer.md + README/ROADMAP/CHANGELOG" }
+  ]
+}

@@ -1,6 +1,6 @@
 # F14.5.x — Passive OData metadata importer (follow-up specification)
 
-- **Status:** Specified only — **not implemented** in F14.5
+- **Status:** **Implemented** as F14.5.1 library slice — see `docs/iterations/f14-5-1-odata-metadata-importer-report.md`
 - **Depends on:** F14.5 provider discovery/lifecycle, F14.3 CSN, F14.4 correlation hooks
 - **Owner package (planned):** `@fssync/intelligence`
 - **Placement decision:** Implement as **F14.5.1** (dedicated slice) **before** F14.6 incremental intelligence orchestration

@@ -34,8 +34,8 @@ Architect the next generation of FullStack Sync AI as a local-first evidence-bac
 | **F14.3** | SAP CAP CSN passive importer | F14.2 contracts + local checkpoint (`feature/f14-sap-csn`) | CSN normalize/correlate/persist; no cds compiler — see `docs/specifications/f14-3-sap-csn-implementation-specification.md` |
 | **F14.4** | Cross-provider correlation | F14.2–F14.3 | **COMPLETE** — `correlateProviders` library slice |
 | **F14.5** | Provider discovery / lifecycle | F14.2–F14.4 | **COMPLETE** — readiness catalog, bounded discovery, lifecycle persistence |
-| **F14.5.1** | Passive OData metadata importer | F14.5 | Specified only — before F14.6 |
-| **F14.6** | Incremental intelligence orchestration | F14.5 | Broader incremental analysis (not started) |
+| **F14.5.1** | Passive OData metadata importer | F14.5 | **COMPLETE** — `importODataArtifact` + CSN correlation |
+| **F14.6** | Incremental intelligence orchestration | F14.5.1 | Specified only — `docs/specifications/f14-6-incremental-intelligence-specification.md` |
 | **F14.7+** | Agent-facing unified knowledge / next providers | Catalog priorities + license review | One provider per iteration preferred |
 
 ## F14.1 acceptance (this iteration)

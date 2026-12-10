@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5.1",
+  "evaluatedAt": "2026-12-10",
+  "notes": [
+    "Synthetic EDMX entity-type+entity-set pairs.",
+    "F14.4 correlation 10k≈9s scalability concern remains visible and unoptimized."
+  ],
+  "import": [
+    {
+      "odataDefinitions": 100,
+      "importMs": 33,
+      "persistMs": 4,
+      "artifactBytes": 279067,
+      "rssBefore": 201789440,
+      "rssAfter": 212979712,
+      "definitionCount": 201
+    },
+    {
+      "odataDefinitions": 1000,
+      "importMs": 91,
+      "persistMs": 19,
+      "artifactBytes": 1863562,
+      "rssBefore": 214028288,
+      "rssAfter": 251703296,
+      "definitionCount": 2001
+    },
+    {
+      "odataDefinitions": 10000,
+      "importMs": 644,
+      "persistMs": 181,
+      "artifactBytes": 17793759,
+      "rssBefore": 261664768,
+      "rssAfter": 443469824,
+      "definitionCount": 20001
+    }
+  ]
+}

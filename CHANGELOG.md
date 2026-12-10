@@ -8,7 +8,8 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). This project
 
 ### Added
 
-- F14.5 provider discovery and lifecycle readiness in `@fssync/intelligence` (`assessProviderLifecycle`, bounded local artifact discovery, correlation freshness projection, persistence under `.fssync/intelligence/lifecycle/`). Detection never implies analysis/import. OData/CAP OpenAPI discovery-only; Fiori hook-only. Library API only — no MCP/CLI wiring, no automatic execution.
+- F14.5.1 passive OData V4 metadata importer in `@fssync/intelligence` (`importODataArtifact`, CSN↔OData correlation, persistence under `.fssync/intelligence/providers/sap-odata/`). Local EDMX only; XXE/DTD fail-closed via `fast-xml-parser` + pre-scan. Does not prove runtime endpoints or CAP execution. Library API only.
+- F14.5 provider discovery and lifecycle readiness in `@fssync/intelligence` (`assessProviderLifecycle`, bounded local artifact discovery, correlation freshness projection, persistence under `.fssync/intelligence/lifecycle/`). Detection never implies analysis/import. CAP OpenAPI discovery-only; Fiori hook-only. Library API only — no MCP/CLI wiring, no automatic execution.
 - F14.4 cross-provider correlation engine in `@fssync/intelligence` (`correlateProviders`, persistence under `.fssync/intelligence/providers/correlation/`). CSN↔SARIF/OpenAPI/handlers/docs/tests plus Fiori identity hooks; proposals never auto-approve. Library API only.
 - F14.3 SAP CAP CSN passive importer in `@fssync/intelligence` (`importCsnArtifact`, semantic-model persistence under `.fssync/intelligence/providers/sap-csn/`, redacted projection). Library API only; no `cds` execution, MCP tools, or CLI refresh wiring.
 - Full open-source transition preparation (F14-OSS.1): publication audit, history/license inventories, public development workflow templates.

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5.1",
+  "evaluatedAt": "2026-12-10",
+  "baseline": {
+    "passed": 908,
+    "failed": 0,
+    "skipped": 1,
+    "note": "F14.5 public develop tip"
+  },
+  "current": {
+    "passed": 924,
+    "failed": 0,
+    "skipped": 1,
+    "testFiles": 105,
+    "durationSeconds": 471
+  },
+  "delta": {
+    "passed": 16,
+    "explanation": "OData unit tests (+12), OData performance cases (+3), no-execute OData case (+1)."
+  },
+  "gates": {
+    "roslynSourceBuild": "PASS",
+    "workspaceBuild": "PASS",
+    "typecheck": "PASS",
+    "completeTestSuite": "PASS",
+    "mcpInventory": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0"
+  }
+}

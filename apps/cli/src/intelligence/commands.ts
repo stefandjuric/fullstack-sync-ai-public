@@ -348,11 +348,12 @@ export function runIntelligenceImport(options: IntelligenceCommandOptions): numb
 
   let correlation: Record<string, unknown> | undefined;
   if (options.correlate === true) {
+    // Intrinsic provider freshness only — do not pass the CLI fingerprint as
+    // expectedSourceSnapshotContentHash (same A21 rationale as correlate/refresh).
     const corr = correlateProviders({
       projectRoot: ctx.projectRoot,
       projectId: ctx.projectId,
       loadPersistedProviders: true,
-      expectedSourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
       nowIso,
     });
     persistCorrelationSnapshot(ctx.projectRoot, corr);
@@ -480,11 +481,15 @@ export function runIntelligenceRefresh(options: IntelligenceCommandOptions): num
 
 export function runIntelligenceCorrelate(options: IntelligenceCommandOptions): number {
   const ctx = resolveContext(options);
+  // Correlate against intrinsic snapshot freshness (content vs working tree).
+  // Do not pass the CLI artifact-path fingerprint as expectedSourceSnapshotContentHash:
+  // after selective refresh, reused providers retain their prior generation hash while the
+  // fingerprint changes with mutated siblings — that mismatch falsely marks current
+  // evidence AVAILABLE_STALE and leaves correlation freshness stale.
   const corr = correlateProviders({
     projectRoot: ctx.projectRoot,
     projectId: ctx.projectId,
     loadPersistedProviders: true,
-    expectedSourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
   });
   persistCorrelationSnapshot(ctx.projectRoot, corr);
   const payload = {

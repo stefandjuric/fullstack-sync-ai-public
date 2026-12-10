@@ -113,6 +113,47 @@ export function loadODataSnapshotStatus(
   });
 }
 
+/**
+ * When a discovered/configured candidate fingerprint diverges from the persisted
+ * snapshot fingerprints, mark the provider snapshot stale.
+ * Content identity — not mtime — drives invalidation.
+ */
+export function applyCandidateFingerprintDrift(
+  snapshot: ProviderSnapshotStatus,
+  candidates: readonly ArtifactCandidate[],
+  providerId: string,
+): ProviderSnapshotStatus {
+  if (
+    snapshot.availability !== 'AVAILABLE_CURRENT' &&
+    snapshot.availability !== 'AVAILABLE_STALE'
+  ) {
+    return snapshot;
+  }
+
+  const usable = candidates.filter(
+    (c) =>
+      c.providerId === providerId &&
+      c.detectionConfidence !== 'rejected' &&
+      typeof c.contentFingerprint === 'string',
+  );
+  if (usable.length === 0) return snapshot;
+
+  const snapFp = new Set(snapshot.artifactFingerprints);
+  if (snapFp.size === 0) return snapshot;
+
+  const drifted = usable.some((c) => !snapFp.has(c.contentFingerprint!));
+  if (!drifted) return snapshot;
+
+  return {
+    ...snapshot,
+    availability: 'AVAILABLE_STALE',
+    freshness: 'stale',
+    reason:
+      snapshot.reason ??
+      `Artifact content fingerprint drifted for ${providerId}`,
+  };
+}
+
 export function loadCorrelationSnapshotStatus(
   projectRoot: string,
   projectId: string,

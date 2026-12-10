@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:DataServices>
+    <Schema Namespace="CatalogService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <EntityType Name="Books">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="title" Type="Edm.String" MaxLength="111"/>
+        <Property Name="stock" Type="Edm.Int32"/>
+        <NavigationProperty Name="author" Type="CatalogService.Authors" Partner="books"/>
+      </EntityType>
+      <EntityType Name="Authors">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <NavigationProperty Name="books" Type="Collection(CatalogService.Books)" Partner="author"/>
+      </EntityType>
+      <Action Name="submitOrder" IsBound="true">
+        <Parameter Name="in" Type="CatalogService.Books"/>
+        <Parameter Name="quantity" Type="Edm.Int32"/>
+        <ReturnType Type="Edm.Boolean"/>
+      </Action>
+      <Function Name="getStock" IsBound="true">
+        <Parameter Name="in" Type="CatalogService.Books"/>
+        <ReturnType Type="Edm.Int32"/>
+      </Function>
+      <Function Name="search">
+        <Parameter Name="query" Type="Edm.String"/>
+        <ReturnType Type="Collection(CatalogService.Books)"/>
+      </Function>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Books" EntityType="CatalogService.Books">
+          <NavigationPropertyBinding Path="author" Target="Authors"/>
+        </EntitySet>
+        <EntitySet Name="Authors" EntityType="CatalogService.Authors">
+          <NavigationPropertyBinding Path="books" Target="Books"/>
+        </EntitySet>
+        <ActionImport Name="submitOrder" Action="CatalogService.submitOrder"/>
+        <FunctionImport Name="search" Function="CatalogService.search"/>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

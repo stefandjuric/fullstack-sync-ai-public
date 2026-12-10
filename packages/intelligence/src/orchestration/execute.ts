@@ -33,7 +33,11 @@ import {
   ORCHESTRATION_SCHEMA_VERSION,
 } from './types.js';
 
-function emptyInvocations(): RefreshInvocationCounts {
+type MutableInvocations = {
+  -readonly [K in keyof RefreshInvocationCounts]: RefreshInvocationCounts[K];
+};
+
+function emptyInvocations(): MutableInvocations {
   return {
     lifecycleAssessments: 0,
     sarifImports: 0,

@@ -18,6 +18,7 @@
     "@fssync/context": "workspace:*",
     "@fssync/core": "workspace:*",
     "@fssync/docs": "workspace:*",
+    "@fssync/intelligence": "workspace:*",
     "@fssync/openapi": "workspace:*",
     "@fssync/retrieval": "workspace:*",
     "@fssync/test-execution": "workspace:*",

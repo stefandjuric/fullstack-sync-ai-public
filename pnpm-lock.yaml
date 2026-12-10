@@ -221,6 +221,9 @@ importers:
       '@fssync/docs':
         specifier: workspace:*
         version: link:../../packages/docs
+      '@fssync/intelligence':
+        specifier: workspace:*
+        version: link:../../packages/intelligence
       '@fssync/openapi':
         specifier: workspace:*
         version: link:../../packages/openapi
@@ -258,6 +261,9 @@ importers:
       '@fssync/graph':
         specifier: workspace:*
         version: link:../graph
+      '@fssync/intelligence':
+        specifier: workspace:*
+        version: link:../intelligence
     devDependencies:
       typescript:
         specifier: 5.9.3

@@ -13,6 +13,13 @@ import {
   type DiagnosticIndex,
 } from './diagnostics.js';
 import { TaskContextError } from './errors.js';
+import {
+  buildIntelligenceSectionForRequest,
+  reserveIntelligenceBudget,
+  resolveIntelligenceContribution,
+} from './intelligence/attach.js';
+import type { IntelligenceContextSection } from './intelligence/types.js';
+import { packIntelligenceSection } from './intelligence/pack.js';
 import { lookupSeeds } from './lookup.js';
 import { redactContextText } from './redact.js';
 import { retrieveContext, type RawProvenance, type StepEdge } from './retrieve.js';
@@ -139,13 +146,109 @@ export function assembleTaskContext(
   options: TaskContextOptions = {},
 ): TaskContextResult {
   const normalized = validateRequest(request, options.maxSerializedChars);
-  const lookup = lookupSeeds(snapshot, normalized.seeds);
-  const retrieval = retrieveContext(snapshot, lookup.expandNodeIds, normalized);
-  if (normalized.format === 'compact') {
-    return assembleCompactEnvelope(snapshot, normalized, lookup, retrieval, options);
+  const contribution = resolveIntelligenceContribution(options);
+  const totalBudget = normalized.characterBudget;
+  let working = normalized;
+  let intelligenceBudget = 0;
+  if (contribution) {
+    const reserved = reserveIntelligenceBudget(totalBudget);
+    intelligenceBudget = reserved.intelligenceBudget;
+    working = { ...normalized, characterBudget: reserved.baseBudget };
   }
-  const prepared = prepareContext(snapshot, normalized, lookup, retrieval, options);
-  return fit(prepared);
+
+  const lookup = lookupSeeds(snapshot, working.seeds);
+  const retrieval = retrieveContext(snapshot, lookup.expandNodeIds, working);
+  if (working.format === 'compact') {
+    const compact = assembleCompactEnvelope(
+      snapshot,
+      working,
+      lookup,
+      retrieval,
+      options,
+    );
+    return attachIntelligenceToResult(
+      compact,
+      contribution,
+      request,
+      intelligenceBudget,
+      totalBudget,
+      options,
+    );
+  }
+  const prepared = prepareContext(snapshot, working, lookup, retrieval, options);
+  const envelope = fit(prepared);
+  return attachIntelligenceToResult(
+    envelope,
+    contribution,
+    request,
+    intelligenceBudget,
+    totalBudget,
+    options,
+  );
+}
+
+function attachIntelligenceToResult<T extends TaskContextEnvelope | CompactTaskContextEnvelope>(
+  envelope: T,
+  contribution: ReturnType<typeof resolveIntelligenceContribution>,
+  request: TaskContextRequest,
+  intelligenceBudget: number,
+  totalBudget: number,
+  options: TaskContextOptions,
+): T {
+  if (!contribution) return envelope;
+
+  let section: IntelligenceContextSection = buildIntelligenceSectionForRequest(
+    contribution,
+    request,
+    intelligenceBudget,
+    options,
+  );
+  let next = { ...envelope, intelligence: section } as T;
+  let text = JSON.stringify(next);
+  let guard = 0;
+  while (text.length > totalBudget && guard < 64) {
+    guard += 1;
+    const shrinkBudget = Math.max(400, Math.floor(JSON.stringify(section).length * 0.85));
+    section = packIntelligenceSection(
+      contribution,
+      {
+        nodeIds: request.nodeIds,
+        symbols: (request.symbols ?? []).map((s) => (typeof s === 'string' ? s : s.name)),
+        files: request.files,
+        operations: (request.operations ?? []).map((o) =>
+          typeof o === 'string' ? o : `${o.method} ${o.path}`,
+        ),
+        description: request.description ?? null,
+      },
+      shrinkBudget,
+      options.intelligenceLimits,
+    );
+    next = { ...envelope, intelligence: section } as T;
+    text = JSON.stringify(next);
+  }
+  const omittedIntel =
+    section.omittedByBudget.csn +
+    section.omittedByBudget.odata +
+    section.omittedByBudget.sarif +
+    section.omittedByBudget.correlations;
+  if (!('format' in envelope)) {
+    const v2 = next as TaskContextEnvelope;
+    v2.retrieval = {
+      ...v2.retrieval,
+      characterBudget: totalBudget,
+      serializedCharacters: text.length,
+      budgetTruncated: v2.retrieval.budgetTruncated || omittedIntel > 0,
+    };
+  } else {
+    const compact = next as CompactTaskContextEnvelope;
+    compact.retrieval = {
+      ...compact.retrieval,
+      characterBudget: totalBudget,
+      serializedCharacters: text.length,
+      budgetTruncated: compact.retrieval.budgetTruncated || omittedIntel > 0,
+    };
+  }
+  return next;
 }
 
 function prepareContext(

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "frozenAt": "2026-12-10",
+  "extends": "tasks.json",
+  "preservedF14_8TaskCount": 32,
+  "taskCount": 8,
+  "tasks": [
+    {
+      "id": "M01",
+      "category": "multi-service-inventory",
+      "sample": "procurement",
+      "query": "Both ProcurementCatalogService and ProcurementAdminService metadata",
+      "relevantODataArtifacts": [
+        "ProcurementCatalogService.edmx.xml",
+        "ProcurementAdminService.edmx.xml"
+      ]
+    },
+    {
+      "id": "M02",
+      "category": "duplicate-short-name",
+      "sample": "procurement",
+      "query": "Suppliers entity set across Catalog vs Admin services",
+      "relevantOData": [
+        "ProcurementCatalogService.Suppliers",
+        "ProcurementAdminService.Suppliers"
+      ],
+      "mustNotExactCrossServiceByShortName": true
+    },
+    {
+      "id": "M03",
+      "category": "service-scoped-operation",
+      "sample": "procurement",
+      "query": "approveRequisition action on admin service only",
+      "relevantOData": ["ProcurementAdminService.approveRequisition"]
+    },
+    {
+      "id": "M04",
+      "category": "bookshop-multi-service",
+      "sample": "bookshop",
+      "query": "CatalogService and AdminService Books definitions",
+      "relevantODataArtifacts": ["CatalogService.edmx.xml", "AdminService.edmx.xml"],
+      "duplicateShortNames": ["Books"]
+    },
+    {
+      "id": "M05",
+      "category": "selective-refresh",
+      "sample": "procurement",
+      "query": "Mutate one EDMX fingerprint; reuse the other",
+      "expectedSelectiveImports": 1
+    },
+    {
+      "id": "M06",
+      "category": "correlation-multi",
+      "sample": "procurement",
+      "query": "CSN projections correlate to both service EDMX artifacts in one run",
+      "expectedCsn": [
+        "ProcurementCatalogService.Suppliers",
+        "ProcurementAdminService.Contracts"
+      ]
+    },
+    {
+      "id": "M07",
+      "category": "context-provenance",
+      "sample": "bookshop",
+      "query": "Task context retains artifactId/artifactPath for multi-service OData",
+      "requiresIncludeIntelligence": true
+    },
+    {
+      "id": "M08",
+      "category": "no-change",
+      "sample": "procurement",
+      "query": "NO_CHANGE refresh imports zero OData artifacts when fingerprints match",
+      "expectedOdataImports": 0
+    }
+  ]
+}

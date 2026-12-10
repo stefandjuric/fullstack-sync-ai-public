@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "baseline": {
+    "passed": 955,
+    "failed": 0,
+    "skipped": 1
+  },
+  "final": {
+    "passed": 965,
+    "failed": 0,
+    "skipped": 1,
+    "testFiles": 109,
+    "note": "After pack-preview intelligence closure fix; prior run 964 pass + 1 fail on pack-preview"
+  },
+  "invariants": {
+    "mcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactOptIn": true,
+    "includeIntelligenceDefault": false
+  },
+  "delta": {
+    "passed": 10,
+    "explanation": "context intelligence + MCP + no-execute + pack-preview expectations"
+  }
+}

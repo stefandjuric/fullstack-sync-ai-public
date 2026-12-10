@@ -4,10 +4,11 @@
  * without publishing to npm or duplicating internal monorepo packages separately.
  *
  * F11.5: includes @fssync/docs, @fssync/test-intelligence, and @fssync/test-execution
- * (passive report surface + supporting modules). F13.2b: owner Decision A approved
- * Apache-2.0; preview stamps Apache-2.0 while keeping private:true and
- * NOT_READY_FOR_PUBLICATION. Controlled target execution remains DISABLED_FOR_PUBLIC_ALPHA —
- * no CLI/MCP execute entry points are exposed even though execution source may be present.
+ * (passive report surface + supporting modules). F14.7: includes @fssync/intelligence for
+ * opt-in unified application context. F13.2b: owner Decision A approved Apache-2.0; preview
+ * stamps Apache-2.0 while keeping private:true and NOT_READY_FOR_PUBLICATION. Controlled
+ * target execution remains DISABLED_FOR_PUBLIC_ALPHA — no CLI/MCP execute entry points are
+ * exposed even though execution source may be present.
  */
 import { execFileSync } from 'node:child_process';
 import console from 'node:console';
@@ -42,6 +43,11 @@ const INTERNAL_PACKAGES = [
     destDir: 'dist/internal/reporter',
   },
   { pkgName: '@fssync/docs', srcDist: 'packages/docs/dist', destDir: 'dist/internal/docs' },
+  {
+    pkgName: '@fssync/intelligence',
+    srcDist: 'packages/intelligence/dist',
+    destDir: 'dist/internal/intelligence',
+  },
   {
     pkgName: '@fssync/test-intelligence',
     srcDist: 'packages/test-intelligence/dist',
@@ -244,6 +250,7 @@ try {
     files: ['dist', 'schemas', 'README.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'],
     dependencies: {
       '@modelcontextprotocol/server': '^2.4.0',
+      'fast-xml-parser': '5.12.1',
       'ts-morph': '^28.0.0',
       typescript: '5.9.3',
       zod: '^4.6.0',
@@ -282,6 +289,7 @@ try {
 
   const requiredMarkers = [
     'dist/internal/docs/',
+    'dist/internal/intelligence/',
     'dist/internal/test-intelligence/',
     'dist/internal/test-execution/passive.js',
     'dist/cli/main.js',

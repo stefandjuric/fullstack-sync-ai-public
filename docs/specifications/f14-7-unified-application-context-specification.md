@@ -1,53 +1,55 @@
-# F14.7 — Unified application context for agents (specification only)
+# F14.7 — Unified application context for agents
 
-- **Status:** Bounded preparatory specification — **not implemented** in F14.6
+- **Status:** Authoritative for the F14.7 implementation slice
 - **Depends on:** F14.6 incremental orchestration, F14.5 lifecycle, F14.4 correlation, existing `@fssync/context` / MCP task context
-- **Owner (proposed):** `@fssync/context` + thin adapters; evidence remains owned by `@fssync/intelligence` / `@fssync/docs` / `@fssync/test-intelligence`
-- **Does not (this document):** implement MCP tools, change production defaults, approve requirements, claim verified test satisfaction, or mutate the dependency graph
+- **Owner:** `@fssync/context` (assembly/packing) + MCP adapter (opt-in load); evidence owned by `@fssync/intelligence` / docs / TI
+- **Does not:** add MCP tools, change production defaults, auto-refresh providers, approve requirements, claim verified test satisfaction, mutate the dependency graph, or invent a second retrieval stack
 
 ## Goal
 
-Explain how **persisted** passive provider evidence and correlation records become accessible to AI agents through the **existing** context infrastructure — without inventing a second retrieval stack or treating imported-tool claims as verified truth.
+Make **persisted** passive provider evidence and correlation records accessible to AI agents through the **existing** context infrastructure — with provenance, freshness, generation-consistency gating, budgets, and untrusted-content labeling.
+
+## Specification extensions (F14.7)
+
+Documented before implementation:
+
+1. **Opt-in MCP flag:** `includeIntelligence` (boolean, default omitted/false) on existing `get_task_context`. No new tools; inventory remains 19.
+2. **Envelope field:** optional `intelligence` section on v2 and compact envelopes when enabled — absent when disabled (backward compatible).
+3. **Persisted consistency:** F14.6 `generationConsistency` is refresh-transient. Context derives a conservative `generationConsistencyRef` from persisted lifecycle/provider freshness (`coherent` only when all selected providers + correlation are available-current; otherwise `partial` / `incomplete` / `failed` / `unknown`). Never fabricate coherent from missing data.
+4. **Dependency:** `@fssync/context` may depend on `@fssync/intelligence` for read-only load/project helpers (one-way; intelligence must not depend on context).
+5. **Budget:** when intelligence is enabled, reserve a bounded slice of the existing `characterBudget` (default 25%, capped) before base packing; intelligence never expands the production budget.
 
 ## Inputs (persisted only)
 
-| Source | Path / API | Claim class |
+| Source | Path | Claim class |
 | --- | --- | --- |
-| SARIF findings | `.fssync/intelligence/providers/sarif/current.json` | `imported-tool-claim` |
-| SAP CSN model | `.fssync/intelligence/providers/sap-csn/current.json` | `imported-tool-claim` |
-| OData metadata | `.fssync/intelligence/providers/sap-odata/current.json` | `imported-tool-claim` |
+| SARIF | `.fssync/intelligence/providers/sarif/current.json` | `imported-tool-claim` |
+| CSN | `.fssync/intelligence/providers/sap-csn/current.json` | `imported-tool-claim` |
+| OData | `.fssync/intelligence/providers/sap-odata/current.json` | `imported-tool-claim` |
 | Correlation | `.fssync/intelligence/providers/correlation/current.json` | exact/inferred proposals |
-| Lifecycle freshness | `.fssync/intelligence/lifecycle/current.json` | readiness / staleness |
-| Docs / TI | existing `.fssync/documentation` / `.fssync/test-intelligence` | normative approvals separate |
+| Lifecycle | `.fssync/intelligence/lifecycle/current.json` | readiness / staleness |
 
-F14.6 `generationConsistency` and freshness must gate what context assembly may label as **current**.
+Load via existing `load*` + `project*` helpers. Do not parse raw CSN/SARIF/EDMX during context. Do not call `refreshIncrementalIntelligence`.
 
-## Proposed context integration seams
+## Integration seams
 
-1. **Load** redacted projections (`projectSarifFindings`, `projectCsnModel`, `projectODataModel`, `projectCorrelation`, `projectProviderLifecycle`, `projectIncrementalRefresh`) — never raw oversized artifacts by default.
-2. **Budget** evidence into existing character-budget packing (`@fssync/context`), with explicit reservation for intelligence sections.
-3. **Cite** `EvidenceReference` ids already used by docs/TI; do not invent a parallel evidence graph.
-4. **Surface** freshness and generation consistency as first-class envelope metadata.
-5. **Opt-in** experimental modes only; production MCP inventory stays 19 unless a later slice authorizes new tools.
+1. Load redacted projections into a contribution DTO
+2. Gate by freshness / generationConsistencyRef
+3. Select task-relevant evidence (qualified names, files, symbols, ops)
+4. Bounded correlation expansion
+5. Pack into reserved budget; report omissions
+6. Attach optional `intelligence` on envelope
+7. MCP `includeIntelligence: true` wires project-root load
 
-## Non-goals for F14.7
+## Non-goals
 
-- Automatic watchers or background refresh
-- Pair-level correlation editing in context
-- File-scoped React/Roslyn incremental analysis claims
-- Auto-approval of documentation or requirement proposals
-- Treating correlation or SARIF findings as runtime-proven
+- Automatic refresh / cds / scanners / live `$metadata`
+- Pair-level correlation editing
+- Analyzer file-scoped incrementality claims
+- Auto-approval of docs/requirements
+- Runtime-proven endpoint/finding claims
+- Second BM25/retrieval engine
 
-## Recommended implementation order (future)
+## Acceptance sketch
 
-1. Read-only context assembler hooks over persisted intelligence projections
-2. Freshness / generationConsistency gating tests
-3. Optional MCP/tooling slice only after library acceptance
-4. Eval harness cases proving untrusted-source labeling
-
-## Acceptance sketch (future iteration)
-
-- Agents receive bounded, redacted, freshness-aware intelligence slices
-- Untrusted / imported-tool-claim labeling preserved
-- Stale or incomplete generations never labeled current
-- No production default change without explicit authorization
+A1–A27 as formalized in `docs/iterations/f14-7-context-acceptance-matrix.json`.

@@ -114,10 +114,24 @@ export interface TaskContextOptions {
   maxUtf8Bytes?: number;
   /**
    * Injected read-only source provider used only when `format === 'compact'` and `includeSnippets === true`.
-   * `@fssync/context` never accesses the filesystem directly.
+   * `@fssync/context` never accesses the filesystem directly for snippets.
    */
   sourceProvider?: SourceSnippetProvider;
   timing?: TaskContextTiming;
+  /**
+   * F14.7 opt-in: include persisted passive intelligence in the envelope.
+   * When true, provide `intelligenceProjectRoot` and/or a preloaded `intelligence` contribution.
+   * Default omitted/false preserves existing production behavior.
+   */
+  includeIntelligence?: boolean;
+  /** Project root used to load persisted intelligence under .fssync/intelligence when enabled. */
+  intelligenceProjectRoot?: string;
+  /** Optional project id for cross-project isolation checks during intelligence load. */
+  intelligenceProjectId?: string;
+  /** Preloaded contribution (tests/adapters); skips filesystem load when set. */
+  intelligence?: import('./intelligence/types.js').PassiveIntelligenceContribution;
+  /** Optional selection/packing limits for the intelligence section. */
+  intelligenceLimits?: import('./intelligence/types.js').IntelligenceSelectionLimits;
 }
 
 export interface ResolvedSeed {
@@ -287,6 +301,10 @@ export interface TaskContextEnvelope {
   };
   timing: TaskContextTiming | null;
   limitations: string[];
+  /**
+   * F14.7 opt-in passive intelligence section. Absent when includeIntelligence is disabled.
+   */
+  intelligence?: import('./intelligence/types.js').IntelligenceContextSection;
 }
 
 export interface CompactResolvedSeed {
@@ -488,6 +506,10 @@ export interface CompactTaskContextEnvelope {
   };
   uncertainty: string[];
   timing?: TaskContextTiming;
+  /**
+   * F14.7 opt-in passive intelligence section. Absent when includeIntelligence is disabled.
+   */
+  intelligence?: import('./intelligence/types.js').IntelligenceContextSection;
 }
 
 export type TaskContextResult = TaskContextEnvelope | CompactTaskContextEnvelope;

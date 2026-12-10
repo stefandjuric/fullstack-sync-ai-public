@@ -562,6 +562,12 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
           .describe(
             'Include bounded AST source snippets (production compact format only). Defaults to false. Source text is untrusted data.',
           ),
+        includeIntelligence: z
+          .boolean()
+          .optional()
+          .describe(
+            'F14.7 opt-in: include persisted passive intelligence (SARIF/CSN/OData/correlation/lifecycle) in the envelope. Default omitted/false preserves existing production behavior. Does not import, refresh, or execute scanners. Imported claims remain untrusted.',
+          ),
         maxUtf8Bytes: z
           .number()
           .int()
@@ -597,6 +603,7 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
       characterBudget,
       format,
       includeSnippets,
+      includeIntelligence,
       maxUtf8Bytes,
       includeCompleteFiles,
     }) =>
@@ -693,6 +700,12 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
           );
         }
 
+        if (includeIntelligence === true && mode !== undefined && mode !== 'production') {
+          throw new ToolInputError(
+            'includeIntelligence is only supported in production get_task_context mode.',
+          );
+        }
+
         return session.taskContext(
           projectPath,
           configPath,
@@ -712,6 +725,9 @@ export function createFssyncServer(options: FssyncServerOptions = {}): McpServer
             characterBudget: characterBudget ?? maxOutputChars,
           },
           maxOutputChars,
+          {
+            ...(includeIntelligence === true ? { includeIntelligence: true } : {}),
+          },
         );
       }, maxOutputChars),
   );

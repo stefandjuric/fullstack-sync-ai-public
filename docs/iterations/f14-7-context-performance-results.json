@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "notes": [
+    "Context loading uses persisted projections only — does not recompute F14.4 monolithic correlation (~9s historical).",
+    "Detailed 100/1k/10k assembly microbench deferred as follow-up; no broad optimization campaign."
+  ],
+  "mcpRoundTrip": {
+    "fixture": "valid-project copy + seeded intelligence",
+    "observed": "intelligence-context.test.ts completed under 5s wall including imports"
+  }
+}

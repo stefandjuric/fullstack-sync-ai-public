@@ -37,6 +37,7 @@ describe('F11.5 pack:preview distribution closure', () => {
   it('declares Apache-2.0 with private:true and includes required runtime packages in source', () => {
     const text = fs.readFileSync(PACK_SCRIPT, 'utf8');
     expect(text).toContain("@fssync/docs");
+    expect(text).toContain("@fssync/intelligence");
     expect(text).toContain("@fssync/test-intelligence");
     expect(text).toContain("@fssync/test-execution");
     expect(text).toContain("@fssync/test-execution/passive");
@@ -71,6 +72,7 @@ describe('F11.5 pack:preview distribution closure', () => {
     expect(summary.includedRuntimePackages).toEqual(
       expect.arrayContaining([
         '@fssync/docs',
+        '@fssync/intelligence',
         '@fssync/test-intelligence',
         '@fssync/test-execution',
         '@fssync/cli',
@@ -81,6 +83,7 @@ describe('F11.5 pack:preview distribution closure', () => {
 
     const listing = execFileSync('tar', ['-tzf', summary.tarballPath], { encoding: 'utf8' });
     expect(listing).toMatch(/dist\/internal\/docs\//);
+    expect(listing).toMatch(/dist\/internal\/intelligence\//);
     expect(listing).toMatch(/dist\/internal\/test-intelligence\//);
     expect(listing).toMatch(/dist\/internal\/test-execution\/passive\.js/);
     expect(listing).toMatch(/dist\/cli\/main\.js/);

@@ -117,10 +117,10 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 | `terraform` / `k8s` / `docker` | infra | artifact | HCL/YAML | Runtime hosts | needed | not-started |
 | `resilience-policies` | retries/circuits | native | source patterns | Reliability | needed | not-started |
 
-## Priority recommendation (post F14.6)
+## Priority recommendation (post F14.7)
 
 1. SARIF (done in F14.2) → Semgrep/ESLint/CodeQL via SARIF  
-2. CSN (F14.3) + correlation (F14.4) + discovery/lifecycle (F14.5) + OData (F14.5.1) + **incremental orchestration (F14.6)** → **F14.7 unified agent context** → Fiori manifests  
+2. CSN + correlation + lifecycle + OData + incremental orchestration + **unified agent context (F14.7)** → **F14.8 real-world evaluation** → Fiori manifests  
 3. LCOV + JUnit/TRX alignment with TI execution refs  
 4. CycloneDX ingest (complement release SBOM emit)  
 5. Git ownership / CODEOWNERS  

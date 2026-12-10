@@ -197,6 +197,7 @@ export class ScanSession {
     configPath: string | undefined,
     request: TaskContextRequest,
     maxOutputChars: number,
+    options?: { readonly includeIntelligence?: boolean },
   ): TaskContextResult {
     const loaded = this.loadGraph(projectPath, configPath);
     const operations = loaded.contract.operations.map(taskOperation);
@@ -213,6 +214,13 @@ export class ScanSession {
               : {}),
           })
         : undefined;
+    const includeIntelligence = options?.includeIntelligence === true;
+    const intelligenceOpts = includeIntelligence
+      ? {
+          includeIntelligence: true as const,
+          intelligenceProjectRoot: loaded.projectPath,
+        }
+      : {};
     let envelope: TaskContextResult;
     try {
       const started = Date.now();
@@ -221,6 +229,7 @@ export class ScanSession {
         maxSerializedChars: maxOutputChars,
         maxUtf8Bytes: maxOutputChars,
         ...(sourceProvider ? { sourceProvider } : {}),
+        ...intelligenceOpts,
         timing: { ...timing, assemblyDurationMs: 0 },
       });
       const assemblyDurationMs = Date.now() - started;
@@ -229,6 +238,7 @@ export class ScanSession {
         maxSerializedChars: maxOutputChars,
         maxUtf8Bytes: maxOutputChars,
         ...(sourceProvider ? { sourceProvider } : {}),
+        ...intelligenceOpts,
         timing: { ...timing, assemblyDurationMs },
       });
     } catch (error) {

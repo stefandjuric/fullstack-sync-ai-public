@@ -1,5 +1,43 @@
 export { assembleTaskContext } from './assemble.js';
 export {
+  buildIntelligenceSectionForRequest,
+  reserveIntelligenceBudget,
+  resolveIntelligenceContribution,
+} from './intelligence/attach.js';
+export {
+  currencyFromAvailability,
+  deriveGenerationConsistencyRef,
+  isCurrentCurrency,
+} from './intelligence/gate.js';
+export { loadPassiveIntelligenceContribution } from './intelligence/load.js';
+export { packIntelligenceSection } from './intelligence/pack.js';
+export { selectTaskRelevantIntelligence } from './intelligence/select.js';
+export {
+  DEFAULT_INTELLIGENCE_BUDGET_CAP,
+  DEFAULT_INTELLIGENCE_BUDGET_FLOOR,
+  DEFAULT_INTELLIGENCE_BUDGET_SHARE,
+  DEFAULT_INTELLIGENCE_SELECTION_LIMITS,
+  EVIDENCE_CURRENCY,
+  GENERATION_CONSISTENCY_REFS,
+  INTELLIGENCE_CONTEXT_SECTION_VERSION,
+} from './intelligence/types.js';
+export type {
+  EvidenceCurrency,
+  GenerationConsistencyRef,
+  IntelligenceContextSection,
+  IntelligenceCorrelationItem,
+  IntelligenceCsnItem,
+  IntelligenceDiagnostic,
+  IntelligenceODataItem,
+  IntelligenceODataOperationItem,
+  IntelligenceProviderAvailability,
+  IntelligenceSarifItem,
+  IntelligenceSelectionLimits,
+  PassiveIntelligenceContribution,
+} from './intelligence/types.js';
+export type { IntelligenceSelectionSeeds } from './intelligence/select.js';
+export type { LoadPassiveIntelligenceOptions } from './intelligence/load.js';
+export {
   EXPERIMENTAL_CHUNK_CONTEXT_VERSION,
   EXPERIMENTAL_CHUNK_RANKING_POLICY,
   retrieveGraphAssistedChunks,

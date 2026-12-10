@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.7",
+  "evaluatedAt": "2026-12-10",
+  "cases": [
+    { "id": "S1", "scenario": "SARIF prompt-injection text labeled untrusted/not actionable", "result": "PASS" },
+    { "id": "S2", "scenario": "no fetch during loadPassiveIntelligenceContribution", "result": "PASS" },
+    { "id": "S3", "scenario": "no refresh triggered by context load", "result": "PASS" },
+    { "id": "S4", "scenario": "cross-project isolation", "result": "PASS" },
+    { "id": "S5", "scenario": "redaction applied to messages/reasons", "result": "PASS" }
+  ],
+  "notes": [
+    "Context labeling mitigates ambiguity but cannot guarantee every external model ignores malicious instructions."
+  ]
+}

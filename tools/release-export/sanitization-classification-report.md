@@ -9,7 +9,7 @@ Updated: 2026-12-06. Baseline vs historical F11.2: absolute paths 261→10; priv
 | Classification | Evidence group | Remediation |
 | --- | --- | --- |
 | Generated artifact | `tools/csharp-analyzer/**/{bin,obj}/**` (historical 247+ hits) | Excluded via `**/bin/**`, `**/obj/**` policy patterns |
-| Private developer workstation path | `/home/devuser/...` in eval tests/docs | Replaced with repo-relative `import.meta.url` or synthetic `/home/alice/...` |
+| Private developer workstation path | personal `/home/<user>/...` in eval tests/docs | Replaced with repo-relative `import.meta.url` or synthetic `/home/alice/...` |
 | Legitimate synthetic test input | `/home/alice/...`, `/home/developer/...`, `C:/Users/secret/...` in redaction/path-safety tests | Preserved |
 | Portable documentation example | F11.1/F11.4 identity tables | Rewritten to `<repo-root>` / descriptive text |
 | False positive | none asserted | — |

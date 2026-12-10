@@ -8,7 +8,8 @@ FullStack Sync AI is transitioning to **full open-source development**. Open-sou
 | --- | --- | --- |
 | F14 retrieval optimization integration | Integrated on local `develop` | BM25 1.1.0; compact opt-in; experimental modules flagged |
 | F14 Documentation Intelligence baseline | Green after R12.1 | Requires `pnpm build:csharp-analyzer` for F9 accuracy gates |
-| F14.3 SAP CAP CSN passive importer | Planned | Separate feature branch; do not confuse with OSS publication |
+| F14.3 SAP CAP CSN passive importer | Implemented (library slice) | `@fssync/intelligence` `importCsnArtifact`; no cds/MCP/CLI; see `docs/integrations/csn-importer.md` |
+| F14.4 Cross-provider correlation | Specified only | `docs/specifications/f14-4-cross-provider-correlation-specification.md` — not implemented |
 | Full open-source repository transition (F14-OSS.1–OSS.3) | Public `develop` publication + workflow | History-preserving sanitized source on `fullstack-sync-ai-public`; see `docs/development-workflow.md` |
 | npm public package | Not part of OSS.1 | Source repo may be public before a new npm version |
 

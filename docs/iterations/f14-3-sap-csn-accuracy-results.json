@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.3",
+  "evaluatedAt": "2026-12-10",
+  "claimScope": "Synthetic public-safe fixtures only. Not a claim of real-world SAP compiler dialect compatibility.",
+  "identityStableAcrossReimport": true,
+  "fixtures": {
+    "bookshop": {
+      "expectedDefinitions": 6,
+      "extractedDefinitions": 6,
+      "expectedElements": 13,
+      "extractedElements": 13,
+      "expectedRelationships": 4,
+      "extractedRelationships": 4,
+      "expectedServices": 1,
+      "extractedServices": 1,
+      "expectedOperations": 2,
+      "extractedOperations": 2,
+      "resolvedTargets": 4,
+      "unresolvedTargets": 0,
+      "annotationOmissionCount": 0,
+      "unsupported": 0,
+      "definitionIds": [
+        "csn:sap.capire.bookshop",
+        "csn:sap.capire.bookshop.Authors",
+        "csn:sap.capire.bookshop.Books",
+        "csn:sap.capire.bookshop.CatalogService",
+        "csn:sap.capire.bookshop.CatalogService.Books",
+        "csn:sap.capire.bookshop.Genres"
+      ],
+      "diagnosticCodes": [
+        "csn-cyclic-association",
+        "csn-self-association",
+        "source-location-missing"
+      ],
+      "completeness": "complete"
+    },
+    "procurement": {
+      "expectedDefinitions": 8,
+      "extractedDefinitions": 8,
+      "expectedElements": 18,
+      "extractedElements": 18,
+      "expectedRelationships": 5,
+      "extractedRelationships": 5,
+      "expectedServices": 1,
+      "extractedServices": 1,
+      "expectedOperations": 2,
+      "extractedOperations": 2,
+      "resolvedTargets": 4,
+      "unresolvedTargets": 1,
+      "annotationRetention": ["@title", "@Common.Label", "@requires", "@assert.range"],
+      "annotationOmissionCount": 1,
+      "omittedExample": "@secret.token",
+      "unsupported": 0,
+      "completeness": "partial"
+    },
+    "unsupported": {
+      "unsupportedDefinitions": 2,
+      "extractedDefinitionsIncludingStubs": 3,
+      "diagnosticCodes": [
+        "csn-unsupported-definition",
+        "csn-unresolved-type-ref",
+        "source-location-missing"
+      ],
+      "completeness": "partial"
+    },
+    "noLocations": {
+      "definitions": 1,
+      "diagnosticCodes": ["source-location-missing"],
+      "completeness": "complete"
+    }
+  },
+  "futureValidationRequired": [
+    "Authentic cds compiler CSN corpus across CAP versions",
+    "OData metadata correlation (F14.4+)",
+    "Fiori annotation artifact correlation"
+  ]
+}

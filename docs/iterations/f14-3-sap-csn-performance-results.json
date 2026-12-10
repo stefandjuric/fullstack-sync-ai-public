@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.3",
+  "evaluatedAt": "2026-12-10",
+  "hostNote": "Single-process Node measurements on development workstation; not a CI SLA.",
+  "fixtures": {
+    "bookshop": { "ms": 52.353, "heapDeltaBytes": 233656, "definitions": 6, "relationships": 4 },
+    "procurement": { "ms": 4.02, "heapDeltaBytes": 49040, "definitions": 8, "relationships": 5 },
+    "unsupported": { "ms": 1.447, "heapDeltaBytes": 16864, "definitions": 3 },
+    "noLocations": { "ms": 1.019, "definitions": 1 }
+  },
+  "syntheticScale": [
+    { "entities": 50, "bytes": 9217, "ms": 4.694, "heapDeltaBytes": 686488, "definitions": 50, "relationships": 49 },
+    { "entities": 200, "bytes": 37167, "ms": 15.941, "heapDeltaBytes": 2913576, "definitions": 200, "relationships": 199 },
+    { "entities": 1000, "bytes": 186767, "ms": 67.872, "heapDeltaBytes": 5384624, "definitions": 1000, "relationships": 999 }
+  ]
+}

@@ -1,7 +1,7 @@
 # Intelligence Provider Catalog
 
-- **Catalog version:** `1.1.0`
-- **Date:** 2026-12-08 (updated F14.2)
+- **Catalog version:** `1.2.0`
+- **Date:** 2026-12-10 (updated F14.3)
 - **Status:** Proposed candidates only unless Implementation status says otherwise
 - **Rule:** Do **not** treat entries as implemented or license-cleared.
 
@@ -27,7 +27,7 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 
 | Id | Knowledge contribution | Mode | Input candidate | User value | Dependencies | Security | License review | Impl | Eval needs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `sap-csn` | CDS entities, elements, assocs, services, actions | artifact-import | Compiler CSN JSON | Model-aware CAP intelligence | `@fssync/intelligence` (planned) | Path containment; no module load | needed (format vs compiler) | specified (F14.3 impl spec) | Fixture CSN precision; no cds exec |
+| `sap-csn` | CDS entities, elements, assocs, services, actions | artifact-import | Compiler CSN JSON | Model-aware CAP intelligence | `@fssync/intelligence` | Path containment; no module load / no cds | needed (format vs compiler) | implemented (F14.3 passive subset; synthetic fixtures only) | Authentic compiler corpus still required; no cds exec |
 | `sap-cds-source` | Source locations for CDS | native/managed later | `.cds` files | Better spans | Parser choice | No eval | needed | not-started | Parser license |
 | `sap-odata` | Entity sets, operations | artifact-import | `$metadata` / OpenAPI from CAP | API correlation | XML/JSON parser | No remote $metadata fetch default | needed | not-started | Multi-service roots |
 | `sap-fiori` | UI annotations, app descriptors | artifact-import | `manifest.json`, annotations | UI↔service links | JSON | Path allowlist | needed | not-started | Ambiguous apps |
@@ -115,10 +115,10 @@ Implementation: `not-started` | `specified` | `partial` | `implemented`
 | `terraform` / `k8s` / `docker` | infra | artifact | HCL/YAML | Runtime hosts | needed | not-started |
 | `resilience-policies` | retries/circuits | native | source patterns | Reliability | needed | not-started |
 
-## Priority recommendation (post F14.2)
+## Priority recommendation (post F14.3)
 
 1. SARIF (done in F14.2) → Semgrep/ESLint/CodeQL via SARIF  
-2. CSN (F14.3) → OData metadata → Fiori manifests  
+2. CSN (done in F14.3 passive slice) → F14.4 cross-provider correlation → OData metadata → Fiori manifests  
 3. LCOV + JUnit/TRX alignment with TI execution refs  
 4. CycloneDX ingest (complement release SBOM emit)  
 5. Git ownership / CODEOWNERS  

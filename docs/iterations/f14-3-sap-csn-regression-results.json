@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.3",
+  "evaluatedAt": "2026-12-10",
+  "baselineBeforeF143": {
+    "passed": 843,
+    "failed": 0,
+    "skipped": 1,
+    "skippedNote": "optional Model2Vec research test"
+  },
+  "compatibilityPreserved": {
+    "productionMcpTools": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactContext": "opt-in",
+    "controlledExecution": "DISABLED_FOR_PUBLIC_ALPHA"
+  },
+  "newTests": {
+    "csnUnitTests": 19,
+    "noExecuteCsnCase": 1,
+    "expectedSuiteDelta": "+20 relative to baseline (subject to exact suite composition at integration)"
+  },
+  "commands": [
+    "pnpm build:csharp-analyzer",
+    "pnpm build",
+    "pnpm typecheck",
+    "pnpm test"
+  ],
+  "status": "PENDING_FULL_SUITE_FILLIN"
+}

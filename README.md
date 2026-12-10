@@ -45,11 +45,11 @@ The tool stores a description of a task as metadata; production retrieval uses e
 | Experimental hybrid / adaptive context modes | EXPERIMENTAL (opt-in tool args) |
 | Compact task context representation | EXPERIMENTAL (opt-in; serialized **character** budgets ≠ measured LLM **token** savings) |
 | Passive SARIF / intelligence import (`@fssync/intelligence`) | AVAILABLE (imported-tool-claim only) |
+| Passive SAP CAP CSN import (`importCsnArtifact`) | AVAILABLE (library API; imported-tool-claim semantic model only; no cds/MCP/CLI wiring) |
 | Retrieval / MCP evaluation harness (`@fssync/eval`) | AVAILABLE (deterministic; no AI provider) |
 | Experimental test planning / generation | EXPERIMENTAL |
 | Passive execution-report inspection | AVAILABLE (persisted reports only) |
 | Controlled target test execution | DISABLED_FOR_PUBLIC_ALPHA |
-| SAP CAP CSN importer | PLANNED (separate public-safe feature branch; not in this tree yet) |
 
 See [docs/capability-matrix.md](docs/capability-matrix.md) for the full matrix and limitations.
 

@@ -1,0 +1,8 @@
+{
+  "name": "@fssync/eval-cap-procurement",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independently authored public-safe CAP procurement sample for F14.8 evaluation only. Not a production application.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" }
+}

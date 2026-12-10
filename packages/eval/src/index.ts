@@ -195,3 +195,18 @@ export {
   type SpendLedgerState,
   type SpendReservation,
 } from './f14-r10-l2-spend-ledger.js';
+export {
+  authenticArtifactsAvailable,
+  evaluateCorrelationAccuracy,
+  evaluateImportAccuracy,
+  evaluateIncrementalMutation,
+  F14_8_EVAL_ROOT,
+  F14_8_FIXTURES,
+  measureImportPerformance,
+  resolveSampleArtifacts,
+  type CorrelationAccuracyReport,
+  type ImportAccuracyReport,
+  type IncrementalEquivalenceReport,
+  type PerformanceSample,
+  type SampleArtifactPaths,
+} from './f14-8-authentic-eval.js';

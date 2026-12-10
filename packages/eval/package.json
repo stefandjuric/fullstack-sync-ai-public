@@ -23,6 +23,7 @@
   "dependencies": {
     "@fssync/context": "workspace:*",
     "@fssync/core": "workspace:*",
+    "@fssync/intelligence": "workspace:*",
     "@fssync/openapi": "workspace:*",
     "@fssync/retrieval": "workspace:*",
     "gpt-tokenizer": "^4.1.2",

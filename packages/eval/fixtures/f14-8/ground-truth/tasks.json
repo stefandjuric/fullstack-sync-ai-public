@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.0.0",
+  "frozenAt": "2026-12-10",
+  "tier": "L0-L1",
+  "deferred": ["L2-agent-reasoning", "L3-coding-tasks"],
+  "taskCount": 32,
+  "tasks": [
+    {
+      "id": "T01",
+      "category": "A-entity-domain",
+      "sample": "bookshop",
+      "query": "Books domain entity keys and associations",
+      "relevantCsn": ["sap.capire.bookshop.Books"],
+      "relevantOData": []
+    },
+    {
+      "id": "T02",
+      "category": "A-entity-domain",
+      "sample": "bookshop",
+      "query": "Authors entity fields",
+      "relevantCsn": ["sap.capire.bookshop.Authors"],
+      "relevantOData": []
+    },
+    {
+      "id": "T03",
+      "category": "A-entity-domain",
+      "sample": "procurement",
+      "query": "Suppliers entity",
+      "relevantCsn": ["fssync.eval.procurement.Suppliers"],
+      "relevantOData": []
+    },
+    {
+      "id": "T04",
+      "category": "A-entity-domain",
+      "sample": "procurement",
+      "query": "PurchaseRequisitions model",
+      "relevantCsn": ["fssync.eval.procurement.PurchaseRequisitions"],
+      "relevantOData": []
+    },
+    {
+      "id": "T05",
+      "category": "B-assoc-composition",
+      "sample": "bookshop",
+      "query": "Authors books composition",
+      "relevantCsn": ["sap.capire.bookshop.Authors", "sap.capire.bookshop.Books"],
+      "relevantOData": []
+    },
+    {
+      "id": "T06",
+      "category": "B-assoc-composition",
+      "sample": "bookshop",
+      "query": "Genres parent/children hierarchy",
+      "relevantCsn": ["sap.capire.bookshop.Genres"],
+      "relevantOData": []
+    },
+    {
+      "id": "T07",
+      "category": "B-assoc-composition",
+      "sample": "procurement",
+      "query": "Contracts lines composition",
+      "relevantCsn": ["fssync.eval.procurement.Contracts", "fssync.eval.procurement.ContractLines"],
+      "relevantOData": []
+    },
+    {
+      "id": "T08",
+      "category": "B-assoc-composition",
+      "sample": "procurement",
+      "query": "Categories children composition",
+      "relevantCsn": ["fssync.eval.procurement.Categories"],
+      "relevantOData": []
+    },
+    {
+      "id": "T09",
+      "category": "C-service-entityset",
+      "sample": "bookshop",
+      "query": "CatalogService Books entity set",
+      "relevantCsn": ["CatalogService.Books"],
+      "relevantOData": ["CatalogService.Books", "CatalogService.EntityContainer/Books"]
+    },
+    {
+      "id": "T10",
+      "category": "C-service-entityset",
+      "sample": "bookshop",
+      "query": "AdminService Authors entity set",
+      "relevantCsn": ["AdminService.Authors"],
+      "relevantOData": ["AdminService.Authors"]
+    },
+    {
+      "id": "T11",
+      "category": "C-service-entityset",
+      "sample": "procurement",
+      "query": "ProcurementCatalogService Materials",
+      "relevantCsn": ["ProcurementCatalogService.Materials"],
+      "relevantOData": ["ProcurementCatalogService.Materials"]
+    },
+    {
+      "id": "T12",
+      "category": "C-service-entityset",
+      "sample": "procurement",
+      "query": "ProcurementAdminService Contracts entity set",
+      "relevantCsn": ["ProcurementAdminService.Contracts"],
+      "relevantOData": ["ProcurementAdminService.Contracts"]
+    },
+    {
+      "id": "T13",
+      "category": "D-actions-functions",
+      "sample": "bookshop",
+      "query": "submitOrder action",
+      "relevantCsn": ["CatalogService.submitOrder"],
+      "relevantOData": ["CatalogService.submitOrder"]
+    },
+    {
+      "id": "T14",
+      "category": "D-actions-functions",
+      "sample": "procurement",
+      "query": "findSuppliersByCountry function",
+      "relevantCsn": ["ProcurementCatalogService.findSuppliersByCountry"],
+      "relevantOData": ["ProcurementCatalogService.findSuppliersByCountry"]
+    },
+    {
+      "id": "T15",
+      "category": "D-actions-functions",
+      "sample": "procurement",
+      "query": "approveRequisition action",
+      "relevantCsn": ["ProcurementAdminService.approveRequisition"],
+      "relevantOData": ["ProcurementAdminService.approveRequisition"]
+    },
+    {
+      "id": "T16",
+      "category": "E-params-overloads",
+      "sample": "bookshop",
+      "query": "submitOrder parameters book quantity",
+      "relevantCsn": ["CatalogService.submitOrder"],
+      "relevantOData": ["CatalogService.submitOrder"]
+    },
+    {
+      "id": "T17",
+      "category": "E-params-overloads",
+      "sample": "procurement",
+      "query": "cancelContract parameters",
+      "relevantCsn": ["ProcurementAdminService.cancelContract"],
+      "relevantOData": ["ProcurementAdminService.cancelContract"]
+    },
+    {
+      "id": "T18",
+      "category": "F-csn-odata-mapping",
+      "sample": "bookshop",
+      "query": "Map CatalogService.Books CSN projection to OData entity type",
+      "relevantCsn": ["CatalogService.Books"],
+      "relevantOData": ["CatalogService.Books"],
+      "expectExactCorrelation": true
+    },
+    {
+      "id": "T19",
+      "category": "F-csn-odata-mapping",
+      "sample": "bookshop",
+      "query": "Domain Books vs OData Books naming",
+      "relevantCsn": ["sap.capire.bookshop.Books"],
+      "relevantOData": ["CatalogService.Books"],
+      "expectExactCorrelation": false
+    },
+    {
+      "id": "T20",
+      "category": "F-csn-odata-mapping",
+      "sample": "procurement",
+      "query": "ProcurementAdminService.Contracts mapping",
+      "relevantCsn": ["ProcurementAdminService.Contracts"],
+      "relevantOData": ["ProcurementAdminService.Contracts"],
+      "expectExactCorrelation": true
+    },
+    {
+      "id": "T21",
+      "category": "G-source-handlers",
+      "sample": "bookshop",
+      "query": "Handler candidates for submitOrder",
+      "relevantCsn": ["CatalogService.submitOrder"],
+      "syntheticComplement": "handler-candidates",
+      "note": "Authentic CAP sample has limited JS handlers; synthetic complementary evidence allowed and labeled"
+    },
+    {
+      "id": "T22",
+      "category": "H-sarif",
+      "sample": "bookshop",
+      "query": "SARIF security finding near Books",
+      "syntheticComplement": "sarif",
+      "relevantCsn": ["sap.capire.bookshop.Books"]
+    },
+    {
+      "id": "T23",
+      "category": "I-docs",
+      "sample": "procurement",
+      "query": "Documentation proposal for Suppliers",
+      "syntheticComplement": "docs",
+      "relevantCsn": ["fssync.eval.procurement.Suppliers"]
+    },
+    {
+      "id": "T24",
+      "category": "J-test-intelligence",
+      "sample": "procurement",
+      "query": "Test subject for Contracts",
+      "syntheticComplement": "tests",
+      "relevantCsn": ["fssync.eval.procurement.Contracts"]
+    },
+    {
+      "id": "T25",
+      "category": "K-ambiguous",
+      "sample": "bookshop",
+      "query": "Ambiguous Books identity across Catalog and Admin services",
+      "relevantCsn": ["CatalogService.Books", "AdminService.Books", "sap.capire.bookshop.Books"],
+      "adversarial": true
+    },
+    {
+      "id": "T26",
+      "category": "L-unresolved",
+      "sample": "bookshop",
+      "query": "Unresolved domain entity to Catalog entity-set exact link",
+      "relevantCsn": ["sap.capire.bookshop.Books"],
+      "expectExactCorrelation": false
+    },
+    {
+      "id": "T27",
+      "category": "M-stale",
+      "sample": "bookshop",
+      "query": "Stale provider after CDS mutation before refresh",
+      "expectsFreshness": "stale-or-not-current"
+    },
+    {
+      "id": "T28",
+      "category": "N-mixed",
+      "sample": "bookshop",
+      "query": "Mixed frontend seed with SAP Books intelligence",
+      "relevantCsn": ["CatalogService.Books"],
+      "mixedFrontend": true
+    },
+    {
+      "id": "T29",
+      "category": "A-entity-domain",
+      "sample": "procurement",
+      "query": "Materials SKU and category",
+      "relevantCsn": ["fssync.eval.procurement.Materials"]
+    },
+    {
+      "id": "T30",
+      "category": "C-service-entityset",
+      "sample": "bookshop",
+      "query": "ListOfBooks projection entity set",
+      "relevantCsn": ["CatalogService.ListOfBooks"],
+      "relevantOData": ["CatalogService.ListOfBooks"]
+    },
+    {
+      "id": "T31",
+      "category": "D-actions-functions",
+      "sample": "procurement",
+      "query": "cancelContract action",
+      "relevantCsn": ["ProcurementAdminService.cancelContract"]
+    },
+    {
+      "id": "T32",
+      "category": "F-csn-odata-mapping",
+      "sample": "procurement",
+      "query": "Catalog Suppliers CSN to OData",
+      "relevantCsn": ["ProcurementCatalogService.Suppliers"],
+      "relevantOData": ["ProcurementCatalogService.Suppliers"],
+      "expectExactCorrelation": true
+    }
+  ]
+}

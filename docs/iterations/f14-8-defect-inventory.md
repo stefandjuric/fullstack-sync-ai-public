@@ -17,7 +17,7 @@
 | L2 | P2 | Inferred compiler CSN lacks `$location` — `source-location-missing` diagnostics expected |
 | L3 | P2 | CDS aspects (`cuid`, `managed`, …) intentionally unsupported |
 | L4 | P3 | No authentic OData V4.01 artifact observed for pinned compilers (V4.0 only) |
-| L5 | P3 | CLI turnkey intelligence import still unavailable |
+| L5 | P3 | ~~CLI turnkey intelligence import still unavailable~~ — **repaired in F15.2** (`fssync intelligence …`) |
 | L6 | P3 | Cursor IDE client workflow not executed (scripted MCP only) |
 
 ## Not claimed

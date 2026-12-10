@@ -192,6 +192,46 @@ fssync refresh --project ./my-app --force --format json
 
 ---
 
+## `intelligence` (F15.2)
+
+**Purpose:** Passive SARIF / SAP CSN / multi-artifact OData discover, import, status, incremental refresh, and correlation. Does **not** replace docs/TI `status` / `refresh`.
+
+**Syntax:**
+
+```bash
+fssync intelligence discover  [--project <dir>] [--config <file>] [--intelligence-config <file>] [--enable-discovery] [--format console|json]
+fssync intelligence status    [--project <dir>] [--config <file>] [--format console|json]
+fssync intelligence import    --provider sarif|sap-csn|sap-odata --artifact <path> [--artifact ...] [--correlate] [--project <dir>] [--format console|json]
+fssync intelligence refresh   [--dry-run] [--force] [--provider <id>]... [--sarif <path>]... [--csn <path>] [--odata <path>]... [--skip-correlation|--correlate] [--enable-discovery] [--project <dir>] [--format console|json]
+fssync intelligence correlate [--project <dir>] [--config <file>] [--format console|json]
+```
+
+**Optional config file:** `fssync.intelligence.json` (provider paths). Flags override file paths. `fssync.config.json` schema is unchanged.
+
+**Side effects:**
+
+| Subcommand | Writes |
+| --- | --- |
+| discover | none |
+| status | none |
+| import | `.fssync/intelligence/providers/{sarif,sap-csn,sap-odata}/…` |
+| refresh | provider snapshots + lifecycle when not `--dry-run` |
+| correlate | `.fssync/intelligence/providers/correlation/…` |
+
+**Guarantees:** Never executes scanners, `cds`, or live `$metadata`. Discovery never auto-imports. MCP inventory remains 19; `includeIntelligence` stays opt-in.
+
+**Example:**
+
+```bash
+fssync intelligence discover --project ./my-app --enable-discovery --format json
+fssync intelligence import --project ./my-app --provider sap-odata --artifact odata/a.xml --artifact odata/b.xml
+fssync intelligence refresh --project ./my-app --dry-run
+fssync intelligence refresh --project ./my-app
+fssync intelligence correlate --project ./my-app --format json
+```
+
+---
+
 ## `explain`
 
 **Purpose:** Explain finding rule IDs and topics (`supported`, `exit-codes`, `modes`).
@@ -282,7 +322,9 @@ See [mcp-integration.md](mcp-integration.md).
 | Contract findings | `scan` / MCP `scan_project` |
 | Living Docs + Test Intelligence | `refresh` |
 | Freshness without analysis | `status` |
+| Passive SARIF/CSN/OData intelligence | `intelligence …` |
 | MCP questions over docs/TI | Prior `refresh` required |
+| MCP `includeIntelligence` context | Prior `intelligence import/refresh` + opt-in flag |
 | Static blast radius | `impact` / MCP `get_change_impact` |
 
 Typical workflow:
@@ -293,5 +335,7 @@ fssync doctor --project <dir>
 fssync scan --project <dir>
 fssync refresh --project <dir>
 fssync status --project <dir>
+fssync intelligence refresh --project <dir>
+fssync intelligence status --project <dir>
 fssync mcp
 ```

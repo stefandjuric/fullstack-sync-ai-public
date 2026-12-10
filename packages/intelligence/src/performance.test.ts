@@ -10,6 +10,7 @@ import {
   importSarifArtifact,
   persistODataImportSnapshot,
   persistSarifImportSnapshot,
+  refreshIncrementalIntelligenceDeterministic,
 } from './index.js';
 
 const tempDirs: string[] = [];
@@ -270,4 +271,181 @@ describe('F14.5 discovery performance (synthetic)', () => {
     },
     120_000,
   );
+});
+
+describe('F14.6 orchestration performance (synthetic)', () => {
+  it('measures initial refresh vs NO_CHANGE reuse', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-orch-perf-'));
+    tempDirs.push(dir);
+    fs.mkdirSync(path.join(dir, 'reports'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'model'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'reports/example.sarif'),
+      JSON.stringify({
+        version: '2.1.0',
+        runs: [{ tool: { driver: { name: 'x' } }, results: [] }],
+      }),
+    );
+    fs.writeFileSync(
+      path.join(dir, 'model/bookshop.csn.json'),
+      JSON.stringify({
+        definitions: {
+          'demo.Books': {
+            kind: 'entity',
+            elements: { ID: { key: true, type: 'cds.UUID' }, title: { type: 'cds.String' } },
+          },
+        },
+      }),
+    );
+
+    const req = {
+      projectRoot: dir,
+      projectId: 'orch-perf',
+      sourceSnapshotId: 'snap-1',
+      sourceSnapshotContentHash: 'inv-1',
+      nowIso: '2026-12-10T16:00:00.000Z' as const,
+      enableAutomaticDiscovery: false,
+      config: {
+        providers: {
+          sarif: { artifactPaths: ['reports/example.sarif'] },
+          'sap-csn': { artifactPath: 'model/bookshop.csn.json' },
+        },
+      },
+    };
+
+    const t0 = performance.now();
+    const first = refreshIncrementalIntelligenceDeterministic(req);
+    const initialMs = performance.now() - t0;
+
+    const t1 = performance.now();
+    const second = refreshIncrementalIntelligenceDeterministic({
+      ...req,
+      sourceSnapshotId: 'snap-2',
+    });
+    const noChangeMs = performance.now() - t1;
+
+    expect(first.invocations.correlationRuns).toBe(1);
+    expect(second.invocations.sarifImports).toBe(0);
+    expect(second.invocations.csnImports).toBe(0);
+    expect(second.invocations.correlationRuns).toBe(0);
+    expect(second.invocations.fingerprintValidations).toBeGreaterThan(0);
+
+    process.stdout.write(
+      `${JSON.stringify({
+        orchestration: 'initial-vs-no-change',
+        initialMs: Math.round(initialMs),
+        noChangeMs: Math.round(noChangeMs),
+        initialImports:
+          first.invocations.sarifImports +
+          first.invocations.csnImports +
+          first.invocations.odataImports,
+        noChangeImports:
+          second.invocations.sarifImports +
+          second.invocations.csnImports +
+          second.invocations.odataImports,
+        avoidedCorrelationRuns: first.invocations.correlationRuns - second.invocations.correlationRuns,
+        fingerprintValidationsOnNoChange: second.invocations.fingerprintValidations,
+      })}\n`,
+    );
+
+    // Soft bound only — machines vary; NO_CHANGE should still avoid importer work.
+    expect(initialMs).toBeLessThan(30_000);
+    expect(noChangeMs).toBeLessThan(15_000);
+  });
+
+  it('measures selective SARIF refresh vs full reimport force', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-orch-sel-'));
+    tempDirs.push(dir);
+    fs.mkdirSync(path.join(dir, 'reports'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'model'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'reports/example.sarif'),
+      JSON.stringify({
+        version: '2.1.0',
+        runs: [{ tool: { driver: { name: 'x' } }, results: [] }],
+      }),
+    );
+    fs.writeFileSync(
+      path.join(dir, 'model/bookshop.csn.json'),
+      JSON.stringify({
+        definitions: {
+          'demo.Books': {
+            kind: 'entity',
+            elements: { ID: { key: true, type: 'cds.UUID' }, title: { type: 'cds.String' } },
+          },
+        },
+      }),
+    );
+
+    const req = {
+      projectRoot: dir,
+      projectId: 'orch-sel',
+      sourceSnapshotId: 'snap-1',
+      sourceSnapshotContentHash: 'inv-1',
+      nowIso: '2026-12-10T16:30:00.000Z' as const,
+      enableAutomaticDiscovery: false,
+      config: {
+        providers: {
+          sarif: { artifactPaths: ['reports/example.sarif'] },
+          'sap-csn': { artifactPath: 'model/bookshop.csn.json' },
+        },
+      },
+    };
+
+    refreshIncrementalIntelligenceDeterministic(req);
+
+    fs.writeFileSync(
+      path.join(dir, 'reports/example.sarif'),
+      JSON.stringify({
+        version: '2.1.0',
+        runs: [
+          {
+            tool: { driver: { name: 'x', rules: [{ id: 'r1' }] } },
+            results: [{ ruleId: 'r1', message: { text: 'n' }, locations: [] }],
+          },
+        ],
+      }),
+    );
+
+    const tSel = performance.now();
+    const selective = refreshIncrementalIntelligenceDeterministic({
+      ...req,
+      sourceSnapshotId: 'snap-sarif',
+    });
+    const selectiveMs = performance.now() - tSel;
+
+    const tForce = performance.now();
+    const forced = refreshIncrementalIntelligenceDeterministic({
+      ...req,
+      sourceSnapshotId: 'snap-force',
+      forceReimport: ['sarif', 'sap-csn'],
+      forceRecorrelate: true,
+    });
+    const forcedMs = performance.now() - tForce;
+
+    expect(selective.invocations.sarifImports).toBe(1);
+    expect(selective.invocations.csnImports).toBe(0);
+    expect(forced.invocations.sarifImports + forced.invocations.csnImports).toBe(2);
+
+    process.stdout.write(
+      `${JSON.stringify({
+        orchestration: 'selective-vs-forced',
+        selectiveMs: Math.round(selectiveMs),
+        forcedMs: Math.round(forcedMs),
+        selectiveImports:
+          selective.invocations.sarifImports +
+          selective.invocations.csnImports +
+          selective.invocations.odataImports,
+        forcedImports:
+          forced.invocations.sarifImports +
+          forced.invocations.csnImports +
+          forced.invocations.odataImports,
+        selectiveCorrelationRuns: selective.invocations.correlationRuns,
+        forcedCorrelationRuns: forced.invocations.correlationRuns,
+      })}\n`,
+    );
+
+    expect(selectiveMs).toBeLessThan(30_000);
+    expect(forcedMs).toBeLessThan(30_000);
+  });
 });

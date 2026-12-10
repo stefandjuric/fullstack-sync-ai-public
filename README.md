@@ -47,6 +47,7 @@ The tool stores a description of a task as metadata; production retrieval uses e
 | Passive SARIF / intelligence import (`@fssync/intelligence`) | AVAILABLE (imported-tool-claim only) |
 | Passive SAP CAP CSN import (`importCsnArtifact`) | AVAILABLE (library API; imported-tool-claim semantic model only; no cds/MCP/CLI wiring) |
 | Cross-provider correlation (`correlateProviders`) | AVAILABLE (library API; evidence proposals/hooks; not dependency-graph edges; no MCP/CLI wiring) |
+| Provider discovery / lifecycle (`assessProviderLifecycle`) | AVAILABLE (library API; discovery ≠ import/analysis; OData/Fiori not imported; no MCP/CLI wiring) |
 | Retrieval / MCP evaluation harness (`@fssync/eval`) | AVAILABLE (deterministic; no AI provider) |
 | Experimental test planning / generation | EXPERIMENTAL |
 | Passive execution-report inspection | AVAILABLE (persisted reports only) |

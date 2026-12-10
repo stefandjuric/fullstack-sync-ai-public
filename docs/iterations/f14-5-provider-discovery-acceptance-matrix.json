@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5",
+  "evaluatedAt": "2026-12-10",
+  "verdict": "F14_5_PROVIDER_DISCOVERY_LIFECYCLE_COMPLETE",
+  "criteria": [
+    {
+      "id": "A1",
+      "criterion": "Provider readiness catalog accurately describes implemented and planned capabilities",
+      "result": "PASS",
+      "evidence": "PROVIDER_READINESS_CATALOG; lifecycle.test.ts A1 — sarif/csn/correlation implemented; odata/openapi-cap discovery-only; fiori hook-only; no planned advertised as implemented"
+    },
+    {
+      "id": "A2",
+      "criterion": "Deterministic local artifact discovery",
+      "result": "PASS",
+      "evidence": "discoverProviderArtifacts stable ordering; repeated assess cacheKey/candidate ids equal"
+    },
+    {
+      "id": "A3",
+      "criterion": "Detection does not imply completed analysis",
+      "result": "PASS",
+      "evidence": "analysisCompleted always false; DETECTION_NOT_ANALYSIS; no analysis-completed readiness flag from discovery"
+    },
+    {
+      "id": "A4",
+      "criterion": "Missing, unsupported and hook-only providers remain explicit",
+      "result": "PASS",
+      "evidence": "configured-artifact-missing; sap-fiori provider-hook-only; plan.unsupportedWork"
+    },
+    {
+      "id": "A5",
+      "criterion": "Discovery is bounded and project-root contained",
+      "result": "PASS",
+      "evidence": "maxDepth/maxExaminedPaths/maxCandidates/maxBytes; resolveContainedPath; excluded dirs"
+    },
+    {
+      "id": "A6",
+      "criterion": "No automatic scanner or CAP execution",
+      "result": "PASS",
+      "evidence": "LIFECYCLE_PASSIVE diagnostic; no-execute tests; no child_process in lifecycle modules"
+    },
+    {
+      "id": "A7",
+      "criterion": "No network calls during discovery",
+      "result": "PASS",
+      "evidence": "fetch stub in lifecycle.test.ts and tests/no-execute.test.ts"
+    },
+    {
+      "id": "A8",
+      "criterion": "Lifecycle status persists atomically",
+      "result": "PASS",
+      "evidence": "persistProviderLifecycleStatus temp+rename under .fssync/intelligence/lifecycle/"
+    },
+    {
+      "id": "A9",
+      "criterion": "Failed publication retains previous-valid artifact",
+      "result": "PASS",
+      "evidence": "abortLifecyclePersistAfterTempWrite leaves prior current.json"
+    },
+    {
+      "id": "A10",
+      "criterion": "Provider freshness correctly affects correlation freshness",
+      "result": "PASS",
+      "evidence": "changed SARIF/CSN fingerprints ⇒ correlation.recomputationRequired + stale"
+    },
+    {
+      "id": "A11",
+      "criterion": "Cross-project isolation",
+      "result": "PASS",
+      "evidence": "projectId mismatch ⇒ snapshot-incompatible"
+    },
+    {
+      "id": "A12",
+      "criterion": "Redacted lifecycle projection",
+      "result": "PASS",
+      "evidence": "projectProviderLifecycle omits absolute projectRoot; untrustedSourceData true"
+    },
+    {
+      "id": "A13",
+      "criterion": "Dependency graph unchanged",
+      "result": "PASS",
+      "evidence": "lifecycle persist writes only intelligence/lifecycle; no graph fields/edges"
+    },
+    {
+      "id": "A14",
+      "criterion": "Existing provider and MCP behavior preserved",
+      "result": "PASS",
+      "evidence": "no new MCP tools; no CLI refresh wiring; SARIF/CSN/correlation APIs unchanged"
+    },
+    {
+      "id": "A15",
+      "criterion": "OData importer placement documented without implementation",
+      "result": "PASS",
+      "evidence": "docs/specifications/f14-5x-odata-metadata-importer-specification.md; discovery-only sap-odata"
+    }
+  ]
+}

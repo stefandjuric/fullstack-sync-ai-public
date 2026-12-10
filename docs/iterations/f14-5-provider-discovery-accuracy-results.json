@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5",
+  "evaluatedAt": "2026-12-10",
+  "fixture": "packages/intelligence/fixtures/lifecycle-discovery",
+  "notes": [
+    "Synthetic public-safe fixtures only — no authentic SAP compiler corpus claim.",
+    "Filename detection is separated from validated import identification."
+  ],
+  "metrics": {
+    "expectedCandidates": {
+      "sarif": 1,
+      "csn-json": 2,
+      "odata-metadata": ["metadata.xml", "optional weak fake-odata.xml"],
+      "openapi-json": 1
+    },
+    "falsePositiveDetections": {
+      "settings.json": "not detected",
+      "notes.xml": "not detected",
+      "package.json": "not detected"
+    },
+    "missedCandidates": [],
+    "readinessClassification": {
+      "unconfiguredEmptyProject": "available-unconfigured / hook-only as applicable",
+      "multipleCsn": "multiple-candidates",
+      "missingConfigured": "configured-artifact-missing",
+      "fiori": "provider-hook-only",
+      "odata": "discovery-only + artifact-candidate-unvalidated when present"
+    },
+    "freshnessClassification": {
+      "matchingInventory": "snapshot-available-current",
+      "driftedInventory": "snapshot-available-stale",
+      "corrupt": "snapshot-corrupt",
+      "incompatibleSchemaOrProject": "snapshot-incompatible",
+      "fingerprintChange": "correlation stale + recomputationRequired"
+    },
+    "deterministicRepeatedDiscovery": true,
+    "correlationInvalidationCorrectness": true
+  }
+}

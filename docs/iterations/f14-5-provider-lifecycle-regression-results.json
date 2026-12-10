@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5",
+  "evaluatedAt": "2026-12-10",
+  "baseline": {
+    "passed": 877,
+    "failed": 0,
+    "skipped": 1,
+    "note": "F14.4 public develop tip after correlation integration"
+  },
+  "current": {
+    "passed": 908,
+    "failed": 0,
+    "skipped": 1,
+    "testFiles": 104,
+    "durationSeconds": 467
+  },
+  "delta": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "explanation": "Lifecycle unit tests (+27), discovery performance cases (+3), no-execute lifecycle case (+1)."
+  },
+  "gates": {
+    "roslynSourceBuild": "PASS",
+    "workspaceBuild": "PASS",
+    "typecheck": "PASS",
+    "completeTestSuite": "PASS",
+    "intelligenceFoundation": "PASS",
+    "sarifImporter": "PASS",
+    "csnImporter": "PASS",
+    "crossProviderCorrelation": "PASS",
+    "discoveryLifecycle": "PASS",
+    "noExecution": "PASS",
+    "mcpInventory": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0"
+  },
+  "optionalSkipped": [
+    {
+      "name": "Model2Vec research test",
+      "reason": "optional research dependency — preserved skip"
+    }
+  ]
+}

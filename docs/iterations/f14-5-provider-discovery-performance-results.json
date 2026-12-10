@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5",
+  "evaluatedAt": "2026-12-10",
+  "environment": "local vitest synthetic trees",
+  "notes": [
+    "No new optimization algorithms introduced.",
+    "F14.4 correlation scalability (100≈22ms, 1k≈384ms, 10k≈9s) recorded as future concern — not optimized in F14.5."
+  ],
+  "discovery": [
+    {
+      "fileCount": 100,
+      "discoverMs": 22,
+      "assessMs": 8,
+      "examinedPaths": 157,
+      "candidateCount": 2,
+      "rssBefore": 198262784,
+      "rssAfter": 202842112
+    },
+    {
+      "fileCount": 1000,
+      "discoverMs": 26,
+      "assessMs": 22,
+      "examinedPaths": 1057,
+      "candidateCount": 2,
+      "rssBefore": 205725696,
+      "rssAfter": 210313216
+    },
+    {
+      "fileCount": 10000,
+      "discoverMs": 172,
+      "assessMs": 158,
+      "examinedPaths": 10057,
+      "candidateCount": 2,
+      "rssBefore": 235216896,
+      "rssAfter": 257761280
+    }
+  ]
+}

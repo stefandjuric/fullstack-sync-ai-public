@@ -1,6 +1,7 @@
 /**
  * @fssync/intelligence — passive intelligence provider contracts, SARIF importer,
- * SAP CAP CSN passive importer, and F14.4 cross-provider correlation.
+ * SAP CAP CSN passive importer, F14.4 cross-provider correlation, and F14.5
+ * provider discovery / lifecycle readiness.
  *
  * Dependency direction (no cycles):
  *   @fssync/intelligence → @fssync/docs → @fssync/core
@@ -121,6 +122,90 @@ export {
   type ProviderSnapshotRef,
   type TestSubjectHint,
 } from './correlation/types.js';
+
+export {
+  assessProviderLifecycle,
+  assessProviderLifecycleDeterministic,
+} from './lifecycle/engine.js';
+
+export {
+  PROVIDER_READINESS_CATALOG,
+  catalogEntry,
+} from './lifecycle/catalog.js';
+
+export {
+  DEFAULT_DISCOVERY_ROOTS,
+  detectArtifactByFilename,
+  discoverProviderArtifacts,
+  refineConfidenceWithContentHint,
+} from './lifecycle/discover.js';
+
+export {
+  assessCorrelationFreshness,
+  loadCsnSnapshotStatus,
+  loadSarifSnapshotStatus,
+} from './lifecycle/freshness.js';
+
+export { buildProviderLifecyclePlan } from './lifecycle/plan.js';
+
+export {
+  buildProviderReadinessRecords,
+  staticCatalogProjection,
+} from './lifecycle/readiness.js';
+
+export {
+  abortLifecyclePersistAfterTempWrite,
+  lifecycleArtifactDir,
+  lifecycleCurrentPath,
+  loadProviderLifecycleStatus,
+  persistProviderLifecycleStatus,
+} from './lifecycle/persist.js';
+
+export {
+  formatLifecycleProjectionReport,
+  projectProviderLifecycle,
+} from './lifecycle/project.js';
+
+export {
+  isProviderLifecycleStatus,
+  validateProviderLifecycleStatus,
+} from './lifecycle/validate.js';
+
+export {
+  ARTIFACT_CANDIDATE_KINDS,
+  CANDIDATE_ORIGINS,
+  CONFIGURATION_STATUSES,
+  DEFAULT_DISCOVERY_LIMITS,
+  DETECTION_CONFIDENCES,
+  IMPLEMENTATION_STATUSES,
+  LIFECYCLE_ARTIFACT_ID,
+  LIFECYCLE_ARTIFACT_VERSION,
+  LIFECYCLE_PLAN_ACTIONS,
+  LIFECYCLE_PROVIDER_IDS,
+  LIFECYCLE_SCHEMA_VERSION,
+  PROVIDER_LIFECYCLE_STATES,
+  STAGE_SIGNAL_STATUSES,
+  type ArtifactCandidate,
+  type ArtifactCandidateKind,
+  type AssessProviderLifecycleRequest,
+  type ConfigurationStatus,
+  type CorrelationFreshnessStatus,
+  type DetectionConfidence,
+  type DiscoveryLimits,
+  type DiscoveryStats,
+  type ImplementationStatus,
+  type LifecyclePlanAction,
+  type LifecycleProviderId,
+  type LoadLifecycleResult,
+  type ProviderLifecycleConfig,
+  type ProviderLifecyclePlan,
+  type ProviderLifecycleProjection,
+  type ProviderLifecycleState,
+  type ProviderLifecycleStatus,
+  type ProviderReadinessRecord,
+  type ProviderSnapshotStatus,
+  type StageSignalStatus,
+} from './lifecycle/types.js';
 
 export {
   CSN_DEFINITION_KINDS,

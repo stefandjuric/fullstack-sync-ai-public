@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F14.5",
+  "evaluatedAt": "2026-12-10",
+  "results": [
+    { "id": "S1", "check": "Path traversal rejection", "result": "PASS", "evidence": "configured ../escape.sarif rejected; rejectedUnsafePaths > 0" },
+    { "id": "S2", "check": "Symlink escape rejection", "result": "PASS", "evidence": "symlink to outside temp dir rejected" },
+    { "id": "S3", "check": "Oversized artifact rejection", "result": "PASS", "evidence": "maxBytesPerFile 512 rejects big.sarif" },
+    { "id": "S4", "check": "Discovery depth limit", "result": "PASS", "evidence": "maxDepth 2 misses buried.sarif; truncatedByDepth" },
+    { "id": "S5", "check": "Candidate count limit", "result": "PASS", "evidence": "maxCandidates 1 truncates with truncatedByCandidateBudget" },
+    { "id": "S6", "check": "Interrupted persist previous-valid recovery", "result": "PASS", "evidence": "abortLifecyclePersistAfterTempWrite" },
+    { "id": "S7", "check": "Redacted projection", "result": "PASS", "evidence": "no absolute projectRoot in projection JSON" },
+    { "id": "S8", "check": "No fetch/network during discovery", "result": "PASS", "evidence": "fetch stub + no-execute test" },
+    { "id": "S9", "check": "No automatic import on discovery", "result": "PASS", "evidence": "validated always false; analysisCompleted false" },
+    { "id": "S10", "check": "Remote paths rejected by default", "result": "PASS", "evidence": "resolveContainedPath rejects http(s) URIs" }
+  ]
+}

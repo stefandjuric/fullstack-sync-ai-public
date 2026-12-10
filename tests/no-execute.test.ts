@@ -22,6 +22,7 @@ import {
   validateTestIntelligenceArtifact,
 } from '@fssync/test-intelligence';
 import {
+  assessProviderLifecycle,
   correlateProviders,
   importCsnArtifact,
   importSarifArtifact,
@@ -221,6 +222,35 @@ describe('scanner execution boundary', () => {
         nowIso: '2026-12-10T00:00:00.000Z',
       });
       expect(snap.providerId).toBe('cross-provider-correlation');
+      expect(fetches).toBe(0);
+      expect(fs.existsSync(sentinel)).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('provider lifecycle discovery does not fetch, shell out, or invoke cds', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-lifecycle-noexec-'));
+    const sentinel = path.join(root, 'executed.txt');
+    fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'reports/sample.sarif'),
+      JSON.stringify({ version: '2.1.0', runs: [] }),
+    );
+    const originalFetch = globalThis.fetch;
+    let fetches = 0;
+    globalThis.fetch = (() => {
+      fetches += 1;
+      throw new Error('fetch was called');
+    }) as typeof fetch;
+    try {
+      const status = assessProviderLifecycle({
+        projectRoot: root,
+        projectId: 'noexec-lifecycle',
+        nowIso: '2026-12-10T00:00:00.000Z',
+      });
+      expect(status.analysisCompleted).toBe(false);
+      expect(status.artifactId).toBe('provider-lifecycle');
       expect(fetches).toBe(0);
       expect(fs.existsSync(sentinel)).toBe(false);
     } finally {

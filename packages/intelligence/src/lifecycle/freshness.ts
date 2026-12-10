@@ -1,5 +1,6 @@
 import { loadCsnImportSnapshot } from '../csn/persist.js';
 import { loadCorrelationSnapshot } from '../correlation/persist.js';
+import { loadODataImportSnapshot } from '../odata/persist.js';
 import { loadSarifImportSnapshot } from '../persist.js';
 import type { ArtifactAvailability, FreshnessState } from '../types.js';
 import type {
@@ -91,6 +92,27 @@ export function loadCsnSnapshotStatus(
   });
 }
 
+export function loadODataSnapshotStatus(
+  projectRoot: string,
+  projectId: string,
+  expectedContentHash?: string,
+): ProviderSnapshotStatus {
+  const loaded = loadODataImportSnapshot(projectRoot, {
+    expectedProjectId: projectId,
+    expectedSourceSnapshotContentHash: expectedContentHash,
+  });
+  return snapshotStatusFromLoad({
+    availability: loaded.availability,
+    freshness: loaded.snapshot?.freshness,
+    cacheKey: loaded.snapshot?.cacheKey,
+    sourceSnapshotId: loaded.snapshot?.sourceSnapshotId,
+    sourceSnapshotContentHash: loaded.snapshot?.sourceSnapshotContentHash,
+    artifactFingerprints: loaded.snapshot?.artifactHashes.map((a) => a.sha256) ?? [],
+    reason: loaded.reason,
+    expectedContentHash,
+  });
+}
+
 export function loadCorrelationSnapshotStatus(
   projectRoot: string,
   projectId: string,
@@ -135,6 +157,7 @@ export function assessCorrelationFreshness(input: {
   readonly projectId: string;
   readonly sarif: ProviderSnapshotStatus;
   readonly csn: ProviderSnapshotStatus;
+  readonly odata?: ProviderSnapshotStatus;
   readonly candidates: readonly ArtifactCandidate[];
 }): CorrelationFreshnessStatus {
   const corr = loadCorrelationSnapshotStatus(input.projectRoot, input.projectId);
@@ -186,10 +209,18 @@ export function assessCorrelationFreshness(input: {
   ) {
     invalidatedBy.push(`sarif:${input.sarif.availability.toLowerCase()}`);
   }
+  if (
+    input.odata &&
+    (input.odata.availability === 'CORRUPT' ||
+      input.odata.availability === 'INCOMPATIBLE')
+  ) {
+    invalidatedBy.push(`odata:${input.odata.availability.toLowerCase()}`);
+  }
 
   // Fingerprint drift: compare persisted correlation input fingerprints vs current provider snapshots.
   const csnFp = new Set(input.csn.artifactFingerprints);
   const sarifFp = new Set(input.sarif.artifactFingerprints);
+  const odataFp = new Set(input.odata?.artifactFingerprints ?? []);
   for (const ref of corr.providerRefs) {
     if (ref.providerId === 'sap-csn' || ref.providerId === 'csn') {
       for (const fp of ref.artifactFingerprints) {
@@ -217,6 +248,22 @@ export function assessCorrelationFreshness(input: {
         invalidatedBy.push('sarif-stale');
       }
     }
+    if (ref.providerId === 'sap-odata') {
+      for (const fp of ref.artifactFingerprints) {
+        if (odataFp.size > 0 && !odataFp.has(fp)) {
+          invalidatedBy.push('odata-fingerprint-changed');
+        }
+      }
+      if (input.odata?.cacheKey && ref.cacheKey && input.odata.cacheKey !== ref.cacheKey) {
+        invalidatedBy.push('odata-cacheKey-changed');
+      }
+      if (
+        input.odata &&
+        (input.odata.freshness === 'stale' || input.odata.availability === 'AVAILABLE_STALE')
+      ) {
+        invalidatedBy.push('odata-stale');
+      }
+    }
   }
 
   // Also compare discovered candidate fingerprints for configured/discovered artifacts
@@ -231,6 +278,11 @@ export function assessCorrelationFreshness(input: {
     if (cand.providerId === 'sarif' && sarifFp.size > 0 && !sarifFp.has(cand.contentFingerprint)) {
       if (!invalidatedBy.includes('sarif-fingerprint-changed')) {
         invalidatedBy.push('sarif-fingerprint-changed');
+      }
+    }
+    if (cand.providerId === 'sap-odata' && odataFp.size > 0 && !odataFp.has(cand.contentFingerprint)) {
+      if (!invalidatedBy.includes('odata-fingerprint-changed')) {
+        invalidatedBy.push('odata-fingerprint-changed');
       }
     }
   }

@@ -112,6 +112,7 @@ describe('F7.1 developer CLI end-to-end', () => {
     expect(help.stdout).toContain('doctor');
     expect(help.stdout).toContain('status');
     expect(help.stdout).toContain('refresh');
+    expect(help.stdout).toContain('intelligence');
     expect(help.stdout).toContain('explain');
     expect(help.stdout).toContain('impact');
     expect(help.stdout).toContain('mcp');

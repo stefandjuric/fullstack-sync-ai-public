@@ -1,0 +1,536 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadConfig, type FssyncConfig } from '@fssync/core';
+import {
+  assessProviderLifecycle,
+  correlateProviders,
+  formatIncrementalRefreshReport,
+  importCsnArtifact,
+  importODataArtifacts,
+  importSarifArtifact,
+  loadCorrelationSnapshot,
+  loadCsnImportSnapshot,
+  loadODataArtifactInventory,
+  loadProviderLifecycleStatus,
+  loadSarifImportSnapshot,
+  persistCorrelationSnapshot,
+  persistCsnImportSnapshot,
+  persistODataImportSnapshot,
+  persistProviderLifecycleStatus,
+  persistSarifImportSnapshot,
+  projectIncrementalRefresh,
+  refreshIncrementalIntelligence,
+  type LifecycleProviderId,
+  type ProviderLifecycleConfig,
+} from '@fssync/intelligence';
+import {
+  collectConfiguredArtifactPaths,
+  fingerprintPaths,
+  loadIntelligenceProviderConfig,
+  mergeProviderConfig,
+  resolveIntelligenceProjectId,
+  toPosix,
+} from './helpers.js';
+import {
+  renderCorrelateConsole,
+  renderDiscoverConsole,
+  renderImportConsole,
+  renderIntelligenceStatusConsole,
+  renderRefreshConsole,
+} from './render.js';
+
+export type IntelligenceFormat = 'console' | 'json';
+
+export interface IntelligenceCommandOptions {
+  readonly projectRoot: string;
+  readonly config?: string;
+  readonly intelligenceConfig?: string;
+  readonly format: IntelligenceFormat;
+  readonly enableDiscovery?: boolean;
+  readonly dryRun?: boolean;
+  readonly force?: boolean;
+  readonly provider?: string;
+  readonly providers?: readonly string[];
+  readonly artifacts?: readonly string[];
+  readonly sarif?: readonly string[];
+  readonly csn?: string;
+  readonly odata?: readonly string[];
+  readonly correlate?: boolean;
+  readonly skipCorrelation?: boolean;
+}
+
+function tryLoadFssyncConfig(projectRoot: string, configRel?: string): FssyncConfig | undefined {
+  const configPath = path.resolve(projectRoot, configRel ?? 'fssync.config.json');
+  if (!fs.existsSync(configPath)) return undefined;
+  return loadConfig(configPath);
+}
+
+function resolveContext(options: IntelligenceCommandOptions): {
+  readonly projectRoot: string;
+  readonly projectId: string;
+  readonly providerConfig: ProviderLifecycleConfig;
+  readonly enableAutomaticDiscovery: boolean;
+  readonly intelligenceConfigPath?: string;
+  readonly sourceSnapshotId: string;
+  readonly sourceSnapshotContentHash: string;
+} {
+  const projectRoot = path.resolve(options.projectRoot);
+  const fssyncConfig = tryLoadFssyncConfig(projectRoot, options.config);
+  const projectId = resolveIntelligenceProjectId(projectRoot, fssyncConfig);
+  const loaded = loadIntelligenceProviderConfig(projectRoot, options.intelligenceConfig);
+  const providerConfig = mergeProviderConfig(loaded.config, {
+    sarif: options.sarif,
+    csn: options.csn,
+    odata: options.odata,
+  });
+  const enableAutomaticDiscovery =
+    options.enableDiscovery === true || loaded.enableAutomaticDiscovery;
+  const artifactPaths = collectConfiguredArtifactPaths(providerConfig);
+  const sourceSnapshotContentHash =
+    artifactPaths.length > 0
+      ? fingerprintPaths(projectRoot, artifactPaths)
+      : fingerprintPaths(projectRoot, [options.config ?? 'fssync.config.json']);
+  return {
+    projectRoot,
+    projectId,
+    providerConfig,
+    enableAutomaticDiscovery,
+    intelligenceConfigPath: loaded.path,
+    sourceSnapshotId: 'cli-intelligence',
+    sourceSnapshotContentHash,
+  };
+}
+
+function parseProviderId(raw: string | undefined): 'sarif' | 'sap-csn' | 'sap-odata' {
+  if (!raw) throw new Error('Missing --provider (expected sarif, sap-csn, or sap-odata).');
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === 'sarif') return 'sarif';
+  if (normalized === 'sap-csn' || normalized === 'csn') return 'sap-csn';
+  if (normalized === 'sap-odata' || normalized === 'odata') return 'sap-odata';
+  throw new Error(
+    `Unknown --provider "${raw}". Expected sarif, sap-csn, or sap-odata.`,
+  );
+}
+
+function parseProviderFilter(
+  values: readonly string[] | undefined,
+): LifecycleProviderId[] | undefined {
+  if (!values || values.length === 0) return undefined;
+  return values.map((v) => parseProviderId(v));
+}
+
+export function runIntelligenceDiscover(options: IntelligenceCommandOptions): number {
+  const ctx = resolveContext(options);
+  const status = assessProviderLifecycle({
+    projectRoot: ctx.projectRoot,
+    projectId: ctx.projectId,
+    sourceSnapshotId: ctx.sourceSnapshotId,
+    sourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
+    config: ctx.providerConfig,
+    enableAutomaticDiscovery: ctx.enableAutomaticDiscovery,
+  });
+  // Discovery is read-only — never persist from discover.
+  const payload = {
+    command: 'intelligence discover',
+    projectId: ctx.projectId,
+    intelligenceConfigPath: ctx.intelligenceConfigPath ?? null,
+    enableAutomaticDiscovery: ctx.enableAutomaticDiscovery,
+    analysisCompleted: false as const,
+    candidateCount: status.candidates.length,
+    candidates: status.candidates.map((c) => ({
+      id: c.id,
+      providerId: c.providerId,
+      relativePath: c.relativePath,
+      origin: c.origin,
+      detectionConfidence: c.detectionConfidence,
+      validated: c.validated,
+    })),
+    providers: status.providers.map((p) => ({
+      providerId: p.providerId,
+      lifecycleState: p.lifecycleState,
+      configurationStatus: p.configurationStatus,
+      existingArtifactPresence: p.existingArtifactPresence,
+      snapshotAvailability: p.snapshotAvailability,
+      passiveImportSupport: p.passiveImportSupport,
+    })),
+    plan: {
+      requiredPassiveImports: status.plan.requiredPassiveImports,
+      requiredCorrelationRecomputation: status.plan.requiredCorrelationRecomputation,
+      blockedOperations: status.plan.blockedOperations,
+      items: status.plan.items.map((i) => ({
+        providerId: i.providerId,
+        action: i.action,
+        reason: i.reason,
+        blocking: i.blocking,
+      })),
+      executed: false as const,
+    },
+    notes: [
+      'Discovery never imports artifacts or executes scanners/cds/$metadata.',
+      'Configure explicit paths or pass --artifact flags before import/refresh.',
+    ],
+  };
+  if (options.format === 'json') {
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  } else {
+    process.stdout.write(renderDiscoverConsole(payload));
+  }
+  return status.plan.blockedOperations.length > 0 ? 1 : 0;
+}
+
+export function runIntelligenceStatus(options: IntelligenceCommandOptions): number {
+  const ctx = resolveContext(options);
+  const lifecycle = loadProviderLifecycleStatus(ctx.projectRoot, {
+    expectedProjectId: ctx.projectId,
+  });
+  const sarif = loadSarifImportSnapshot(ctx.projectRoot, {
+    expectedProjectId: ctx.projectId,
+  });
+  const csn = loadCsnImportSnapshot(ctx.projectRoot, {
+    expectedProjectId: ctx.projectId,
+  });
+  const odata = loadODataArtifactInventory(ctx.projectRoot, {
+    expectedProjectId: ctx.projectId,
+  });
+  const corr = loadCorrelationSnapshot(ctx.projectRoot, {
+    expectedProjectId: ctx.projectId,
+  });
+
+  const payload = {
+    command: 'intelligence status',
+    projectId: ctx.projectId,
+    analysisCompleted: false as const,
+    providers: {
+      lifecycle: {
+        availability: lifecycle.availability,
+        reason: lifecycle.reason ?? null,
+      },
+      sarif: {
+        availability: sarif.availability,
+        freshness: sarif.snapshot?.freshness ?? null,
+        findingCount: sarif.snapshot?.findings.length ?? 0,
+        reason: sarif.reason ?? null,
+      },
+      'sap-csn': {
+        availability: csn.availability,
+        freshness: csn.snapshot?.freshness ?? null,
+        definitionCount: csn.snapshot?.definitions.length ?? 0,
+        reason: csn.reason ?? null,
+      },
+      'sap-odata': {
+        availability: odata.availability,
+        artifactCount: odata.snapshots.length,
+        aggregateFreshness: odata.inventory?.aggregateFreshness ?? null,
+        aggregateCompleteness: odata.inventory?.aggregateCompleteness ?? null,
+        entries:
+          odata.inventory?.entries.map((e) => ({
+            artifactId: e.artifactId,
+            relativePath: e.relativePath,
+            state: e.state,
+            freshness: e.freshness,
+            definitionCount: e.definitionCount,
+          })) ?? [],
+        reason: odata.reason ?? null,
+      },
+      correlation: {
+        availability: corr.availability,
+        freshness: corr.snapshot?.freshness ?? null,
+        completeness: corr.snapshot?.completeness ?? null,
+        correlationCount: corr.snapshot?.correlations.length ?? 0,
+        reason: corr.reason ?? null,
+      },
+    },
+    recovery: [
+      'fssync intelligence discover --project <dir>',
+      'fssync intelligence import --provider <id> --artifact <path>',
+      'fssync intelligence refresh --project <dir>',
+      'fssync intelligence correlate --project <dir>',
+    ],
+    notes: [
+      'Passive imported-tool-claim evidence only — not runtime-verified.',
+      'Status never refreshes providers or recomputes correlation.',
+    ],
+  };
+
+  if (options.format === 'json') {
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  } else {
+    process.stdout.write(renderIntelligenceStatusConsole(payload));
+  }
+
+  const blocking = [sarif, csn, corr].some(
+    (x) => x.availability === 'CORRUPT' || x.availability === 'INCOMPATIBLE',
+  ) || odata.availability === 'CORRUPT' || odata.availability === 'INCOMPATIBLE';
+  return blocking ? 1 : 0;
+}
+
+export function runIntelligenceImport(options: IntelligenceCommandOptions): number {
+  const ctx = resolveContext(options);
+  const provider = parseProviderId(options.provider);
+  const artifacts = (options.artifacts ?? []).map(toPosix);
+  if (artifacts.length === 0) {
+    throw new Error(
+      'intelligence import requires at least one --artifact <project-relative-path>.',
+    );
+  }
+  if (provider !== 'sap-odata' && artifacts.length !== 1) {
+    throw new Error(
+      `${provider} import accepts exactly one --artifact path (received ${artifacts.length}).`,
+    );
+  }
+
+  const nowIso = new Date().toISOString();
+  const imported: Record<string, unknown> = {
+    provider,
+    artifacts,
+  };
+
+  if (provider === 'sarif') {
+    const snap = importSarifArtifact({
+      projectRoot: ctx.projectRoot,
+      projectId: ctx.projectId,
+      artifactPaths: [artifacts[0]!],
+      sourceSnapshotId: ctx.sourceSnapshotId,
+      sourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
+    });
+    persistSarifImportSnapshot(ctx.projectRoot, snap);
+    imported.completeness = snap.completeness;
+    imported.cacheKey = snap.cacheKey;
+    imported.findingCount = snap.findings.length;
+    if (snap.completeness === 'failed') {
+      writeImportResult(options, imported, 'failed');
+      return 1;
+    }
+  } else if (provider === 'sap-csn') {
+    const snap = importCsnArtifact({
+      projectRoot: ctx.projectRoot,
+      projectId: ctx.projectId,
+      artifactPath: artifacts[0]!,
+      sourceSnapshotId: ctx.sourceSnapshotId,
+      sourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
+      nowIso,
+    });
+    persistCsnImportSnapshot(ctx.projectRoot, snap);
+    imported.completeness = snap.completeness;
+    imported.cacheKey = snap.cacheKey;
+    imported.definitionCount = snap.definitions.length;
+    if (snap.completeness === 'failed') {
+      writeImportResult(options, imported, 'failed');
+      return 1;
+    }
+  } else {
+    const result = importODataArtifacts({
+      projectRoot: ctx.projectRoot,
+      projectId: ctx.projectId,
+      artifactPaths: artifacts,
+      sourceSnapshotId: ctx.sourceSnapshotId,
+      sourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
+      nowIso,
+      replaceInventorySelection: false,
+    });
+    imported.importedCount = result.imported.length;
+    imported.failedPaths = result.failedPaths;
+    imported.reusedPaths = result.reusedPaths;
+    imported.inventoryCacheKey = result.inventory.inventoryCacheKey;
+    imported.artifactCount = result.inventory.entries.filter(
+      (e: { state: string }) => e.state === 'current',
+    ).length;
+    if (result.imported.length === 0 && result.failedPaths.length > 0) {
+      writeImportResult(options, imported, 'failed');
+      return 1;
+    }
+  }
+
+  let correlation: Record<string, unknown> | undefined;
+  if (options.correlate === true) {
+    const corr = correlateProviders({
+      projectRoot: ctx.projectRoot,
+      projectId: ctx.projectId,
+      loadPersistedProviders: true,
+      expectedSourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
+      nowIso,
+    });
+    persistCorrelationSnapshot(ctx.projectRoot, corr);
+    correlation = {
+      correlationCount: corr.correlations.length,
+      completeness: corr.completeness,
+      freshness: corr.freshness,
+      cacheKey: corr.cacheKey,
+    };
+  }
+
+  writeImportResult(options, { ...imported, correlation: correlation ?? null }, 'ok');
+  return 0;
+}
+
+function writeImportResult(
+  options: IntelligenceCommandOptions,
+  imported: Record<string, unknown>,
+  status: 'ok' | 'failed',
+): void {
+  const payload = {
+    command: 'intelligence import',
+    status,
+    analysisCompleted: false as const,
+    runtimeProven: false as const,
+    imported,
+    notes: [
+      'Imported artifacts are imported-tool-claim evidence only.',
+      'Import never executes scanners, cds, or live $metadata fetches.',
+    ],
+  };
+  if (options.format === 'json') {
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  } else {
+    process.stdout.write(renderImportConsole(payload));
+  }
+}
+
+export function runIntelligenceRefresh(options: IntelligenceCommandOptions): number {
+  const ctx = resolveContext(options);
+  const providerFilter = parseProviderFilter(options.providers);
+  const selectedArtifacts = {
+    ...(options.sarif && options.sarif.length > 0 ? { sarif: options.sarif.map(toPosix) } : {}),
+    ...(options.csn ? { 'sap-csn': toPosix(options.csn) } : {}),
+    ...(options.odata && options.odata.length > 0
+      ? { 'sap-odata': options.odata.map(toPosix) }
+      : {}),
+  };
+  const forceReimport =
+    options.force === true
+      ? providerFilter ?? (['sarif', 'sap-csn', 'sap-odata'] as LifecycleProviderId[])
+      : providerFilter;
+
+  const result = refreshIncrementalIntelligence({
+    projectRoot: ctx.projectRoot,
+    projectId: ctx.projectId,
+    sourceSnapshotId: ctx.sourceSnapshotId,
+    sourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
+    config: ctx.providerConfig,
+    enableAutomaticDiscovery: ctx.enableAutomaticDiscovery,
+    selectedArtifacts:
+      Object.keys(selectedArtifacts).length > 0 ? selectedArtifacts : undefined,
+    dryRun: options.dryRun === true,
+    forceReimport,
+    forceRecorrelate: options.correlate === true,
+    skipCorrelation: options.skipCorrelation === true,
+  });
+
+  if (options.dryRun !== true) {
+    persistProviderLifecycleStatus(
+      ctx.projectRoot,
+      result.postLifecycle ?? result.preLifecycle,
+    );
+  }
+
+  const projection = projectIncrementalRefresh(result);
+  const report = formatIncrementalRefreshReport(result);
+  const payload = {
+    command: 'intelligence refresh',
+    dryRun: result.dryRun,
+    projectId: result.projectId,
+    generationConsistency: result.generationConsistency,
+    analysisCompleted: false as const,
+    analyzerIncrementalClaim: false as const,
+    invocations: { ...result.invocations },
+    actions: result.actions.map((a) => ({
+      providerId: a.providerId,
+      action: a.action,
+      status: a.status,
+      reason: a.reason,
+      artifactPath: a.artifactPath ?? null,
+    })),
+    plan: {
+      requiredPassiveImports: result.plan.requiredPassiveImports,
+      requiredCorrelationRecomputation: result.plan.requiredCorrelationRecomputation,
+      blockedOperations: result.plan.blockedOperations,
+      executed: false as const,
+    },
+    blockedWork: result.blockedWork,
+    skippedWork: result.skippedWork,
+    projection,
+    report,
+  };
+
+  if (options.format === 'json') {
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  } else {
+    process.stdout.write(
+      renderRefreshConsole({
+        dryRun: payload.dryRun,
+        projectId: payload.projectId,
+        generationConsistency: payload.generationConsistency,
+        invocations: payload.invocations,
+        actions: payload.actions,
+        blockedWork: payload.blockedWork,
+        report: payload.report,
+      }),
+    );
+  }
+
+  if (result.blockedWork.length > 0 && result.generationConsistency === 'failed') return 2;
+  if (result.blockedWork.length > 0 || result.generationConsistency === 'incomplete') return 1;
+  return 0;
+}
+
+export function runIntelligenceCorrelate(options: IntelligenceCommandOptions): number {
+  const ctx = resolveContext(options);
+  const corr = correlateProviders({
+    projectRoot: ctx.projectRoot,
+    projectId: ctx.projectId,
+    loadPersistedProviders: true,
+    expectedSourceSnapshotContentHash: ctx.sourceSnapshotContentHash,
+  });
+  persistCorrelationSnapshot(ctx.projectRoot, corr);
+  const payload = {
+    command: 'intelligence correlate',
+    projectId: ctx.projectId,
+    correlationCount: corr.correlations.length,
+    statistics: corr.statistics,
+    completeness: corr.completeness,
+    freshness: corr.freshness,
+    cacheKey: corr.cacheKey,
+    analysisCompleted: false as const,
+    notes: [
+      'Correlation proposals remain unverified and never mutate the dependency graph.',
+      'Exact short-name-only matches are never emitted for CSN↔OData.',
+    ],
+  };
+  if (options.format === 'json') {
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  } else {
+    process.stdout.write(
+      renderCorrelateConsole({
+        projectId: payload.projectId,
+        correlationCount: payload.correlationCount,
+        statistics: { ...payload.statistics },
+        completeness: payload.completeness,
+        freshness: payload.freshness,
+        notes: payload.notes,
+      }),
+    );
+  }
+  return corr.completeness === 'failed' ? 1 : 0;
+}
+
+export function runIntelligenceCommand(
+  subcommand: string,
+  options: IntelligenceCommandOptions,
+): number {
+  switch (subcommand) {
+    case 'discover':
+      return runIntelligenceDiscover(options);
+    case 'status':
+      return runIntelligenceStatus(options);
+    case 'import':
+      return runIntelligenceImport(options);
+    case 'refresh':
+      return runIntelligenceRefresh(options);
+    case 'correlate':
+      return runIntelligenceCorrelate(options);
+    default:
+      throw new Error(
+        `Unknown intelligence subcommand "${subcommand}". Expected discover, status, import, refresh, or correlate.`,
+      );
+  }
+}

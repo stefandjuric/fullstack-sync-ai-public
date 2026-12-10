@@ -45,11 +45,12 @@ The tool stores a description of a task as metadata; production retrieval uses e
 | Experimental hybrid / adaptive context modes | EXPERIMENTAL (opt-in tool args) |
 | Compact task context representation | EXPERIMENTAL (opt-in; serialized **character** budgets ≠ measured LLM **token** savings) |
 | Passive SARIF / intelligence import (`@fssync/intelligence`) | AVAILABLE (imported-tool-claim only) |
-| Passive SAP CAP CSN import (`importCsnArtifact`) | AVAILABLE (library API; imported-tool-claim semantic model only; no cds/MCP/CLI wiring) |
-| Cross-provider correlation (`correlateProviders`) | AVAILABLE (library API; evidence proposals/hooks; not dependency-graph edges; no MCP/CLI wiring) |
-| Provider discovery / lifecycle (`assessProviderLifecycle`) | AVAILABLE (library API; discovery ≠ import/analysis; no MCP/CLI wiring) |
-| Passive OData V4 metadata import (`importODataArtifact` / `importODataArtifacts`) | AVAILABLE (library API; multi-artifact inventory F15.1; local EDMX only; imported-tool-claim; no runtime/CAP proof; no MCP/CLI wiring) |
-| Incremental intelligence orchestration (`refreshIncrementalIntelligence`) | AVAILABLE (library API; fingerprint-driven passive provider refresh + monolithic correlation when required; not analyzer file-scoped incrementality; no MCP/CLI wiring) |
+| Passive SAP CAP CSN import (`importCsnArtifact`) | AVAILABLE (library + `fssync intelligence import`; imported-tool-claim semantic model only; no cds) |
+| Cross-provider correlation (`correlateProviders`) | AVAILABLE (library + `fssync intelligence correlate`; evidence proposals/hooks; not dependency-graph edges) |
+| Provider discovery / lifecycle (`assessProviderLifecycle`) | AVAILABLE (library + `fssync intelligence discover/status`; discovery ≠ import/analysis) |
+| Passive OData V4 metadata import (`importODataArtifact` / `importODataArtifacts`) | AVAILABLE (library + `fssync intelligence import/refresh`; multi-artifact inventory F15.1; local EDMX only; imported-tool-claim; no runtime/CAP proof) |
+| Incremental intelligence orchestration (`refreshIncrementalIntelligence`) | AVAILABLE (library + `fssync intelligence refresh`; fingerprint-driven passive provider refresh + monolithic correlation when required; not analyzer file-scoped incrementality) |
+| Intelligence CLI (`fssync intelligence …`) | AVAILABLE (F15.2; discover/status/import/refresh/correlate; passive; no new MCP tools) |
 | Unified application context intelligence (`includeIntelligence`) | AVAILABLE (opt-in on existing `get_task_context`; library packing in `@fssync/context`; default off; MCP inventory still 19) |
 | Authentic SAP CAP evaluation (F14.8 L0/L1) | AVAILABLE (eval harness + isolated provisioner; no production `cds`; see `docs/integrations/f14-8-authentic-evaluation.md`) |
 | Retrieval / MCP evaluation harness (`@fssync/eval`) | AVAILABLE (deterministic; no AI provider) |
@@ -199,7 +200,7 @@ Owner Decision A selected **Apache License 2.0**. See [LICENSE](LICENSE), [NOTIC
 | Doc | Purpose |
 | --- | --- |
 | [docs/quickstart.md](docs/quickstart.md) | Verified installation and first useful result |
-| [docs/cli-reference.md](docs/cli-reference.md) | All eight CLI commands |
+| [docs/cli-reference.md](docs/cli-reference.md) | CLI commands including F15.2 `intelligence` |
 | [docs/mcp-integration.md](docs/mcp-integration.md) | MCP tools, trust model, budgets |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Recovery guidance |
 | [docs/capability-matrix.md](docs/capability-matrix.md) | Capability and limitation matrix |

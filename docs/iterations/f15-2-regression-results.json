@@ -1,0 +1,30 @@
+{
+  "iteration": "F15.2",
+  "measuredAt": "2026-12-10",
+  "baseline": {
+    "passed": 987,
+    "failed": 0,
+    "skipped": 1,
+    "note": "F15.1 complete regression"
+  },
+  "final": {
+    "testFiles": 113,
+    "passed": 991,
+    "failed": 0,
+    "skipped": 1,
+    "total": 992,
+    "durationSeconds": 396.4,
+    "exitCode": 0
+  },
+  "gates": {
+    "roslynSourceBuild": "PASS",
+    "workspaceBuild": "PASS",
+    "typecheck": "PASS",
+    "completeTestSuite": "PASS",
+    "packPreview": "PASS",
+    "packPreviewPublicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "mcpToolInventory": 19,
+    "previewInstallCliHelp": "PASS"
+  },
+  "deltaTests": 4
+}

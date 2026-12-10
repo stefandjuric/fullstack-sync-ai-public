@@ -1,0 +1,25 @@
+{
+  "iteration": "F15.2",
+  "title": "Intelligence CLI Integration",
+  "frozenAt": "2026-12-10",
+  "gates": [
+    { "id": "C1", "description": "intelligence discover is read-only (no import)", "status": "PASS" },
+    { "id": "C2", "description": "Explicit SARIF/CSN/OData import via CLI", "status": "PASS" },
+    { "id": "C3", "description": "Multi-artifact OData import preserved (F15.1)", "status": "PASS" },
+    { "id": "C4", "description": "intelligence status reports freshness without refresh", "status": "PASS" },
+    { "id": "C5", "description": "Dry-run refresh plans without persisting imports", "status": "PASS" },
+    { "id": "C6", "description": "Incremental refresh NO_CHANGE zero unnecessary OData imports", "status": "PASS" },
+    { "id": "C7", "description": "Correlation preparation via intelligence correlate", "status": "PASS" },
+    { "id": "C8", "description": "Readiness/blocked guidance via discover plan", "status": "PASS" },
+    { "id": "C9", "description": "Console and JSON output modes", "status": "PASS" },
+    { "id": "C10", "description": "CLI subprocess verification", "status": "PASS" },
+    { "id": "C11", "description": "Path containment / escape rejection", "status": "PASS" },
+    { "id": "C12", "description": "No new MCP tools; inventory remains 19", "status": "PASS" },
+    { "id": "C13", "description": "includeIntelligence default off preserved", "status": "PASS" },
+    { "id": "C14", "description": "Pack-preview / install verification", "status": "PASS" },
+    { "id": "C15", "description": "Complete final regression suite", "status": "PASS", "evidence": "991 passed, 0 failed, 1 skipped" },
+    { "id": "C16", "description": "Public docs describe supported CLI behavior", "status": "PASS" },
+    { "id": "C17", "description": "No production cds/$metadata/scanner execution", "status": "PASS" },
+    { "id": "C18", "description": "Graph/BM25 schemas unchanged", "status": "PASS" }
+  ]
+}

@@ -18,6 +18,7 @@
   "dependencies": {
     "@fssync/core": "workspace:*",
     "@fssync/docs": "workspace:*",
+    "@fssync/intelligence": "workspace:*",
     "@fssync/reporter": "workspace:*",
     "@fssync/test-intelligence": "workspace:*"
   },

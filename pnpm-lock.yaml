@@ -196,6 +196,9 @@ importers:
       '@fssync/docs':
         specifier: workspace:*
         version: link:../../packages/docs
+      '@fssync/intelligence':
+        specifier: workspace:*
+        version: link:../../packages/intelligence
       '@fssync/reporter':
         specifier: workspace:*
         version: link:../../packages/reporter

@@ -3,8 +3,9 @@
 - **Date:** 2026-12-11
 - **Feature branch:** `feature/f15-r2-external-mcp-foundation`
 - **Starting public develop HEAD:** `0bba1e1f996ad330d439e7109afba6a78d67dc72`
-- **Feature HEAD:** `aaa40bc204043cd8253457fb8dbe93a88157c3ee`
-- **Verified public develop HEAD:** `d3a5b9ee0c8c154b1049b4351c324019a9c63477`
+- **Feature tip (pre-final-docs):** `0b7ef4348b5077938cf71a22649dede6e5644a2e`
+- **Non-squash develop merge:** `d3a5b9ee0c8c154b1049b4351c324019a9c63477`
+- **Verified public develop tip:** `e28596567eeea7b5770e7f3e4f9e9dfcde8342b3`
 - **Canonical remote:** `stefandjuric/fullstack-sync-ai-public` (`public`)
 - **Release tag integrity:** `v0.1.0-alpha.1` → `e24308c09aa8a8bc2fe45269f33b09094f59bcef` (unchanged)
 
@@ -79,6 +80,20 @@ node tools/research/external-mcp/scripts/f15-r2-performance.mjs
 
 - `@cap-js/mcp-server` Apache-2.0 (package).
 - Capire documentation corpus and embedding/model artifacts have separate redistribution constraints — **not** shipped in fssync preview tarball; provision locally; do not commit acquired private snapshots or model weights.
+
+## Commit SHAs
+
+| Commit | Message |
+| --- | --- |
+| `663fa57c7e88828819383166f48c610baa9a1136` | feat(intelligence): add bounded external MCP provider foundation |
+| `6587843d188a78611e85567bce2252a078f6985e` | feat(integration): support isolated SAP MCP provisioning |
+| `6be588806767b90301adc5de76552aa8969d7752` | feat(context): integrate external documentation within context budgets |
+| `d216d67db65706c6c42fc25f7b91816c69e6196e` | feat(cli): expose authorized SAP documentation acquisition |
+| `8f7ec6fa6d730a5c1f2f27a0862a4f11e6c6a76a` | test(security): verify external provider boundaries |
+| `17e6bc9e05caa35f74855cd5eb9be168007ee5fb` | test(mcp): verify authentic passive SAP documentation workflow |
+| `aaa40bc204043cd8253457fb8dbe93a88157c3ee` | docs(intelligence): record F15-R2 results and limitations |
+| `0b7ef4348b5077938cf71a22649dede6e5644a2e` | docs(intelligence): record verified F15-R2 public develop HEAD |
+| `d3a5b9ee0c8c154b1049b4351c324019a9c63477` | merge: integrate F15-R2 external MCP foundation |
 
 ## Remaining limitations / recommended F15.3 prep
 

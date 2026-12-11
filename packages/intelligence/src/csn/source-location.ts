@@ -57,6 +57,25 @@ function splitSourceLines(text: string): readonly string[] {
   return parts;
 }
 
+function identifierRegex(localName: string): RegExp {
+  const escaped = localName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[^A-Za-z0-9_])${escaped}(?=$|[^A-Za-z0-9_])`);
+}
+
+/** Exact start-line identity — required for source-verified / current claims. */
+function identifierOnExactLine(
+  lines: readonly string[],
+  startLine: number,
+  localName: string,
+): boolean {
+  if (!localName || startLine < 1 || startLine > lines.length) return false;
+  return identifierRegex(localName).test(lines[startLine - 1] ?? '');
+}
+
+/**
+ * Nearby-window presence used only to distinguish "moved nearby" stale from
+ * completely missing identity evidence.
+ */
 function identifierInWindow(
   lines: readonly string[],
   startLine: number,
@@ -67,8 +86,7 @@ function identifierInWindow(
   const to = Math.min(lines.length, startLine + IDENTITY_WINDOW_RADIUS);
   if (from > lines.length) return false;
   const window = lines.slice(from - 1, to).join('\n');
-  const escaped = localName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?:^|[^A-Za-z0-9_])${escaped}(?=$|[^A-Za-z0-9_])`).test(window);
+  return identifierRegex(localName).test(window);
 }
 
 function locationEvidenceId(ownerId: string): string {
@@ -286,11 +304,13 @@ function verifyWithCache(
     });
   }
 
-  if (!identifierInWindow(cached.lines, startLine, localName)) {
+  if (!identifierOnExactLine(cached.lines, startLine, localName)) {
+    const nearby = identifierInWindow(cached.lines, startLine, localName);
     return unverified(
       location,
       {
         resolvedPath: contained.relativePosix,
+        // Preserve compiler-declared origin; freshness carries the invalidation.
         locationOrigin: 'compiler-declared',
         locationFreshness: 'stale',
         confidence: 'low',
@@ -299,7 +319,9 @@ function verifyWithCache(
       {
         code: 'source-location-stale',
         severity: 'warning',
-        message: `CDS source does not contain ${localName} near ${contained.relativePosix}:${startLine}`,
+        message: nearby
+          ? `CDS identity for ${localName} moved off ${contained.relativePosix}:${startLine}`
+          : `CDS source does not contain ${localName} at ${contained.relativePosix}:${startLine}`,
         stage: 'validate',
       },
     );

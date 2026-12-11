@@ -18,7 +18,10 @@ describe('F15-R2 publication hygiene', () => {
     const offenders: string[] = [];
     for (const file of files) {
       const text = fs.readFileSync(file, 'utf8');
-      if (/\/home\/[^/\s"]+|\/Users\/[^/\s"]+|C:\\\\Users\\/i.test(text)) {
+      // Require a path-like continuation so prose mentioning the hygiene rule is not flagged.
+      if (
+        /\/home\/[^/\s"]+\/|\/Users\/[^/\s"]+\/|C:\\\\Users\\[^\\\s"]+\\/i.test(text)
+      ) {
         offenders.push(path.relative(repoRoot, file));
       }
     }

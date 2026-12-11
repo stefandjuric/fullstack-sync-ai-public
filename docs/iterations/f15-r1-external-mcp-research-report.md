@@ -93,7 +93,18 @@ Regression results recorded in `f15-r1-regression-results.json` after mandatory 
 
 ## 23–25. Commits / remote HEADs
 
-Filled at completion with SHAs after push/integrate.
+| SHA | Message |
+| --- | --- |
+| `f86112b3013e33b24ac4c1db9153ed6c288c538e` | docs(research): establish external MCP provider research scope |
+| `10d6508e27d984722ea286fdf30bb5d9611c5211` | docs(research): evaluate SAP and specialized MCP capabilities |
+| `f75c46ec883244586fb7f6e8221960ea3ed2aee2` | docs(architecture): define external intelligence federation boundaries |
+| `b914d6862098abc55f45112a67bbb28499376fa7` | test(research): demonstrate bounded MCP client feasibility |
+| `ca2a236b0eec00f5c5ae3d9398286512d1b9a5cd` | docs(research): record context and performance evaluation |
+| `af114c706dec868bf2fac2db33512765f82240ac` | docs(roadmap): prioritize deep SAP CAP intelligence before release |
+| `b43de9077eeda2d7f122268985fb1518affb7475` | docs(spec): prepare F15-R2 external MCP foundation |
+| `e6f19e4902a45e37346d8aa4d20265b7cc26fbe4` | test(research): fix MCP SDK resolution for research harness |
+
+Remote feature HEAD and public develop HEAD are verified after push/non-squash integrate (see completion section below).
 
 ## 26. Remaining limitations
 

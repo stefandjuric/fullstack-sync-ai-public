@@ -18,8 +18,12 @@ FullStack Sync AI is transitioning to **full open-source development**. Open-sou
 | F15.1 Multi-service OData | Implemented (library slice) | Multi-artifact inventory + selective refresh; `docs/iterations/f15-1-multi-service-odata-report.md` |
 | F15.2 Intelligence CLI | Implemented | `fssync intelligence …`; `docs/iterations/f15-2-intelligence-cli-report.md` |
 | F15.2.1 Verification closure | Implemented | Installed preview CLI/MCP verification; `docs/iterations/f15-2-1-verification-closure-report.md` |
+| F15.2.2 Release candidate preparation | Engineering complete | Owner gates remain; publication eligibility `NOT_READY_FOR_PUBLICATION` |
+| F15-R1 External MCP intelligence research | Research complete (mock VERIFIED; authentic SAP docs PARTIAL) | Federation ADR + threat model + feasibility prototype; production integration `NOT_IMPLEMENTED` |
+| F15-R2 External MCP foundation + SAP docs intelligence | Specified, not implemented | `docs/specifications/f15-r2-external-mcp-foundation-specification.md` |
+| SAP CAP Enterprise Intelligence (deep) | Next product focus | CAP Node.js/TypeScript first — see `docs/roadmap/sap-cap-enterprise-intelligence-roadmap.md` |
 | Full open-source repository transition (F14-OSS.1–OSS.3) | Public `develop` publication + workflow | History-preserving sanitized source on `fullstack-sync-ai-public`; see `docs/development-workflow.md` |
-| npm public package | Not part of OSS.1 | Source repo may be public before a new npm version |
+| npm public package | Deferred | Next public npm release deferred until comprehensive SAP CAP Enterprise Intelligence is implemented and evaluated. Proposed `0.2.0-alpha.1` is a future target only. |
 
 ## Compatibility invariants (until explicitly versioned)
 

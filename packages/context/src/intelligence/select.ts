@@ -23,6 +23,51 @@ function shortName(qualified: string): string {
   return parts[parts.length - 1] ?? qualified;
 }
 
+/**
+ * Generic English/API verbs that frequently appear in Capire docs and must not
+ * alone associate SAP documentation with unrelated React/ASP.NET tasks.
+ */
+const WEAK_DESCRIPTION_TOKENS = new Set([
+  'the',
+  'and',
+  'for',
+  'with',
+  'from',
+  'into',
+  'that',
+  'this',
+  'create',
+  'update',
+  'delete',
+  'remove',
+  'add',
+  'set',
+  'get',
+  'use',
+  'using',
+  'store',
+  'state',
+  'data',
+  'model',
+  'models',
+  'service',
+  'services',
+  'entity',
+  'entities',
+  'type',
+  'types',
+  'action',
+  'function',
+  'query',
+  'list',
+  'new',
+  'file',
+  'path',
+  'code',
+  'test',
+  'tests',
+]);
+
 function collectNeedles(seeds: IntelligenceSelectionSeeds): {
   readonly exactQualified: Set<string>;
   readonly tokens: Set<string>;
@@ -51,7 +96,10 @@ function collectNeedles(seeds: IntelligenceSelectionSeeds): {
   }
   if (seeds.description) {
     for (const part of seeds.description.split(/[^A-Za-z0-9_.-]+/)) {
-      if (part.length >= 3) tokens.add(normalizeToken(part));
+      const token = normalizeToken(part);
+      if (part.length >= 3 && !WEAK_DESCRIPTION_TOKENS.has(token)) {
+        tokens.add(token);
+      }
     }
   }
   return { exactQualified, tokens, files };
@@ -157,6 +205,8 @@ export function selectTaskRelevantIntelligence(
     sarif = contribution.sarif.slice(0, Math.min(8, capped.maxSarif));
   }
 
+  // Sap docs require stronger relevance than weak substring hits (score 20) so
+  // unrelated FE/BE tasks (e.g. Zustand "create") do not retain Capire noise.
   const scoredSapDocs = contribution.sapDocs
     .map((item) => ({
       item,
@@ -166,7 +216,7 @@ export function selectTaskRelevantIntelligence(
         scoreName(item.excerpt.slice(0, 120), needles),
       ),
     }))
-    .filter((x) => (hasNeedles ? x.score > 0 : true))
+    .filter((x) => (hasNeedles ? x.score >= 40 : true))
     .sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id));
   let sapDocs = scoredSapDocs.slice(0, capped.maxSapDocs).map((x) => x.item);
   if (sapDocs.length === 0 && !hasNeedles) {

@@ -1,7 +1,7 @@
 {
   "iteration": "F15-R2",
   "measuredAt": "2026-12-11T07:46:09.175Z",
-  "providerCommand": "/home/stefan/Desktop/fssync-worktrees/f15-r2-external-mcp-foundation/.local/f15-r2-sap-override131/node_modules/@cap-js/mcp-server/index.js",
+  "providerCommand": "<repo-worktree>/.local/f15-r2-sap-override131/node_modules/@cap-js/mcp-server/index.js",
   "providerPackage": "@cap-js/mcp-server@0.1.0",
   "onnxOverride": "1.31.1",
   "node": "v24.14.1",

@@ -322,6 +322,52 @@ describe('F14.7 load and assemble', () => {
     expect(selected.csn.map((c) => c.qualifiedName)).toEqual(['ProcurementService.Orders']);
   });
 
+  it('F15-R2 closure — unrelated Zustand/create description does not retain sapDocs', () => {
+    const contribution: PassiveIntelligenceContribution = {
+      generationConsistencyRef: 'coherent',
+      providers: [],
+      csn: [],
+      odata: [],
+      odataOperations: [],
+      sarif: [],
+      sapDocs: [
+        {
+          id: 'doc-create',
+          title: 'Creating Services',
+          headingPath: 'Cookbook > Creating Services',
+          excerpt:
+            'Use cds.create to create services and models. This create helper is unrelated to Zustand.',
+          sourceUrl: 'https://cap.cloud.sap/docs/example',
+          claimClass: 'imported-tool-claim',
+          currency: 'current',
+          untrustedSourceData: true,
+          technicalReferenceOnly: true,
+          notARequirement: true,
+        },
+        {
+          id: 'doc-zustand-noise',
+          title: 'Application Services',
+          headingPath: 'Node.js > Services',
+          excerpt: 'Stores and creates application services for CAP projects.',
+          claimClass: 'imported-tool-claim',
+          currency: 'current',
+          untrustedSourceData: true,
+          technicalReferenceOnly: true,
+          notARequirement: true,
+        },
+      ],
+      correlations: [],
+      diagnostics: [],
+      notes: [],
+      untrustedSourceData: true,
+    };
+    const selected = selectTaskRelevantIntelligence(contribution, {
+      symbols: ['useCartStore'],
+      description: 'Inspect unrelated Zustand store create selector wiring',
+    });
+    expect(selected.sapDocs).toEqual([]);
+  });
+
   it('compact format accepts intelligence section', () => {
     const root = tmp();
     seedIntelligence(root);

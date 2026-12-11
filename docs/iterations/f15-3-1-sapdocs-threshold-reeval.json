@@ -1,0 +1,23 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:20:00.000Z",
+  "threshold": {
+    "sapDocsMinScore": 40,
+    "weakDescriptionStopTokens": true,
+    "introducedIn": "F15-R2 bounded closure"
+  },
+  "reeval": {
+    "unrelatedZustandCreate": {
+      "expected": "zero sapDocs retained",
+      "result": "PASS",
+      "test": "packages/context/src/intelligence.test.ts — F15-R2 closure — unrelated Zustand/create"
+    },
+    "relevantBookshopToken": {
+      "expected": "sapDocs retained when title short-name token overlaps (score>=40)",
+      "result": "PASS",
+      "test": "packages/context/src/intelligence.test.ts — F15-R2 threshold re-eval"
+    },
+    "recallNote": "Partial substring includes score only 20 and remain filtered by the >=40 gate; strong short-name / exact token overlap is required. This reduces false associations without eliminating strong CAP-relevant matches."
+  },
+  "preservesHistoricalVerdict": "F15_R2_EXTERNAL_MCP_FOUNDATION_PARTIAL"
+}

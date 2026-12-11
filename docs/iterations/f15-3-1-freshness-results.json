@@ -1,0 +1,13 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:20:00.000Z",
+  "scenarios": [
+    { "id": "insert-comments-before", "expect": "not current", "coveredBy": "f15-3-1-source-navigation-eval + source-location unit" },
+    { "id": "rename-declaration", "expect": "not current", "coveredBy": "f15-3-1-source-navigation-eval" },
+    { "id": "body-only-fingerprint-change", "expect": "fingerprint changes; stale via expectedFingerprint unit path", "coveredBy": "eval + source-location.test fingerprint mismatch" },
+    { "id": "delete-source-file", "expect": "missing-source", "coveredBy": "f15-3-source-location-eval + source-location unit" },
+    { "id": "insert-lines-shift-coords", "expect": "stale", "coveredBy": "f15-3-source-location-eval" },
+    { "id": "path-escape-symlink-oversized", "expect": "rejected / unresolved", "coveredBy": "source-location.test" }
+  ],
+  "distinction": "Source-location freshness is distinct from CSN model freshness; a current declaration does not prove the compiled CSN is current."
+}

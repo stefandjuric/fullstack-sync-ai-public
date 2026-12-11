@@ -104,7 +104,11 @@ Regression results recorded in `f15-r1-regression-results.json` after mandatory 
 | `b43de9077eeda2d7f122268985fb1518affb7475` | docs(spec): prepare F15-R2 external MCP foundation |
 | `e6f19e4902a45e37346d8aa4d20265b7cc26fbe4` | test(research): fix MCP SDK resolution for research harness |
 
-Remote feature HEAD and public develop HEAD are verified after push/non-squash integrate (see completion section below).
+| Remote tip | SHA |
+| --- | --- |
+| Feature `feature/f15-r1-external-mcp-intelligence-research` | `f68be053d0742335f82dd49c0640fc26767a6c97` |
+| Public `develop` (merge commit) | `daa88910b3ecd27ff8ea205bdb0b1e20b53d6dd6` |
+| `v0.1.0-alpha.1` | `e24308c09aa8a8bc2fe45269f33b09094f59bcef` (unchanged) |
 
 ## 26. Remaining limitations
 

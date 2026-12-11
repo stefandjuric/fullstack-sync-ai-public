@@ -3,6 +3,8 @@
 - **Date:** 2026-12-11
 - **Feature branch:** `feature/f15-r2-external-mcp-foundation`
 - **Starting public develop HEAD:** `0bba1e1f996ad330d439e7109afba6a78d67dc72`
+- **Feature HEAD:** `aaa40bc204043cd8253457fb8dbe93a88157c3ee`
+- **Verified public develop HEAD:** `d3a5b9ee0c8c154b1049b4351c324019a9c63477`
 - **Canonical remote:** `stefandjuric/fullstack-sync-ai-public` (`public`)
 - **Release tag integrity:** `v0.1.0-alpha.1` → `e24308c09aa8a8bc2fe45269f33b09094f59bcef` (unchanged)
 
@@ -28,7 +30,7 @@ Publication eligibility: **`NOT_READY_FOR_PUBLICATION`**
 | UNIFIED_CONTEXT_INTEGRATION | PASS (E2E sapDocs in get_task_context) |
 | REAL_MCP_PROTOCOL | PASS (inventory 19; stdio workflow) |
 | INSTALLED_PREVIEW | PASS (sha256 `0b184cb…`; no SAP/ONNX in tarball) |
-| PUBLIC_SOURCE_PUBLICATION | (recorded after push/merge) |
+| PUBLIC_SOURCE_PUBLICATION | PASS (feature + develop pushed; no npm/main/tag) |
 
 ## Reproduction
 

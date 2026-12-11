@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadConfig, type FssyncConfig } from '@fssync/core';
 import {
+  acquireSapCapDocsSnapshot,
   assessProviderLifecycle,
+  buildIsolatedProviderEnv,
   correlateProviders,
   formatIncrementalRefreshReport,
   importCsnArtifact,
@@ -12,6 +14,7 @@ import {
   loadCsnImportSnapshot,
   loadODataArtifactInventory,
   loadProviderLifecycleStatus,
+  loadSapCapDocsImportSnapshot,
   loadSarifImportSnapshot,
   persistCorrelationSnapshot,
   persistCsnImportSnapshot,
@@ -20,6 +23,9 @@ import {
   persistSarifImportSnapshot,
   projectIncrementalRefresh,
   refreshIncrementalIntelligence,
+  SAP_CAP_DOCS_PROVIDER_ID,
+  sapCapDocsLiveRejectedMessage,
+  sapCapDocsNotProvisionedMessage,
   type LifecycleProviderId,
   type ProviderLifecycleConfig,
 } from '@fssync/intelligence';
@@ -57,6 +63,13 @@ export interface IntelligenceCommandOptions {
   readonly odata?: readonly string[];
   readonly correlate?: boolean;
   readonly skipCorrelation?: boolean;
+  /** Explicit SNAPSHOT acquisition authorization for SAP CAP docs. */
+  readonly authorizeSnapshot?: boolean;
+  /** Provisioned SAP CAP MCP directory (contains node_modules/@cap-js/mcp-server). */
+  readonly sapMcpDir?: string;
+  /** JSON file of { queryId, query, maxResults? }[] for SNAPSHOT acquisition. */
+  readonly queriesFile?: string;
+  readonly offline?: boolean;
 }
 
 function tryLoadFssyncConfig(projectRoot: string, configRel?: string): FssyncConfig | undefined {
@@ -195,6 +208,9 @@ export function runIntelligenceStatus(options: IntelligenceCommandOptions): numb
   const corr = loadCorrelationSnapshot(ctx.projectRoot, {
     expectedProjectId: ctx.projectId,
   });
+  const sapDocs = loadSapCapDocsImportSnapshot(ctx.projectRoot, {
+    expectedProjectId: ctx.projectId,
+  });
 
   const payload = {
     command: 'intelligence status',
@@ -239,16 +255,25 @@ export function runIntelligenceStatus(options: IntelligenceCommandOptions): numb
         correlationCount: corr.snapshot?.correlations.length ?? 0,
         reason: corr.reason ?? null,
       },
+      'sap-cap-docs': {
+        availability: sapDocs.availability,
+        freshness: sapDocs.snapshot?.freshness ?? null,
+        projectionCount: sapDocs.snapshot?.projections.length ?? 0,
+        reason: sapDocs.reason ?? null,
+      },
     },
     recovery: [
       'fssync intelligence discover --project <dir>',
       'fssync intelligence import --provider <id> --artifact <path>',
       'fssync intelligence refresh --project <dir>',
       'fssync intelligence correlate --project <dir>',
+      'node tools/providers/sap-cap-mcp/provision.mjs',
+      'fssync intelligence acquire-sap-docs --authorize-snapshot --sap-mcp-dir <dir> --queries <file>',
     ],
     notes: [
       'Passive imported-tool-claim evidence only — not runtime-verified.',
       'Status never refreshes providers or recomputes correlation.',
+      'External SAP CAP docs require explicit SNAPSHOT acquisition; context never starts the provider.',
     ],
   };
 
@@ -523,10 +548,120 @@ export function runIntelligenceCorrelate(options: IntelligenceCommandOptions): n
   return corr.completeness === 'failed' ? 1 : 0;
 }
 
+const DEFAULT_SAP_DOCS_QUERIES = [
+  { queryId: 'aspects', query: 'CDS aspects mixins reusable fields Node.js' },
+  { queryId: 'projections', query: 'service projections entity projection Node.js' },
+  { queryId: 'bound-actions', query: 'bound actions unbound actions service Node.js' },
+  { queryId: 'event-handlers', query: 'event handlers srv.on before after Node.js' },
+  { queryId: 'cql-cqn', query: 'CQL CQN SELECT WHERE deep queries Node.js' },
+  { queryId: 'instance-auth', query: 'instance-based authorization @restrict where Node.js' },
+  { queryId: 'transactions', query: 'transactions cds.tx atomicity Node.js' },
+  { queryId: 'draft', query: 'draft-enabled entities Fiori draft Node.js' },
+  { queryId: 'remote-services', query: 'remote services destinations external services Node.js' },
+  { queryId: 'business-events', query: 'business events messaging emit Node.js' },
+] as const;
+
+export async function runIntelligenceAcquireSapDocs(
+  options: IntelligenceCommandOptions,
+): Promise<number> {
+  if (options.authorizeSnapshot !== true) {
+    console.error(
+      'acquire-sap-docs requires --authorize-snapshot (explicit SNAPSHOT authorization).',
+    );
+    return 2;
+  }
+  const ctx = resolveContext(options);
+  const sapMcpDir = path.resolve(
+    options.sapMcpDir ??
+      path.join(ctx.projectRoot, '.local/providers/sap-cap-mcp'),
+  );
+  const cdsMcp = path.join(sapMcpDir, 'node_modules/@cap-js/mcp-server/index.js');
+  if (!fs.existsSync(cdsMcp)) {
+    console.error(sapCapDocsNotProvisionedMessage(cdsMcp));
+    return 2;
+  }
+
+  let queries: { queryId: string; query: string; maxResults?: number }[] = [
+    ...DEFAULT_SAP_DOCS_QUERIES,
+  ];
+  if (options.queriesFile) {
+    const abs = path.resolve(ctx.projectRoot, options.queriesFile);
+    const parsed = JSON.parse(fs.readFileSync(abs, 'utf8')) as unknown;
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      console.error('queries file must be a non-empty JSON array');
+      return 2;
+    }
+    queries = parsed as { queryId: string; query: string; maxResults?: number }[];
+  }
+
+  const envExtras: Record<string, string> = {
+    CDS_MCP_GENERIC_EMBEDDINGS: 'true',
+  };
+  if (options.offline) envExtras.CDS_MCP_OFFLINE = 'true';
+
+  const result = await acquireSapCapDocsSnapshot({
+    authz: {
+      mode: 'SNAPSHOT',
+      projectId: ctx.projectId,
+      projectRoot: ctx.projectRoot,
+      providerIds: [SAP_CAP_DOCS_PROVIDER_ID],
+      toolNames: ['search_docs'],
+      callerId: 'fssync-cli-intelligence-acquire-sap-docs',
+      authorizedAt: new Date().toISOString(),
+    },
+    launch: {
+      transport: 'stdio',
+      command: process.execPath,
+      args: [cdsMcp],
+      cwd: sapMcpDir,
+      env: buildIsolatedProviderEnv(envExtras),
+    },
+    queries,
+    providerPackage: '@cap-js/mcp-server@0.1.0',
+    onnxOverride: '1.31.1',
+  });
+
+  const payload = {
+    command: 'intelligence acquire-sap-docs',
+    ok: result.ok,
+    projectId: ctx.projectId,
+    persistedPath: result.persistedPath ?? null,
+    projectionCount: result.snapshot?.projections.length ?? 0,
+    queryCount: result.snapshot?.queries.length ?? 0,
+    diagnostics: result.diagnostics,
+    errorCode: result.errorCode ?? null,
+    errorMessage: result.errorMessage ?? null,
+    notes: [
+      'SNAPSHOT acquisition only — LIVE_OPT_IN remains unimplemented.',
+      sapCapDocsLiveRejectedMessage(),
+      'search_model was not invoked.',
+      'Ordinary get_task_context reads persisted evidence only.',
+    ],
+  };
+
+  if (options.format === 'json') {
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  } else {
+    process.stdout.write(
+      [
+        `acquire-sap-docs: ${result.ok ? 'OK' : 'FAILED'}`,
+        `projectId=${ctx.projectId}`,
+        result.persistedPath ? `persisted=${result.persistedPath}` : null,
+        `projections=${payload.projectionCount} queries=${payload.queryCount}`,
+        result.errorMessage ? `error=${result.errorMessage}` : null,
+        ...payload.notes.map((n) => `- ${n}`),
+      ]
+        .filter(Boolean)
+        .join('\n') + '\n',
+    );
+  }
+  return result.ok ? 0 : 1;
+}
+
 export function runIntelligenceCommand(
   subcommand: string,
   options: IntelligenceCommandOptions,
-): number {
+): number | Promise<number> {
   switch (subcommand) {
     case 'discover':
       return runIntelligenceDiscover(options);
@@ -538,9 +673,11 @@ export function runIntelligenceCommand(
       return runIntelligenceRefresh(options);
     case 'correlate':
       return runIntelligenceCorrelate(options);
+    case 'acquire-sap-docs':
+      return runIntelligenceAcquireSapDocs(options);
     default:
       throw new Error(
-        `Unknown intelligence subcommand "${subcommand}". Expected discover, status, import, refresh, or correlate.`,
+        `Unknown intelligence subcommand "${subcommand}". Expected discover, status, import, refresh, correlate, or acquire-sap-docs.`,
       );
   }
 }

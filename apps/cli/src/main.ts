@@ -47,7 +47,7 @@ export function resolveMcpEntryPath(): string | undefined {
   return undefined;
 }
 
-export function run(argv: string[]): number {
+export function run(argv: string[]): number | Promise<number> {
   let parsed: ReturnType<typeof parseArgs>;
   try {
     parsed = parseArgs({
@@ -76,6 +76,10 @@ export function run(argv: string[]): number {
         'enable-discovery': { type: 'boolean', default: false },
         'intelligence-config': { type: 'string' },
         'experimental-tools': { type: 'boolean', default: false },
+        'authorize-snapshot': { type: 'boolean', default: false },
+        'sap-mcp-dir': { type: 'string' },
+        queries: { type: 'string' },
+        offline: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
         version: { type: 'boolean', short: 'v', default: false },
       },
@@ -108,7 +112,7 @@ export function run(argv: string[]): number {
   if (command === 'intelligence') {
     if (extraPositionals.length !== 1) {
       console.error(
-        'intelligence requires exactly one subcommand: discover, status, import, refresh, or correlate.',
+        'intelligence requires exactly one subcommand: discover, status, import, refresh, correlate, or acquire-sap-docs.',
       );
       console.error(HELP);
       return 2;
@@ -197,6 +201,10 @@ export function run(argv: string[]): number {
         csn: optionString(parsed.values.csn),
         odata: optionStringList(parsed.values.odata),
         correlate: parsed.values.correlate === true,
+        authorizeSnapshot: parsed.values['authorize-snapshot'] === true,
+        sapMcpDir: optionString(parsed.values['sap-mcp-dir']),
+        queriesFile: optionString(parsed.values.queries),
+        offline: parsed.values.offline === true,
         skipCorrelation: parsed.values['skip-correlation'] === true,
       });
     }
@@ -675,5 +683,13 @@ function isDirectRun(): boolean {
 }
 
 if (isDirectRun()) {
-  process.exitCode = run(process.argv.slice(2));
+  Promise.resolve(run(process.argv.slice(2))).then(
+    (code) => {
+      process.exitCode = code;
+    },
+    (error) => {
+      console.error(formatError(error));
+      process.exitCode = 1;
+    },
+  );
 }

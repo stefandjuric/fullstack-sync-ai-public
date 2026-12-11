@@ -168,6 +168,24 @@ export type LocationFreshness = (typeof LOCATION_FRESHNESS)[number];
 export const LOCATION_CONFIDENCE = ['high', 'medium', 'low'] as const;
 export type LocationConfidence = (typeof LOCATION_CONFIDENCE)[number];
 
+/**
+ * Bounded alternate source hit when resolution is ambiguous or when
+ * compiler metadata conflicts with indexed declarations.
+ */
+export interface SourceLocationCandidate {
+  readonly file: string;
+  readonly startLine: number;
+  readonly startColumn: number;
+  readonly endLine?: number;
+  readonly endColumn?: number;
+  readonly spanCompleteness?: SpanCompleteness;
+  readonly kind?: string;
+  readonly qualifiedName?: string;
+  readonly localName?: string;
+  readonly owningScope?: string;
+  readonly reason: string;
+}
+
 export interface ResolvedSourceLocation {
   readonly originalUri?: string;
   readonly resolvedPath?: string;
@@ -175,21 +193,28 @@ export interface ResolvedSourceLocation {
   readonly resolution: 'resolved' | 'unresolved' | 'rejected';
   readonly rejectionReason?: string;
   readonly artifactIndex?: number;
-  /** 1-based start line copied from the compiler location when the line is known. */
+  /** 1-based start line of the declaration name token when known. */
   readonly startLine?: number;
   /** 1-based start column. Present whenever startLine is known. */
   readonly startColumn?: number;
   /**
    * `start-only` is a point coordinate (end equals start).
    * `name-token` is the compiler end of the declaration name.
-   * `declaration-verified` is reserved for an independently checked declaration extent.
+   * `declaration-verified` is an independently checked declaration extent.
    */
   readonly spanCompleteness?: SpanCompleteness;
+  /**
+   * Preserves the compiler name-token end when `span` is upgraded to a
+   * declaration-verified body extent.
+   */
+  readonly nameTokenSpan?: SourceSpan;
   readonly locationOrigin?: LocationOrigin;
   /** SHA-256 of the CDS file bytes used for verification, when the file was read. */
   readonly sourceFingerprint?: string;
   readonly locationFreshness?: LocationFreshness;
   readonly confidence?: LocationConfidence;
+  /** Deterministically ordered alternate candidates (ambiguous / conflicting). */
+  readonly candidates?: readonly SourceLocationCandidate[];
 }
 
 export interface SymbolSpanRef {

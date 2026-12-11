@@ -20,6 +20,9 @@ function locationFields(
   | 'origin'
   | 'freshness'
   | 'confidence'
+  | 'nameTokenEndLine'
+  | 'nameTokenEndColumn'
+  | 'candidates'
 > {
   if (!location) return {};
   const startLine = location.startLine ?? location.span?.startLine;
@@ -35,6 +38,27 @@ function locationFields(
     ...(location.locationOrigin ? { origin: location.locationOrigin } : {}),
     ...(location.locationFreshness ? { freshness: location.locationFreshness } : {}),
     ...(location.confidence ? { confidence: location.confidence } : {}),
+    ...(location.nameTokenSpan
+      ? {
+          nameTokenEndLine: location.nameTokenSpan.endLine,
+          nameTokenEndColumn: location.nameTokenSpan.endColumn,
+        }
+      : {}),
+    ...(location.candidates && location.candidates.length > 0
+      ? {
+          candidates: location.candidates.map((c) => ({
+            file: c.file,
+            startLine: c.startLine,
+            startColumn: c.startColumn,
+            ...(c.endLine !== undefined ? { endLine: c.endLine } : {}),
+            ...(c.endColumn !== undefined ? { endColumn: c.endColumn } : {}),
+            ...(c.spanCompleteness ? { spanCompleteness: c.spanCompleteness } : {}),
+            ...(c.kind ? { kind: c.kind } : {}),
+            ...(c.qualifiedName ? { qualifiedName: c.qualifiedName } : {}),
+            reason: c.reason,
+          })),
+        }
+      : {}),
   };
 }
 
@@ -72,7 +96,10 @@ export function projectCsnModel(snapshot: CsnImportSnapshot): CsnProjection {
     notes.push(`Unsupported definitions: ${snapshot.unsupported.length}`);
   }
   notes.push(
-    'Definition locations are compiler coordinates. start-only is a point; name-token covers the declaration name.',
+    'Definition locations may be compiler-declared, source-verified, declaration-verified, inferred, ambiguous, or unresolved.',
+  );
+  notes.push(
+    'name-token covers the declaration name; declaration-verified covers an independently checked declaration body.',
   );
 
   const diagnostics: ProviderDiagnostic[] = snapshot.diagnostics.map((d) => ({

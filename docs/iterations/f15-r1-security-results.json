@@ -1,0 +1,46 @@
+{
+  "iteration": "F15-R1",
+  "measuredAt": "2026-12-11T03:53:00Z",
+  "threatModel": "docs/security/external-mcp-threat-model.md",
+  "guidanceReviewed": [
+    "OWASP MCP Security Cheat Sheet",
+    "OWASP MCP Top 10 MCP03 Tool Poisoning",
+    "docs/architecture/provider-security-and-trust-policy.md"
+  ],
+  "adversarialScenarios": [
+    {"id": 1, "name": "Provider disabled", "status": "VERIFIED"},
+    {"id": 2, "name": "Provider unavailable", "status": "PARTIAL", "notes": "Covered by PolicyError paths; dedicated dead-transport case not separately scripted"},
+    {"id": 3, "name": "Unauthorized provider", "status": "VERIFIED"},
+    {"id": 4, "name": "Unauthorized tool", "status": "VERIFIED"},
+    {"id": 5, "name": "Mutating tool rejection", "status": "VERIFIED"},
+    {"id": 6, "name": "Invalid input schema", "status": "VERIFIED"},
+    {"id": 7, "name": "Invalid result schema", "status": "PARTIAL", "notes": "Oversized/non-JSON covered; malformed issue fields covered by Zod"},
+    {"id": 8, "name": "Changed tool schema", "status": "VERIFIED"},
+    {"id": 9, "name": "Unknown provider version", "status": "VERIFIED"},
+    {"id": 10, "name": "Timeout", "status": "PARTIAL", "notes": "Timeout wiring present; cancellation path VERIFIED"},
+    {"id": 11, "name": "Cancellation", "status": "VERIFIED"},
+    {"id": 12, "name": "Oversized response", "status": "VERIFIED"},
+    {"id": 13, "name": "Prompt injection", "status": "VERIFIED"},
+    {"id": 14, "name": "Malicious tool description", "status": "VERIFIED"},
+    {"id": 15, "name": "Unexpected resource URI", "status": "PARTIAL", "notes": "URI marked in diagnostics for Cap docs; hard reject helper present"},
+    {"id": 16, "name": "Credential sentinel", "status": "VERIFIED", "notes": "SECRET_SENTINEL not leaked into projections beyond untrusted excerpt markers"},
+    {"id": 17, "name": "Cross-project evidence", "status": "VERIFIED"},
+    {"id": 18, "name": "Missing project identity", "status": "VERIFIED"},
+    {"id": 19, "name": "Stale analysis", "status": "VERIFIED"},
+    {"id": 20, "name": "Duplicate findings", "status": "VERIFIED"},
+    {"id": 21, "name": "Correlation ambiguity", "status": "VERIFIED"},
+    {"id": 22, "name": "Recursive provider request", "status": "VERIFIED"},
+    {"id": 23, "name": "Unexpected server request", "status": "PARTIAL", "notes": "Sampling/elicitation rejection policy documented; not live-exercised against authentic server"},
+    {"id": 24, "name": "Network access in offline mode", "status": "NOT_VERIFIED", "notes": "Authentic CAP offline zero-network claim not measured"},
+    {"id": 25, "name": "Unexpected process execution", "status": "VERIFIED", "notes": "Production path unchanged; research processes only under explicit scripts/tests"},
+    {"id": 26, "name": "Process cleanup after failure", "status": "VERIFIED"},
+    {"id": 27, "name": "Context budget overflow", "status": "VERIFIED"},
+    {"id": 28, "name": "Existing MCP behavior unchanged", "status": "VERIFIED", "notes": "MCP inventory remains 19; server stdio inventory test passed"}
+  ],
+  "summary": {
+    "verified": 21,
+    "partial": 5,
+    "notVerified": 1,
+    "pendingRegression": 0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "iteration": "F15-R1",
+  "measuredAt": "2026-12-11T03:54:14.064Z",
+  "corpusVersion": "1.0.0",
+  "budgetChars": 900,
+  "profiles": {
+    "native-only": {
+      "retainedNative": true,
+      "retainedExternal": 0,
+      "budgetCompliant": true
+    },
+    "native-plus-raw-external": {
+      "retainedExternal": 0,
+      "note": "Raw JSON too large for tight budget"
+    },
+    "native-plus-normalized-budgeted": {
+      "retainedExternal": ">0",
+      "budgetCompliant": true,
+      "provenancePreserved": true,
+      "mustRetainNative": true
+    }
+  },
+  "measures": {
+    "relevantSourceEvidenceRetained": "VERIFIED (approved requirement + handler source retained under budget)",
+    "relevantExternalEvidenceRetrieved": "VERIFIED on mocks; PARTIAL on authentic SAP docs",
+    "duplicateEvidence": "VERIFIED detection without message-only merge",
+    "falseAssociations": "VERIFIED cross-project rejected; ambiguous classified",
+    "provenancePreservation": "VERIFIED",
+    "contextBudgetCompliance": "VERIFIED",
+    "serializedCharacters": "Measured in prototype projections; raw >> normalized",
+    "invalidEvidenceReferences": 0,
+    "contextRelevance": "Normalized preferred over raw append",
+    "normalizationCost": "Sub-millisecond in-process on mocks",
+    "providerLatency": "Mock tool calls <50ms typical; authentic CAP cold start ~52s",
+    "totalResearchPipelineLatency": "Mock suite ~0.6–1.4s",
+    "failureHandling": "VERIFIED"
+  },
+  "llmTokenSavingsClaim": "NOT_CLAIMED",
+  "agentProductivityClaim": "NOT_CLAIMED",
+  "separation": {
+    "mockResults": "VERIFIED",
+    "authenticUpstream": "PARTIAL"
+  }
+}

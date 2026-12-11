@@ -1,0 +1,57 @@
+{
+  "iteration": "F15-R1",
+  "provider": "@cap-js/mcp-server@0.1.0",
+  "researchedCommit": "657bd80c808d4b611fa8bb29da950df88f57930b",
+  "measuredAt": "2026-12-11T03:52:32.688Z",
+  "hardware": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.14.1",
+    "pnpm": "12.18.0"
+  },
+  "authorization": "Owner-authorized research-time execution with public-safe documentation query only. search_model not invoked.",
+  "protocol": {
+    "connect": "VERIFIED",
+    "initialize": "VERIFIED",
+    "serverName": "cds-mcp",
+    "serverVersion": "0.1.0",
+    "toolDiscovery": "VERIFIED",
+    "discoveredTools": ["search_model", "search_docs"],
+    "allowlistEnforced": {
+      "approved": ["search_docs"],
+      "intentionallyRejected": ["search_model"]
+    },
+    "coldStartMs": 51753,
+    "toolDiscoveryMs": 35
+  },
+  "searchDocs": {
+    "protocolCall": "VERIFIED",
+    "semanticRetrieval": "PARTIAL",
+    "latencyMs": 10211,
+    "resultChars": 521,
+    "isErrorFlag": false,
+    "contentIndicatesFailure": true,
+    "failurePreview": "Failed to provision embedding model 'BAAI/bge-small-en-v1.5' during startup: onnxruntime-node libonnxruntime.so.1 version GLIBC/symbol mismatch (truncated)",
+    "containsSecretSentinel": false,
+    "notes": "MCP tool call returned without isError, but payload is an embedding provisioning failure. Do not treat as successful documentation retrieval."
+  },
+  "searchModel": {
+    "status": "NOT_EXECUTED",
+    "reason": "Compiler/filesystem interaction not isolated under research authorization for this probe."
+  },
+  "offlineMode": {
+    "status": "NOT_VERIFIED",
+    "reason": "Embedding cache was not pre-provisioned; CDS_MCP_OFFLINE was not claimed to prevent all network access without measurement."
+  },
+  "overallAuthenticSapMcpFeasibility": "PARTIAL",
+  "blockers": [
+    "Native onnxruntime-node binary failed to load in this environment while provisioning BAAI/bge-small-en-v1.5",
+    "Successful documentation retrieval not demonstrated",
+    "Offline zero-network guarantee not measured"
+  ],
+  "mockVsAuthentic": {
+    "mockProtocolFeasibility": "VERIFIED",
+    "authenticProtocolConnect": "VERIFIED",
+    "authenticDocsRetrieval": "PARTIAL"
+  }
+}

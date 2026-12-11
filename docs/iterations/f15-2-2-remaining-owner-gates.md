@@ -6,8 +6,8 @@ Publication eligibility remains **`NOT_READY_FOR_PUBLICATION`**. Engineering pre
 
 | Gate | Decision needed | Status |
 | --- | --- | --- |
-| H — Version selection | Approve proposed public version **`0.2.0-alpha.1`** vs keep `0.1.0-alpha.*` / preview stamp | PENDING |
-| Publication authorization | Authorize final public release after RC review | PENDING |
+| H — Version selection | Approve proposed public version **`0.2.0-alpha.1`** vs keep `0.1.0-alpha.*` / preview stamp | DEFERRED — owner deferred next public npm release until comprehensive SAP CAP Enterprise Intelligence is implemented/evaluated (`0.2.0-alpha.1` remains a future target only) |
+| Publication authorization | Authorize final public release after RC review | DEFERRED with version selection (eligibility remains `NOT_READY_FOR_PUBLICATION`) |
 | npm login / publish | Interactive `npm publish` for `fullstack-sync-ai@0.2.0-alpha.1` (or chosen version) | PENDING — not performed |
 | Release tag | Create annotated GitHub prerelease tag | PENDING — not performed |
 | `main` merge | Release-oriented main update | PENDING — not performed |

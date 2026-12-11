@@ -27,6 +27,7 @@ export default defineConfig({
       '@fssync/test-intelligence': path.join(root, 'packages/test-intelligence/src/index.ts'),
       '@fssync/test-execution/passive': path.join(root, 'packages/test-execution/src/passive.ts'),
       '@fssync/test-execution': path.join(root, 'packages/test-execution/src/index.ts'),
+      '@fssync/research-external-mcp': path.join(root, 'tools/research/external-mcp/src'),
     },
   },
   test: {
@@ -36,6 +37,7 @@ export default defineConfig({
       'apps/**/*.test.ts',
       'tests/**/*.test.ts',
       'tools/release-export/**/*.test.ts',
+      'tools/research/external-mcp/**/*.test.ts',
       'scripts/**/*.test.ts',
     ],
     exclude: ['**/dist/**', '**/node_modules/**', 'fixtures/**'],

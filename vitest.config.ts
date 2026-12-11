@@ -27,17 +27,7 @@ export default defineConfig({
       '@fssync/test-intelligence': path.join(root, 'packages/test-intelligence/src/index.ts'),
       '@fssync/test-execution/passive': path.join(root, 'packages/test-execution/src/passive.ts'),
       '@fssync/test-execution': path.join(root, 'packages/test-execution/src/index.ts'),
-      // Research-only: reuse already-present MCP SDK from apps/mcp-server (no new production dep).
-      '@modelcontextprotocol/client': path.join(
-        root,
-        'apps/mcp-server/node_modules/@modelcontextprotocol/client',
-      ),
-      '@modelcontextprotocol/server': path.join(
-        root,
-        'apps/mcp-server/node_modules/@modelcontextprotocol/server',
-      ),
       '@fssync/research-external-mcp': path.join(root, 'tools/research/external-mcp/src'),
-      zod: path.join(root, 'apps/mcp-server/node_modules/zod'),
     },
   },
   test: {

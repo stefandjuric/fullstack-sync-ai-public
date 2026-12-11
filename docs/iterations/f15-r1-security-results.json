@@ -35,12 +35,12 @@
     {"id": 25, "name": "Unexpected process execution", "status": "VERIFIED", "notes": "Production path unchanged; research processes only under explicit scripts/tests"},
     {"id": 26, "name": "Process cleanup after failure", "status": "VERIFIED"},
     {"id": 27, "name": "Context budget overflow", "status": "VERIFIED"},
-    {"id": 28, "name": "Existing MCP behavior unchanged", "status": "PENDING_REGRESSION"}
+    {"id": 28, "name": "Existing MCP behavior unchanged", "status": "VERIFIED", "notes": "MCP inventory remains 19; server stdio inventory test passed"}
   ],
   "summary": {
-    "verified": 20,
+    "verified": 21,
     "partial": 5,
     "notVerified": 1,
-    "pendingRegression": 1
+    "pendingRegression": 0
   }
 }

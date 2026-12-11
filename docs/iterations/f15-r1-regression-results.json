@@ -1,0 +1,53 @@
+{
+  "iteration": "F15-R1",
+  "measuredAt": "2026-12-11T07:27:00Z",
+  "baselineF1522": {
+    "standardPublicWithoutAuthenticCorpus": {"passed": 990, "failed": 0, "skipped": 10},
+    "provisionedAuthenticCap": {"passed": 999, "failed": 0, "skipped": 1},
+    "timeoutFlakesNote": "F15.2.2 recorded 2 timeout flakes under parallel load; clean re-run with --maxWorkers=4 passed."
+  },
+  "currentExecution": {
+    "roslynSourceBuild": "PASS",
+    "workspaceBuild": "PASS",
+    "typecheck": "PASS",
+    "noExecute": {"passed": 17, "failed": 0},
+    "packPreview": {
+      "status": "PASS",
+      "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+      "note": "Historical preview candidate checksums do not represent this development build."
+    },
+    "mcpInventory": 19,
+    "profiles": {
+      "firstFullRunBlockedByVitestAliasBug": {
+        "status": "FAILED_THEN_FIXED",
+        "note": "Temporary vitest alias for @modelcontextprotocol/client broke /stdio subpath imports. Removed alias; added root research-only MCP/zod devDependencies. Not a timeout flake."
+      },
+      "provisionedAuthenticPlusResearch": {
+        "id": "Profile-B-equivalent+research",
+        "description": "Full vitest run with authentic CAP artifacts linked and F15-R1 research tests included",
+        "command": "pnpm exec vitest run --maxWorkers=4",
+        "passed": 1011,
+        "failed": 0,
+        "skipped": 1,
+        "exitCode": 0,
+        "durationSeconds": 279.16,
+        "accounting": {
+          "f1522ProvisionedBaselinePassed": 999,
+          "newResearchTests": 12,
+          "expectedPassed": 1011,
+          "remainingOptionalSkip": "packages/retrieval/src/model2vec-eval.test.ts (Model2Vec research venv absent)"
+        }
+      }
+    }
+  },
+  "invariantsPreserved": {
+    "mcpToolInventory": 19,
+    "graphSchema": "1.1.0",
+    "bm25Index": "1.1.0",
+    "compactRepresentation": "opt-in",
+    "includeIntelligenceDefault": false,
+    "productionRetrievalDefaults": "unchanged",
+    "productionNoExecutionPolicy": "unchanged"
+  },
+  "timeoutFlakesThisIteration": []
+}

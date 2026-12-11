@@ -3,9 +3,9 @@
 - **Date:** 2026-12-11
 - **Feature branch:** `feature/f15-3-1-cap-source-navigation-completion`
 - **Starting public develop:** `11f52d62f0b4caf342765b542eea2bb94a878ce8`
-- **Feature tip:** `bc8ec080146e6062794233a26d91b0ad77a2bad1` (pre-HEAD-sync; tip advances with this commit)
+- **Feature tip:** `608880c689b311df240aa1e08bfcb3dc6793b25c`
 - **Non-squash develop merge:** `7c87e997faee318d13042c6481f4f832c37e1530`
-- **Verified public develop tip:** `29b5f1b9c796a1897308f49d6961ee117f8e1ad7` (pre-repair; tip advances with this commit)
+- **Verified public develop tip:** `db6da828d6a1d38b32ef33854c2c80420d124f85`
 - **Protected tag:** `v0.1.0-alpha.1` → `e24308c09aa8a8bc2fe45269f33b09094f59bcef` (unchanged)
 - **F15.3 feature tip (historical):** `d8a6b1854f393fe17e684a3473d4f3799ecf78ca` (post-merge docs sync; not develop ancestor)
 

@@ -61,6 +61,19 @@ export interface IntelligenceCsnItem {
   /** Source-file currency of the definition location. Distinct from `currency`. */
   readonly freshness?: 'current' | 'stale' | 'missing-source' | 'unknown';
   readonly confidence?: 'high' | 'medium' | 'low';
+  readonly nameTokenEndLine?: number;
+  readonly nameTokenEndColumn?: number;
+  readonly candidates?: readonly {
+    readonly file: string;
+    readonly startLine: number;
+    readonly startColumn: number;
+    readonly endLine?: number;
+    readonly endColumn?: number;
+    readonly spanCompleteness?: 'start-only' | 'name-token' | 'declaration-verified';
+    readonly kind?: string;
+    readonly qualifiedName?: string;
+    readonly reason: string;
+  }[];
 }
 
 export interface IntelligenceODataItem {

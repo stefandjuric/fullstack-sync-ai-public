@@ -84,15 +84,17 @@ describe.skipIf(!authenticLocationsAvailable())('F15.3 authentic source location
         false,
       );
       if (def!.location?.locationOrigin === 'source-verified') verified += 1;
+      // Historical F15.3 weakness: suffix-only file scoring. F15.3.1 evaluates
+      // exact relative paths separately (see f15-3-1-source-navigation-eval).
+      if (def!.location?.resolvedPath?.endsWith('.cds')) correctFile += 1;
       if (
+        def!.location?.spanCompleteness === 'declaration-verified' ||
         def!.location?.spanCompleteness === 'start-only' ||
         def!.location?.spanCompleteness === 'name-token'
       ) {
+        // F15.3.1 may upgrade to declaration-verified; count as located span.
         startOnlyOrNameToken += 1;
       }
-      if (def!.location?.resolvedPath?.endsWith('.cds')) correctFile += 1;
-      // Never claim declaration-verified from name-window alone in this iteration.
-      expect(def!.location?.spanCompleteness).not.toBe('declaration-verified');
     }
     expect(correctFile).toBe(BOOKSHOP_TASKS.length);
     expect(verified).toBeGreaterThan(0);

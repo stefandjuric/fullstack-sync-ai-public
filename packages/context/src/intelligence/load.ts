@@ -191,6 +191,11 @@ export function loadPassiveIntelligenceContribution(
         ...(d.origin !== undefined ? { origin: d.origin } : {}),
         ...(d.freshness !== undefined ? { freshness: d.freshness } : {}),
         ...(d.confidence !== undefined ? { confidence: d.confidence } : {}),
+        ...(d.nameTokenEndLine !== undefined ? { nameTokenEndLine: d.nameTokenEndLine } : {}),
+        ...(d.nameTokenEndColumn !== undefined
+          ? { nameTokenEndColumn: d.nameTokenEndColumn }
+          : {}),
+        ...(d.candidates && d.candidates.length > 0 ? { candidates: d.candidates } : {}),
       });
     }
   } else if (csnCurrency !== 'missing') {

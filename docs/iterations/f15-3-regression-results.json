@@ -1,0 +1,29 @@
+{
+  "iteration": "F15.3",
+  "measuredAt": "2026-12-11T10:26:00.000Z",
+  "profiles": {
+    "standardVitest": {
+      "testFilesPassed": 121,
+      "passed": 1045,
+      "failed": 0,
+      "skipped": 1,
+      "durationSec": 652.38,
+      "note": "Prior F15-R2 standard baseline was 1018 passed / 10 skipped — different skip set; do not reinterpret historical totals."
+    },
+    "provisionedAuthenticCapPlusF153": {
+      "tests": [
+        "packages/eval/src/f14-8-authentic-eval.test.ts",
+        "packages/eval/src/f15-1-multi-service-eval.test.ts",
+        "packages/eval/src/f15-3-source-location-eval.test.ts"
+      ],
+      "passed": 16,
+      "failed": 0,
+      "pending": 0
+    },
+    "mcpSuite": { "passed": 83, "failed": 0 },
+    "typecheck": "PASS",
+    "workspaceBuild": "PASS",
+    "packPreview": "PASS",
+    "releaseExportPlan": "REVIEW_REQUIRED / NOT_READY_FOR_PUBLICATION"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "iteration": "F15.3",
+  "measuredAt": "2026-12-11T10:30:00.000Z",
+  "scenarios": [
+    { "id": "path-traversal", "status": "VERIFIED" },
+    { "id": "symlink-escape", "status": "VERIFIED" },
+    { "id": "oversized-source", "status": "VERIFIED" },
+    { "id": "non-cds-path", "status": "VERIFIED" },
+    { "id": "missing-source", "status": "VERIFIED" },
+    { "id": "stale-identity", "status": "VERIFIED" },
+    { "id": "no-production-compiler", "status": "VERIFIED" },
+    { "id": "no-search-model", "status": "VERIFIED" },
+    { "id": "mcp-inventory-19", "status": "VERIFIED" }
+  ]
+}

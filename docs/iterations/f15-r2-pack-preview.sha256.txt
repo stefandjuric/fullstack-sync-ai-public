@@ -1,1 +1,1 @@
-0b184cb8280594d2683b036ab724d711f49e73a10b7c9589bd4ac7648a0e4bdf  /home/stefan/Desktop/fssync-worktrees/f15-r2-external-mcp-foundation/.local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz
+0b184cb8280594d2683b036ab724d711f49e73a10b7c9589bd4ac7648a0e4bdf  <repo-worktree>/.local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz

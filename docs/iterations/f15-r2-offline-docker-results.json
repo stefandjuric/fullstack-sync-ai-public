@@ -2,7 +2,7 @@
   "iteration": "F15-R2",
   "measuredAt": "2026-12-11T08:12:24.910Z",
   "mechanism": "docker run --network=none",
-  "provisionDir": "/home/stefan/Desktop/fssync-worktrees/f15-r2-external-mcp-foundation/.local/providers/sap-cap-mcp",
+  "provisionDir": "<repo-worktree>/.local/providers/sap-cap-mcp",
   "claims": {
     "offlineFlagConfigured": true,
     "offlineExecutionSucceeded": true,

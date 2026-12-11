@@ -2,6 +2,10 @@ import { z } from 'zod';
 import {
   ANALYSIS_COMPLETENESS,
   FRESHNESS_STATES,
+  LOCATION_CONFIDENCE,
+  LOCATION_FRESHNESS,
+  LOCATION_ORIGINS,
+  SPAN_COMPLETENESS,
 } from '../types.js';
 import type { CsnImportSnapshot } from './types.js';
 import {
@@ -26,6 +30,13 @@ const locationSchema = z.object({
   resolution: z.enum(['resolved', 'unresolved', 'rejected']),
   rejectionReason: z.string().optional(),
   artifactIndex: z.number().int().nonnegative().optional(),
+  startLine: z.number().int().positive().optional(),
+  startColumn: z.number().int().positive().optional(),
+  spanCompleteness: z.enum(SPAN_COMPLETENESS).optional(),
+  locationOrigin: z.enum(LOCATION_ORIGINS).optional(),
+  sourceFingerprint: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  locationFreshness: z.enum(LOCATION_FRESHNESS).optional(),
+  confidence: z.enum(LOCATION_CONFIDENCE).optional(),
 });
 
 const annotationSchema = z.object({

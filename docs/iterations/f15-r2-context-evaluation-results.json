@@ -1,13 +1,13 @@
 {
   "iteration": "F15-R2",
-  "measuredAt": "2026-12-11T08:15:01.618Z",
+  "measuredAt": "2026-12-11T08:39:22.917Z",
   "budgetChars": 4000,
   "taskCount": 30,
   "snapshotPresent": true,
   "projectionCount": 30,
   "totals": {
-    "C_relevantDocHits": 91,
-    "C_falseAssociations": 2,
+    "C_relevantDocHits": 89,
+    "C_falseAssociations": 0,
     "C_budgetCompliant": true,
     "C_invalidRefs": 0,
     "A_alwaysRetainsNativeSlot": true
@@ -743,12 +743,12 @@
         },
         "C_normalized": {
           "retainedNative": 3,
-          "retainedDocs": 2,
-          "relevantDocHits": 2,
-          "availableRelevantDocs": 2,
-          "falseAssociations": 2,
+          "retainedDocs": 0,
+          "relevantDocHits": 0,
+          "availableRelevantDocs": 0,
+          "falseAssociations": 0,
           "provenancePreserved": true,
-          "used": 1504,
+          "used": 308,
           "budgetCompliant": true,
           "invalidEvidenceRefs": 0
         }

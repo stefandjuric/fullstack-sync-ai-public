@@ -1,0 +1,36 @@
+{
+  "definitions": {
+    "demo.located": {
+      "kind": "namespace",
+      "$location": { "file": "db/located-schema.cds", "line": 1, "col": 16 }
+    },
+    "demo.located.Books": {
+      "kind": "entity",
+      "$location": {
+        "file": "db/located-schema.cds",
+        "line": 3,
+        "col": 8,
+        "endLine": 3,
+        "endCol": 13
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID",
+          "$location": { "file": "db/located-schema.cds", "line": 4, "col": 7 }
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 111,
+          "$location": {
+            "file": "db/located-schema.cds",
+            "line": 5,
+            "col": 3,
+            "endLine": 5,
+            "endColumn": 8
+          }
+        }
+      }
+    }
+  }
+}

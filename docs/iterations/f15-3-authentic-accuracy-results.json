@@ -1,0 +1,20 @@
+{
+  "iteration": "F15.3",
+  "measuredAt": "2026-12-11T10:30:00.000Z",
+  "toolchains": ["cds-v9", "cds-v10"],
+  "enrichment": {
+    "bookshopCdsV9": { "definitions": 42, "withLocation": 42, "withEnd": 29 },
+    "note": "Default F14.8 model.csn.json remains 0 locations — enrichment is evaluation-only"
+  },
+  "navigationTasks": {
+    "bookshopFrozenTasks": 5,
+    "correctFileResolution": 5,
+    "noFabricatedStartsOnDefaultArtifact": true,
+    "declarationVerifiedClaimed": false
+  },
+  "mutations": {
+    "insertLinesInvalidatesCurrent": true,
+    "deleteFileMissingSource": true
+  },
+  "testsPassed": 5
+}

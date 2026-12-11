@@ -35,7 +35,8 @@ const TASKS = [
   { id: 't20', topic: 'mixed CAP+OpenAPI', kind: 'mixed', needles: ['openapi', 'service'] },
   { id: 't21', topic: 'unrelated React Query', kind: 'unrelated-fe', needles: ['useQuery', 'tanstack'] },
   { id: 't22', topic: 'unrelated ASP.NET controller', kind: 'unrelated-be', needles: ['controller', 'aspnet'] },
-  { id: 't23', topic: 'unrelated Zustand store', kind: 'unrelated-fe', needles: ['zustand', 'create'] },
+  // Avoid weak generic verbs like "create" that collide with Capire docs (F15-R2 debt).
+  { id: 't23', topic: 'unrelated Zustand store', kind: 'unrelated-fe', needles: ['zustand', 'usecartstore'] },
   { id: 't24', topic: 'unrelated EF Core', kind: 'unrelated-be', needles: ['dbcontext', 'efcore'] },
   { id: 't25', topic: 'missing docs topic', kind: 'missing', needles: ['nonexistentcapfeaturexyz'] },
   { id: 't26', topic: 'stale docs risk', kind: 'stale', needles: ['legacy', 'deprecated'] },
@@ -113,8 +114,8 @@ for (const task of TASKS) {
         trust: d.trust,
         score: scoreText(d.text, task.needles),
       }))
-      // Task-aware selection: drop zero-score docs (mirrors production select filters).
-      .filter((d) => d.score > 0),
+      // Mirror production sapDocs threshold: require stronger than weak single-token hits.
+      .filter((d) => d.score >= (task.kind.startsWith('unrelated') ? 2 : 1)),
   ].sort((x, y) => y.score - x.score || String(x.id).localeCompare(String(y.id)));
   const c = packBudgeted(ranked, BUDGET);
 

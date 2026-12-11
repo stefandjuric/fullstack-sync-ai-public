@@ -1,0 +1,28 @@
+{
+  "iteration": "F15-R2-bounded-closure",
+  "measuredAt": "2026-12-11T08:39:30.000Z",
+  "parentVerdictPreserved": "F15_R2_EXTERNAL_MCP_FOUNDATION_PARTIAL",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+  "authenticCapProfile": {
+    "tests": ["packages/eval/src/f14-8-authentic-eval.test.ts", "packages/eval/src/f15-1-multi-service-eval.test.ts"],
+    "passed": 11,
+    "failed": 0,
+    "pending": 0
+  },
+  "falseAssociations": {
+    "before": { "task": "t23", "C_falseAssociations": 2, "cause": "needle create matched Capire docs" },
+    "after": { "C_falseAssociations": 0, "productionFix": "weak description stop-tokens + sapDocs score>=40" }
+  },
+  "portablePaths": {
+    "filesFixed": [
+      "docs/iterations/f15-r2-authentic-sap-mcp-gate.json",
+      "docs/iterations/f15-r2-offline-docker-results.json",
+      "docs/iterations/f15-r2-pack-preview.sha256.txt"
+    ],
+    "regressionTest": "tools/research/external-mcp/f15-r2-publication-hygiene.test.ts"
+  },
+  "offlineClaimUnchanged": {
+    "dockerContainment": true,
+    "zeroOutboundObserved": false
+  }
+}

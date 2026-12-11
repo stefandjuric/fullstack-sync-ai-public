@@ -322,6 +322,52 @@ describe('F14.7 load and assemble', () => {
     expect(selected.csn.map((c) => c.qualifiedName)).toEqual(['ProcurementService.Orders']);
   });
 
+  it('F15-R2 closure — unrelated Zustand/create description does not retain sapDocs', () => {
+    const contribution: PassiveIntelligenceContribution = {
+      generationConsistencyRef: 'coherent',
+      providers: [],
+      csn: [],
+      odata: [],
+      odataOperations: [],
+      sarif: [],
+      sapDocs: [
+        {
+          id: 'doc-create',
+          title: 'Creating Services',
+          headingPath: 'Cookbook > Creating Services',
+          excerpt:
+            'Use cds.create to create services and models. This create helper is unrelated to Zustand.',
+          sourceUrl: 'https://cap.cloud.sap/docs/example',
+          claimClass: 'imported-tool-claim',
+          currency: 'current',
+          untrustedSourceData: true,
+          technicalReferenceOnly: true,
+          notARequirement: true,
+        },
+        {
+          id: 'doc-zustand-noise',
+          title: 'Application Services',
+          headingPath: 'Node.js > Services',
+          excerpt: 'Stores and creates application services for CAP projects.',
+          claimClass: 'imported-tool-claim',
+          currency: 'current',
+          untrustedSourceData: true,
+          technicalReferenceOnly: true,
+          notARequirement: true,
+        },
+      ],
+      correlations: [],
+      diagnostics: [],
+      notes: [],
+      untrustedSourceData: true,
+    };
+    const selected = selectTaskRelevantIntelligence(contribution, {
+      symbols: ['useCartStore'],
+      description: 'Inspect unrelated Zustand store create selector wiring',
+    });
+    expect(selected.sapDocs).toEqual([]);
+  });
+
   it('compact format accepts intelligence section', () => {
     const root = tmp();
     seedIntelligence(root);
@@ -414,5 +460,42 @@ describe('F14.7 load and assemble', () => {
       { includeIntelligence: true, intelligence: contribution },
     );
     expect(JSON.stringify(tight).length).toBeLessThanOrEqual(4_000);
+  });
+
+  it('F15.3 — packs CDS location fields on selected CSN items', () => {
+    const root = tmp();
+    fs.mkdirSync(path.join(root, 'db'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+    fs.copyFileSync(
+      path.join(intelFixtures, 'csn/located-schema.cds'),
+      path.join(root, 'db/located-schema.cds'),
+    );
+    fs.copyFileSync(
+      path.join(intelFixtures, 'csn/located.csn.json'),
+      path.join(root, 'model/located.csn.json'),
+    );
+    const snap = importCsnArtifact({
+      projectRoot: root,
+      projectId: 'ctx-loc',
+      artifactPath: 'model/located.csn.json',
+      sourceSnapshotId: 'snap-loc',
+      nowIso: NOW,
+    });
+    persistCsnImportSnapshot(root, snap);
+    const contribution = loadPassiveIntelligenceContribution({
+      projectRoot: root,
+      projectId: 'ctx-loc',
+    });
+    const books = contribution.csn.find((item) => item.qualifiedName === 'demo.located.Books');
+    expect(books?.file).toBe('db/located-schema.cds');
+    expect(books?.startLine).toBe(3);
+    expect(books?.startColumn).toBe(8);
+    expect(books?.endLine).toBe(3);
+    expect(books?.endColumn).toBe(13);
+    expect(books?.spanCompleteness).toBe('name-token');
+    expect(books?.origin).toBe('source-verified');
+    expect(books?.freshness).toBe('current');
+    expect(books?.confidence).toBe('high');
+    expect(books?.runtimeProven).toBe(false);
   });
 });

@@ -182,6 +182,15 @@ export function loadPassiveIntelligenceContribution(
         currency: 'current',
         untrustedSourceData: true,
         runtimeProven: false,
+        ...(d.file !== undefined ? { file: d.file } : {}),
+        ...(d.startLine !== undefined ? { startLine: d.startLine } : {}),
+        ...(d.startColumn !== undefined ? { startColumn: d.startColumn } : {}),
+        ...(d.endLine !== undefined ? { endLine: d.endLine } : {}),
+        ...(d.endColumn !== undefined ? { endColumn: d.endColumn } : {}),
+        ...(d.spanCompleteness !== undefined ? { spanCompleteness: d.spanCompleteness } : {}),
+        ...(d.origin !== undefined ? { origin: d.origin } : {}),
+        ...(d.freshness !== undefined ? { freshness: d.freshness } : {}),
+        ...(d.confidence !== undefined ? { confidence: d.confidence } : {}),
       });
     }
   } else if (csnCurrency !== 'missing') {

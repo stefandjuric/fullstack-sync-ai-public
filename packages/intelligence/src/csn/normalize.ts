@@ -45,6 +45,16 @@ function parseCardinality(raw: unknown): CsnCardinality | undefined {
   return { min, max };
 }
 
+function positiveLine(value: unknown): number | undefined {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) return undefined;
+  return value;
+}
+
+/**
+ * Compiler `$location` / `location` capture.
+ * An absent end is a start-only point (end equals start). A present end is the name token.
+ * End coordinates are never invented from the start.
+ */
 function locationFromRecord(
   record: Record<string, unknown>,
   projectRootRelativeResolver: (
@@ -59,31 +69,54 @@ function locationFromRecord(
     (typeof loc.filename === 'string' && loc.filename) ||
     undefined;
   if (!file) {
-    return { resolution: 'unresolved', rejectionReason: 'location-without-file' };
+    return {
+      resolution: 'unresolved',
+      rejectionReason: 'location-without-file',
+      locationOrigin: 'unresolved',
+      locationFreshness: 'unknown',
+      confidence: 'low',
+    };
   }
   const resolved = projectRootRelativeResolver(file);
   if (!resolved) return undefined;
-  const line = typeof loc.line === 'number' ? loc.line : undefined;
-  const col = typeof loc.col === 'number' ? loc.col : typeof loc.column === 'number' ? loc.column : 1;
-  const endLine = typeof loc.endLine === 'number' ? loc.endLine : line;
-  const endCol =
-    typeof loc.endCol === 'number'
-      ? loc.endCol
-      : typeof loc.endColumn === 'number'
-        ? loc.endColumn
-        : col;
-  if (line && endLine) {
+
+  const line = positiveLine(loc.line);
+  const column = positiveLine(loc.col) ?? positiveLine(loc.column);
+  const endLine = positiveLine(loc.endLine);
+  const endColumn = positiveLine(loc.endCol) ?? positiveLine(loc.endColumn);
+  const origin: ResolvedSourceLocation['locationOrigin'] =
+    resolved.resolution === 'rejected' ? 'unresolved' : 'compiler-declared';
+
+  if (line === undefined) {
     return {
       ...resolved,
-      span: {
-        startLine: line,
-        startColumn: col ?? 1,
-        endLine,
-        endColumn: endCol ?? col ?? 1,
-      },
+      locationOrigin: origin,
+      locationFreshness: 'unknown',
+      confidence: 'low',
     };
   }
-  return resolved;
+
+  const startColumn = column ?? 1;
+  const authenticEnd =
+    endLine !== undefined &&
+    endColumn !== undefined &&
+    (endLine > line || (endLine === line && endColumn >= startColumn));
+
+  return {
+    ...resolved,
+    startLine: line,
+    startColumn,
+    span: {
+      startLine: line,
+      startColumn,
+      endLine: authenticEnd ? endLine : line,
+      endColumn: authenticEnd ? endColumn : startColumn,
+    },
+    spanCompleteness: authenticEnd ? 'name-token' : 'start-only',
+    locationOrigin: origin,
+    locationFreshness: 'unknown',
+    confidence: origin === 'compiler-declared' ? 'medium' : 'low',
+  };
 }
 
 function mapDefinitionKind(rawKind: unknown, record: Record<string, unknown>): CsnDefinitionKind {

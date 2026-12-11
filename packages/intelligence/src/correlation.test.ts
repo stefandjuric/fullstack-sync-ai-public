@@ -37,7 +37,9 @@ function tmpProject(): string {
   fs.mkdirSync(path.join(root, 'srv'), { recursive: true });
   fs.mkdirSync(path.join(root, 'src'), { recursive: true });
   for (const name of fs.readdirSync(csnDir)) {
-    fs.copyFileSync(path.join(csnDir, name), path.join(root, 'model', name));
+    const absolute = path.join(csnDir, name);
+    if (!fs.statSync(absolute).isFile()) continue;
+    fs.copyFileSync(absolute, path.join(root, 'model', name));
   }
   fs.writeFileSync(path.join(root, 'db/schema.cds'), '// synthetic\n');
   fs.writeFileSync(path.join(root, 'db/procurement.cds'), '// synthetic\n');

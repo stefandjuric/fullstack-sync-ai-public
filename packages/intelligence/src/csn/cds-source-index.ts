@@ -967,23 +967,27 @@ export function findIndexedCandidates(
   let hits = index.declarations.slice();
   if (query.qualifiedName) {
     const exact = hits.filter((d) => d.qualifiedName === query.qualifiedName);
-    if (exact.length > 0) hits = exact;
-    else {
+    if (exact.length > 0) {
+      hits = exact;
+    } else {
       // Fall back to local name from qualified.
       const local = query.qualifiedName.includes('.')
         ? query.qualifiedName.slice(query.qualifiedName.lastIndexOf('.') + 1)
         : query.qualifiedName;
       hits = hits.filter((d) => d.localName === local || d.qualifiedName === local);
+      // When a compiler/file hint exists, never promote other files' short-name hits.
+      if (query.file) {
+        hits = hits.filter((d) => d.file === query.file);
+      }
     }
   } else if (query.localName) {
     hits = hits.filter((d) => d.localName === query.localName);
+    if (query.file) {
+      hits = hits.filter((d) => d.file === query.file);
+    }
   }
   if (kinds) {
     hits = hits.filter((d) => kinds.has(d.kind));
-  }
-  if (query.file) {
-    const fileHits = hits.filter((d) => d.file === query.file);
-    if (fileHits.length > 0) hits = fileHits;
   }
   return hits;
 }

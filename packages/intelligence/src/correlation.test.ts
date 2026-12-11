@@ -39,6 +39,8 @@ function tmpProject(): string {
   for (const name of fs.readdirSync(csnDir)) {
     const absolute = path.join(csnDir, name);
     if (!fs.statSync(absolute).isFile()) continue;
+    // Only CSN JSON belongs under model/; nested CDS fixtures stay out of this harness.
+    if (!name.endsWith('.csn.json') && !name.endsWith('.json')) continue;
     fs.copyFileSync(absolute, path.join(root, 'model', name));
   }
   fs.writeFileSync(path.join(root, 'db/schema.cds'), '// synthetic\n');

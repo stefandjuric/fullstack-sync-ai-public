@@ -3,6 +3,9 @@
 - **Date:** 2026-12-11
 - **Feature branch:** `feature/f15-3-cap-source-location-intelligence`
 - **Starting public develop:** `4b98bf459767dd75bf3228b755b4f6e152a0891a`
+- **Feature tip:** `977ca1eab9a35014f0371d4fd41002deae5adc82`
+- **Non-squash develop merge:** `6b08788f17e8df253f4658e5ce36e630566e83b1`
+- **Verified public develop tip:** `fc453a37e0a57e26ffe0a3a76588b8372eb2a3e0`
 - **Protected tag:** `v0.1.0-alpha.1` → `e24308c09aa8a8bc2fe45269f33b09094f59bcef` (unchanged)
 
 ## Verdict

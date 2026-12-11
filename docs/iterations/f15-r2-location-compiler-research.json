@@ -1,0 +1,41 @@
+{
+  "iteration": "F15.3-prep",
+  "measuredAt": "2026-12-11T08:40:00.000Z",
+  "toolchain": { "cds": "9.9.4", "compiler": "6.9.6", "sample": "capire/bookshop@1807533" },
+  "findings": {
+    "defaultCdsCompileToJson": {
+      "definitions": 42,
+      "definitionsWithLocation": 0,
+      "note": "F14.8 L2 reproduced — locations absent unless requested"
+    },
+    "cdsCompileApiLocationsTrue": {
+      "definitions": 42,
+      "definitionsWithLocation": 42,
+      "elementsWithLocation": 61,
+      "elementsTotal": 181,
+      "endPositions": false,
+      "note": "Public cds.compile option locations:true preserves $location start positions"
+    },
+    "compilerWithLocationsWithEndPosition": {
+      "api": "cds-compiler compile(..., { withLocations: 'withEndPosition' })",
+      "endPositions": true,
+      "sample": {
+        "qualifiedName": "sap.capire.bookshop.Books",
+        "file": "db/schema.cds",
+        "line": 4,
+        "col": 8,
+        "endLine": 4,
+        "endCol": 13
+      },
+      "semantics": "Name-token span of the artifact identifier, not a verified full declaration body span"
+    }
+  },
+  "optionsCompared": {
+    "A_passiveExtraction": "Supported when $location present; zero on default artifacts",
+    "B_enrichedCompile": "Evaluation-time only with locations/withEndPosition; not production",
+    "C_fullCdsParser": "Rejected as primary — unnecessary for reliable navigation",
+    "D_hybrid": "SELECTED — passive $location + bounded source verification + eval enrichment",
+    "E_searchModel": "Rejected — out of scope; no search_model"
+  },
+  "selectedApproach": "D_hybrid"
+}

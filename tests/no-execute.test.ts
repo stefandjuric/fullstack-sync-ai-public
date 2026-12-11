@@ -345,6 +345,8 @@ describe('scanner execution boundary', () => {
         projectId: 'noexec-ctx',
       });
       expect(contribution.untrustedSourceData).toBe(true);
+      expect(contribution.sapDocs).toEqual([]);
+      expect(contribution.providers.some((p) => p.providerId === 'sap-cap-docs')).toBe(false);
       expect(fetches).toBe(0);
       expect(fs.existsSync(sentinel)).toBe(false);
     } finally {

@@ -1,0 +1,29 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:15:00.000Z",
+  "note": "Distinguishes requirements from truncated owner brief §15–18 vs earlier implementation.",
+  "items": [
+    { "id": "foundation-core", "requirement": "Reusable external MCP foundation", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "disabled-snapshot", "requirement": "DISABLED/SNAPSHOT modes; LIVE_OPT_IN rejected", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "onnx-remediation", "requirement": "Isolated onnxruntime 1.31.1 override", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "authentic-10q", "requirement": "≥10 authentic CAP docs queries", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "cli-acquire", "requirement": "Explicit acquire-sap-docs CLI", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "optional-deps", "requirement": "No mandatory SAP/ONNX package deps", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "inventory-19", "requirement": "MCP inventory remains 19", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "docker-offline", "requirement": "Strict network-isolated offline verification", "status": "IMPLEMENTED_AND_VERIFIED", "notes": "Docker --network=none; zero-attempt claim still false without packet capture" },
+    { "id": "security-audit", "requirement": "Mandatory security audit with tests", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "evidence-reference", "requirement": "EvidenceReference bridge", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "snapshot-retention", "requirement": "Previous-valid retention / dedupe / corrupt load", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "context-budget", "requirement": "sapDocs compete in existing budgets", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "e2e-mcp", "requirement": "Real stdio fssync MCP workflow", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "comparative-eval", "requirement": "≥30 labeled comparative tasks", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "performance", "requirement": "p50/p95 cold/warm/passive metrics", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "sonar-mock-reuse", "requirement": "Foundation not SAP-hardcoded (Sonar-style mock)", "status": "IMPLEMENTED_AND_VERIFIED" },
+    { "id": "full-regression", "requirement": "Full suite vs 1011 baseline", "status": "IMPLEMENTED_NOT_VERIFIED", "notes": "Pending this closure run" },
+    { "id": "installed-preview", "requirement": "Fresh preview install without SAP + separate provision acquire", "status": "IMPLEMENTED_NOT_VERIFIED", "notes": "Pending this closure run" },
+    { "id": "zero-outbound-observed", "requirement": "Zero outbound connection attempts observed", "status": "PARTIAL", "notes": "Containment verified; no packet capture" },
+    { "id": "prompt-injection-immunity", "requirement": "Prompt-injection immunity", "status": "MISSING", "notes": "Explicitly not claimed; markers detected only" },
+    { "id": "live-opt-in", "requirement": "LIVE_OPT_IN", "status": "MISSING", "notes": "Intentionally rejected" },
+    { "id": "cursor-ide", "requirement": "Cursor IDE verification", "status": "MISSING", "notes": "Not exercised" }
+  ]
+}

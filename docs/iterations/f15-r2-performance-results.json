@@ -1,0 +1,45 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:13:56.649Z",
+  "hardware": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "provider": "@cap-js/mcp-server@0.1.0",
+  "metricsMs": {
+    "coldStartupSearch": {
+      "n": 3,
+      "p50": 1601.574481,
+      "p95": 1756.135671,
+      "min": 1475.788348,
+      "max": 1756.135671
+    },
+    "warmSearch": {
+      "n": 10,
+      "p50": 1830.8687129999998,
+      "p95": 1994.3094349999992,
+      "min": 1488.5033170000006,
+      "max": 1994.3094349999992
+    },
+    "multiQueryAcquisitionSession": {
+      "n": 1,
+      "p50": 2220.737563999999,
+      "p95": 2220.737563999999,
+      "min": 2220.737563999999,
+      "max": 2220.737563999999
+    },
+    "passiveSnapshotParse": {
+      "n": 20,
+      "p50": 0.4817409999996016,
+      "p95": 0.5984040000003006,
+      "min": 0.45645699999658973,
+      "max": 0.7635269999991579
+    }
+  },
+  "notes": [
+    "Cold includes process start + model init.",
+    "No permanent provider process is retained.",
+    "Ordinary context path uses passive snapshot parse only when includeIntelligence loads sap-cap-docs."
+  ]
+}

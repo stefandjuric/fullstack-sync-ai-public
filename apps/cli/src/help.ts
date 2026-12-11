@@ -17,6 +17,7 @@ Usage:
   fssync intelligence import --provider sarif|sap-csn|sap-odata --artifact <path> [--artifact ...] [--correlate] [--project <dir>] [--format console|json]
   fssync intelligence refresh [--dry-run] [--force] [--provider <id>]... [--sarif <path>]... [--csn <path>] [--odata <path>]... [--skip-correlation|--correlate] [--enable-discovery] [--project <dir>] [--format console|json]
   fssync intelligence correlate [--project <dir>] [--config <file>] [--format console|json]
+  fssync intelligence acquire-sap-docs --authorize-snapshot --sap-mcp-dir <dir> [--queries <file>] [--offline] [--project <dir>] [--format console|json]
   fssync explain [<ruleId|topic>] [--format console|json]
   fssync impact (--node <id> | --operation "<METHOD /path>") [--project <dir>] [--config <file>] [--relation semantic|module|all] [--depth <n>] [--limit <n>] [--format console|json]
   fssync mcp [--experimental-tools]
@@ -28,7 +29,7 @@ Commands:
   scan          Compare frontend API calls with the local OpenAPI 3.x JSON contract
   status        Inspect Living Documentation / Test Intelligence artifact availability (no analyzers)
   refresh       Generate or refresh documentation + Test Intelligence artifacts for MCP
-  intelligence  Passive SARIF / CSN / multi-artifact OData discover, import, status, refresh, correlate
+  intelligence  Passive SARIF / CSN / OData discover/import/status/refresh/correlate; optional SAP docs SNAPSHOT acquire
   explain       Explain finding rule IDs, UNRESOLVED_CALL boundaries, supported stack, and exit codes
   impact        Inspect static dependents of a graph node or API operation (reachability != runtime breakage)
   mcp           Start the local MCP stdio server (nineteen production tools; passive over persisted artifacts)
@@ -51,6 +52,10 @@ Options:
   --skip-correlation        Skip correlation during intelligence refresh
   --enable-discovery        Allow bounded automatic provider candidate discovery (never auto-imports)
   --intelligence-config <f> Optional provider path file (default: fssync.intelligence.json)
+  --authorize-snapshot      Explicit authorization for SAP CAP docs SNAPSHOT acquisition
+  --sap-mcp-dir <dir>       Provisioned @cap-js/mcp-server directory (never auto-installed)
+  --queries <file>          JSON query list for acquire-sap-docs (defaults to CAP topic set)
+  --offline                 Pass CDS_MCP_OFFLINE during SNAPSHOT acquisition (measure separately)
   --node <id>               Exact dependency graph node id for impact
   --operation <op>          API operation seed for impact (for example "GET /api/orders")
   --relation <rel>          Impact walk relation: semantic, module, or all (default: all)
@@ -74,7 +79,7 @@ Typical workflow:
 Artifact defaults (under --project):
   .fssync/documentation/current.json
   .fssync/test-intelligence/current.json
-  .fssync/intelligence/providers/{sarif,sap-csn,sap-odata,correlation}/
+  .fssync/intelligence/providers/{sarif,sap-csn,sap-odata,correlation,sap-cap-docs}/
 
 Exit codes:
   0  Command succeeded with zero error findings (or status/refresh/explain success)

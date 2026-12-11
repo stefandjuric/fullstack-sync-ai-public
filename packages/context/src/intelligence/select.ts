@@ -76,6 +76,7 @@ function mergeLimits(limits?: IntelligenceSelectionLimits): IntelligenceSelectio
     maxODataOperations:
       limits?.maxODataOperations ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxODataOperations,
     maxSarif: limits?.maxSarif ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxSarif,
+    maxSapDocs: limits?.maxSapDocs ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxSapDocs,
     maxCorrelations:
       limits?.maxCorrelations ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxCorrelations,
     maxCorrelationDepth:
@@ -156,6 +157,22 @@ export function selectTaskRelevantIntelligence(
     sarif = contribution.sarif.slice(0, Math.min(8, capped.maxSarif));
   }
 
+  const scoredSapDocs = contribution.sapDocs
+    .map((item) => ({
+      item,
+      score: Math.max(
+        scoreName(item.title, needles),
+        scoreName(item.headingPath ?? '', needles),
+        scoreName(item.excerpt.slice(0, 120), needles),
+      ),
+    }))
+    .filter((x) => (hasNeedles ? x.score > 0 : true))
+    .sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id));
+  let sapDocs = scoredSapDocs.slice(0, capped.maxSapDocs).map((x) => x.item);
+  if (sapDocs.length === 0 && !hasNeedles) {
+    sapDocs = contribution.sapDocs.slice(0, Math.min(6, capped.maxSapDocs));
+  }
+
   const selectedIds = new Set<string>([
     ...csn.map((c) => c.id),
     ...csn.map((c) => c.qualifiedName),
@@ -187,6 +204,7 @@ export function selectTaskRelevantIntelligence(
     odata,
     odataOperations,
     sarif,
+    sapDocs,
     correlations,
     diagnostics,
   };

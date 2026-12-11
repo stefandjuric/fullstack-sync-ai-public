@@ -50,6 +50,7 @@ function buildSection(
     odata: selected.odata,
     odataOperations: selected.odataOperations,
     sarif: selected.sarif,
+    sapDocs: selected.sapDocs,
     correlations: selected.correlations,
     diagnostics: selected.diagnostics,
     notes: selected.notes,
@@ -77,6 +78,7 @@ export function packIntelligenceSection(
     maxODataOperations:
       limits?.maxODataOperations ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxODataOperations,
     maxSarif: limits?.maxSarif ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxSarif,
+    maxSapDocs: limits?.maxSapDocs ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxSapDocs,
     maxCorrelations:
       limits?.maxCorrelations ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxCorrelations,
     maxCorrelationDepth:
@@ -89,6 +91,7 @@ export function packIntelligenceSection(
     odata: selected.odata.length,
     odataOperations: selected.odataOperations.length,
     sarif: selected.sarif.length,
+    sapDocs: selected.sapDocs.length,
     correlations: selected.correlations.length,
   };
 
@@ -97,6 +100,7 @@ export function packIntelligenceSection(
     odata: 0,
     odataOperations: 0,
     sarif: 0,
+    sapDocs: 0,
     correlations: 0,
   };
 
@@ -105,6 +109,7 @@ export function packIntelligenceSection(
   const budget = limits?.characterBudget ?? characterBudget;
 
   const shrinkOrder: (keyof typeof omitted)[] = [
+    'sapDocs',
     'sarif',
     'odataOperations',
     'correlations',
@@ -136,12 +141,14 @@ export function packIntelligenceSection(
         odata: [],
         odataOperations: [],
         sarif: [],
+        sapDocs: [],
         correlations: [],
         omittedByBudget: {
           csn: initialCounts.csn,
           odata: initialCounts.odata,
           odataOperations: initialCounts.odataOperations,
           sarif: initialCounts.sarif,
+          sapDocs: initialCounts.sapDocs,
           correlations: initialCounts.correlations,
         },
         diagnostics: [

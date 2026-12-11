@@ -310,6 +310,7 @@ describe('F14.7 load and assemble', () => {
       odata: [],
       odataOperations: [],
       sarif: [],
+      sapDocs: [],
       correlations: [],
       diagnostics: [],
       notes: [],

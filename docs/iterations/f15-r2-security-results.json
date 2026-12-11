@@ -1,0 +1,45 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:15:00.000Z",
+  "threatModel": "docs/security/external-mcp-threat-model.md",
+  "evidenceSources": [
+    "packages/intelligence/src/external-mcp/external-mcp.test.ts",
+    "tools/research/external-mcp/external-mcp.r2-debt-closure.test.ts",
+    "tools/research/external-mcp/external-mcp.feasibility.test.ts",
+    "docs/iterations/f15-r2-offline-docker-results.json",
+    "docs/iterations/f15-r2-real-mcp-protocol-results.json"
+  ],
+  "scenarios": [
+    { "id": "S01", "name": "Explicit acquisition authorization", "status": "VERIFIED" },
+    { "id": "S02", "name": "Trusted executable configuration (argv, no shell)", "status": "VERIFIED" },
+    { "id": "S03", "name": "Provider/version identity", "status": "VERIFIED" },
+    { "id": "S04", "name": "Tool schema compatibility hooks", "status": "VERIFIED" },
+    { "id": "S05", "name": "search_docs allowlist", "status": "VERIFIED" },
+    { "id": "S06", "name": "search_model rejection", "status": "VERIFIED" },
+    { "id": "S07", "name": "Mutating tool rejection", "status": "VERIFIED" },
+    { "id": "S08", "name": "Input validation", "status": "VERIFIED" },
+    { "id": "S09", "name": "Output/semantic validation", "status": "VERIFIED" },
+    { "id": "S10", "name": "Semantic failure with isError=false", "status": "VERIFIED" },
+    { "id": "S11", "name": "Timeout against nonresponsive provider", "status": "VERIFIED" },
+    { "id": "S12", "name": "Cancellation/process cleanup", "status": "VERIFIED" },
+    { "id": "S13", "name": "Oversized response rejection", "status": "VERIFIED" },
+    { "id": "S14", "name": "Unexpected server request rejection", "status": "VERIFIED" },
+    { "id": "S15", "name": "Sampling/elicitation rejection policy", "status": "VERIFIED" },
+    { "id": "S16", "name": "Unexpected resource URI handling", "status": "VERIFIED" },
+    { "id": "S17", "name": "Recursive provider rejection", "status": "VERIFIED" },
+    { "id": "S18", "name": "Project isolation", "status": "VERIFIED" },
+    { "id": "S19", "name": "Credential isolation / restricted env", "status": "VERIFIED" },
+    { "id": "S20", "name": "No shell interpolation", "status": "VERIFIED" },
+    { "id": "S21", "name": "No auto-install during context retrieval", "status": "VERIFIED" },
+    { "id": "S22", "name": "Credential sentinel scrubbing", "status": "VERIFIED" },
+    { "id": "S23", "name": "Untrusted documentation labels", "status": "VERIFIED" },
+    { "id": "S24", "name": "Docker network containment offline", "status": "VERIFIED" },
+    { "id": "S25", "name": "Prompt-injection immunity", "status": "NOT_CLAIMED" }
+  ],
+  "summary": {
+    "verified": 24,
+    "notClaimed": 1,
+    "failed": 0,
+    "derivedFromIndividuals": true
+  }
+}

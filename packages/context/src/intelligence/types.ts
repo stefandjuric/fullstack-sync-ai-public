@@ -84,6 +84,21 @@ export interface IntelligenceSarifItem {
   readonly actionable: false;
 }
 
+/** Official SAP CAP documentation evidence from SNAPSHOT acquisition (F15-R2). */
+export interface IntelligenceSapDocItem {
+  readonly id: string;
+  readonly title: string;
+  readonly sourceUrl?: string;
+  readonly headingPath?: string;
+  readonly excerpt: string;
+  readonly queryId?: string;
+  readonly claimClass: 'imported-tool-claim';
+  readonly currency: EvidenceCurrency;
+  readonly untrustedSourceData: true;
+  readonly technicalReferenceOnly: true;
+  readonly notARequirement: true;
+}
+
 export interface IntelligenceCorrelationItem {
   readonly id: string;
   readonly relationshipType: string;
@@ -116,6 +131,7 @@ export interface IntelligenceContextSection {
   readonly odata: readonly IntelligenceODataItem[];
   readonly odataOperations: readonly IntelligenceODataOperationItem[];
   readonly sarif: readonly IntelligenceSarifItem[];
+  readonly sapDocs: readonly IntelligenceSapDocItem[];
   readonly correlations: readonly IntelligenceCorrelationItem[];
   readonly diagnostics: readonly IntelligenceDiagnostic[];
   readonly notes: readonly string[];
@@ -124,6 +140,7 @@ export interface IntelligenceContextSection {
     readonly odata: number;
     readonly odataOperations: number;
     readonly sarif: number;
+    readonly sapDocs: number;
     readonly correlations: number;
   };
   readonly limits: {
@@ -131,6 +148,7 @@ export interface IntelligenceContextSection {
     readonly maxOData: number;
     readonly maxODataOperations: number;
     readonly maxSarif: number;
+    readonly maxSapDocs: number;
     readonly maxCorrelations: number;
     readonly maxCorrelationDepth: number;
   };
@@ -148,6 +166,7 @@ export interface PassiveIntelligenceContribution {
   readonly odata: readonly IntelligenceODataItem[];
   readonly odataOperations: readonly IntelligenceODataOperationItem[];
   readonly sarif: readonly IntelligenceSarifItem[];
+  readonly sapDocs: readonly IntelligenceSapDocItem[];
   readonly correlations: readonly IntelligenceCorrelationItem[];
   readonly diagnostics: readonly IntelligenceDiagnostic[];
   readonly notes: readonly string[];
@@ -159,6 +178,7 @@ export interface IntelligenceSelectionLimits {
   readonly maxOData?: number;
   readonly maxODataOperations?: number;
   readonly maxSarif?: number;
+  readonly maxSapDocs?: number;
   readonly maxCorrelations?: number;
   readonly maxCorrelationDepth?: number;
   /** Max characters for the intelligence JSON object (UTF-16). */
@@ -170,6 +190,7 @@ export interface IntelligenceSelectionCap {
   maxOData: number;
   maxODataOperations: number;
   maxSarif: number;
+  maxSapDocs: number;
   maxCorrelations: number;
   maxCorrelationDepth: number;
 }
@@ -179,6 +200,7 @@ export const DEFAULT_INTELLIGENCE_SELECTION_LIMITS: IntelligenceSelectionCap = {
   maxOData: 24,
   maxODataOperations: 16,
   maxSarif: 16,
+  maxSapDocs: 12,
   maxCorrelations: 32,
   maxCorrelationDepth: 2,
 };

@@ -31,6 +31,7 @@ export type {
   IntelligenceODataItem,
   IntelligenceODataOperationItem,
   IntelligenceProviderAvailability,
+  IntelligenceSapDocItem,
   IntelligenceSarifItem,
   IntelligenceSelectionLimits,
   PassiveIntelligenceContribution,

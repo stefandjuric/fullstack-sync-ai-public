@@ -1,0 +1,33 @@
+{
+  "iteration": "F15-R1",
+  "measuredAt": "2026-12-11T03:54:14.064Z",
+  "hardware": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.14.1",
+    "cpuModel": "Latitude-5401 host",
+    "pnpm": "12.18.0"
+  },
+  "repetitions": {
+    "mockSuite": 1,
+    "authenticSapProbe": 1
+  },
+  "measurements": {
+    "mockSuiteTotalMs": 626,
+    "authenticColdConnectMs": 51753,
+    "authenticToolDiscoveryMs": 35,
+    "authenticSearchDocsAttemptMs": 10211,
+    "mockWarmToolCallMs": "<50 typical",
+    "firstEmbeddingInitialization": "FAILED (onnxruntime-node load error) — NOT_VERIFIED success path",
+    "normalization": "in-process sub-ms",
+    "validation": "in-process sub-ms",
+    "cacheLookup": "NOT_IMPLEMENTED",
+    "contextProjection": "in-process sub-ms",
+    "serialization": "included in projection.serializedChars",
+    "timeoutRecovery": "CANCELLED path VERIFIED; TIMEOUT path exercised via pin timeoutMs configuration",
+    "peakMemory": "NOT_MEASURED (no production background process introduced)",
+    "p50p95": "Insufficient repetitions for stable p95; single-run latencies recorded"
+  },
+  "persistentConnectionNecessary": "Not required for SNAPSHOT acquisitions; per-acquisition connect acceptable for research. Persistent connections remain a later performance question.",
+  "productionBackgroundProcesses": "None introduced"
+}

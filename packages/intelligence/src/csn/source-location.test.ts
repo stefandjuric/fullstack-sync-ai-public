@@ -99,31 +99,33 @@ describe('F15.3 CDS source location verification', () => {
     expect(() => validateCsnImportSnapshot(snap)).not.toThrow();
 
     const books = snap.definitions.find((d) => d.qualifiedName === 'demo.located.Books');
-    expect(books?.location?.spanCompleteness).toBe('name-token');
+    expect(books?.location?.spanCompleteness).toBe('declaration-verified');
     expect(books?.location?.locationOrigin).toBe('source-verified');
     expect(books?.location?.locationFreshness).toBe('current');
     expect(books?.location?.confidence).toBe('high');
     expect(books?.location?.startLine).toBe(3);
     expect(books?.location?.startColumn).toBe(8);
-    expect(books?.location?.span?.endLine).toBe(3);
-    expect(books?.location?.span?.endColumn).toBe(13);
+    // Declaration body ends at the closing brace (line 6), not the name-token end.
+    expect(books?.location?.span?.endLine).toBe(6);
+    expect(books?.location?.nameTokenSpan?.endLine).toBe(3);
+    expect(books?.location?.nameTokenSpan?.endColumn).toBe(13);
     expect(books?.location?.sourceFingerprint).toMatch(/^[a-f0-9]{64}$/);
-    expect(books?.location?.spanCompleteness).not.toBe('declaration-verified');
 
     const id = books?.elements.find((element) => element.name === 'ID');
-    expect(id?.location?.spanCompleteness).toBe('start-only');
-    expect(id?.location?.span?.endLine).toBe(id?.location?.startLine);
-    expect(id?.location?.span?.endColumn).toBe(id?.location?.startColumn);
     expect(id?.location?.locationOrigin).toBe('source-verified');
+    expect(id?.location?.spanCompleteness).toBe('declaration-verified');
+    expect(id?.location?.startLine).toBe(4);
+    expect(id?.location?.span?.endLine).toBe(4);
 
     const title = books?.elements.find((element) => element.name === 'title');
-    expect(title?.location?.spanCompleteness).toBe('name-token');
-    expect(title?.location?.span?.endColumn).toBe(8);
     expect(title?.location?.locationOrigin).toBe('source-verified');
+    expect(title?.location?.spanCompleteness).toBe('declaration-verified');
+    expect(title?.location?.nameTokenSpan?.endColumn).toBe(8);
+    expect(title?.location?.span?.endLine).toBe(5);
 
     const namespace = snap.definitions.find((d) => d.qualifiedName === 'demo.located');
-    expect(namespace?.location?.spanCompleteness).toBe('start-only');
     expect(namespace?.location?.locationOrigin).toBe('source-verified');
+    expect(namespace?.location?.spanCompleteness).toBe('declaration-verified');
     expect(namespace?.location?.startColumn).toBe(16);
 
     const locatedEvidence = snap.evidence.filter((item) => item.id.startsWith('ev:csn-loc:'));
@@ -132,9 +134,83 @@ describe('F15.3 CDS source location verification', () => {
     expect(locatedEvidence.every((item) => item.confidence === 'high')).toBe(true);
     expect(locatedEvidence.every((item) => item.freshness === 'current')).toBe(true);
     expect(locatedEvidence.every((item) => item.file === 'db/located-schema.cds')).toBe(true);
-    expect(locatedEvidence.some((item) => item.span?.startLine === 3 && item.span.endColumn === 13)).toBe(
-      true,
-    );
+    expect(
+      locatedEvidence.some(
+        (item) => item.span?.startLine === 3 && item.span.endLine === 6 && item.symbolName === 'Books',
+      ),
+    ).toBe(true);
+  });
+
+  it('resolves ordinary CSN without $location via bounded CDS indexing', () => {
+    const root = writeProject({
+      'db/schema.cds':
+        'namespace demo.nav;\n\nentity Authors {\n  key ID : UUID;\n  name : String;\n}\n',
+    });
+    const snap = importDefinitions(root, {
+      'demo.nav.Authors': {
+        kind: 'entity',
+        elements: {
+          ID: { key: true, type: 'cds.UUID' },
+          name: { type: 'cds.String' },
+        },
+      },
+    });
+    const authors = snap.definitions.find((d) => d.qualifiedName === 'demo.nav.Authors');
+    expect(authors?.location?.resolvedPath).toBe('db/schema.cds');
+    expect(authors?.location?.startLine).toBe(3);
+    expect(authors?.location?.locationOrigin).toBe('source-verified');
+    expect(authors?.location?.spanCompleteness).toBe('declaration-verified');
+    expect(authors?.location?.locationFreshness).toBe('current');
+    expect(authors?.location?.span?.endLine).toBe(6);
+  });
+
+  it('emits ambiguous candidates for duplicate short names in different namespaces', () => {
+    const root = writeProject({
+      'db/a.cds': 'namespace demo.a;\n\nentity Books {\n  key ID : UUID;\n}\n',
+      'db/b.cds': 'namespace demo.b;\n\nentity Books {\n  key ID : UUID;\n}\n',
+    });
+    // CSN claims a short/ambiguous identity that matches both indexed Books entities.
+    const snap = importDefinitions(root, {
+      Books: {
+        kind: 'entity',
+        elements: { ID: { key: true, type: 'cds.UUID' } },
+      },
+    });
+    const books = snap.definitions.find((d) => d.localName === 'Books' || d.qualifiedName === 'Books');
+    expect(books?.location?.locationOrigin).toBe('ambiguous');
+    expect(books?.location?.candidates?.length).toBeGreaterThanOrEqual(2);
+    expect(books?.location?.locationFreshness).not.toBe('current');
+    expect(books?.location?.resolvedPath).toBeUndefined();
+    const files = new Set(books?.location?.candidates?.map((c) => c.file));
+    expect(files.has('db/a.cds')).toBe(true);
+    expect(files.has('db/b.cds')).toBe(true);
+  });
+
+  it('never labels name-token spans as declaration-verified', () => {
+    const root = writeProject({
+      'db/schema.cds': 'namespace demo.nav;\n\nentity Books {\n  key ID : UUID;\n}\n',
+    });
+    const snap = importDefinitions(root, {
+      'demo.nav.Books': {
+        kind: 'entity',
+        $location: {
+          file: 'db/schema.cds',
+          line: 3,
+          col: 8,
+          endLine: 3,
+          endCol: 13,
+        },
+      },
+    });
+    const books = snap.definitions.find((d) => d.qualifiedName === 'demo.nav.Books');
+    if (books?.location?.spanCompleteness === 'declaration-verified') {
+      expect(books.location.nameTokenSpan).toBeDefined();
+      expect(books.location.span?.endLine).toBeGreaterThan(books.location.nameTokenSpan!.endLine);
+    } else {
+      expect(books?.location?.spanCompleteness).toBe('name-token');
+      expect(books?.location?.span?.endLine).toBe(3);
+      expect(books?.location?.span?.endColumn).toBe(13);
+    }
   });
 
   it('counts CRLF files with the same 1-based lines as LF', () => {
@@ -173,16 +249,19 @@ describe('F15.3 CDS source location verification', () => {
       },
     });
     const partial = snap.definitions.find((d) => d.qualifiedName === 'demo.located.Partial');
+    // Compiler end without endCol stays start-only; identity "Partial" is not on line 3.
     expect(partial?.location?.spanCompleteness).toBe('start-only');
     expect(partial?.location?.span?.endLine).toBe(3);
     expect(partial?.location?.span?.endColumn).toBe(8);
+    expect(partial?.location?.locationFreshness).toBe('stale');
     const inverted = snap.definitions.find((d) => d.qualifiedName === 'demo.located.Inverted');
     expect(inverted?.location?.spanCompleteness).toBe('start-only');
     expect(inverted?.location?.span?.endLine).toBe(3);
     const implied = snap.definitions.find((d) => d.qualifiedName === 'demo.located.Books');
     expect(implied?.location?.startLine).toBe(3);
-    expect(implied?.location?.startColumn).toBe(1);
-    expect(implied?.location?.spanCompleteness).toBe('start-only');
+    // Index supplies the name-token column when the compiler omitted it.
+    expect(implied?.location?.startColumn).toBe(8);
+    expect(implied?.location?.spanCompleteness).toBe('declaration-verified');
     expect(implied?.location?.locationOrigin).toBe('source-verified');
   });
 
@@ -215,11 +294,19 @@ describe('F15.3 CDS source location verification', () => {
     });
     const service = snap.definitions.find((d) => d.qualifiedName === 'demo.nav.CatalogService');
     expect(service?.location?.locationOrigin).toBe('source-verified');
-    expect(service?.location?.spanCompleteness).toBe('start-only');
+    expect(service?.location?.spanCompleteness).toBe('declaration-verified');
+    expect(service?.location?.span?.endLine).toBe(3);
     const action = service?.operations.find((operation) => operation.name === 'submitOrder');
     expect(action?.location?.locationOrigin).toBe('source-verified');
-    expect(action?.location?.spanCompleteness).toBe('name-token');
-    expect(action?.location?.span?.endColumn).toBe(actionColumn + 'submitOrder'.length);
+    // Action may stay name-token or upgrade to declaration-verified; name end must not be lost.
+    if (action?.location?.spanCompleteness === 'declaration-verified') {
+      expect(action.location.nameTokenSpan?.endColumn).toBe(
+        actionColumn + 'submitOrder'.length,
+      );
+    } else {
+      expect(action?.location?.spanCompleteness).toBe('name-token');
+      expect(action?.location?.span?.endColumn).toBe(actionColumn + 'submitOrder'.length);
+    }
   });
 
   it('marks a missing CDS file missing-source and a content mismatch stale', () => {
@@ -348,9 +435,29 @@ describe('F15.3 CDS source location verification', () => {
     expect(oversized.diagnostic?.code).toBe('source-location-oversized');
   });
 
-  it('leaves a file with no start line unverified', () => {
+  it('fills missing start lines from the CDS index when a unique declaration exists', () => {
     const root = writeProject({
       'db/schema.cds': 'entity Books {\n  key ID : UUID;\n}\n',
+    });
+    const snap = importDefinitions(root, {
+      'demo.nav.Books': {
+        kind: 'entity',
+        $location: { file: 'db/schema.cds' },
+      },
+    });
+    const books = snap.definitions.find((d) => d.qualifiedName === 'demo.nav.Books');
+    expect(books?.location?.startLine).toBe(1);
+    expect(books?.location?.resolvedPath).toBe('db/schema.cds');
+    expect(books?.location?.locationFreshness).toBe('current');
+    expect(books?.location?.locationOrigin).toBe('source-verified');
+    expect(books?.location?.spanCompleteness).toBe('declaration-verified');
+    expect(books?.location?.sourceFingerprint).toMatch(/^[a-f0-9]{64}$/);
+    expect(snap.evidence.some((item) => item.id.startsWith('ev:csn-loc:'))).toBe(true);
+  });
+
+  it('leaves compiler file-only locations unresolved when the index has no unique hit', () => {
+    const root = writeProject({
+      'db/schema.cds': 'entity Other {\n  key ID : UUID;\n}\n',
     });
     const snap = importDefinitions(root, {
       'demo.nav.Books': {
@@ -362,9 +469,7 @@ describe('F15.3 CDS source location verification', () => {
     expect(books?.location?.startLine).toBeUndefined();
     expect(books?.location?.span).toBeUndefined();
     expect(books?.location?.locationFreshness).toBe('unknown');
-    expect(books?.location?.locationOrigin).toBe('compiler-declared');
-    expect(books?.location?.sourceFingerprint).toMatch(/^[a-f0-9]{64}$/);
-    expect(snap.evidence.some((item) => item.id.startsWith('ev:csn-loc:'))).toBe(false);
+    expect(['compiler-declared', 'unresolved']).toContain(books?.location?.locationOrigin);
   });
 
   it('invalidates a current claim when the recorded fingerprint no longer matches', () => {

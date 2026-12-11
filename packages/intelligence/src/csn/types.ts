@@ -197,6 +197,18 @@ export interface CsnImportRequest {
   readonly nowIso?: string;
 }
 
+export interface CsnLocationCandidateProjection {
+  readonly file: string;
+  readonly startLine: number;
+  readonly startColumn: number;
+  readonly endLine?: number;
+  readonly endColumn?: number;
+  readonly spanCompleteness?: SpanCompleteness;
+  readonly kind?: string;
+  readonly qualifiedName?: string;
+  readonly reason: string;
+}
+
 export interface CsnDefinitionProjection {
   readonly id: string;
   readonly qualifiedName: string;
@@ -215,6 +227,9 @@ export interface CsnDefinitionProjection {
   readonly origin?: LocationOrigin;
   readonly freshness?: LocationFreshness;
   readonly confidence?: LocationConfidence;
+  readonly nameTokenEndLine?: number;
+  readonly nameTokenEndColumn?: number;
+  readonly candidates?: readonly CsnLocationCandidateProjection[];
 }
 
 export interface CsnRelationshipProjection {

@@ -1,0 +1,34 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:18:00.000Z",
+  "transport": "StdioClientTransport",
+  "test": "apps/mcp-server/src/cap-source-navigation-stdio.test.ts",
+  "inventory": 19,
+  "requestExampleRedacted": {
+    "tool": "get_task_context",
+    "arguments": {
+      "projectPath": "<tmpdir>/fssync-mcp-nav-…",
+      "symbols": ["demo.located.Books", "Books"],
+      "description": "navigate demo.located.Books CDS declaration",
+      "direction": "dependencies",
+      "characterBudget": 60000,
+      "includeIntelligence": true
+    }
+  },
+  "responseFieldsAsserted": {
+    "intelligence.enabled": true,
+    "csn[demo.located.Books].file": "db/located-schema.cds",
+    "startLine": 3,
+    "startColumn": 8,
+    "endLine": 6,
+    "spanCompleteness": "declaration-verified",
+    "origin": "source-verified",
+    "freshness": "current"
+  },
+  "compactFormat": {
+    "asserted": true,
+    "file": "db/located-schema.cds",
+    "spanCompleteness": "declaration-verified"
+  },
+  "result": "PASS"
+}

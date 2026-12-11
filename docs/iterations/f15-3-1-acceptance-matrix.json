@@ -1,0 +1,43 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:55:00.000Z",
+  "gates": [
+    { "id": "A1", "name": "Existing F15.3 architecture reused or ADR amended", "status": "PASS" },
+    { "id": "A2", "name": "Independent source-file ground truth verified", "status": "PASS" },
+    { "id": "A3", "name": "Independent source-coordinate ground truth verified", "status": "PASS" },
+    { "id": "A4", "name": "Practical user source-navigation workflow documented and tested", "status": "PASS" },
+    { "id": "A5", "name": "Verified declaration spans for supported subset", "status": "PASS" },
+    { "id": "A6", "name": "Name-token spans never mislabeled as declaration spans", "status": "PASS" },
+    { "id": "A7", "name": "Actual ambiguous-candidate production implemented", "status": "PASS" },
+    { "id": "A8", "name": "Ambiguity preserved in full and compact context", "status": "PASS" },
+    { "id": "A9", "name": "Zero false exact resolutions on frozen adversarial corpus", "status": "PASS" },
+    { "id": "A10", "name": "Same-line and declaration-body mutation freshness verified", "status": "PASS" },
+    { "id": "A11", "name": "No stale locations labeled current", "status": "PASS" },
+    { "id": "A12", "name": "No unsupported positions fabricated", "status": "PASS" },
+    { "id": "A13", "name": "Both authentic compiler toolchains evaluated", "status": "PASS" },
+    { "id": "A14", "name": "Standard versus enriched CSN coverage reported separately", "status": "PASS" },
+    { "id": "A15", "name": "Project containment and redaction verified", "status": "PASS" },
+    { "id": "A16", "name": "Context budgets respected", "status": "PASS" },
+    { "id": "A17", "name": "Zero invalid evidence references", "status": "PASS" },
+    { "id": "A18", "name": "Actual MCP stdio source-navigation verification", "status": "PASS" },
+    { "id": "A19", "name": "Existing SAP documentation retrieval regression checked", "status": "PASS" },
+    { "id": "A20", "name": "Existing React and ASP.NET behavior preserved", "status": "PASS", "notes": "Unprovisioned full suite green; graph schema 1.1.0 unchanged" },
+    { "id": "A21", "name": "No automatic target or compiler execution", "status": "PASS" },
+    { "id": "A22", "name": "Mandatory regression checks pass", "status": "PASS" },
+    { "id": "A23", "name": "MCP inventory remains 19", "status": "PASS" },
+    { "id": "A24", "name": "Export audit reconciled without weakening detection", "status": "PASS", "notes": "REVIEW_REQUIRED preserved; CDS fixtures flagged as unsupported type" },
+    { "id": "A25", "name": "Reviewed public source publication verified", "status": "PENDING", "notes": "Feature push + develop integrate pending final commit" },
+    { "id": "A26", "name": "No npm publication, tag changes or main merge", "status": "PASS" }
+  ],
+  "verdict": "F15_3_1_CAP_SOURCE_NAVIGATION_COMPLETE",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+  "preservedHistoricalVerdicts": {
+    "F15.3": "F15_3_CAP_SOURCE_LOCATION_INTELLIGENCE_PARTIAL",
+    "F15-R2": "F15_R2_EXTERNAL_MCP_FOUNDATION_PARTIAL"
+  },
+  "remainingLimitations": [
+    "Quoted identifiers and full CDS grammar remain best-effort / unsupported beyond the bounded subset",
+    "Aspect/inheritance, handlers, CQL/CQN deferred to F15.4",
+    "Export plan remains REVIEW_REQUIRED (expected)"
+  ]
+}

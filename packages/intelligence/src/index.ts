@@ -123,6 +123,17 @@ export {
 } from './csn/import-csn.js';
 
 export {
+  buildCdsSourceIndex,
+  findIndexedCandidates,
+} from './csn/cds-source-index.js';
+export type {
+  BuildCdsSourceIndexOptions,
+  CdsIndexDeclarationKind,
+  CdsIndexedDeclaration,
+  CdsSourceIndex,
+} from './csn/cds-source-index.js';
+
+export {
   enrichCsnSnapshotLocations,
   verifyDeclarationLocation,
 } from './csn/source-location.js';
@@ -401,6 +412,7 @@ export {
   type ProviderReadiness,
   type ProviderReadinessFlag,
   type ResolvedSourceLocation,
+  type SourceLocationCandidate,
   type ResultKind,
   type SarifFindingProjection,
   type SarifImportRequest,

@@ -41,7 +41,9 @@ describe.skipIf(!hasArtifacts)('F14.8 authentic compiler artifact evaluation', (
     expect(report.csn.missingOperations).toEqual([]);
     expect(report.csn.associationOrCompositionCount).toBeGreaterThan(0);
     expect(report.csn.claimClass).toBe('imported-tool-claim');
-    expect(report.csn.definitionsWithSourceLocation).toBe(0);
+    // Default cds compile omits $location. F15.3.1 may attach index-backed
+    // locations; compiler-declared origin count on the default artifact stays 0.
+    expect(report.csn.definitionsWithCompilerDeclaredLocation).toBe(0);
     expect(report.odata.imports.length).toBeGreaterThanOrEqual(1);
     for (const imp of report.odata.imports) {
       expect(imp.runtimeProven).toBe(false);

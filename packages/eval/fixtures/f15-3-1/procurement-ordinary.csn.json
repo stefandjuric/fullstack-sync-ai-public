@@ -1,0 +1,172 @@
+{
+  "definitions": {
+    "fssync.eval.procurement": {
+      "kind": "namespace"
+    },
+    "fssync.eval.procurement.Money": {
+      "kind": "type",
+      "type": "cds.Decimal"
+    },
+    "fssync.eval.procurement.Suppliers": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "country": {
+          "type": "cds.String"
+        },
+        "rating": {
+          "type": "cds.Integer"
+        },
+        "contracts": {
+          "type": "cds.Composition",
+          "target": "fssync.eval.procurement.Contracts"
+        },
+        "catalogItems": {
+          "type": "cds.Association",
+          "target": "fssync.eval.procurement.CatalogItems"
+        }
+      }
+    },
+    "fssync.eval.procurement.Contracts": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "title": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "fssync.eval.procurement.ContractLines": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "fssync.eval.procurement.Materials": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "sku": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "fssync.eval.procurement.Categories": {
+      "kind": "entity",
+      "elements": {
+        "code": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "fssync.eval.procurement.CatalogItems": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "fssync.eval.procurement.PurchaseRequisitions": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "requester": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "fssync.eval.procurement.PurchaseRequisitionItems": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "ProcurementCatalogService": {
+      "kind": "service"
+    },
+    "ProcurementCatalogService.Suppliers": {
+      "kind": "entity",
+      "projection": {
+        "from": "fssync.eval.procurement.Suppliers"
+      }
+    },
+    "ProcurementCatalogService.Materials": {
+      "kind": "entity",
+      "projection": {
+        "from": "fssync.eval.procurement.Materials"
+      }
+    },
+    "ProcurementCatalogService.CatalogItems": {
+      "kind": "entity",
+      "projection": {
+        "from": "fssync.eval.procurement.CatalogItems"
+      }
+    },
+    "ProcurementCatalogService.findSuppliersByCountry": {
+      "kind": "function",
+      "params": {
+        "country": {
+          "type": "cds.String"
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "ProcurementAdminService": {
+      "kind": "service"
+    },
+    "ProcurementAdminService.PurchaseRequisitions": {
+      "kind": "entity",
+      "projection": {
+        "from": "fssync.eval.procurement.PurchaseRequisitions"
+      }
+    },
+    "ProcurementAdminService.approveRequisition": {
+      "kind": "action",
+      "params": {
+        "requisition": {
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "ProcurementAdminService.cancelContract": {
+      "kind": "action",
+      "params": {
+        "contract": {
+          "type": "cds.UUID"
+        },
+        "reason": {
+          "type": "cds.String"
+        }
+      }
+    }
+  }
+}

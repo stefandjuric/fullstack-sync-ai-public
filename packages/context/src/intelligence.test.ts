@@ -490,12 +490,65 @@ describe('F14.7 load and assemble', () => {
     expect(books?.file).toBe('db/located-schema.cds');
     expect(books?.startLine).toBe(3);
     expect(books?.startColumn).toBe(8);
-    expect(books?.endLine).toBe(3);
-    expect(books?.endColumn).toBe(13);
-    expect(books?.spanCompleteness).toBe('name-token');
+    expect(books?.endLine).toBe(6);
+    expect(books?.spanCompleteness).toBe('declaration-verified');
+    expect(books?.nameTokenEndColumn).toBe(13);
     expect(books?.origin).toBe('source-verified');
     expect(books?.freshness).toBe('current');
     expect(books?.confidence).toBe('high');
     expect(books?.runtimeProven).toBe(false);
+  });
+
+  it('F15-R2 threshold re-eval — CAP-relevant seeds still retain sapDocs; weak FE seeds do not', () => {
+    const contribution: PassiveIntelligenceContribution = {
+      generationConsistencyRef: 'coherent',
+      providers: [],
+      csn: [],
+      odata: [],
+      odataOperations: [],
+      sarif: [],
+      sapDocs: [
+        {
+          id: 'doc-bookshop',
+          title: 'Bookshop',
+          headingPath: 'Capire > Bookshop',
+          excerpt: 'Official CAP bookshop sample covers entities and services.',
+          sourceUrl: 'https://cap.cloud.sap/docs/get-started/in-a-nutshell',
+          claimClass: 'imported-tool-claim',
+          currency: 'current',
+          untrustedSourceData: true,
+          technicalReferenceOnly: true,
+          notARequirement: true,
+        },
+        {
+          id: 'doc-create-noise',
+          title: 'Creating Services',
+          headingPath: 'Cookbook > Creating Services',
+          excerpt: 'Use cds.create to create services and models.',
+          sourceUrl: 'https://cap.cloud.sap/docs/example',
+          claimClass: 'imported-tool-claim',
+          currency: 'current',
+          untrustedSourceData: true,
+          technicalReferenceOnly: true,
+          notARequirement: true,
+        },
+      ],
+      correlations: [],
+      diagnostics: [],
+      notes: [],
+      untrustedSourceData: true,
+    };
+    // Strong non-weak token overlap (title short name "bookshop") scores >= 40.
+    const selected = selectTaskRelevantIntelligence(contribution, {
+      symbols: ['CatalogService.Books'],
+      description: 'Inspect bookshop CatalogService Books projection',
+    });
+    expect(selected.sapDocs.map((d) => d.id)).toContain('doc-bookshop');
+
+    const unrelated = selectTaskRelevantIntelligence(contribution, {
+      symbols: ['useCartStore'],
+      description: 'Inspect unrelated Zustand store create selector wiring',
+    });
+    expect(unrelated.sapDocs).toEqual([]);
   });
 });

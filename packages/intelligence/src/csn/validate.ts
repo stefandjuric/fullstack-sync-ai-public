@@ -16,27 +16,43 @@ import {
   CSN_SCHEMA_VERSION,
 } from './types.js';
 
+const sourceSpanSchema = z.object({
+  startLine: z.number().int().positive(),
+  startColumn: z.number().int().positive(),
+  endLine: z.number().int().positive(),
+  endColumn: z.number().int().positive(),
+});
+
+const locationCandidateSchema = z.object({
+  file: z.string().min(1),
+  startLine: z.number().int().positive(),
+  startColumn: z.number().int().positive(),
+  endLine: z.number().int().positive().optional(),
+  endColumn: z.number().int().positive().optional(),
+  spanCompleteness: z.enum(SPAN_COMPLETENESS).optional(),
+  kind: z.string().optional(),
+  qualifiedName: z.string().optional(),
+  localName: z.string().optional(),
+  owningScope: z.string().optional(),
+  reason: z.string().min(1),
+});
+
 const locationSchema = z.object({
   originalUri: z.string().optional(),
   resolvedPath: z.string().optional(),
-  span: z
-    .object({
-      startLine: z.number().int().positive(),
-      startColumn: z.number().int().positive(),
-      endLine: z.number().int().positive(),
-      endColumn: z.number().int().positive(),
-    })
-    .optional(),
+  span: sourceSpanSchema.optional(),
   resolution: z.enum(['resolved', 'unresolved', 'rejected']),
   rejectionReason: z.string().optional(),
   artifactIndex: z.number().int().nonnegative().optional(),
   startLine: z.number().int().positive().optional(),
   startColumn: z.number().int().positive().optional(),
   spanCompleteness: z.enum(SPAN_COMPLETENESS).optional(),
+  nameTokenSpan: sourceSpanSchema.optional(),
   locationOrigin: z.enum(LOCATION_ORIGINS).optional(),
   sourceFingerprint: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   locationFreshness: z.enum(LOCATION_FRESHNESS).optional(),
   confidence: z.enum(LOCATION_CONFIDENCE).optional(),
+  candidates: z.array(locationCandidateSchema).optional(),
 });
 
 const annotationSchema = z.object({

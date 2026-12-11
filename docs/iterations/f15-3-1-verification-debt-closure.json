@@ -1,0 +1,48 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:20:00.000Z",
+  "preservesHistoricalResults": true,
+  "historicalArtifactsUnchanged": [
+    "docs/iterations/f15-3-authentic-accuracy-results.json",
+    "docs/iterations/f15-3-acceptance-matrix.json",
+    "docs/iterations/f15-3-regression-results.json",
+    "docs/iterations/f15-3-security-results.json"
+  ],
+  "weaknesses": [
+    {
+      "id": "W1",
+      "description": "Authentic Bookshop test counted correctFile when resolvedPath ended with .cds",
+      "closure": "F15.3.1 eval scores exact expectedFile equality; suffix-only scoring retained only as labeled historical metric in f15-3-source-location-eval.test.ts"
+    },
+    {
+      "id": "W2",
+      "description": "Only five frozen Bookshop tasks",
+      "closure": "packages/eval/fixtures/f15-3-1/navigation-tasks.json freezes 43 tasks across procurement, adversarial, located, bookshop, mutation"
+    },
+    {
+      "id": "W3",
+      "description": "Enrichment produced v9+v10 but tests primarily consumed v9",
+      "closure": "Dedicated cds-v9 and cds-v10 describe blocks in f15-3-1-source-navigation-eval.test.ts"
+    },
+    {
+      "id": "W4",
+      "description": "Mutation coverage incomplete vs required freshness scenarios",
+      "closure": "Unit + eval cover insert-comments, rename, body-only fingerprint change, delete-file, missing fingerprint; see f15-3-1-freshness-results.json"
+    },
+    {
+      "id": "W5",
+      "description": "MCP suite success without stdio assertion of source-location fields",
+      "closure": "apps/mcp-server/src/cap-source-navigation-stdio.test.ts asserts file/startLine/spanCompleteness/origin/freshness over StdioClientTransport"
+    },
+    {
+      "id": "W6",
+      "description": "RELEASE_EXPORT_PLAN REVIEW_REQUIRED",
+      "closure": "Re-run export plan in F15.3.1 regression; expect NOT_READY_FOR_PUBLICATION without weakening detection — see f15-3-1-regression-results.json"
+    },
+    {
+      "id": "W7",
+      "description": "Re-evaluate F15-R2 sapDocs score>=40 threshold",
+      "closure": "Documented in f15-3-1-sapdocs-threshold-reeval.json; historical F15-R2 PARTIAL preserved"
+    }
+  ]
+}

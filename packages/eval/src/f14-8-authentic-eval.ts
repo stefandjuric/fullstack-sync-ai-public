@@ -102,6 +102,7 @@ export interface ImportAccuracyReport {
     readonly missingOperations: string[];
     readonly associationOrCompositionCount: number;
     readonly definitionsWithSourceLocation: number;
+    readonly definitionsWithCompilerDeclaredLocation: number;
     readonly sourceLocationMissingDiagnostics: number;
     readonly completeness: string;
     readonly claimClass: string;
@@ -234,6 +235,10 @@ export function evaluateImportAccuracy(
           (r) => r.type === 'associates' || r.type === 'composes',
         ).length,
         definitionsWithSourceLocation: csn.definitions.filter((d) => d.location != null).length,
+        /** Locations still labeled compiler-declared after import (not index-inferred). */
+        definitionsWithCompilerDeclaredLocation: csn.definitions.filter(
+          (d) => d.location?.locationOrigin === 'compiler-declared',
+        ).length,
         sourceLocationMissingDiagnostics: csn.diagnostics.filter(
           (d) => d.code === 'source-location-missing',
         ).length,

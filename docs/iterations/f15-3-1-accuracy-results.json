@@ -1,0 +1,41 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:20:00.000Z",
+  "frozenTasks": {
+    "total": 43,
+    "file": "packages/eval/fixtures/f15-3-1/navigation-tasks.json",
+    "corpora": ["procurement", "adversarial", "located", "bookshop", "mutation"]
+  },
+  "ordinaryCsn": {
+    "procurementTasksScored": "corpus=procurement non-mutation",
+    "adversarialFalseExact": 0,
+    "ambiguousBooksCandidates": 2,
+    "scoring": "exact expectedFile + startLine/startColumn; never .cds suffix alone",
+    "test": "packages/eval/src/f15-3-1-source-navigation-eval.test.ts"
+  },
+  "enrichedCsn": {
+    "cdsV9": "describe.skipIf missing generated-locations/bookshop/cds-v9",
+    "cdsV10": "describe.skipIf missing generated-locations/bookshop/cds-v10",
+    "note": "Provision corpus + f15-3-enrich-csn-locations.mjs to unskip; both toolchains evaluated separately"
+  },
+  "declarationSpans": {
+    "locatedBooks": {
+      "file": "db/located-schema.cds",
+      "startLine": 3,
+      "startColumn": 8,
+      "endLine": 6,
+      "spanCompleteness": "declaration-verified",
+      "nameTokenEndColumn": 13
+    }
+  },
+  "ambiguity": {
+    "shortNameBooks": {
+      "origin": "ambiguous",
+      "candidateFiles": ["db/dup-a.cds", "db/dup-b.cds"]
+    }
+  },
+  "unsupportedExamples": [
+    "Quoted identifier entity \"Odd Name\" may remain unresolved depending on index coverage",
+    "Aspect/inheritance propagation deferred to F15.4"
+  ]
+}

@@ -4,7 +4,18 @@ import type { EvidenceReference } from '@fssync/docs';
 import { sha256OfFileBytes } from '../identity.js';
 import { DEFAULT_IMPORT_LIMITS } from '../limits.js';
 import { resolveContainedPath } from '../path-safety.js';
-import type { ProviderDiagnostic, ResolvedSourceLocation } from '../types.js';
+import type {
+  ProviderDiagnostic,
+  ResolvedSourceLocation,
+  SourceLocationCandidate,
+  SourceSpan,
+} from '../types.js';
+import {
+  buildCdsSourceIndex,
+  findIndexedCandidates,
+  type CdsIndexedDeclaration,
+  type CdsSourceIndex,
+} from './cds-source-index.js';
 import type { CsnDefinition, CsnElement, CsnOperation } from './types.js';
 
 /**
@@ -33,6 +44,8 @@ export interface VerifyDeclarationLocationRequest {
    * even when the local name is still near the coordinate.
    */
   readonly expectedFingerprint?: string;
+  /** Optional index hit used to upgrade to declaration-verified spans. */
+  readonly indexedDeclaration?: CdsIndexedDeclaration;
 }
 
 export interface VerifyDeclarationLocationResult {
@@ -328,7 +341,7 @@ function verifyWithCache(
   }
 
   const { rejectionReason: _dropped, ...kept } = location;
-  const verified: ResolvedSourceLocation = {
+  let verified: ResolvedSourceLocation = {
     ...kept,
     resolvedPath: contained.relativePosix,
     resolution: 'resolved',
@@ -337,6 +350,12 @@ function verifyWithCache(
     locationFreshness: 'current',
     confidence: 'high',
   };
+
+  // Attempt independent declaration-span upgrade when an index hit is supplied.
+  if (request.indexedDeclaration?.declarationSpan) {
+    const upgraded = applyDeclarationSpan(verified, request.indexedDeclaration);
+    verified = upgraded;
+  }
 
   const evidence: EvidenceReference = {
     id: locationEvidenceId(request.ownerId),
@@ -351,13 +370,54 @@ function verifyWithCache(
     sourceFileHash: cached.fingerprint,
     sourceSnapshotId: request.sourceSnapshotId,
     note:
-      verified.spanCompleteness === 'name-token'
-        ? 'Compiler name-token span confirmed against the current CDS fingerprint.'
-        : 'Compiler start coordinate confirmed against the current CDS fingerprint.',
+      verified.spanCompleteness === 'declaration-verified'
+        ? 'Declaration identity and body span independently verified against the current CDS fingerprint.'
+        : verified.spanCompleteness === 'name-token'
+          ? 'Compiler name-token span confirmed against the current CDS fingerprint.'
+          : 'Compiler start coordinate confirmed against the current CDS fingerprint.',
     untrustedSourceData: true,
   };
 
   return { location: verified, evidence };
+}
+
+function applyDeclarationSpan(
+  location: ResolvedSourceLocation,
+  indexed: CdsIndexedDeclaration,
+): ResolvedSourceLocation {
+  const decl = indexed.declarationSpan;
+  if (!decl) return location;
+
+  const nameTok = indexed.nameToken;
+  const widerThanName =
+    decl.endLine > nameTok.endLine ||
+    (decl.endLine === nameTok.endLine && decl.endColumn > nameTok.endColumn) ||
+    decl.startLine < nameTok.startLine ||
+    (decl.startLine === nameTok.startLine && decl.startColumn < nameTok.startColumn);
+  // Refuse to label a name-token-sized span as declaration-verified.
+  if (!widerThanName) return location;
+
+  const priorNameToken: SourceSpan | undefined =
+    location.spanCompleteness === 'name-token' && location.span
+      ? location.span
+      : (location.nameTokenSpan ?? nameTok);
+
+  const sameLine =
+    location.startLine === undefined || location.startLine === nameTok.startLine;
+  // Prefer indexed name column when the compiler omitted col (normalized to 1).
+  const preferIndexedColumn =
+    sameLine &&
+    (location.startColumn === undefined ||
+      (location.spanCompleteness === 'start-only' && location.startColumn === 1));
+
+  return {
+    ...location,
+    startLine: location.startLine ?? nameTok.startLine,
+    startColumn: preferIndexedColumn ? nameTok.startColumn : (location.startColumn ?? nameTok.startColumn),
+    span: decl,
+    spanCompleteness: 'declaration-verified',
+    nameTokenSpan: priorNameToken,
+  };
 }
 
 /**
@@ -370,39 +430,320 @@ export function verifyDeclarationLocation(
   return verifyWithCache(request, new Map());
 }
 
+const MAX_AMBIGUOUS_CANDIDATES = 8;
+
+function toCandidate(hit: CdsIndexedDeclaration, reason: string): SourceLocationCandidate {
+  return {
+    file: hit.file,
+    startLine: hit.nameToken.startLine,
+    startColumn: hit.nameToken.startColumn,
+    endLine: hit.declarationSpan?.endLine ?? hit.nameToken.endLine,
+    endColumn: hit.declarationSpan?.endColumn ?? hit.nameToken.endColumn,
+    spanCompleteness: hit.declarationSpan ? 'declaration-verified' : 'name-token',
+    kind: hit.kind,
+    qualifiedName: hit.qualifiedName,
+    localName: hit.localName,
+    owningScope: hit.owningScope,
+    reason,
+  };
+}
+
+function locationFromIndexed(
+  hit: CdsIndexedDeclaration,
+  origin: ResolvedSourceLocation['locationOrigin'],
+): ResolvedSourceLocation {
+  return {
+    originalUri: hit.file,
+    resolvedPath: hit.file,
+    resolution: 'resolved',
+    startLine: hit.nameToken.startLine,
+    startColumn: hit.nameToken.startColumn,
+    span: hit.declarationSpan ?? hit.nameToken,
+    spanCompleteness: hit.declarationSpan ? 'declaration-verified' : 'name-token',
+    nameTokenSpan: hit.declarationSpan ? hit.nameToken : undefined,
+    locationOrigin: origin,
+    sourceFingerprint: hit.fingerprint,
+    locationFreshness: 'unknown',
+    confidence: origin === 'inferred' ? 'medium' : 'low',
+  };
+}
+
+function selectHitsForOwner(
+  index: CdsSourceIndex,
+  owner: {
+    readonly qualifiedName: string;
+    readonly localName: string;
+    readonly kind: string;
+    readonly fileHint?: string;
+    readonly startLine?: number;
+  },
+): readonly CdsIndexedDeclaration[] {
+  const byQualified = findIndexedCandidates(index, {
+    qualifiedName: owner.qualifiedName,
+    kind: owner.kind,
+    file: owner.fileHint,
+  });
+  if (byQualified.length > 0) {
+    if (owner.startLine !== undefined) {
+      const lineHits = byQualified.filter((h) => h.nameToken.startLine === owner.startLine);
+      if (lineHits.length > 0) return lineHits;
+    }
+    return byQualified;
+  }
+  return findIndexedCandidates(index, {
+    localName: owner.localName,
+    kind: owner.kind,
+    file: owner.fileHint,
+  });
+}
+
+function resolveOneLocation(
+  location: ResolvedSourceLocation | undefined,
+  owner: {
+    readonly qualifiedName: string;
+    readonly localName: string;
+    readonly kind: string;
+    readonly ownerId: string;
+  },
+  options: {
+    readonly projectRoot: string;
+    readonly sourceSnapshotId: string;
+    readonly maxBytes?: number;
+  },
+  fileCache: Map<string, CachedSourceFile>,
+  index: CdsSourceIndex,
+  evidence: EvidenceReference[],
+  diagnostics: ProviderDiagnostic[],
+): ResolvedSourceLocation | undefined {
+  const startLine = location?.startLine ?? location?.span?.startLine;
+  const fileHint = location?.resolvedPath ?? location?.originalUri;
+  const hits = selectHitsForOwner(index, {
+    qualifiedName: owner.qualifiedName,
+    localName: owner.localName,
+    kind: owner.kind,
+    fileHint,
+    startLine,
+  });
+
+  // Ambiguous: multiple distinct file/line hits — never pick the first.
+  if (hits.length > 1) {
+    const uniqueKeys = new Set(
+      hits.map((h) => `${h.file}:${h.nameToken.startLine}:${h.nameToken.startColumn}`),
+    );
+    if (uniqueKeys.size > 1) {
+      const candidates = hits
+        .slice(0, MAX_AMBIGUOUS_CANDIDATES)
+        .map((h) => toCandidate(h, 'multiple-plausible-source-declarations'))
+        .sort(
+          (a, b) =>
+            a.file.localeCompare(b.file) ||
+            a.startLine - b.startLine ||
+            a.startColumn - b.startColumn,
+        );
+      diagnostics.push({
+        code: 'source-location-ambiguous',
+        severity: 'info',
+        message: `Ambiguous CDS source candidates for ${owner.qualifiedName} (${candidates.length})`,
+        stage: 'normalize',
+      });
+      return {
+        ...(location ?? { resolution: 'unresolved' as const }),
+        resolution: location?.resolution === 'rejected' ? 'rejected' : 'unresolved',
+        locationOrigin: 'ambiguous',
+        locationFreshness: 'unknown',
+        confidence: 'low',
+        candidates,
+        startLine: undefined,
+        startColumn: undefined,
+        span: undefined,
+        spanCompleteness: undefined,
+        resolvedPath: undefined,
+      };
+    }
+  }
+
+  const primaryHit = hits.length === 1 ? hits[0] : undefined;
+
+  // No compiler location: use single index hit as inferred, then verify.
+  if (!location || location.startLine === undefined) {
+    if (!primaryHit) {
+      if (!location) {
+        diagnostics.push({
+          code: 'source-location-unresolved',
+          severity: 'info',
+          message: `No CDS source candidate for ${owner.qualifiedName}`,
+          stage: 'normalize',
+        });
+        return {
+          resolution: 'unresolved',
+          locationOrigin: 'unresolved',
+          locationFreshness: 'unknown',
+          confidence: 'low',
+        };
+      }
+      // Keep compiler-declared path without line as unresolved freshness.
+      const result = verifyWithCache(
+        {
+          projectRoot: options.projectRoot,
+          location,
+          localName: owner.localName,
+          sourceSnapshotId: options.sourceSnapshotId,
+          ownerId: owner.ownerId,
+          maxBytes: options.maxBytes,
+          expectedFingerprint: location.sourceFingerprint,
+        },
+        fileCache,
+      );
+      if (result.diagnostic) diagnostics.push(result.diagnostic);
+      return result.location;
+    }
+
+    const inferred = locationFromIndexed(primaryHit, 'inferred');
+    const result = verifyWithCache(
+      {
+        projectRoot: options.projectRoot,
+        location: inferred,
+        localName: owner.localName,
+        sourceSnapshotId: options.sourceSnapshotId,
+        ownerId: owner.ownerId,
+        maxBytes: options.maxBytes,
+        expectedFingerprint: inferred.sourceFingerprint,
+        indexedDeclaration: primaryHit,
+      },
+      fileCache,
+    );
+    if (result.evidence) evidence.push(result.evidence);
+    if (result.diagnostic) diagnostics.push(result.diagnostic);
+    return result.location;
+  }
+
+  // Compiler location present: verify, optionally aligning with a unique index hit.
+  let aligned = location;
+  let indexed: CdsIndexedDeclaration | undefined;
+  if (primaryHit) {
+    indexed = primaryHit;
+    // If compiler file/line disagree with the only index hit, keep compiler path and mark via verify.
+  } else if (hits.length === 0 && fileHint) {
+    // Still verify compiler coords without index upgrade.
+    indexed = undefined;
+  }
+
+  // Conflicting metadata: compiler points at one place, index has a different unique hit in another file.
+  if (
+    primaryHit &&
+    location.resolvedPath &&
+    primaryHit.file !== location.resolvedPath &&
+    startLine !== undefined &&
+    primaryHit.nameToken.startLine !== startLine
+  ) {
+    const compilerCandidate: SourceLocationCandidate = {
+      file: location.resolvedPath,
+      startLine,
+      startColumn: location.startColumn ?? 1,
+      endLine: location.span?.endLine,
+      endColumn: location.span?.endColumn,
+      spanCompleteness: location.spanCompleteness,
+      kind: owner.kind,
+      qualifiedName: owner.qualifiedName,
+      localName: owner.localName,
+      reason: 'compiler-declared-coordinate',
+    };
+    const candidates = [compilerCandidate, toCandidate(primaryHit, 'indexed-declaration')].sort(
+      (a, b) =>
+        a.file.localeCompare(b.file) || a.startLine - b.startLine || a.startColumn - b.startColumn,
+    );
+    diagnostics.push({
+      code: 'source-location-ambiguous',
+      severity: 'info',
+      message: `Conflicting compiler and indexed CDS locations for ${owner.qualifiedName}`,
+      stage: 'normalize',
+    });
+    return {
+      ...location,
+      locationOrigin: 'ambiguous',
+      locationFreshness: 'unknown',
+      confidence: 'low',
+      candidates,
+      resolution: 'unresolved',
+    };
+  }
+
+  if (primaryHit && (!location.resolvedPath || location.resolvedPath === primaryHit.file)) {
+    aligned = {
+      ...location,
+      resolvedPath: location.resolvedPath ?? primaryHit.file,
+    };
+    indexed = primaryHit;
+  }
+
+  const result = verifyWithCache(
+    {
+      projectRoot: options.projectRoot,
+      location: aligned,
+      localName: owner.localName,
+      sourceSnapshotId: options.sourceSnapshotId,
+      ownerId: owner.ownerId,
+      maxBytes: options.maxBytes,
+      expectedFingerprint: aligned.sourceFingerprint,
+      indexedDeclaration: indexed,
+    },
+    fileCache,
+  );
+  if (result.evidence) evidence.push(result.evidence);
+  if (result.diagnostic) diagnostics.push(result.diagnostic);
+  return result.location;
+}
+
 function mapElements(
   elements: readonly CsnElement[],
-  check: (
+  parentQualified: string,
+  resolve: (
     location: ResolvedSourceLocation | undefined,
+    qualifiedName: string,
     localName: string,
+    kind: string,
     ownerId: string,
   ) => ResolvedSourceLocation | undefined,
 ): CsnElement[] {
   return elements.map((element) => ({
     ...element,
-    location: check(element.location, element.name, element.id),
+    location: resolve(
+      element.location,
+      `${parentQualified}.${element.name}`,
+      element.name,
+      element.associationTarget || element.compositionTarget ? 'element' : 'element',
+      element.id,
+    ),
     structuredElements: element.structuredElements
-      ? mapElements(element.structuredElements, check)
+      ? mapElements(element.structuredElements, `${parentQualified}.${element.name}`, resolve)
       : element.structuredElements,
   }));
 }
 
 function mapOperations(
   operations: readonly CsnOperation[],
-  check: (
+  resolve: (
     location: ResolvedSourceLocation | undefined,
+    qualifiedName: string,
     localName: string,
+    kind: string,
     ownerId: string,
   ) => ResolvedSourceLocation | undefined,
 ): CsnOperation[] {
   return operations.map((operation) => ({
     ...operation,
-    location: check(operation.location, operation.name, operation.id),
+    location: resolve(
+      operation.location,
+      `${operation.parentQualifiedName}.${operation.name}`,
+      operation.name,
+      operation.kind,
+      operation.id,
+    ),
   }));
 }
 
 /**
- * Attach source-verification results to normalized CSN definitions.
+ * Attach source-verification / index-resolution results to normalized CSN definitions.
  * Reads project CDS files only. Does not invoke a compiler.
  */
 export function enrichCsnSnapshotLocations(
@@ -411,40 +752,49 @@ export function enrichCsnSnapshotLocations(
     readonly projectRoot: string;
     readonly sourceSnapshotId: string;
     readonly maxBytes?: number;
+    /** Injected index for tests; production builds one from project CDS files. */
+    readonly sourceIndex?: CdsSourceIndex;
   },
 ): SourceLocationEnrichment {
   const fileCache = new Map<string, CachedSourceFile>();
   const evidence: EvidenceReference[] = [];
   const diagnostics: ProviderDiagnostic[] = [];
+  const index =
+    options.sourceIndex ??
+    buildCdsSourceIndex({
+      projectRoot: options.projectRoot,
+      maxBytesPerFile: options.maxBytes,
+    });
+  diagnostics.push(...index.diagnostics);
 
-  const check = (
+  const resolve = (
     location: ResolvedSourceLocation | undefined,
+    qualifiedName: string,
     localName: string,
+    kind: string,
     ownerId: string,
-  ): ResolvedSourceLocation | undefined => {
-    if (!location) return undefined;
-    const result = verifyWithCache(
-      {
-        projectRoot: options.projectRoot,
-        location,
-        localName,
-        sourceSnapshotId: options.sourceSnapshotId,
-        ownerId,
-        maxBytes: options.maxBytes,
-        expectedFingerprint: location.sourceFingerprint,
-      },
+  ): ResolvedSourceLocation | undefined =>
+    resolveOneLocation(
+      location,
+      { qualifiedName, localName, kind, ownerId },
+      options,
       fileCache,
+      index,
+      evidence,
+      diagnostics,
     );
-    if (result.evidence) evidence.push(result.evidence);
-    if (result.diagnostic) diagnostics.push(result.diagnostic);
-    return result.location;
-  };
 
   const next = definitions.map((definition) => ({
     ...definition,
-    location: check(definition.location, definition.localName, definition.id),
-    elements: mapElements(definition.elements, check),
-    operations: mapOperations(definition.operations, check),
+    location: resolve(
+      definition.location,
+      definition.qualifiedName,
+      definition.localName,
+      definition.kind,
+      definition.id,
+    ),
+    elements: mapElements(definition.elements, definition.qualifiedName, resolve),
+    operations: mapOperations(definition.operations, resolve),
   }));
 
   evidence.sort((a, b) => a.id.localeCompare(b.id));

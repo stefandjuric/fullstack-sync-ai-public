@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Passive intelligence provider contracts, SARIF 2.1.0 importer, SAP CAP CSN passive importer, cross-provider correlation, provider discovery/lifecycle readiness, OData V4 metadata importer, and fingerprint-driven incremental orchestration. No scanner/cds execution, network, or plugin SDK.",
+  "description": "Passive intelligence provider contracts, SARIF 2.1.0 importer, SAP CAP CSN passive importer, cross-provider correlation, provider discovery/lifecycle readiness, OData V4 metadata importer, fingerprint-driven incremental orchestration, and F15-R2 external MCP SNAPSHOT foundation for optional SAP CAP docs. No scanner/cds execution or plugin SDK. SAP CAP MCP is not a package dependency.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,6 +20,7 @@
   "dependencies": {
     "@fssync/core": "workspace:*",
     "@fssync/docs": "workspace:*",
+    "@modelcontextprotocol/client": "2.4.0",
     "fast-xml-parser": "5.12.1",
     "zod": "^4.6.0"
   },

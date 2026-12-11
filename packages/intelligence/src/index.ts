@@ -2,14 +2,16 @@
  * @fssync/intelligence — passive intelligence provider contracts, SARIF importer,
  * SAP CAP CSN passive importer, F14.4 cross-provider correlation, F14.5
  * provider discovery / lifecycle readiness, F14.5.1 OData metadata importer,
- * and F14.6 incremental intelligence orchestration.
+ * F14.6 incremental intelligence orchestration, and F15-R2 external MCP
+ * foundation (SNAPSHOT SAP CAP docs acquisition; no production MCP tool registry).
  *
  * Dependency direction (no cycles):
  *   @fssync/intelligence → @fssync/docs → @fssync/core
  *   @fssync/intelligence → @fssync/core (redaction)
  *
  * Does not own Living Documentation, Test Intelligence, dependency graph mutation,
- * MCP tools, or scanner execution. No public plugin SDK. Does not invoke cds.
+ * or scanner execution. No public plugin SDK. Does not invoke cds.
+ * External SAP CAP MCP is an optional provisioned executable — not a package dependency.
  * F14.6 does not claim analyzer-level file-scoped incremental execution.
  */
 
@@ -347,6 +349,8 @@ export {
   type CsnUnsupportedEntry,
   type LoadCsnResult,
 } from './csn/types.js';
+
+export * from './external-mcp/index.js';
 
 export {
   ANALYSIS_COMPLETENESS,

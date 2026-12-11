@@ -364,6 +364,9 @@ importers:
       '@fssync/docs':
         specifier: workspace:*
         version: link:../docs
+      '@modelcontextprotocol/client':
+        specifier: 2.4.0
+        version: 2.4.0
       fast-xml-parser:
         specifier: 5.12.1
         version: 5.12.1

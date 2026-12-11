@@ -249,6 +249,7 @@ try {
     },
     files: ['dist', 'schemas', 'README.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'],
     dependencies: {
+      '@modelcontextprotocol/client': '2.4.0',
       '@modelcontextprotocol/server': '^2.4.0',
       'fast-xml-parser': '5.12.1',
       'ts-morph': '^28.0.0',

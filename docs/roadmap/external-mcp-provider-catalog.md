@@ -33,6 +33,6 @@ Reuse specialized intelligence. Own application understanding.
 | Layer | Status |
 | --- | --- |
 | Research catalog | Complete (F15-R1) |
-| Production client foundation | NOT_IMPLEMENTED (planned F15-R2) |
-| Official SAP docs acquisition | PARTIAL authentic feasibility (protocol OK; embeddings blocked in research env) |
+| Production client foundation | Implemented (F15-R2; DISABLED by default) |
+| Official SAP docs acquisition | VERIFIED SNAPSHOT path with isolated onnx override provisioning |
 | Live Sonar backend | NOT_VERIFIED |

@@ -1,0 +1,53 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T07:45:00.000Z",
+  "host": {
+    "os": "Ubuntu 24.04.4 LTS",
+    "kernel": "7.0.0-44-generic",
+    "glibc": "2.39",
+    "node": "v24.14.1",
+    "pnpm": "12.18.0",
+    "arch": "x64"
+  },
+  "f15R1FailurePreview": "Failed to provision embedding model 'BAAI/bge-small-en-v1.5' during startup: onnxruntime-node libonnxruntime.so.1 version GLIBC/symbol mismatch (truncated)",
+  "fullSanitizedError": "/.../@huggingface/transformers/node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime.so.1: version `VERS_1.31.1' not found (required by /.../node_modules/onnxruntime-node/bin/napi-v6/linux/x64/onnxruntime_binding.node)",
+  "rootCause": {
+    "classification": "onnxruntime-node VERSION SYMBOL mismatch (VERS_1.31.1), not host GLIBC insufficiency",
+    "topLevel": "onnxruntime-node@1.31.1 from @cap-js/mcp-server",
+    "nested": "onnxruntime-node@1.30.0 from @huggingface/transformers@4.3.2",
+    "hostGlibcAdequate": true,
+    "maxGlibcNeededByLib": "GLIBC_2.28"
+  },
+  "remediationOptions": [
+    {
+      "id": "A",
+      "description": "Pinned @cap-js/mcp-server@0.1.0 in isolated npm env with overrides onnxruntime-node@1.31.1",
+      "status": "VERIFIED",
+      "preferred": true
+    },
+    {
+      "id": "B",
+      "description": "Compatible Node runtime",
+      "status": "NOT_REQUIRED",
+      "notes": "Node 24 works once onnx versions are unified"
+    },
+    {
+      "id": "C",
+      "description": "Newer published SAP MCP",
+      "status": "UNAVAILABLE",
+      "notes": "npm latest remains 0.1.0; upstream PR #235 open"
+    },
+    {
+      "id": "D",
+      "description": "Docker provider environment",
+      "status": "DEFERRED",
+      "notes": "Not required after npm override verification"
+    },
+    {
+      "id": "E",
+      "description": "Alternative embedding path",
+      "status": "NOT_USED"
+    }
+  ],
+  "selectedRemediation": "A"
+}

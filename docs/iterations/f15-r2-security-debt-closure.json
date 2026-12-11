@@ -1,0 +1,39 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T07:53:00.000Z",
+  "note": "Does not rewrite F15-R1 historical security-results.json. Closure evidence is recorded here.",
+  "f15R1SummaryCounterBug": {
+    "individualScenarios": 28,
+    "reportedSummary": { "verified": 21, "partial": 5, "notVerified": 1, "sum": 27 },
+    "derivedFromIndividuals": {
+      "verified": 22,
+      "partial": 5,
+      "notVerified": 1,
+      "sum": 28
+    },
+    "explanation": "Summary verified count undercounted by 1 relative to individual scenario statuses."
+  },
+  "credentialSentinelNote": {
+    "f15R1Wording": "SECRET_SENTINEL not leaked into projections beyond untrusted excerpt markers",
+    "clarification": "Untrusted excerpt markers mean intentional redaction placeholders such as [REDACTED], not retention of the raw sentinel. F15-R2 production scrubSecretSentinels removes SECRET_SENTINEL before persistence/projection.",
+    "verifiedBoundaries": [
+      "projected evidence",
+      "serialized context contribution",
+      "persisted snapshots",
+      "error responses/diagnostics"
+    ]
+  },
+  "closedScenarios": [
+    { "id": 2, "name": "Provider unavailable", "status": "VERIFIED", "via": "external-mcp.test.ts NOT_PROVISIONED + research dead-transport" },
+    { "id": 7, "name": "Invalid result schema", "status": "VERIFIED", "via": "malformed schema unit + research debt closure" },
+    { "id": 10, "name": "Timeout", "status": "VERIFIED", "via": "hanging mock timeout tests (research + production)" },
+    { "id": 15, "name": "Unexpected resource URI", "status": "VERIFIED", "via": "rejectUnexpectedResourceUri / rejectUnexpectedUris" },
+    { "id": 23, "name": "Unexpected server request", "status": "VERIFIED", "via": "rejectUnsupportedServerCapability policy" },
+    {
+      "id": 24,
+      "name": "Network access in offline mode",
+      "status": "PARTIAL",
+      "via": "CDS_MCP_OFFLINE warm search succeeded; unshare -n not permitted on host; upstream issue #214 notes offline is not strict zero-network"
+    }
+  ]
+}

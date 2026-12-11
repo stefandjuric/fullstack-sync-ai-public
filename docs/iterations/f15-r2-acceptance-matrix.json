@@ -1,0 +1,28 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:00:00.000Z",
+  "gates": [
+    { "id": "R2-A1", "name": "DISABLED default", "status": "PASS" },
+    { "id": "R2-A2", "name": "SNAPSHOT acquisition persists evidence", "status": "PASS" },
+    { "id": "R2-A3", "name": "get_task_context no live external MCP", "status": "PASS" },
+    { "id": "R2-A4", "name": "search_model denied", "status": "PASS" },
+    { "id": "R2-A5", "name": "Authentic search_docs VERIFIED", "status": "PASS" },
+    {
+      "id": "R2-A6",
+      "name": "Offline/pre-provisioned measured",
+      "status": "PARTIAL",
+      "notes": "Warm CDS_MCP_OFFLINE succeeded; unshare -n not permitted; upstream offline not strict zero-network"
+    },
+    { "id": "R2-A7", "name": "Evidence not requirements", "status": "PASS" },
+    { "id": "R2-A8", "name": "MCP inventory 19", "status": "PASS" },
+    {
+      "id": "R2-A9",
+      "name": "Focused regression",
+      "status": "PASS",
+      "notes": "277 focused intelligence/context/research/mcp-related tests passed; MCP suite 83 passed; inventory 19"
+    },
+    { "id": "R2-A10", "name": "No npm publication", "status": "PASS" }
+  ],
+  "verdict": "F15_R2_EXTERNAL_MCP_FOUNDATION_VERIFIED_WITH_OFFLINE_PARTIAL",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+}

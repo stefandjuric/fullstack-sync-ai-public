@@ -1,0 +1,39 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:14:29.801Z",
+  "project": "/tmp/f15-r2-e2e-qWb4e9",
+  "steps": {
+    "acquire": {
+      "ok": true,
+      "exitCode": 0,
+      "projectionCount": 30,
+      "stderrPreview": ""
+    },
+    "snapshotPersisted": {
+      "ok": true,
+      "path": "/tmp/f15-r2-e2e-qWb4e9/.fssync/intelligence/providers/sap-cap-docs/current.json"
+    },
+    "inventory19": {
+      "ok": true,
+      "toolCount": 19
+    },
+    "contextWithIntelligence": {
+      "ok": true,
+      "hasSapDocs": true,
+      "hasProvider": true,
+      "sapDocsCount": 1,
+      "contentChars": 11484
+    },
+    "contextWithoutSnapshot": {
+      "ok": true,
+      "ms": 1401,
+      "sapDocsCount": 0,
+      "sapProviderPresent": false,
+      "notes": "No SAP MCP process should start; passive miss only"
+    }
+  },
+  "summary": {
+    "overall": "VERIFIED",
+    "cursorIdeExercised": false
+  }
+}

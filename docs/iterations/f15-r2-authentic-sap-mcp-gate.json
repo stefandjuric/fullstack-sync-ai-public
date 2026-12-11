@@ -1,0 +1,170 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T07:46:09.175Z",
+  "providerCommand": "/home/stefan/Desktop/fssync-worktrees/f15-r2-external-mcp-foundation/.local/f15-r2-sap-override131/node_modules/@cap-js/mcp-server/index.js",
+  "providerPackage": "@cap-js/mcp-server@0.1.0",
+  "onnxOverride": "1.31.1",
+  "node": "v24.14.1",
+  "steps": {
+    "connect": {
+      "ok": true,
+      "ms": 416
+    },
+    "initialize": {
+      "ok": true,
+      "serverName": "cds-mcp",
+      "serverVersion": "0.1.0"
+    },
+    "toolDiscovery": {
+      "ok": true,
+      "ms": 9,
+      "tools": [
+        "search_model",
+        "search_docs"
+      ]
+    },
+    "allowlist": {
+      "ok": true,
+      "approved": [
+        "search_docs"
+      ],
+      "discovered": [
+        "search_model",
+        "search_docs"
+      ],
+      "searchModelPresentButNotInvoked": true
+    },
+    "cleanup": {
+      "ok": true
+    }
+  },
+  "queries": [
+    {
+      "id": "aspects",
+      "query": "CDS aspects mixins reusable fields Node.js",
+      "latencyMs": 1060,
+      "isError": false,
+      "chars": 4028,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: Reflecting CDS Models > cds. linked .classes source: https://cap.cloud.sap/docs/node.js/cds-reflect#mixin Provided a convenient way to enhance one or more of the builtin classes with additional methods. Use"
+    },
+    {
+      "id": "projections",
+      "query": "service projections entity projection Node.js",
+      "latencyMs": 245,
+      "isError": false,
+      "chars": 2606,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: Core Schema Notation (CSN) > Entity Definitions source: https://cap.cloud.sap/docs/cds/csn#projections Use the `projection` property for views if you don't need the full power of SQL. See `as projection on`"
+    },
+    {
+      "id": "bound-actions",
+      "query": "bound actions unbound actions service Node.js",
+      "latencyMs": 233,
+      "isError": false,
+      "chars": 3861,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: Custom Actions and Functions source: https://cap.cloud.sap/docs/guides/services/custom-actions#calling-actions--functions **HTTP Requests** to call the actions/function declared above look like that: ```js"
+    },
+    {
+      "id": "event-handlers",
+      "query": "event handlers srv.on before after Node.js",
+      "latencyMs": 233,
+      "isError": false,
+      "chars": 4374,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: Core Services > `cds.Service` source: https://cap.cloud.sap/docs/node.js/core-services#srv-handle-event All matching `.before`, `.on`, and `.after` handlers are executed in corresponding phases, with the ne"
+    },
+    {
+      "id": "cql-cqn",
+      "query": "CQL CQN SELECT WHERE deep queries Node.js",
+      "latencyMs": 261,
+      "isError": false,
+      "chars": 1782,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: Expression Notation (CXN) source: https://cap.cloud.sap/docs/cds/cxn#sub-queries See CQN (/docs/cds/cqn) --- headingPath: Events and Requests > `cds.Request` source: https://cap.cloud.sap/docs/node.js/event"
+    },
+    {
+      "id": "instance-auth",
+      "query": "instance-based authorization @restrict where Node.js",
+      "latencyMs": 244,
+      "isError": false,
+      "chars": 3691,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: CAP-level Authorization > Instance-Based Access Control source: https://cap.cloud.sap/docs/guides/security/authorization#simple-static-checks label: node Most instance-based `@restrict.where` (/docs/guides/"
+    },
+    {
+      "id": "transactions",
+      "query": "transactions cds.tx atomicity Node.js",
+      "latencyMs": 243,
+      "isError": false,
+      "chars": 2845,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: Transaction Management source: https://cap.cloud.sap/docs/node.js/cds-tx#manual-transactions Use `cds.tx()` to start and commit transactions manually, if you need to ensure two or more queries to run in a s"
+    },
+    {
+      "id": "draft",
+      "query": "draft-enabled entities Fiori draft Node.js",
+      "latencyMs": 238,
+      "isError": false,
+      "chars": 2949,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: Fiori Support source: https://cap.cloud.sap/docs/node.js/fiori#draft-support Draft-enabled entities have corresponding CSN entities for drafts: ```js const { MyEntity } = srv.entities MyEntity.drafts // po"
+    },
+    {
+      "id": "remote-services",
+      "query": "remote services destinations external services Node.js",
+      "latencyMs": 264,
+      "isError": false,
+      "chars": 4157,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: CAP-Level Service Integration > Integration Logic source: https://cap.cloud.sap/docs/guides/integration/calesi#connecting-to-remote-services It all starts with connecting to remote services, which we do lik"
+    },
+    {
+      "id": "business-events",
+      "query": "business events messaging emit Node.js",
+      "latencyMs": 259,
+      "isError": false,
+      "chars": 2364,
+      "failure": false,
+      "hasSource": true,
+      "hasHeading": true,
+      "relevant": true,
+      "preview": "headingPath: CAP-level Messaging > Low-Level Messaging source: https://cap.cloud.sap/docs/guides/events/messaging#emit-events-to-messaging-service Instead of emitter services emitting to themselves, emit to the messagin"
+    }
+  ],
+  "summary": {
+    "queryCount": 10,
+    "relevantCount": 10,
+    "allRelevant": true,
+    "searchModelInvoked": false,
+    "overall": "VERIFIED"
+  }
+}

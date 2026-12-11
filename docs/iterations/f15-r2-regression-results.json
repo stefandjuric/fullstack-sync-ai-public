@@ -1,0 +1,28 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:25:43.000Z",
+  "profiles": {
+    "typecheck": "PASS",
+    "roslynSourceBuild": "PASS",
+    "standardVitest": {
+      "testFilesPassed": 118,
+      "passed": 1018,
+      "failed": 0,
+      "skipped": 10,
+      "durationSec": 544.78
+    },
+    "packPreview": "PASS",
+    "installedPreviewWithoutSap": "PASS",
+    "installedPreviewAcquireViaProvision": "PASS",
+    "mcpInventory19": "PASS",
+    "dockerOfflineContainment": "PASS"
+  },
+  "previousBaselineNote": "F15-R1 reported 1011 passed / 0 failed / 1 optional skip. Do not reinterpret historical totals as this run.",
+  "actualTotals": {
+    "passed": 1018,
+    "failed": 0,
+    "skipped": 10
+  },
+  "packPreviewSha256": "0b184cb8280594d2683b036ab724d711f49e73a10b7c9589bd4ac7648a0e4bdf",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+}

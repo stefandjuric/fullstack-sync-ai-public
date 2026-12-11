@@ -1,0 +1,982 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:15:01.618Z",
+  "budgetChars": 4000,
+  "taskCount": 30,
+  "snapshotPresent": true,
+  "projectionCount": 30,
+  "totals": {
+    "C_relevantDocHits": 91,
+    "C_falseAssociations": 2,
+    "C_budgetCompliant": true,
+    "C_invalidRefs": 0,
+    "A_alwaysRetainsNativeSlot": true
+  },
+  "notes": [
+    "Relevance labels frozen before packing comparison.",
+    "No LLM token savings or productivity claims.",
+    "Profile C prefers scored normalized docs and preserves provenance flags."
+  ],
+  "tasks": [
+    {
+      "taskId": "t01",
+      "topic": "CDS aspects",
+      "kind": "cds",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 2,
+          "relevantDocHits": 2,
+          "availableRelevantDocs": 2,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 1467,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t02",
+      "topic": "service projections",
+      "kind": "cds",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 6,
+          "relevantDocHits": 6,
+          "availableRelevantDocs": 16,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3752,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t03",
+      "topic": "bound actions",
+      "kind": "cap-action",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 6,
+          "relevantDocHits": 6,
+          "availableRelevantDocs": 8,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3778,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t04",
+      "topic": "event handlers",
+      "kind": "handler",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 5,
+          "relevantDocHits": 5,
+          "availableRelevantDocs": 5,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3095,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t05",
+      "topic": "authorization @restrict",
+      "kind": "auth",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 4,
+          "relevantDocHits": 4,
+          "availableRelevantDocs": 4,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 2668,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t06",
+      "topic": "CQL SELECT",
+      "kind": "cql",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 5,
+          "relevantDocHits": 5,
+          "availableRelevantDocs": 5,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 2850,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t07",
+      "topic": "transactions cds.tx",
+      "kind": "tx",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 3,
+          "relevantDocHits": 3,
+          "availableRelevantDocs": 3,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 1992,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t08",
+      "topic": "draft-enabled",
+      "kind": "draft",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 3,
+          "relevantDocHits": 3,
+          "availableRelevantDocs": 3,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 2014,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t09",
+      "topic": "remote services",
+      "kind": "remote",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 3,
+          "relevantDocHits": 3,
+          "availableRelevantDocs": 3,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 2137,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t10",
+      "topic": "business events",
+      "kind": "events",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 6,
+          "relevantDocHits": 6,
+          "availableRelevantDocs": 9,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3533,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t11",
+      "topic": "CDS associations",
+      "kind": "cds",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 2,
+          "relevantDocHits": 2,
+          "availableRelevantDocs": 2,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 1405,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t12",
+      "topic": "instance-based auth",
+      "kind": "auth",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 3,
+          "relevantDocHits": 3,
+          "availableRelevantDocs": 3,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 2115,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t13",
+      "topic": "unbound actions",
+      "kind": "cap-action",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 6,
+          "relevantDocHits": 6,
+          "availableRelevantDocs": 6,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3760,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t14",
+      "topic": "srv.after handlers",
+      "kind": "handler",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 5,
+          "relevantDocHits": 5,
+          "availableRelevantDocs": 5,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3095,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t15",
+      "topic": "CQN deep update",
+      "kind": "cql",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 3,
+          "relevantDocHits": 3,
+          "availableRelevantDocs": 3,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 1690,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t16",
+      "topic": "Fiori draft UI",
+      "kind": "draft",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 3,
+          "relevantDocHits": 3,
+          "availableRelevantDocs": 3,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 2014,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t17",
+      "topic": "S/4 remote OData",
+      "kind": "remote",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 5,
+          "relevantDocHits": 5,
+          "availableRelevantDocs": 5,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3301,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t18",
+      "topic": "outbox messaging",
+      "kind": "events",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 2,
+          "relevantDocHits": 2,
+          "availableRelevantDocs": 2,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 1273,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t19",
+      "topic": "mixed CAP+React fetch",
+      "kind": "mixed",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 6,
+          "relevantDocHits": 6,
+          "availableRelevantDocs": 30,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3838,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t20",
+      "topic": "mixed CAP+OpenAPI",
+      "kind": "mixed",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 6,
+          "relevantDocHits": 6,
+          "availableRelevantDocs": 15,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 3761,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t21",
+      "topic": "unrelated React Query",
+      "kind": "unrelated-fe",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "relevantDocHits": 0,
+          "availableRelevantDocs": 0,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 308,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t22",
+      "topic": "unrelated ASP.NET controller",
+      "kind": "unrelated-be",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "relevantDocHits": 0,
+          "availableRelevantDocs": 0,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 308,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t23",
+      "topic": "unrelated Zustand store",
+      "kind": "unrelated-fe",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 2,
+          "relevantDocHits": 2,
+          "availableRelevantDocs": 2,
+          "falseAssociations": 2,
+          "provenancePreserved": true,
+          "used": 1504,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t24",
+      "topic": "unrelated EF Core",
+      "kind": "unrelated-be",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "relevantDocHits": 0,
+          "availableRelevantDocs": 0,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 308,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t25",
+      "topic": "missing docs topic",
+      "kind": "missing",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "relevantDocHits": 0,
+          "availableRelevantDocs": 0,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 308,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t26",
+      "topic": "stale docs risk",
+      "kind": "stale",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 1,
+          "relevantDocHits": 1,
+          "availableRelevantDocs": 1,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 875,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t27",
+      "topic": "conflicting requirement",
+      "kind": "conflict",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "relevantDocHits": 0,
+          "availableRelevantDocs": 0,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 308,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t28",
+      "topic": "CDS types enums",
+      "kind": "cds",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 3,
+          "relevantDocHits": 3,
+          "availableRelevantDocs": 3,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 1958,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t29",
+      "topic": "CAP plugins",
+      "kind": "cap-action",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "relevantDocHits": 0,
+          "availableRelevantDocs": 0,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 308,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    },
+    {
+      "taskId": "t30",
+      "topic": "multitenancy",
+      "kind": "auth",
+      "labelsFrozen": true,
+      "profiles": {
+        "A_native": {
+          "retainedNative": 3,
+          "retainedDocs": 0,
+          "used": 308,
+          "budgetCompliant": true
+        },
+        "B_raw": {
+          "retainedNative": 3,
+          "retainedDocs": 7,
+          "used": 3866,
+          "budgetCompliant": true,
+          "provenancePreserved": false
+        },
+        "C_normalized": {
+          "retainedNative": 3,
+          "retainedDocs": 1,
+          "relevantDocHits": 1,
+          "availableRelevantDocs": 1,
+          "falseAssociations": 0,
+          "provenancePreserved": true,
+          "used": 860,
+          "budgetCompliant": true,
+          "invalidEvidenceRefs": 0
+        }
+      }
+    }
+  ]
+}

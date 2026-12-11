@@ -1,6 +1,6 @@
 # ADR — External MCP Intelligence Federation
 
-- **Status:** Accepted for F15-R1 research; production integration **NOT_IMPLEMENTED**
+- **Status:** Accepted; F15-R2 implements SNAPSHOT foundation + SAP docs provider (LIVE_OPT_IN still **NOT_IMPLEMENTED**)
 - **Date:** 2026-12-11
 - **Iteration:** F15-R1
 - **Related:** `intelligence-provider-lifecycle-adr.md`, `evidence-and-observation-model-adr.md`, `provider-security-and-trust-policy.md`, `canonical-identity-and-correlation-adr.md`, F14.4–F14.7 specs

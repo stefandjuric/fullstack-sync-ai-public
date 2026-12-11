@@ -1,0 +1,46 @@
+{
+  "iteration": "F15-R2",
+  "measuredAt": "2026-12-11T08:12:24.910Z",
+  "mechanism": "docker run --network=none",
+  "provisionDir": "/home/stefan/Desktop/fssync-worktrees/f15-r2-external-mcp-foundation/.local/providers/sap-cap-mcp",
+  "claims": {
+    "offlineFlagConfigured": true,
+    "offlineExecutionSucceeded": true,
+    "zeroOutboundConnectionAttemptsObserved": false,
+    "outboundAccessBlockedByContainment": true
+  },
+  "steps": {
+    "startup_and_search": {
+      "exitCode": 0,
+      "ms": 1809,
+      "stdoutChars": 1373,
+      "stderrPreview": "Using: /prov/node_modules/@cap-js/mcp-server/embeddings/BAAI--bge-small-en-v1.5/349a4120444f7a59151d6f69763fc78ee9413fe5\n",
+      "stdoutPreview": "[@cap-js/ai] - Vector embedding ONNX model initialized\nheadingPath: Reflecting CDS Models > cds. linked .classes\nsource: https://cap.cloud.sap/docs/node.js/cds-reflect#mixin\n\nProvided a convenient way to enhance one or more of the builtin classes with additional methods.\nUse it like that:\n\n```js\nconst cds = require ('@sap/cds')\n\n// simplistic csn2cdl enablement\ncds.linked.classes .mixin (\n  class ",
+      "relevant": true
+    },
+    "repeated_warm_query": {
+      "exitCode": 0,
+      "ms": 1899,
+      "stdoutChars": 1312,
+      "stderrPreview": "Using: /prov/node_modules/@cap-js/mcp-server/embeddings/BAAI--bge-small-en-v1.5/349a4120444f7a59151d6f69763fc78ee9413fe5\n",
+      "stdoutPreview": "[@cap-js/ai] - Vector embedding ONNX model initialized\nheadingPath: Transaction Management\nsource: https://cap.cloud.sap/docs/node.js/cds-tx#manual-transactions\n\nUse `cds.tx()` to start and commit transactions manually, if you need to ensure two or more queries to run in a single transaction. The easiest way to achieve this is shown below:\n\n```js\ncds.tx (async ()=>{\n  const [ Emily ] = await db.in",
+      "relevant": true
+    },
+    "missing_cache_failure": {
+      "exitCode": 0,
+      "ms": 1687,
+      "stdoutChars": 7,
+      "stderrPreview": "Using: /prov/node_modules/@cap-js/mcp-server/embeddings/BAAI--bge-small-en-v1.5/349a4120444f7a59151d6f69763fc78ee9413fe5\n[@cap-js/ai] - Embedding model 'BAAI/bge-small-en-v1.5' is not available in '/tmp/empty-home/.cds/models/BAAI/bge-small-en-v1.5'. Downloading it now; startup is blocked until it finishes and may take a while for large models.\nError: Failed to provision embedding model 'BAAI/bge-",
+      "stdoutPreview": "EXIT:1\n",
+      "relevant": false
+    }
+  },
+  "summary": {
+    "overall": "VERIFIED_CONTAINED_OFFLINE",
+    "notes": [
+      "Outbound blocked by Docker --network=none containment.",
+      "Does not prove zero connection attempts without packet capture.",
+      "Missing-cache case expected to fail without model/embeddings under offline flag."
+    ]
+  }
+}

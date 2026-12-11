@@ -1,0 +1,15 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:40:00.000Z",
+  "checks": [
+    { "id": "path-traversal", "result": "PASS", "coverage": "source-location.test + path-safety" },
+    { "id": "symlink-escape", "result": "PASS", "coverage": "source-location.test" },
+    { "id": "oversized-source", "result": "PASS", "coverage": "source-location.test" },
+    { "id": "cross-project-isolation", "result": "PASS", "coverage": "resolveContainedPath + index walk" },
+    { "id": "no-automatic-compiler", "result": "PASS", "coverage": "import/enrich paths read-only; enrichment script eval-only" },
+    { "id": "no-target-execution", "result": "PASS", "coverage": "existing no-execute suite" },
+    { "id": "LIVE_OPT_IN-rejected", "result": "PASS", "coverage": "preserved F15-R2 defaults" },
+    { "id": "credential-redaction", "result": "PASS", "coverage": "MCP stdio response has no SECRET_SENTINEL / private key markers" },
+    { "id": "mcp-inventory-19", "result": "PASS", "coverage": "cap-source-navigation-stdio.test.ts" }
+  ]
+}

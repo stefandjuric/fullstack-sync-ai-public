@@ -1,0 +1,47 @@
+{
+  "iteration": "F15.3.1",
+  "measuredAt": "2026-12-11T11:50:00.000Z",
+  "profiles": {
+    "unprovisionedStandardVitest": {
+      "testFiles": "122 passed | 1 skipped",
+      "passed": 1042,
+      "failed": 0,
+      "skipped": 17,
+      "durationSec": 657.71,
+      "note": "Authentic CAP describe blocks skip without provisioned corpus; do not sum with provisioned totals."
+    },
+    "provisionedAuthenticCapPlusNavigation": {
+      "tests": [
+        "packages/eval/src/f14-8-authentic-eval.test.ts",
+        "packages/eval/src/f15-3-source-location-eval.test.ts",
+        "packages/eval/src/f15-3-1-source-navigation-eval.test.ts"
+      ],
+      "passed": 19,
+      "failed": 0,
+      "note": "Includes cds-v9 and cds-v10 enriched navigation blocks after provision+enrich."
+    },
+    "mcpSuite": {
+      "scope": "apps/mcp-server",
+      "passed": 84,
+      "failed": 0,
+      "note": "Prior F15.3 MCP suite was 83; +1 stdio navigation test. Inventory 19. Do not sum with standard Vitest."
+    },
+    "noExecute": { "passed": 17, "failed": 0 },
+    "typecheck": "PASS",
+    "workspaceBuild": "PASS",
+    "packPreview": "PASS",
+    "releaseExportPlan": "REVIEW_REQUIRED / NOT_READY_FOR_PUBLICATION",
+    "exportReviewRequired": {
+      "count": 8,
+      "blockingSecrets": false,
+      "notes": [
+        ".prettierignore and credential-sentinel.env fixture remain review-required unsupported types (pre-existing)",
+        "New/known .cds fixtures classified unsupported file type — expected, not secret leakage",
+        "AGENTS.md review flag preserved without weakening detection"
+      ]
+    }
+  },
+  "graphSchema": "1.1.0",
+  "bm25Index": "1.1.0",
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+}

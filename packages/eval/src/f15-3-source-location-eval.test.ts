@@ -170,13 +170,26 @@ describe.skipIf(!authenticLocationsAvailable())('F15.3 authentic source location
     expect(books2?.location?.locationFreshness).toBe('missing-source');
   });
 
-  it('default F14.8 artifacts without locations stay unresolved diagnostics, not fabricated', () => {
+  it('default F14.8 artifacts without $location resolve via index without false paths', () => {
     const root = tmpCopy('bookshop');
     const defaultArtifact = path.join(evalRoot, 'generated/bookshop/v9/model.csn.json');
     const snap = importLocated(root, defaultArtifact);
+    // F15.3.1: ordinary CSN may gain index-backed starts; never invent absolute/escape paths.
     const withStart = snap.definitions.filter((d) => d.location?.startLine != null);
-    // Default compile has no $location — zero fabricated starts.
-    expect(withStart.length).toBe(0);
-    expect(snap.diagnostics.some((d) => d.code === 'source-location-missing')).toBe(true);
+    expect(withStart.length).toBeGreaterThan(0);
+    for (const def of withStart) {
+      expect(def.location?.resolvedPath?.startsWith('/') || def.location?.resolvedPath?.includes('..')).toBe(
+        false,
+      );
+      expect(def.location?.resolvedPath?.endsWith('.cds')).toBe(true);
+    }
+    const books = snap.definitions.find((d) => d.qualifiedName === 'sap.capire.bookshop.Books');
+    expect(books?.location?.resolvedPath).toBe('db/schema.cds');
+    // Normalize still emits missing-$location diagnostics for definitions lacking compiler coords.
+    expect(
+      snap.diagnostics.some(
+        (d) => d.code === 'source-location-missing' || d.code === 'source-location-unresolved',
+      ),
+    ).toBe(true);
   });
 });

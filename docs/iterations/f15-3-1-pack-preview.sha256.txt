@@ -1,0 +1,1 @@
+c2ce33772936ad78cded29b6c0c49c0bb2a774c65b3061b3cefc764f5cd402e2  .local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz

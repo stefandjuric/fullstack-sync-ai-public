@@ -1,4 +1,4 @@
-import type { ProviderDiagnostic } from '../types.js';
+import type { ProviderDiagnostic, ResolvedSourceLocation } from '../types.js';
 import type {
   CsnDefinitionProjection,
   CsnImportSnapshot,
@@ -6,6 +6,37 @@ import type {
   CsnRelationshipProjection,
 } from './types.js';
 import { CSN_PROVIDER_ID, CSN_SCHEMA_VERSION } from './types.js';
+
+function locationFields(
+  location: ResolvedSourceLocation | undefined,
+): Pick<
+  CsnDefinitionProjection,
+  | 'file'
+  | 'startLine'
+  | 'startColumn'
+  | 'endLine'
+  | 'endColumn'
+  | 'spanCompleteness'
+  | 'origin'
+  | 'freshness'
+  | 'confidence'
+> {
+  if (!location) return {};
+  const startLine = location.startLine ?? location.span?.startLine;
+  const startColumn = location.startColumn ?? location.span?.startColumn;
+  return {
+    ...(location.resolvedPath ? { file: location.resolvedPath } : {}),
+    ...(startLine !== undefined ? { startLine } : {}),
+    ...(startColumn !== undefined ? { startColumn } : {}),
+    ...(location.span
+      ? { endLine: location.span.endLine, endColumn: location.span.endColumn }
+      : {}),
+    ...(location.spanCompleteness ? { spanCompleteness: location.spanCompleteness } : {}),
+    ...(location.locationOrigin ? { origin: location.locationOrigin } : {}),
+    ...(location.locationFreshness ? { freshness: location.locationFreshness } : {}),
+    ...(location.confidence ? { confidence: location.confidence } : {}),
+  };
+}
 
 /**
  * Redacted projection: useful semantic evidence without raw artifact dumps or sensitive values.
@@ -19,6 +50,7 @@ export function projectCsnModel(snapshot: CsnImportSnapshot): CsnProjection {
     operationCount: d.operations.length,
     annotationKeys: d.annotations.map((a) => a.key),
     locationResolution: d.location?.resolution,
+    ...locationFields(d.location),
   }));
 
   const relationships: CsnRelationshipProjection[] = snapshot.relationships.map((r) => ({
@@ -39,6 +71,9 @@ export function projectCsnModel(snapshot: CsnImportSnapshot): CsnProjection {
   if (snapshot.unsupported.length > 0) {
     notes.push(`Unsupported definitions: ${snapshot.unsupported.length}`);
   }
+  notes.push(
+    'Definition locations are compiler coordinates. start-only is a point; name-token covers the declaration name.',
+  );
 
   const diagnostics: ProviderDiagnostic[] = snapshot.diagnostics.map((d) => ({
     code: d.code,

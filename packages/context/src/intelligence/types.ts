@@ -45,6 +45,22 @@ export interface IntelligenceCsnItem {
   readonly currency: EvidenceCurrency;
   readonly untrustedSourceData: true;
   readonly runtimeProven: false;
+  /** Project-relative CDS file for the definition location (F15.3). */
+  readonly file?: string;
+  readonly startLine?: number;
+  readonly startColumn?: number;
+  readonly endLine?: number;
+  readonly endColumn?: number;
+  readonly spanCompleteness?: 'start-only' | 'name-token' | 'declaration-verified';
+  readonly origin?:
+    | 'compiler-declared'
+    | 'source-verified'
+    | 'inferred'
+    | 'ambiguous'
+    | 'unresolved';
+  /** Source-file currency of the definition location. Distinct from `currency`. */
+  readonly freshness?: 'current' | 'stale' | 'missing-source' | 'unknown';
+  readonly confidence?: 'high' | 'medium' | 'low';
 }
 
 export interface IntelligenceODataItem {

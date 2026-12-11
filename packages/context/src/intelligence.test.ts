@@ -461,4 +461,41 @@ describe('F14.7 load and assemble', () => {
     );
     expect(JSON.stringify(tight).length).toBeLessThanOrEqual(4_000);
   });
+
+  it('F15.3 — packs CDS location fields on selected CSN items', () => {
+    const root = tmp();
+    fs.mkdirSync(path.join(root, 'db'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+    fs.copyFileSync(
+      path.join(intelFixtures, 'csn/located-schema.cds'),
+      path.join(root, 'db/located-schema.cds'),
+    );
+    fs.copyFileSync(
+      path.join(intelFixtures, 'csn/located.csn.json'),
+      path.join(root, 'model/located.csn.json'),
+    );
+    const snap = importCsnArtifact({
+      projectRoot: root,
+      projectId: 'ctx-loc',
+      artifactPath: 'model/located.csn.json',
+      sourceSnapshotId: 'snap-loc',
+      nowIso: NOW,
+    });
+    persistCsnImportSnapshot(root, snap);
+    const contribution = loadPassiveIntelligenceContribution({
+      projectRoot: root,
+      projectId: 'ctx-loc',
+    });
+    const books = contribution.csn.find((item) => item.qualifiedName === 'demo.located.Books');
+    expect(books?.file).toBe('db/located-schema.cds');
+    expect(books?.startLine).toBe(3);
+    expect(books?.startColumn).toBe(8);
+    expect(books?.endLine).toBe(3);
+    expect(books?.endColumn).toBe(13);
+    expect(books?.spanCompleteness).toBe('name-token');
+    expect(books?.origin).toBe('source-verified');
+    expect(books?.freshness).toBe('current');
+    expect(books?.confidence).toBe('high');
+    expect(books?.runtimeProven).toBe(false);
+  });
 });

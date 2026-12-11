@@ -1,0 +1,42 @@
+{
+  "definitions": {
+    "demo.adversarial.alpha.Books": {
+      "kind": "entity",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "title": { "type": "cds.String", "length": 80 }
+      }
+    },
+    "demo.adversarial.beta.Books": {
+      "kind": "entity",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "title": { "type": "cds.String", "length": 80 }
+      }
+    },
+    "AdversarialService": { "kind": "service" },
+    "AdversarialService.AlphaBooks": {
+      "kind": "entity",
+      "projection": { "from": "demo.adversarial.alpha.Books" }
+    },
+    "AdversarialService.BetaBooks": {
+      "kind": "entity",
+      "projection": { "from": "demo.adversarial.beta.Books" }
+    },
+    "AdversarialService.collide": {
+      "kind": "action",
+      "params": { "name": { "type": "cds.String" } },
+      "returns": { "type": "cds.String" }
+    },
+    "TwinService": { "kind": "service" },
+    "TwinService.collide": {
+      "kind": "action",
+      "params": { "name": { "type": "cds.String" } },
+      "returns": { "type": "cds.String" }
+    },
+    "Books": {
+      "kind": "entity",
+      "elements": { "ID": { "key": true, "type": "cds.UUID" } }
+    }
+  }
+}

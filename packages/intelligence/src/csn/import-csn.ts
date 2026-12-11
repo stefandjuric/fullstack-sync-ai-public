@@ -12,6 +12,7 @@ import type {
 import { INTELLIGENCE_SCHEMA_VERSION } from '../types.js';
 import { defaultAnnotationAllowlist } from './annotations.js';
 import { asRecord, normalizeCsnDefinitions } from './normalize.js';
+import { enrichCsnSnapshotLocations } from './source-location.js';
 import type {
   CsnImportLimits,
   CsnImportRequest,
@@ -299,6 +300,13 @@ export function importCsnArtifact(request: CsnImportRequest): CsnImportSnapshot 
   });
   diagnostics.push(...normalized.diagnostics);
 
+  const enriched = enrichCsnSnapshotLocations(normalized.definitions, {
+    projectRoot: request.projectRoot,
+    sourceSnapshotId: request.sourceSnapshotId,
+    maxBytes,
+  });
+  diagnostics.push(...enriched.diagnostics);
+
   let completeness: AnalysisCompleteness = 'complete';
   if (normalized.unsupported.length > 0 || normalized.annotationOmissionCount > 0) {
     completeness = 'partial';
@@ -349,6 +357,7 @@ export function importCsnArtifact(request: CsnImportRequest): CsnImportSnapshot 
       note: 'Passive CSN import; imported-tool-claim; not runtime-verified.',
       untrustedSourceData: true,
     },
+    ...enriched.evidence,
   ];
   const evidenceSafe = evidence;
 
@@ -372,7 +381,7 @@ export function importCsnArtifact(request: CsnImportRequest): CsnImportSnapshot 
       definitionCount: normalized.definitions.length,
       contentHash: modelContentHash,
     },
-    definitions: normalized.definitions,
+    definitions: enriched.definitions,
     relationships: normalized.relationships,
     diagnostics,
     completeness,

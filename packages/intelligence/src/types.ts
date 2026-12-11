@@ -147,6 +147,27 @@ export interface SourceSpan {
   readonly endColumn: number;
 }
 
+/** How much of a declaration the coordinates actually cover. */
+export const SPAN_COMPLETENESS = ['start-only', 'name-token', 'declaration-verified'] as const;
+export type SpanCompleteness = (typeof SPAN_COMPLETENESS)[number];
+
+/** Where a source coordinate came from. */
+export const LOCATION_ORIGINS = [
+  'compiler-declared',
+  'source-verified',
+  'inferred',
+  'ambiguous',
+  'unresolved',
+] as const;
+export type LocationOrigin = (typeof LOCATION_ORIGINS)[number];
+
+/** Whether the coordinate still matches the CDS file it names. */
+export const LOCATION_FRESHNESS = ['current', 'stale', 'missing-source', 'unknown'] as const;
+export type LocationFreshness = (typeof LOCATION_FRESHNESS)[number];
+
+export const LOCATION_CONFIDENCE = ['high', 'medium', 'low'] as const;
+export type LocationConfidence = (typeof LOCATION_CONFIDENCE)[number];
+
 export interface ResolvedSourceLocation {
   readonly originalUri?: string;
   readonly resolvedPath?: string;
@@ -154,6 +175,21 @@ export interface ResolvedSourceLocation {
   readonly resolution: 'resolved' | 'unresolved' | 'rejected';
   readonly rejectionReason?: string;
   readonly artifactIndex?: number;
+  /** 1-based start line copied from the compiler location when the line is known. */
+  readonly startLine?: number;
+  /** 1-based start column. Present whenever startLine is known. */
+  readonly startColumn?: number;
+  /**
+   * `start-only` is a point coordinate (end equals start).
+   * `name-token` is the compiler end of the declaration name.
+   * `declaration-verified` is reserved for an independently checked declaration extent.
+   */
+  readonly spanCompleteness?: SpanCompleteness;
+  readonly locationOrigin?: LocationOrigin;
+  /** SHA-256 of the CDS file bytes used for verification, when the file was read. */
+  readonly sourceFingerprint?: string;
+  readonly locationFreshness?: LocationFreshness;
+  readonly confidence?: LocationConfidence;
 }
 
 export interface SymbolSpanRef {

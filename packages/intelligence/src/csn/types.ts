@@ -4,10 +4,14 @@ import type {
   AnalysisCompleteness,
   ArtifactAvailability,
   FreshnessState,
+  LocationConfidence,
+  LocationFreshness,
+  LocationOrigin,
   ProviderDiagnostic,
   ProviderInputArtifact,
   ResolvedSourceLocation,
   SourceInventory,
+  SpanCompleteness,
 } from '../types.js';
 
 export const CSN_PROVIDER_ID = 'sap-csn' as const;
@@ -201,6 +205,16 @@ export interface CsnDefinitionProjection {
   readonly operationCount: number;
   readonly annotationKeys: readonly string[];
   readonly locationResolution?: ResolvedSourceLocation['resolution'];
+  /** Project-relative CDS file for the definition location, when known. */
+  readonly file?: string;
+  readonly startLine?: number;
+  readonly startColumn?: number;
+  readonly endLine?: number;
+  readonly endColumn?: number;
+  readonly spanCompleteness?: SpanCompleteness;
+  readonly origin?: LocationOrigin;
+  readonly freshness?: LocationFreshness;
+  readonly confidence?: LocationConfidence;
 }
 
 export interface CsnRelationshipProjection {

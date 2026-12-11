@@ -310,3 +310,30 @@ describe('F14.3 additional CSN scenarios', () => {
     expect(loaded.snapshot?.cacheKey).toBe(snap.cacheKey);
   });
 });
+
+describe('F15.3 compiler location semantics', () => {
+  it('keeps an omitted end as a start-only point and does not claim source-verified', () => {
+    const snap = importCsnArtifact(baseRequest('bookshop.csn.json'));
+    const books = snap.definitions.find((d) => d.qualifiedName === 'sap.capire.bookshop.Books');
+    expect(books?.location?.startLine).toBe(5);
+    expect(books?.location?.startColumn).toBe(1);
+    expect(books?.location?.spanCompleteness).toBe('start-only');
+    expect(books?.location?.span?.endLine).toBe(books?.location?.span?.startLine);
+    expect(books?.location?.span?.endColumn).toBe(books?.location?.span?.startColumn);
+    expect(books?.location?.locationOrigin).toBe('compiler-declared');
+    expect(books?.location?.locationFreshness).toBe('stale');
+    expect(books?.location?.confidence).toBe('low');
+    expect(books?.location?.sourceFingerprint).toMatch(/^[a-f0-9]{64}$/);
+
+    const projected = projectCsnModel(snap).definitions.find(
+      (d) => d.qualifiedName === 'sap.capire.bookshop.Books',
+    );
+    expect(projected?.file).toBe('db/schema.cds');
+    expect(projected?.startLine).toBe(5);
+    expect(projected?.endLine).toBe(5);
+    expect(projected?.spanCompleteness).toBe('start-only');
+    expect(projected?.origin).toBe('compiler-declared');
+    expect(projected?.freshness).toBe('stale');
+    expect(projected?.confidence).toBe('low');
+  });
+});

@@ -123,6 +123,11 @@ export {
 } from './csn/import-csn.js';
 
 export {
+  enrichCsnSnapshotLocations,
+  verifyDeclarationLocation,
+} from './csn/source-location.js';
+
+export {
   abortCsnPersistAfterTempWrite,
   csnArtifactDir,
   csnCurrentPath,
@@ -350,6 +355,12 @@ export {
   type LoadCsnResult,
 } from './csn/types.js';
 
+export type {
+  SourceLocationEnrichment,
+  VerifyDeclarationLocationRequest,
+  VerifyDeclarationLocationResult,
+} from './csn/source-location.js';
+
 export * from './external-mcp/index.js';
 
 export {
@@ -360,8 +371,12 @@ export {
   FRESHNESS_STATES,
   INTELLIGENCE_SCHEMA_VERSION,
   LIFECYCLE_STAGES,
+  LOCATION_CONFIDENCE,
+  LOCATION_FRESHNESS,
+  LOCATION_ORIGINS,
   PROVIDER_KINDS,
   PROVIDER_READINESS_FLAGS,
+  SPAN_COMPLETENESS,
   SARIF_PROVIDER_ID,
   SARIF_PROVIDER_VERSION,
   type AnalysisCompleteness,
@@ -372,6 +387,9 @@ export {
   type ExternalAnalysisRun,
   type FreshnessState,
   type LoadSarifResult,
+  type LocationConfidence,
+  type LocationFreshness,
+  type LocationOrigin,
   type NormalizedFinding,
   type NormalizedSeverity,
   type ProducerSeverity,
@@ -392,5 +410,6 @@ export {
   type SarifTool,
   type SourceInventory,
   type SourceSpan,
+  type SpanCompleteness,
   type SymbolSpanRef,
 } from './types.js';

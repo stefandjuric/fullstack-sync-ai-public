@@ -1,0 +1,56 @@
+{
+  "iteration": "F15-R1",
+  "measuredAt": "2026-12-11T03:44:01Z",
+  "subject": {
+    "repository": "https://github.com/SonarSource/sonarqube-mcp-server",
+    "docsTools": "https://docs.sonarsource.com/sonarqube-mcp-server/reference/tools",
+    "docsEnv": "https://docs.sonarsource.com/sonarqube-mcp-server/reference/environment-variables",
+    "researchedRelease": "1.34.0.5518",
+    "researchedCommit": "0e9e75ee4d54ab80732dd215a5dcf8a935e075a6"
+  },
+  "usefulEvidenceCandidates": [
+    {"capability": "existingIssues", "toolset": "issues", "claimClass": "imported-tool-claim", "value": "high"},
+    {"capability": "potentialBugs", "toolset": "issues", "claimClass": "imported-tool-claim", "value": "high"},
+    {"capability": "vulnerabilities", "toolset": "issues / security-hotspots / dependency-risks", "claimClass": "imported-tool-claim", "value": "high"},
+    {"capability": "securityHotspots", "toolset": "security-hotspots", "claimClass": "imported-tool-claim", "value": "high"},
+    {"capability": "qualityGates", "toolset": "quality-gates", "claimClass": "imported-tool-claim", "value": "medium"},
+    {"capability": "maintainabilityFindings", "toolset": "issues / measures", "claimClass": "imported-tool-claim", "value": "medium"},
+    {"capability": "complexity", "toolset": "measures", "claimClass": "imported-tool-claim", "value": "medium"},
+    {"capability": "codeDuplication", "toolset": "duplications", "claimClass": "imported-tool-claim", "value": "medium"},
+    {"capability": "coverageMetrics", "toolset": "coverage", "claimClass": "imported-tool-claim", "value": "medium", "notes": "Must not be translated into normative COVERED/UNCOVERED requirement satisfaction."},
+    {"capability": "technicalDebt", "toolset": "measures", "claimClass": "imported-tool-claim", "value": "medium"},
+    {"capability": "ruleDescriptions", "toolset": "rules", "claimClass": "imported-tool-claim", "value": "medium"},
+    {"capability": "analysisTimestamps", "toolset": "issues/projects metadata", "claimClass": "imported-tool-claim", "value": "high for freshness"},
+    {"capability": "branchAndProjectIdentities", "toolset": "projects", "claimClass": "imported-tool-claim", "value": "high for correlation"},
+    {"capability": "architectureEvidence", "toolset": "architecture / vortex / cag", "claimClass": "imported-tool-claim", "value": "medium", "notes": "architecture_set is mutating; read-only architecture_get only if available and authorized."}
+  ],
+  "readOnlyConfiguration": {
+    "env": "SONARQUBE_READ_ONLY=true",
+    "effect": "Removes write tools (architecture_set, change_security_hotspot_status, change_sonar_issue_status, create_webhook, start_agentic_readiness_assessment, toggle_automatic_analysis).",
+    "toolsetRestriction": "SONARQUBE_TOOLSETS comma list replaces defaults; projects toolset always enabled.",
+    "annotationWarning": "readOnlyHint annotations are hints, not a security boundary. fssync allowlists must enforce independently."
+  },
+  "credentialHandling": {
+    "common": ["SONARQUBE_TOKEN", "SONARQUBE_ORG", "SONARQUBE_URL / host variants"],
+    "policy": "Never inherit ambient credentials into provider processes. Use explicit isolated env maps. Never log token values."
+  },
+  "compatibility": {
+    "sonarqubeServer": "Supported per Sonar docs",
+    "sonarqubeCloud": "Supported; toolset availability differs",
+    "communityBuild": "NOT_VERIFIED in this iteration — must be checked per toolset before claiming support",
+    "dockerLocal": "Documented sonarsource/sonarqube-mcp image",
+    "externalDependencies": ["Reachable SonarQube backend"]
+  },
+  "licensing": {
+    "observation": "SonarSource distribution; not assumed Apache-2.0. Redistribution/bundling requires dedicated license review.",
+    "commercialSubscription": "Not required by this research iteration; live verification intentionally skipped rather than requiring a commercial Sonar subscription."
+  },
+  "liveBackendVerification": "NOT_VERIFIED",
+  "constraintsHonored": [
+    "Did not start a SonarQube analysis",
+    "Did not invoke mutating operations",
+    "Did not require a commercial Sonar subscription",
+    "Did not manufacture successful integration evidence"
+  ],
+  "mockAbstractionNote": "F15-R1 second-provider tests use an independently authored Sonar-like mock schema. Mock success ≠ live SonarQube MCP compatibility."
+}

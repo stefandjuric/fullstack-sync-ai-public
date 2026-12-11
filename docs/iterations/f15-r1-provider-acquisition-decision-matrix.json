@@ -1,0 +1,201 @@
+{
+  "iteration": "F15-R1",
+  "measuredAt": "2026-12-11T03:44:01Z",
+  "legend": {
+    "A": "Native implementation",
+    "B": "Passive artifact import",
+    "C": "External MCP integration",
+    "D": "Direct vendor API integration",
+    "E": "No integration"
+  },
+  "evaluationCriteria": [
+    "implementationComplexity",
+    "maintenanceBurden",
+    "evidenceQuality",
+    "coverage",
+    "latency",
+    "availability",
+    "offlineSupport",
+    "security",
+    "privacy",
+    "licensing",
+    "externalDependencies",
+    "versionStability",
+    "enterpriseUsability",
+    "contextOptimizationPotential"
+  ],
+  "decisions": [
+    {
+      "capability": "CAP technical documentation grounding",
+      "options": {
+        "A": "Reimplement Capire search/index inside fssync — high maintenance, duplicates SAP investment",
+        "B": "Ship static Capire snapshots — stale quickly; offline-friendly but freshness weak",
+        "C": "Federate @cap-js/mcp-server search_docs under snapshot/live-opt-in — preferred complementary path",
+        "D": "Scrape Capire HTTP — fragile, policy-hostile",
+        "E": "Rely on LLM prior knowledge — hallucinates CAP APIs"
+      },
+      "preferred": "C",
+      "secondary": "B for air-gapped snapshot packs",
+      "rationale": "Official CAP MCP already owns doc embeddings/hybrid search. fssync should normalize results into EvidenceReference and budget them, not rebuild Capire search."
+    },
+    {
+      "capability": "CAP CDS/CSN application model",
+      "options": {
+        "A": "Native CDS parser — valuable later for source spans",
+        "B": "Passive CSN importer (already implemented F14.3) — preferred baseline",
+        "C": "CAP MCP search_model — complementary live compile view, not a replacement",
+        "D": "cds CLI automation in production refresh — rejected by no-execution policy",
+        "E": "None — unacceptable for SAP differentiation"
+      },
+      "preferred": "B",
+      "secondary": "C only under explicit research/production authorization after compiler isolation review; A for source-location enrichment later",
+      "rationale": "Do not replace existing SAP CSN importer merely because search_model exists. Passive CSN remains the offline-reproducible artifact path."
+    },
+    {
+      "capability": "OData service metadata",
+      "options": {
+        "A": "Native $metadata client — rejected (network default deny)",
+        "B": "Passive EDMX importer (F14.5.1/F15.1) — preferred",
+        "C": "Fiori MCP download_odata_service_metadata — live remote, mutating filesystem",
+        "D": "Direct SAP gateway API — same risks as C",
+        "E": "None"
+      },
+      "preferred": "B",
+      "secondary": "E for automatic live fetch",
+      "rationale": "Existing multi-service OData inventory is the right acquisition mode. Live metadata download remains an explicit future SNAPSHOT acquisition candidate, not ordinary context."
+    },
+    {
+      "capability": "Static analysis findings",
+      "options": {
+        "A": "Reimplement analyzers — out of scope",
+        "B": "SARIF import (F14.2) — preferred vendor-neutral path",
+        "C": "SonarQube MCP issues/hotspots — complementary portfolio metrics",
+        "D": "Sonar Web API direct — duplicates MCP with more custom code",
+        "E": "None"
+      },
+      "preferred": "B",
+      "secondary": "C when Sonar-specific metrics/gates are needed and backend authorized",
+      "rationale": "Preserve SARIF as vendor-neutral mechanism. Sonar MCP is additive, not a SARIF replacement."
+    },
+    {
+      "capability": "UI5 API / guidelines knowledge",
+      "options": {
+        "A": "Native UI5 knowledge base — costly",
+        "B": "Passive API JSON dumps — possible offline packs",
+        "C": "UI5 MCP read-only tools — preferred specialized path",
+        "D": "Direct sdk.openui5.org scrape — fragile",
+        "E": "None"
+      },
+      "preferred": "C",
+      "secondary": "B for air-gapped",
+      "rationale": "Official UI5 MCP owns version-aware API reference. Allowlist read-only tools; deny scaffolding by default."
+    },
+    {
+      "capability": "Fiori app generation / modification",
+      "options": {
+        "A": "Native generators — huge scope",
+        "B": "Passive manifests only — insufficient for generation",
+        "C": "Fiori tools MCP mutating tools — agent-side, not fssync production default",
+        "D": "Yeoman generators via API — process execution heavy",
+        "E": "Leave to agent-configured Fiori MCP"
+      },
+      "preferred": "E",
+      "secondary": "C only as future SNAPSHOT/LIVE_OPT_IN with strong allowlists",
+      "rationale": "Mutating generation is outside fssync ownership of application understanding. Prefer agent-direct use unless normalized evidence is required."
+    },
+    {
+      "capability": "Component story / UI catalog evidence",
+      "options": {
+        "A": "Native CSF parser — possible later",
+        "B": "Storybook index.json / CSF artifact import — preferred first",
+        "C": "Storybook MCP while Storybook runs — complementary",
+        "D": "Chromatic API — hosted dependency",
+        "E": "None"
+      },
+      "preferred": "B",
+      "secondary": "C",
+      "rationale": "Passive story manifests beat requiring a live Storybook process for ordinary context."
+    },
+    {
+      "capability": "Runtime error observations",
+      "options": {
+        "A": "Native log parsers — limited",
+        "B": "Exported Sentry/issue JSON — preferred offline",
+        "C": "Sentry MCP — preferred when live debugging authorized",
+        "D": "Sentry REST API direct — more custom auth code",
+        "E": "None"
+      },
+      "preferred": "B then C",
+      "rationale": "Snapshot exports first; live MCP only under LIVE_OPT_IN with PII redaction."
+    },
+    {
+      "capability": "Metrics / dashboard observations",
+      "options": {
+        "A": "Native PromQL engine — no",
+        "B": "Exported panel/JSON snapshots — preferred offline",
+        "C": "Grafana MCP — complementary live",
+        "D": "Grafana HTTP API direct",
+        "E": "None until runtime track"
+      },
+      "preferred": "E short-term; B/C later",
+      "rationale": "Defer behind SAP CAP track unless a bounded SAP eval dependency appears."
+    },
+    {
+      "capability": "Development lifecycle (PR/issue/CI)",
+      "options": {
+        "A": "Native git/gh wrappers — partial already possible",
+        "B": "Exported PR/check JSON — possible",
+        "C": "GitHub MCP read-only toolsets — complementary",
+        "D": "GitHub REST/GraphQL direct",
+        "E": "Leave to agent GitHub MCP"
+      },
+      "preferred": "E short-term; C later for normalized CI evidence",
+      "rationale": "Do not let lifecycle MCP replace local change-impact graph."
+    }
+  ],
+  "architectureAlternatives": [
+    {
+      "id": "A",
+      "name": "Independent MCP servers configured directly in the AI agent",
+      "verdict": "Accepted as complementary agent UX; insufficient alone for fssync-owned correlation/budgeting/provenance."
+    },
+    {
+      "id": "B",
+      "name": "FullStack Sync AI acting as MCP client toward approved external providers",
+      "verdict": "Accepted preferred federation path for SNAPSHOT and future LIVE_OPT_IN acquisition."
+    },
+    {
+      "id": "C",
+      "name": "Direct library integration / undocumented internal imports",
+      "verdict": "Rejected as default; prefer stable MCP protocol boundaries."
+    },
+    {
+      "id": "D",
+      "name": "Forking upstream implementations",
+      "verdict": "Rejected unless measured requirements force it."
+    },
+    {
+      "id": "E",
+      "name": "Explicit external snapshot acquisition",
+      "verdict": "Accepted initial production-oriented model after foundation lands."
+    },
+    {
+      "id": "F",
+      "name": "Hybrid snapshot + authorized live acquisition",
+      "verdict": "Accepted long-term; live never silent on ordinary context requests."
+    },
+    {
+      "id": "proxy",
+      "name": "Transparent MCP proxy exposing all external tools",
+      "verdict": "Rejected — confused deputy, unbounded tool surface, no evidence normalization."
+    }
+  ],
+  "globalRules": [
+    "Do not automatically prefer MCP when a standard artifact provides better evidence.",
+    "Preserve SARIF as vendor-neutral static analysis ingress.",
+    "Do not replace SAP CSN or OData importers because SAP MCP offers model/docs search.",
+    "Default external integrations to DISABLED.",
+    "No arbitrary tool execution endpoint.",
+    "No second authoritative graph/retrieval/evidence identity system."
+  ]
+}

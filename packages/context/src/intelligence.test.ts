@@ -499,6 +499,56 @@ describe('F14.7 load and assemble', () => {
     expect(books?.runtimeProven).toBe(false);
   });
 
+  it('F15.4 — CSN contribution exposes budgeted semantic lineage fields', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-ctx-lineage-'));
+    tempDirs.push(root);
+    fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+    fs.cpSync(path.join(intelFixtures, 'csn/lineage-src'), root, { recursive: true });
+    fs.copyFileSync(
+      path.join(intelFixtures, 'csn/lineage-model.csn.json'),
+      path.join(root, 'model/lineage.csn.json'),
+    );
+    const snap = importCsnArtifact({
+      projectRoot: root,
+      projectId: 'ctx-lineage',
+      artifactPath: 'model/lineage.csn.json',
+      sourceSnapshotId: 'snap-lineage',
+      sourceSnapshotContentHash: 'lin-hash',
+      inventory: {
+        inventoryContentHash: 'lin-hash',
+        files: new Set([
+          'db/schema.cds',
+          'db/extra-aspects.cds',
+          'extensions/products-extend.cds',
+          'srv/catalog-service.cds',
+          'model/lineage.csn.json',
+        ]),
+      },
+      nowIso: NOW,
+    });
+    persistCsnImportSnapshot(root, snap);
+    const contribution = loadPassiveIntelligenceContribution({
+      projectRoot: root,
+      projectId: 'ctx-lineage',
+    });
+    const products = contribution.csn.find(
+      (item) => item.qualifiedName === 'fssync.lineage.Products',
+    );
+    expect(products?.includes).toEqual(['fssync.lineage.Audited', 'fssync.lineage.Named']);
+    expect(
+      products?.elementOrigins?.some(
+        (o) => o.elementName === 'createdAt' && o.originKind === 'aspect-contributed',
+      ),
+    ).toBe(true);
+    expect(products?.lineage?.some((e) => e.kind === 'includes-aspect')).toBe(true);
+
+    const projected = contribution.csn.find(
+      (item) => item.qualifiedName === 'CatalogService.Products',
+    );
+    expect(projected?.projectionSource).toBe('fssync.lineage.Products');
+    expect(projected?.lineage?.some((e) => e.kind === 'projected-from')).toBe(true);
+  });
+
   it('F15-R2 threshold re-eval — CAP-relevant seeds still retain sapDocs; weak FE seeds do not', () => {
     const contribution: PassiveIntelligenceContribution = {
       generationConsistencyRef: 'coherent',

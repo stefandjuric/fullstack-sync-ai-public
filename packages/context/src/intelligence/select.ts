@@ -147,9 +147,39 @@ export function selectTaskRelevantIntelligence(
     needles.exactQualified.size > 0 || needles.tokens.size > 0 || needles.files.size > 0;
 
   let scoredCsn = contribution.csn
-    .map((item) => ({ item, score: scoreName(item.qualifiedName, needles) }))
+    .map((item) => {
+      const direct = scoreName(item.qualifiedName, needles);
+      let score = direct;
+      // F15.4: also score projection/include/lineage identities for CAP tasks.
+      if (item.projectionSource) {
+        score = Math.max(score, Math.floor(scoreName(item.projectionSource, needles) * 0.95));
+      }
+      for (const inc of item.includes ?? []) {
+        score = Math.max(score, Math.floor(scoreName(inc, needles) * 0.9));
+      }
+      for (const origin of item.elementOrigins ?? []) {
+        if (origin.originQualifiedName) {
+          score = Math.max(
+            score,
+            Math.floor(scoreName(origin.originQualifiedName, needles) * 0.85),
+          );
+        }
+      }
+      const exactSubject =
+        needles.exactQualified.has(item.qualifiedName) ||
+        needles.exactQualified.has(normalizeToken(item.qualifiedName))
+          ? 1
+          : 0;
+      return { item, score, exactSubject, direct };
+    })
     .filter((x) => (hasNeedles ? x.score > 0 : true))
-    .sort((a, b) => b.score - a.score || a.item.qualifiedName.localeCompare(b.item.qualifiedName));
+    .sort(
+      (a, b) =>
+        b.exactSubject - a.exactSubject ||
+        b.direct - a.direct ||
+        b.score - a.score ||
+        a.item.qualifiedName.localeCompare(b.item.qualifiedName),
+    );
   // Prefer exact qualified hits over ambiguous short-name matches.
   if (scoredCsn.some((x) => x.score >= 80)) {
     scoredCsn = scoredCsn.filter((x) => x.score >= 80);

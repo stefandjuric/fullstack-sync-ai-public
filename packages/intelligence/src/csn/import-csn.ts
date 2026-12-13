@@ -11,6 +11,11 @@ import type {
 } from '../types.js';
 import { INTELLIGENCE_SCHEMA_VERSION } from '../types.js';
 import { defaultAnnotationAllowlist } from './annotations.js';
+import { buildCdsSourceIndex } from './cds-source-index.js';
+import {
+  contributionsFromCdsIndex,
+  resolveCsnLineage,
+} from './lineage.js';
 import { asRecord, normalizeCsnDefinitions } from './normalize.js';
 import { enrichCsnSnapshotLocations } from './source-location.js';
 import type {
@@ -300,12 +305,30 @@ export function importCsnArtifact(request: CsnImportRequest): CsnImportSnapshot 
   });
   diagnostics.push(...normalized.diagnostics);
 
+  const sourceIndex = buildCdsSourceIndex({
+    projectRoot: request.projectRoot,
+    maxBytesPerFile: maxBytes,
+  });
+  diagnostics.push(...sourceIndex.diagnostics);
+
   const enriched = enrichCsnSnapshotLocations(normalized.definitions, {
     projectRoot: request.projectRoot,
     sourceSnapshotId: request.sourceSnapshotId,
     maxBytes,
+    sourceIndex,
   });
   diagnostics.push(...enriched.diagnostics);
+
+  const freshness = computeFreshness(request);
+  const artifactEvidenceId = `ev:csn:${artifactHash.slice(0, 16)}`;
+  const contributions = contributionsFromCdsIndex(sourceIndex.declarations);
+  const lineageResult = resolveCsnLineage(enriched.definitions, {
+    freshness,
+    evidenceIds: [artifactEvidenceId],
+    extensionContributions: contributions.extensionContributions,
+    annotationContributions: contributions.annotationContributions,
+  });
+  diagnostics.push(...lineageResult.diagnostics);
 
   let completeness: AnalysisCompleteness = 'complete';
   if (normalized.unsupported.length > 0 || normalized.annotationOmissionCount > 0) {
@@ -329,28 +352,24 @@ export function importCsnArtifact(request: CsnImportRequest): CsnImportSnapshot 
     intelligenceSchema: INTELLIGENCE_SCHEMA_VERSION,
   });
 
-  const entityNames = normalized.definitions
+  const entityNames = lineageResult.definitions
     .filter((d) => d.kind === 'entity' || d.kind === 'projection')
     .map((d) => d.qualifiedName);
-  const serviceNames = normalized.definitions
+  const serviceNames = lineageResult.definitions
     .filter((d) => d.kind === 'service')
     .map((d) => d.qualifiedName);
-  const operationHints = normalized.definitions.flatMap((d) =>
+  const operationHints = lineageResult.definitions.flatMap((d) =>
     d.operations.map((op) => `${d.qualifiedName}.${op.name}`),
   );
 
   const evidence: EvidenceReference[] = [
     {
-      id: `ev:csn:${artifactHash.slice(0, 16)}`,
+      id: artifactEvidenceId,
       kind: 'file-span',
       directness: 'direct',
       confidence: 'medium',
       freshness:
-        computeFreshness(request) === 'current'
-          ? 'current'
-          : computeFreshness(request) === 'stale'
-            ? 'stale'
-            : 'unknown',
+        freshness === 'current' ? 'current' : freshness === 'stale' ? 'stale' : 'unknown',
       file: contained.relativePosix,
       contentHash: artifactHash,
       sourceSnapshotId: request.sourceSnapshotId,
@@ -378,14 +397,15 @@ export function importCsnArtifact(request: CsnImportRequest): CsnImportSnapshot 
     ],
     modelIdentity: {
       namespaces: normalized.namespaces,
-      definitionCount: normalized.definitions.length,
+      definitionCount: lineageResult.definitions.length,
       contentHash: modelContentHash,
     },
-    definitions: enriched.definitions,
+    definitions: lineageResult.definitions,
     relationships: normalized.relationships,
+    lineage: lineageResult.lineage,
     diagnostics,
     completeness,
-    freshness: computeFreshness(request),
+    freshness,
     claimClass: 'imported-tool-claim',
     unsupported: normalized.unsupported,
     annotationOmissionCount: normalized.annotationOmissionCount,

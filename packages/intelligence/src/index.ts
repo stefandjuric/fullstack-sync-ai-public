@@ -152,6 +152,14 @@ export {
 } from './csn/project.js';
 
 export {
+  contributionsFromCdsIndex,
+  resolveCsnLineage,
+  CSN_LINEAGE_MAX_EDGES,
+  CSN_LINEAGE_MAX_INCLUDE_DEPTH,
+  CSN_LINEAGE_MAX_PROJECTION_CHAIN,
+} from './csn/lineage.js';
+
+export {
   isCsnImportSnapshot,
   validateCsnImportSnapshot,
 } from './csn/validate.js';
@@ -340,6 +348,9 @@ export {
 
 export {
   CSN_DEFINITION_KINDS,
+  CSN_ELEMENT_ORIGIN_KINDS,
+  CSN_LINEAGE_KINDS,
+  CSN_LINEAGE_RESOLUTIONS,
   CSN_PROVIDER_ID,
   CSN_PROVIDER_VERSION,
   CSN_RELATIONSHIP_TYPES,
@@ -352,13 +363,20 @@ export {
   type CsnDefinitionKind,
   type CsnDefinitionProjection,
   type CsnElement,
+  type CsnElementOrigin,
+  type CsnElementOriginKind,
   type CsnImportLimits,
   type CsnImportRequest,
   type CsnImportSnapshot,
+  type CsnLineageEdge,
+  type CsnLineageEdgeProjection,
+  type CsnLineageKind,
+  type CsnLineageResolution,
   type CsnModelIdentity,
   type CsnOperation,
   type CsnParameter,
   type CsnProjection,
+  type CsnProjectionColumn,
   type CsnRelationship,
   type CsnRelationshipProjection,
   type CsnRelationshipType,

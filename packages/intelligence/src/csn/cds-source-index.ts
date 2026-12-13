@@ -20,6 +20,8 @@ export const CDS_INDEX_DECLARATION_KINDS = [
   'function',
   'element',
   'event',
+  'extend',
+  'annotate',
 ] as const;
 export type CdsIndexDeclarationKind = (typeof CDS_INDEX_DECLARATION_KINDS)[number];
 
@@ -71,6 +73,7 @@ const TOP_LEVEL_KINDS = new Set([
   'event',
   'namespace',
   'annotate',
+  'extend',
   'using',
   'context',
 ]);
@@ -604,19 +607,36 @@ function parseTopDeclaration(
     return scan;
   }
 
-  if (kw === 'annotate') {
-    let scan = keyword.end;
+  if (kw === 'annotate' || kw === 'extend') {
+    const name = readName(text, keyword.end);
+    let scan = name ? name.nameEnd : keyword.end;
+    let bodyEnd: Pos | null = null;
     while (scan.offset < text.length) {
       if (text[scan.offset] === '{') {
-        const end = scanBalancedEnd(text, scan, '{');
-        return end ?? scan;
+        bodyEnd = scanBalancedEnd(text, scan, '{');
+        scan = bodyEnd ?? scan;
+        break;
       }
       if (text[scan.offset] === ';') {
-        return { offset: scan.offset + 1, line: scan.line, column: scan.column + 1 };
+        bodyEnd = { offset: scan.offset + 1, line: scan.line, column: scan.column + 1 };
+        scan = bodyEnd;
+        break;
       }
       scan = advancePos(text, scan.offset, scan.offset + 1, scan);
     }
-    return scan;
+    if (name && out.length < maxDeclarations) {
+      const qn = name.name;
+      out.push({
+        file,
+        kind: kw === 'extend' ? 'extend' : 'annotate',
+        localName: qn.includes('.') ? qn.slice(qn.lastIndexOf('.') + 1) : qn,
+        qualifiedName: qn,
+        nameToken: nameTokenSpan(name.nameStart, name.nameEnd),
+        declarationSpan: spanFrom(cur, bodyEnd ?? scan),
+        fingerprint,
+      });
+    }
+    return bodyEnd ?? scan;
   }
 
   if (kw === 'namespace') {
@@ -639,7 +659,13 @@ function parseTopDeclaration(
     return end;
   }
 
-  if (!TOP_LEVEL_KINDS.has(kw) || kw === 'namespace' || kw === 'using' || kw === 'annotate') {
+  if (
+    !TOP_LEVEL_KINDS.has(kw) ||
+    kw === 'namespace' ||
+    kw === 'using' ||
+    kw === 'annotate' ||
+    kw === 'extend'
+  ) {
     return keyword.end;
   }
 

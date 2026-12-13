@@ -8,6 +8,10 @@
       "kind": "event",
       "elements": { "payload": { "type": "cds.LargeString" } }
     },
+    "demo.ext.Mystery": {
+      "kind": "mixin",
+      "elements": { "y": { "type": "cds.String" } }
+    },
     "demo.ext.PlainEntity": {
       "kind": "entity",
       "elements": {

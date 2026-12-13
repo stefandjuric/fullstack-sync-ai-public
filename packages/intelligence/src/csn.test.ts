@@ -125,8 +125,11 @@ describe('F14.3 SAP CSN passive importer C1–C10', () => {
 
   it('C5: unsupported constructs produce explicit unsupported diagnostics', () => {
     const snap = importCsnArtifact(baseRequest('unsupported.csn.json'));
+    // F15.4: aspects are first-class; events/mixins remain unsupported.
+    expect(snap.definitions.some((d) => d.kind === 'aspect')).toBe(true);
     expect(snap.unsupported.length).toBeGreaterThanOrEqual(2);
-    expect(snap.unsupported.some((u) => u.reason.includes('aspect'))).toBe(true);
+    expect(snap.unsupported.some((u) => u.reason.includes('event'))).toBe(true);
+    expect(snap.unsupported.some((u) => u.reason.includes('mixin'))).toBe(true);
     expect(snap.diagnostics.some((d) => d.code === 'csn-unsupported-definition')).toBe(true);
     expect(snap.completeness === 'partial' || snap.completeness === 'complete').toBe(true);
   });

@@ -36,8 +36,8 @@ Full CDS precedence, joins/unions as simple origins, handlers, general CQL/CQN, 
 
 ## Verified publication
 
-- Feature remote HEAD: `7052671eeb80e3c41aea3bc3350c386c7944ab12`
-- Develop remote HEAD: `723e77a83b6d6216c93a8ebae24427218da6663e` (merge commit)
+- Feature remote HEAD: `546ea4e1e99f9e94d62ee313f5cb5b978ff1e429`
+- Develop remote HEAD: `22fcceffc7a8e151f39eaefa21d283ab1486eed7`
 - Protected tag `v0.1.0-alpha.1` unchanged: `e24308c09aa8a8bc2fe45269f33b09094f59bcef`
 - Verdict: `F15_4_CAP_SEMANTIC_LINEAGE_COMPLETE`
 - Publication eligibility: `NOT_READY_FOR_PUBLICATION`

@@ -1,0 +1,295 @@
+{
+  "meta": { "flavor": "inferred", "creator": "fssync-synthetic-lineage" },
+  "definitions": {
+    "fssync.lineage": {
+      "kind": "namespace",
+      "$location": { "file": "db/schema.cds", "line": 1, "col": 1 }
+    },
+    "fssync.lineage.Audited": {
+      "kind": "aspect",
+      "$location": { "file": "db/schema.cds", "line": 5, "col": 1 },
+      "elements": {
+        "createdAt": { "type": "cds.Timestamp" },
+        "createdBy": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.Named": {
+      "kind": "aspect",
+      "$location": { "file": "db/schema.cds", "line": 10, "col": 1 },
+      "elements": {
+        "name": { "type": "cds.String", "length": 111 }
+      }
+    },
+    "fssync.lineage.Tagged": {
+      "kind": "aspect",
+      "$location": { "file": "db/extra-aspects.cds", "line": 3, "col": 1 },
+      "elements": {
+        "tags": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.AlsoShared": {
+      "kind": "aspect",
+      "$location": { "file": "db/extra-aspects.cds", "line": 8, "col": 1 },
+      "elements": {
+        "shared": { "type": "cds.String" },
+        "flag": { "type": "cds.Boolean" }
+      }
+    },
+    "fssync.lineage.DupShared": {
+      "kind": "aspect",
+      "elements": {
+        "shared": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.Money": {
+      "kind": "type",
+      "type": "cds.Decimal",
+      "$location": { "file": "db/schema.cds", "line": 14, "col": 1 }
+    },
+    "cuid": {
+      "kind": "aspect",
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" }
+      }
+    },
+    "managed": {
+      "kind": "aspect",
+      "elements": {
+        "createdAt": { "type": "cds.Timestamp" },
+        "createdBy": { "type": "cds.String" },
+        "modifiedAt": { "type": "cds.Timestamp" },
+        "modifiedBy": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.Products": {
+      "kind": "entity",
+      "$location": { "file": "db/schema.cds", "line": 16, "col": 1 },
+      "includes": ["fssync.lineage.Audited", "fssync.lineage.Named"],
+      "@title": "Products",
+      "elements": {
+        "createdAt": { "type": "cds.Timestamp" },
+        "createdBy": { "type": "cds.String" },
+        "name": { "type": "cds.String", "length": 111 },
+        "ID": { "key": true, "type": "cds.UUID" },
+        "price": { "type": "fssync.lineage.Money" },
+        "currency": {
+          "type": "cds.Association",
+          "target": "sap.common.Currencies",
+          "cardinality": { "max": 1 }
+        },
+        "category": {
+          "type": "cds.Association",
+          "target": "fssync.lineage.Categories",
+          "cardinality": { "max": 1 }
+        },
+        "sku": { "type": "cds.String", "length": 32, "@title": "Stock Keeping Unit" },
+        "category_ID": { "type": "cds.Integer" }
+      }
+    },
+    "fssync.lineage.Categories": {
+      "kind": "entity",
+      "$location": { "file": "db/schema.cds", "line": 23, "col": 1 },
+      "includes": ["fssync.lineage.Named"],
+      "elements": {
+        "name": { "type": "cds.String", "length": 111 },
+        "ID": { "key": true, "type": "cds.Integer" },
+        "products": {
+          "type": "cds.Association",
+          "target": "fssync.lineage.Products",
+          "cardinality": { "max": "*" }
+        }
+      }
+    },
+    "fssync.lineage.AmbiguousBase": {
+      "kind": "entity",
+      "$location": { "file": "db/schema.cds", "line": 28, "col": 1 },
+      "includes": ["fssync.lineage.AlsoShared", "fssync.lineage.DupShared", "fssync.lineage.Tagged"],
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "shared": { "type": "cds.String" },
+        "flag": { "type": "cds.Boolean" },
+        "tags": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.TransitiveHost": {
+      "kind": "entity",
+      "includes": ["fssync.lineage.Tagged"],
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "tags": { "type": "cds.String" },
+        "extra": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.NestedInclude": {
+      "kind": "aspect",
+      "includes": ["fssync.lineage.Named"],
+      "elements": {
+        "name": { "type": "cds.String", "length": 111 },
+        "code": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.WithNested": {
+      "kind": "entity",
+      "includes": ["fssync.lineage.NestedInclude"],
+      "elements": {
+        "ID": { "key": true, "type": "cds.UUID" },
+        "name": { "type": "cds.String", "length": 111 },
+        "code": { "type": "cds.String" }
+      }
+    },
+    "fssync.lineage.CycleA": {
+      "kind": "aspect",
+      "includes": ["fssync.lineage.CycleB"],
+      "elements": { "a": { "type": "cds.String" } }
+    },
+    "fssync.lineage.CycleB": {
+      "kind": "aspect",
+      "includes": ["fssync.lineage.CycleA"],
+      "elements": { "b": { "type": "cds.String" } }
+    },
+    "fssync.lineage.ExternalOnly": {
+      "kind": "entity",
+      "includes": ["managed"],
+      "elements": {
+        "createdAt": { "type": "cds.Timestamp" },
+        "createdBy": { "type": "cds.String" },
+        "modifiedAt": { "type": "cds.Timestamp" },
+        "modifiedBy": { "type": "cds.String" },
+        "ID": { "key": true, "type": "cds.UUID" },
+        "title": { "type": "cds.String" }
+      }
+    },
+    "CatalogService": {
+      "kind": "service",
+      "$location": { "file": "srv/catalog-service.cds", "line": 3, "col": 1 },
+      "entities": { "Products": {}, "Categories": {} }
+    },
+    "CatalogService.Products": {
+      "kind": "entity",
+      "$location": { "file": "srv/catalog-service.cds", "line": 4, "col": 1 },
+      "projection": {
+        "from": { "ref": ["fssync.lineage.Products"] },
+        "columns": [
+          "*",
+          { "ref": ["name"], "as": "productName" },
+          { "ref": ["price"] }
+        ],
+        "excluding": ["createdBy"]
+      },
+      "elements": {
+        "createdAt": { "type": "cds.Timestamp" },
+        "name": { "type": "cds.String", "length": 111 },
+        "productName": { "type": "cds.String", "length": 111 },
+        "ID": { "key": true, "type": "cds.UUID" },
+        "price": { "type": "fssync.lineage.Money" },
+        "currency": {
+          "type": "cds.Association",
+          "target": "CatalogService.Currencies",
+          "cardinality": { "max": 1 }
+        },
+        "category": {
+          "type": "cds.Association",
+          "target": "CatalogService.Categories",
+          "cardinality": { "max": 1 }
+        },
+        "sku": { "type": "cds.String", "length": 32 }
+      }
+    },
+    "CatalogService.Categories": {
+      "kind": "entity",
+      "projection": {
+        "from": { "ref": ["fssync.lineage.Categories"] }
+      },
+      "elements": {
+        "name": { "type": "cds.String", "length": 111 },
+        "ID": { "key": true, "type": "cds.Integer" },
+        "products": {
+          "type": "cds.Association",
+          "target": "CatalogService.Products",
+          "cardinality": { "max": "*" }
+        }
+      }
+    },
+    "CatalogService.Currencies": {
+      "kind": "entity",
+      "projection": { "from": { "ref": ["sap.common.Currencies"] } },
+      "elements": {
+        "code": { "key": true, "type": "cds.String" }
+      }
+    },
+    "AdminService": {
+      "kind": "service",
+      "$location": { "file": "srv/catalog-service.cds", "line": 13, "col": 1 },
+      "entities": { "Products": {}, "Categories": {} }
+    },
+    "AdminService.Products": {
+      "kind": "entity",
+      "projection": {
+        "from": { "ref": ["fssync.lineage.Products"] }
+      },
+      "elements": {
+        "createdAt": { "type": "cds.Timestamp" },
+        "createdBy": { "type": "cds.String" },
+        "name": { "type": "cds.String", "length": 111 },
+        "ID": { "key": true, "type": "cds.UUID" },
+        "price": { "type": "fssync.lineage.Money" },
+        "category": {
+          "type": "cds.Association",
+          "target": "AdminService.Categories",
+          "cardinality": { "max": 1 }
+        },
+        "sku": { "type": "cds.String", "length": 32 }
+      }
+    },
+    "AdminService.Categories": {
+      "kind": "entity",
+      "projection": {
+        "from": { "ref": ["fssync.lineage.Categories"] }
+      },
+      "elements": {
+        "name": { "type": "cds.String", "length": 111 },
+        "ID": { "key": true, "type": "cds.Integer" },
+        "products": {
+          "type": "cds.Association",
+          "target": "AdminService.Products",
+          "cardinality": { "max": "*" }
+        }
+      }
+    },
+    "CatalogService.ProductsView": {
+      "kind": "entity",
+      "projection": {
+        "from": { "ref": ["CatalogService.Products"] },
+        "columns": [{ "ref": ["productName"], "as": "label" }, { "ref": ["ID"] }]
+      },
+      "elements": {
+        "label": { "type": "cds.String", "length": 111 },
+        "ID": { "key": true, "type": "cds.UUID" }
+      }
+    },
+    "fssync.lineage.Products.extend.sku": {
+      "kind": "extend",
+      "extends": "fssync.lineage.Products",
+      "$location": { "file": "extensions/products-extend.cds", "line": 3, "col": 1 },
+      "elements": {
+        "sku": { "type": "cds.String", "length": 32 }
+      }
+    },
+    "UnsupportedJoinView": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "join": "inner",
+          "args": [
+            { "ref": ["fssync.lineage.Products"] },
+            { "ref": ["fssync.lineage.Categories"] }
+          ]
+        },
+        "columns": [{ "xpr": [{ "ref": ["ID"] }], "as": "joinedId" }]
+      },
+      "elements": {
+        "joinedId": { "type": "cds.UUID" }
+      }
+    }
+  }
+}

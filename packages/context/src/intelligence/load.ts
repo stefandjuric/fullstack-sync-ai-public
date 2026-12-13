@@ -196,6 +196,38 @@ export function loadPassiveIntelligenceContribution(
           ? { nameTokenEndColumn: d.nameTokenEndColumn }
           : {}),
         ...(d.candidates && d.candidates.length > 0 ? { candidates: d.candidates } : {}),
+        ...(d.projectionSource !== undefined ? { projectionSource: d.projectionSource } : {}),
+        ...(d.includes && d.includes.length > 0 ? { includes: d.includes } : {}),
+        ...(d.elementOrigins && d.elementOrigins.length > 0
+          ? {
+              elementOrigins: d.elementOrigins.slice(0, 24).map((o) => ({
+                elementName: o.elementName,
+                originKind: o.originKind,
+                ...(o.originQualifiedName !== undefined
+                  ? { originQualifiedName: o.originQualifiedName }
+                  : {}),
+                ...(o.originElementName !== undefined
+                  ? { originElementName: o.originElementName }
+                  : {}),
+                resolution: o.resolution,
+                confidence: o.confidence,
+                reason: o.reason,
+              })),
+            }
+          : {}),
+        ...(d.lineage && d.lineage.length > 0
+          ? {
+              lineage: d.lineage.slice(0, 24).map((e) => ({
+                kind: e.kind,
+                to: e.to,
+                ...(e.elementName !== undefined ? { elementName: e.elementName } : {}),
+                resolution: e.resolution,
+                confidence: e.confidence,
+                freshness: e.freshness,
+                reason: e.reason,
+              })),
+            }
+          : {}),
       });
     }
   } else if (csnCurrency !== 'missing') {

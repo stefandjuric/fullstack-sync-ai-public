@@ -10,6 +10,9 @@ import {
 import type { CsnImportSnapshot } from './types.js';
 import {
   CSN_DEFINITION_KINDS,
+  CSN_ELEMENT_ORIGIN_KINDS,
+  CSN_LINEAGE_KINDS,
+  CSN_LINEAGE_RESOLUTIONS,
   CSN_PROVIDER_ID,
   CSN_PROVIDER_VERSION,
   CSN_RELATIONSHIP_TYPES,
@@ -104,6 +107,27 @@ const operationSchema = z.object({
   location: locationSchema.optional(),
 });
 
+const projectionColumnSchema = z.object({
+  name: z.string().min(1),
+  sourceName: z.string().optional(),
+  sourcePath: z.string().optional(),
+  wildcard: z.boolean().optional(),
+  excluded: z.boolean().optional(),
+});
+
+const elementOriginSchema = z.object({
+  elementName: z.string().min(1),
+  ownerQualifiedName: z.string().min(1),
+  originKind: z.enum(CSN_ELEMENT_ORIGIN_KINDS),
+  originQualifiedName: z.string().optional(),
+  originElementName: z.string().optional(),
+  resolution: z.enum(CSN_LINEAGE_RESOLUTIONS),
+  confidence: z.enum(['high', 'medium', 'low']),
+  reason: z.string().min(1),
+  evidenceIds: z.array(z.string()),
+  candidates: z.array(z.string()).optional(),
+});
+
 const definitionSchema = z.object({
   id: z.string().min(1),
   qualifiedName: z.string().min(1),
@@ -113,10 +137,15 @@ const definitionSchema = z.object({
   elements: z.array(elementSchema),
   operations: z.array(operationSchema),
   projectionSource: z.string().optional(),
+  projectionColumns: z.array(projectionColumnSchema).optional(),
+  includes: z.array(z.string()).optional(),
+  typeRef: z.string().optional(),
+  extendTarget: z.string().optional(),
   serviceExposedEntities: z.array(z.string()),
   annotations: z.array(annotationSchema),
   location: locationSchema.optional(),
   rawKind: z.string().optional(),
+  elementOrigins: z.array(elementOriginSchema).optional(),
 });
 
 const relationshipSchema = z.object({
@@ -133,6 +162,22 @@ const relationshipSchema = z.object({
     .optional(),
   onCondition: z.string().optional(),
   targetResolved: z.boolean(),
+});
+
+const lineageEdgeSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(CSN_LINEAGE_KINDS),
+  from: z.string().min(1),
+  to: z.string().min(1),
+  elementName: z.string().optional(),
+  resolution: z.enum(CSN_LINEAGE_RESOLUTIONS),
+  confidence: z.enum(['high', 'medium', 'low']),
+  freshness: z.enum(['current', 'stale', 'unknown']),
+  claimClass: z.enum(['imported-tool-claim', 'inferred']),
+  reason: z.string().min(1),
+  evidenceIds: z.array(z.string()),
+  candidates: z.array(z.string()).optional(),
+  note: z.string().optional(),
 });
 
 const snapshotSchema = z.object({
@@ -157,6 +202,7 @@ const snapshotSchema = z.object({
   }),
   definitions: z.array(definitionSchema),
   relationships: z.array(relationshipSchema),
+  lineage: z.array(lineageEdgeSchema).optional(),
   diagnostics: z.array(
     z.object({
       code: z.string(),

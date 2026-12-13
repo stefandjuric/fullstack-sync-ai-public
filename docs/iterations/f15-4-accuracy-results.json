@@ -1,0 +1,28 @@
+{
+  "iteration": "F15.4",
+  "measuredAt": "2026-12-13T01:19:34.000Z",
+  "synthetic": {
+    "totalEligible": 49,
+    "correct": 49,
+    "incorrectExact": 0,
+    "supportedSubsetCoverage": 1.0,
+    "supportedDenominator": 49,
+    "supportedCorrect": 49,
+    "ambiguousResolutionsChecked": 1,
+    "unresolvedRelationships": 0,
+    "adversarialFalseExact": 0,
+    "staleIncorrectlyMarkedCurrent": 0
+  },
+  "bookshopAuthentic": {
+    "v9": { "totalEligible": 6, "correct": 6, "incorrectExact": 0 },
+    "v10": { "totalEligible": 6, "correct": 6, "incorrectExact": 0 }
+  },
+  "procurementAuthentic": {
+    "v9": { "totalEligible": 1, "correct": 1 },
+    "v10": { "totalEligible": 1, "correct": 1 }
+  },
+  "frozenAssertionCount": 56,
+  "ordinaryVsEnriched": {
+    "note": "Synthetic lineage fixture exercises ordinary CSN fields; authentic corpora are compiler inferred CSN from v9/v10 toolchains. Enriched locations reuse F15.3.1 index without changing lineage edge kinds."
+  }
+}

@@ -29,6 +29,8 @@ export const CSN_DEFINITION_KINDS = [
   'projection',
   'action',
   'function',
+  'aspect',
+  'extend',
   'annotation-application',
   'other-unsupported',
 ] as const;
@@ -36,6 +38,80 @@ export type CsnDefinitionKind = (typeof CSN_DEFINITION_KINDS)[number];
 
 export const CSN_RELATIONSHIP_TYPES = ['associates', 'composes'] as const;
 export type CsnRelationshipType = (typeof CSN_RELATIONSHIP_TYPES)[number];
+
+/** CSN-local semantic lineage (F15.4) — not dependency-graph edges. */
+export const CSN_LINEAGE_KINDS = [
+  'declared-in',
+  'includes-aspect',
+  'inherits-from',
+  'contributed-by-extension',
+  'uses-type',
+  'projected-from',
+  'renamed-from',
+  'annotation-origin',
+  'association-target',
+  'redirected-to',
+  'generated-origin',
+] as const;
+export type CsnLineageKind = (typeof CSN_LINEAGE_KINDS)[number];
+
+export const CSN_LINEAGE_RESOLUTIONS = [
+  'exact',
+  'inferred',
+  'ambiguous',
+  'unresolved',
+] as const;
+export type CsnLineageResolution = (typeof CSN_LINEAGE_RESOLUTIONS)[number];
+
+export const CSN_ELEMENT_ORIGIN_KINDS = [
+  'direct',
+  'inherited',
+  'aspect-contributed',
+  'extension-contributed',
+  'type-reference',
+  'projected',
+  'renamed',
+  'generated',
+  'unknown',
+] as const;
+export type CsnElementOriginKind = (typeof CSN_ELEMENT_ORIGIN_KINDS)[number];
+
+export interface CsnProjectionColumn {
+  readonly name: string;
+  readonly sourceName?: string;
+  readonly sourcePath?: string;
+  readonly wildcard?: boolean;
+  readonly excluded?: boolean;
+}
+
+export interface CsnLineageEdge {
+  readonly id: string;
+  readonly kind: CsnLineageKind;
+  readonly from: string;
+  readonly to: string;
+  readonly elementName?: string;
+  readonly resolution: CsnLineageResolution;
+  readonly confidence: 'high' | 'medium' | 'low';
+  readonly freshness: 'current' | 'stale' | 'unknown';
+  readonly claimClass: 'imported-tool-claim' | 'inferred';
+  readonly reason: string;
+  readonly evidenceIds: readonly string[];
+  readonly candidates?: readonly string[];
+  readonly note?: string;
+}
+
+export interface CsnElementOrigin {
+  readonly elementName: string;
+  readonly ownerQualifiedName: string;
+  readonly originKind: CsnElementOriginKind;
+  readonly originQualifiedName?: string;
+  readonly originElementName?: string;
+  readonly resolution: CsnLineageResolution;
+  readonly confidence: 'high' | 'medium' | 'low';
+  readonly reason: string;
+  readonly evidenceIds: readonly string[];
+  readonly candidates?: readonly string[];
+}
 
 export const DEFAULT_CSN_ANNOTATION_ALLOWLIST = [
   '@title',
@@ -123,10 +199,20 @@ export interface CsnDefinition {
   readonly elements: readonly CsnElement[];
   readonly operations: readonly CsnOperation[];
   readonly projectionSource?: string;
+  /** Selected / aliased projection columns when present in CSN. */
+  readonly projectionColumns?: readonly CsnProjectionColumn[];
+  /** CSN `includes` aspect/entity references (order preserved, bounded). */
+  readonly includes?: readonly string[];
+  /** For `type` aliases: underlying type FQN or cds.* name. */
+  readonly typeRef?: string;
+  /** For `extend` definitions: target being extended. */
+  readonly extendTarget?: string;
   readonly serviceExposedEntities: readonly string[];
   readonly annotations: readonly CsnAnnotationValue[];
   readonly location?: ResolvedSourceLocation;
   readonly rawKind?: string;
+  /** Effective element origin classifications (F15.4). */
+  readonly elementOrigins?: readonly CsnElementOrigin[];
 }
 
 export interface CsnRelationship {
@@ -163,6 +249,8 @@ export interface CsnImportSnapshot {
   readonly modelIdentity: CsnModelIdentity;
   readonly definitions: readonly CsnDefinition[];
   readonly relationships: readonly CsnRelationship[];
+  /** CSN-local semantic lineage edges (F15.4). Not dependency-graph edges. */
+  readonly lineage?: readonly CsnLineageEdge[];
   readonly diagnostics: readonly ProviderDiagnostic[];
   readonly completeness: AnalysisCompleteness;
   readonly freshness: FreshnessState;
@@ -209,6 +297,29 @@ export interface CsnLocationCandidateProjection {
   readonly reason: string;
 }
 
+export interface CsnLineageEdgeProjection {
+  readonly id: string;
+  readonly kind: CsnLineageKind;
+  readonly from: string;
+  readonly to: string;
+  readonly elementName?: string;
+  readonly resolution: CsnLineageResolution;
+  readonly confidence: 'high' | 'medium' | 'low';
+  readonly freshness: 'current' | 'stale' | 'unknown';
+  readonly reason: string;
+  readonly candidates?: readonly string[];
+}
+
+export interface CsnElementOriginProjection {
+  readonly elementName: string;
+  readonly originKind: CsnElementOriginKind;
+  readonly originQualifiedName?: string;
+  readonly originElementName?: string;
+  readonly resolution: CsnLineageResolution;
+  readonly confidence: 'high' | 'medium' | 'low';
+  readonly reason: string;
+}
+
 export interface CsnDefinitionProjection {
   readonly id: string;
   readonly qualifiedName: string;
@@ -230,6 +341,12 @@ export interface CsnDefinitionProjection {
   readonly nameTokenEndLine?: number;
   readonly nameTokenEndColumn?: number;
   readonly candidates?: readonly CsnLocationCandidateProjection[];
+  readonly projectionSource?: string;
+  readonly includes?: readonly string[];
+  readonly typeRef?: string;
+  readonly extendTarget?: string;
+  readonly elementOrigins?: readonly CsnElementOriginProjection[];
+  readonly lineage?: readonly CsnLineageEdgeProjection[];
 }
 
 export interface CsnRelationshipProjection {
@@ -247,11 +364,13 @@ export interface CsnProjection {
   readonly freshness: FreshnessState;
   readonly definitionCount: number;
   readonly relationshipCount: number;
+  readonly lineageCount: number;
   readonly unsupportedCount: number;
   readonly annotationOmissionCount: number;
   readonly namespaces: readonly string[];
   readonly definitions: readonly CsnDefinitionProjection[];
   readonly relationships: readonly CsnRelationshipProjection[];
+  readonly lineage: readonly CsnLineageEdgeProjection[];
   readonly diagnostics: readonly ProviderDiagnostic[];
   readonly notes: readonly string[];
   readonly untrustedSourceData: true;

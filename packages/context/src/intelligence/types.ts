@@ -74,6 +74,30 @@ export interface IntelligenceCsnItem {
     readonly qualifiedName?: string;
     readonly reason: string;
   }[];
+  /** F15.4: projection source FQN when this definition is a projection. */
+  readonly projectionSource?: string;
+  /** F15.4: included aspect/entity identities. */
+  readonly includes?: readonly string[];
+  /** F15.4: bounded element origin classifications. */
+  readonly elementOrigins?: readonly {
+    readonly elementName: string;
+    readonly originKind: string;
+    readonly originQualifiedName?: string;
+    readonly originElementName?: string;
+    readonly resolution: string;
+    readonly confidence: 'high' | 'medium' | 'low';
+    readonly reason: string;
+  }[];
+  /** F15.4: compact CSN-local lineage edges for this definition. */
+  readonly lineage?: readonly {
+    readonly kind: string;
+    readonly to: string;
+    readonly elementName?: string;
+    readonly resolution: string;
+    readonly confidence: 'high' | 'medium' | 'low';
+    readonly freshness: 'current' | 'stale' | 'unknown';
+    readonly reason: string;
+  }[];
 }
 
 export interface IntelligenceODataItem {

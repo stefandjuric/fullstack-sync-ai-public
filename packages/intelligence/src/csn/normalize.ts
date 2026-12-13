@@ -8,6 +8,7 @@ import type {
   CsnImportLimits,
   CsnOperation,
   CsnParameter,
+  CsnProjectionColumn,
   CsnRelationship,
   CsnUnsupportedEntry,
 } from './types.js';
@@ -139,8 +140,10 @@ function mapDefinitionKind(rawKind: unknown, record: Record<string, unknown>): C
       case 'annotation':
         return 'annotation-application';
       case 'aspect':
-      case 'event':
+        return 'aspect';
       case 'extend':
+        return 'extend';
+      case 'event':
         return 'other-unsupported';
       default:
         return 'other-unsupported';
@@ -150,6 +153,96 @@ function mapDefinitionKind(rawKind: unknown, record: Record<string, unknown>): C
   if (record.elements && typeof record.elements === 'object') return 'entity';
   if (record.actions || record.functions) return 'service';
   return 'other-unsupported';
+}
+
+/** Resolve CSN `from` / `ref` forms to a single qualified name when unambiguous. */
+export function csnRefToQualifiedName(value: unknown): string | undefined {
+  if (typeof value === 'string' && value.length > 0) return value;
+  const rec = asRecord(value);
+  if (!rec) return undefined;
+  if (typeof rec.ref === 'string' && rec.ref.length > 0) return rec.ref;
+  if (Array.isArray(rec.ref) && rec.ref.length > 0 && rec.ref.every((x) => typeof x === 'string')) {
+    const parts = rec.ref as string[];
+    return parts.length === 1 ? parts[0]! : parts.join('.');
+  }
+  if (typeof rec.id === 'string' && rec.id.length > 0) return rec.id;
+  return undefined;
+}
+
+function parseIncludes(record: Record<string, unknown>, limits: CsnImportLimits): string[] {
+  const raw = record.includes;
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const item of raw.slice(0, limits.maxElementsPerDefinition)) {
+    if (typeof item === 'string' && item.length > 0) {
+      out.push(item);
+      continue;
+    }
+    const qn = csnRefToQualifiedName(item);
+    if (qn) out.push(qn);
+  }
+  return out;
+}
+
+function parseProjectionColumns(
+  record: Record<string, unknown>,
+  limits: CsnImportLimits,
+): CsnProjectionColumn[] {
+  const projection = asRecord(record.projection) ?? asRecord(record.query);
+  if (!projection) return [];
+  const out: CsnProjectionColumn[] = [];
+  const columns = projection.columns;
+  if (Array.isArray(columns)) {
+    for (const col of columns.slice(0, limits.maxElementsPerDefinition)) {
+      if (col === '*' || col === '.*') {
+        out.push({ name: '*', wildcard: true });
+        continue;
+      }
+      if (typeof col === 'string') {
+        out.push({ name: col, sourceName: col });
+        continue;
+      }
+      const rec = asRecord(col);
+      if (!rec) continue;
+      if (rec.val === '*' || rec.ref === '*') {
+        out.push({ name: '*', wildcard: true });
+        continue;
+      }
+      const alias = typeof rec.as === 'string' ? rec.as : undefined;
+      let sourcePath: string | undefined;
+      let sourceName: string | undefined;
+      if (Array.isArray(rec.ref) && rec.ref.every((x) => typeof x === 'string')) {
+        const parts = rec.ref as string[];
+        sourcePath = parts.join('.');
+        sourceName = parts[parts.length - 1];
+      } else if (typeof rec.ref === 'string') {
+        sourcePath = rec.ref;
+        sourceName = rec.ref.includes('.') ? rec.ref.slice(rec.ref.lastIndexOf('.') + 1) : rec.ref;
+      } else if (typeof rec.xpr !== 'undefined' || typeof rec.func !== 'undefined') {
+        // Unsupported calculated / expression columns — name only when aliased.
+        if (alias) {
+          out.push({ name: alias, sourceName: undefined, sourcePath: undefined });
+        }
+        continue;
+      }
+      const name = alias ?? sourceName;
+      if (!name) continue;
+      out.push({
+        name,
+        ...(sourceName ? { sourceName } : {}),
+        ...(sourcePath ? { sourcePath } : {}),
+      });
+    }
+  }
+  const excluding = projection.excluding;
+  if (Array.isArray(excluding)) {
+    for (const name of excluding.slice(0, limits.maxElementsPerDefinition)) {
+      if (typeof name === 'string' && name.length > 0) {
+        out.push({ name, excluded: true, sourceName: name });
+      }
+    }
+  }
+  return out;
 }
 
 function parseParameters(raw: unknown, limits: CsnImportLimits): CsnParameter[] {
@@ -374,7 +467,12 @@ export function normalizeCsnDefinitions(
     omission.count += ann.omittedCount;
 
     const elements =
-      kind === 'entity' || kind === 'type' || kind === 'projection' || kind === 'service'
+      kind === 'entity' ||
+      kind === 'type' ||
+      kind === 'projection' ||
+      kind === 'service' ||
+      kind === 'aspect' ||
+      kind === 'extend'
         ? parseElements(
             qualifiedName,
             record.elements,
@@ -425,10 +523,40 @@ export function normalizeCsnDefinitions(
 
     let projectionSource: string | undefined;
     const projection = asRecord(record.projection);
-    if (typeof record.projection === 'string') projectionSource = record.projection;
-    else if (projection && typeof projection.from === 'string') projectionSource = projection.from;
-    else if (asRecord(record.query) && typeof asRecord(record.query)!.from === 'string') {
-      projectionSource = String(asRecord(record.query)!.from);
+    if (typeof record.projection === 'string') {
+      projectionSource = record.projection;
+    } else if (projection) {
+      projectionSource =
+        typeof projection.from === 'string'
+          ? projection.from
+          : csnRefToQualifiedName(projection.from);
+    }
+    if (!projectionSource) {
+      const query = asRecord(record.query);
+      if (query) {
+        projectionSource =
+          typeof query.from === 'string' ? query.from : csnRefToQualifiedName(query.from);
+      }
+    }
+
+    const projectionColumns = parseProjectionColumns(record, limits);
+
+    const includes = parseIncludes(record, limits);
+
+    let typeRef: string | undefined;
+    if (kind === 'type' && typeof record.type === 'string') {
+      typeRef = record.type;
+    }
+
+    let extendTarget: string | undefined;
+    if (kind === 'extend') {
+      if (typeof record['@cds.extend'] === 'string') extendTarget = record['@cds.extend'];
+      else if (typeof record.extends === 'string') extendTarget = record.extends;
+      else if (typeof record.target === 'string') extendTarget = record.target;
+      else {
+        // CAP often names extend defs as the target FQN with kind extend.
+        extendTarget = qualifiedName;
+      }
     }
 
     const serviceExposed: string[] = [];
@@ -488,6 +616,10 @@ export function normalizeCsnDefinitions(
       elements,
       operations,
       projectionSource,
+      ...(projectionColumns.length > 0 ? { projectionColumns } : {}),
+      ...(includes.length > 0 ? { includes } : {}),
+      ...(typeRef ? { typeRef } : {}),
+      ...(extendTarget ? { extendTarget } : {}),
       serviceExposedEntities: serviceExposed,
       annotations: ann.retained,
       location,

@@ -33,7 +33,7 @@
     { "id": "A29", "name": "Existing native and passive behavior preserved", "status": "PASS" },
     { "id": "A30", "name": "Mandatory regression and packaging checks pass", "status": "PASS", "note": "typecheck + targeted suites + no-execute 17/17 + MCP inventory 19; full vitest profile recorded separately" },
     { "id": "A31", "name": "Production MCP inventory remains 19", "status": "PASS" },
-    { "id": "A32", "name": "Public source publication verified", "status": "PENDING", "note": "Pending feature push + develop integrate verification" },
+    { "id": "A32", "name": "Public source publication verified", "status": "PASS", "note": "feature HEAD 7052671eeb80e3c41aea3bc3350c386c7944ab12; develop merge 723e77a83b6d6216c93a8ebae24427218da6663e" },
     { "id": "A33", "name": "No npm publication, release tag change or main merge", "status": "PASS" }
   ],
   "verdict": "F15_4_CAP_SEMANTIC_LINEAGE_COMPLETE",

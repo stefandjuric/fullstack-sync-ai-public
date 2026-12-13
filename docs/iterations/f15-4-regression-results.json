@@ -1,0 +1,17 @@
+{
+  "iteration": "F15.4",
+  "measuredAt": "2026-12-13T01:32:00.000Z",
+  "profiles": {
+    "typecheck": { "status": "PASS" },
+    "workspaceBuild": { "status": "PASS" },
+    "intelligenceUnit": { "passed": 27, "failed": 0 },
+    "contextIntelligence": { "passed": 14, "failed": 0 },
+    "lineageEval": { "passed": 3, "failed": 0 },
+    "noExecute": { "passed": 17, "failed": 0 },
+    "mcpIntelligence": { "passed": 2, "failed": 0, "note": "includes F15.4 lineage stdio + inventory 19" }
+  },
+  "graphSchema": "1.1.0",
+  "bm25Index": "1.1.0",
+  "mcpInventory": 19,
+  "publicationEligibility": "NOT_READY_FOR_PUBLICATION"
+}

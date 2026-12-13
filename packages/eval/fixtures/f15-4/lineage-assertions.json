@@ -1,0 +1,657 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "F15.4",
+  "description": "Frozen independent CAP semantic lineage assertions. Expected answers are authored from CDS/CSN inspection, not derived from the implementation under test.",
+  "supportedSubset": [
+    "includes-aspect",
+    "inherits-from",
+    "aspect-contributed",
+    "direct",
+    "extension-contributed",
+    "uses-type",
+    "projected-from",
+    "renamed-from",
+    "association-target",
+    "redirected-to",
+    "generated-origin",
+    "ambiguous",
+    "unresolved-join",
+    "annotation-origin",
+    "stale-freshness"
+  ],
+  "minSupportedCoverage": 0.85,
+  "requireZeroFalseExactOnAdversarial": true,
+  "assertionCount": 56,
+  "assertions": [
+    {
+      "id": "L01",
+      "category": "aspect-include",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "expect": { "kind": "includes-aspect", "to": "fssync.lineage.Audited", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L02",
+      "category": "aspect-include",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "expect": { "kind": "includes-aspect", "to": "fssync.lineage.Named", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L03",
+      "category": "element-origin",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "createdAt",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "fssync.lineage.Audited",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L04",
+      "category": "element-origin",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "name",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "fssync.lineage.Named",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L05",
+      "category": "element-origin",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "ID",
+      "expect": { "originKind": "direct", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L06",
+      "category": "element-origin",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "price",
+      "expect": { "originKind": "direct", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L07",
+      "category": "uses-type",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "price",
+      "expect": { "kind": "uses-type", "to": "fssync.lineage.Money", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L08",
+      "category": "type-alias",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Money",
+      "expect": { "kind": "uses-type", "to": "cds.Decimal", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L09",
+      "category": "extension",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "sku",
+      "expect": { "originKind": "extension-contributed", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L10",
+      "category": "extension-edge",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "expect": { "kind": "contributed-by-extension", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L11",
+      "category": "generated",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "category_ID",
+      "expect": { "originKind": "generated", "resolution": "inferred" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L12",
+      "category": "association-target",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "category",
+      "expect": {
+        "kind": "association-target",
+        "to": "fssync.lineage.Categories",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L13",
+      "category": "multiple-includes",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.AmbiguousBase",
+      "expect": { "kind": "includes-aspect", "to": "fssync.lineage.AlsoShared", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L14",
+      "category": "multiple-includes",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.AmbiguousBase",
+      "expect": { "kind": "includes-aspect", "to": "fssync.lineage.DupShared", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L15",
+      "category": "ambiguous-origin",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.AmbiguousBase",
+      "element": "shared",
+      "expect": { "resolution": "ambiguous", "minCandidates": 2 },
+      "adversarial": true,
+      "supported": true
+    },
+    {
+      "id": "L16",
+      "category": "transitive-include",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.NestedInclude",
+      "expect": { "kind": "includes-aspect", "to": "fssync.lineage.Named", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L17",
+      "category": "transitive-element",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.WithNested",
+      "element": "name",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "fssync.lineage.NestedInclude",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L18",
+      "category": "standard-aspect",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.ExternalOnly",
+      "expect": { "kind": "includes-aspect", "to": "managed", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L19",
+      "category": "standard-aspect-element",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.ExternalOnly",
+      "element": "createdAt",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "managed",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L20",
+      "category": "projection",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "expect": {
+        "kind": "projected-from",
+        "to": "fssync.lineage.Products",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L21",
+      "category": "projection-alias",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "element": "productName",
+      "expect": { "kind": "renamed-from", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L22",
+      "category": "projection-alias-origin",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "element": "productName",
+      "expect": { "originKind": "renamed", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L23",
+      "category": "projection-chain",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.ProductsView",
+      "expect": {
+        "kind": "projected-from",
+        "to": "CatalogService.Products",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L24",
+      "category": "projection-chain-step",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "expect": {
+        "kind": "projected-from",
+        "to": "fssync.lineage.Products",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L25",
+      "category": "multi-service",
+      "corpus": "lineage-synthetic",
+      "subject": "AdminService.Products",
+      "expect": {
+        "kind": "projected-from",
+        "to": "fssync.lineage.Products",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L26",
+      "category": "redirect",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "element": "category",
+      "expect": {
+        "kind": "redirected-to",
+        "to": "CatalogService.Categories",
+        "resolution": "inferred"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L27",
+      "category": "redirect-admin",
+      "corpus": "lineage-synthetic",
+      "subject": "AdminService.Products",
+      "element": "category",
+      "expect": {
+        "kind": "redirected-to",
+        "to": "AdminService.Categories",
+        "resolution": "inferred"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L28",
+      "category": "unsupported-join",
+      "corpus": "lineage-synthetic",
+      "subject": "UnsupportedJoinView",
+      "expect": { "projectionSourceAbsent": true },
+      "adversarial": true,
+      "supported": true
+    },
+    {
+      "id": "L29",
+      "category": "cycle",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.CycleA",
+      "expect": { "diagnosticCode": "csn-lineage-include-cycle" },
+      "adversarial": true,
+      "supported": true
+    },
+    {
+      "id": "L30",
+      "category": "annotation",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "expect": { "kind": "annotation-origin" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L31",
+      "category": "categories-include",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Categories",
+      "expect": { "kind": "includes-aspect", "to": "fssync.lineage.Named", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L32",
+      "category": "categories-element",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Categories",
+      "element": "name",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "fssync.lineage.Named",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L33",
+      "category": "association-back",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Categories",
+      "element": "products",
+      "expect": {
+        "kind": "association-target",
+        "to": "fssync.lineage.Products",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L34",
+      "category": "aspect-def",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Audited",
+      "expect": { "definitionKind": "aspect" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L35",
+      "category": "extend-def",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products.extend.sku",
+      "expect": { "definitionKind": "extend", "extendTarget": "fssync.lineage.Products" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L36",
+      "category": "stale-freshness",
+      "corpus": "lineage-synthetic-stale",
+      "subject": "*",
+      "expect": { "noLineageFreshness": "current" },
+      "adversarial": true,
+      "supported": true
+    },
+    {
+      "id": "L37",
+      "category": "false-exact-guard",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.AmbiguousBase",
+      "element": "shared",
+      "expect": { "forbidExactOrigin": true },
+      "adversarial": true,
+      "supported": true
+    },
+    {
+      "id": "L38",
+      "category": "projection-excluded",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "expect": { "hasExcludedColumn": "createdBy" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L39",
+      "category": "projection-wildcard",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "expect": { "hasWildcardColumn": true },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L40",
+      "category": "direct-not-aspect",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.TransitiveHost",
+      "element": "extra",
+      "expect": { "originKind": "direct", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L41",
+      "category": "tagged-contribution",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.TransitiveHost",
+      "element": "tags",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "fssync.lineage.Tagged",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L42",
+      "category": "bookshop-managed",
+      "corpus": "bookshop-authentic",
+      "toolchain": ["cds-v9", "cds-v10"],
+      "subject": "sap.capire.bookshop.Books",
+      "expect": { "kind": "includes-aspect", "to": "managed", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true,
+      "requiresProvisioned": true
+    },
+    {
+      "id": "L43",
+      "category": "bookshop-managed-element",
+      "corpus": "bookshop-authentic",
+      "toolchain": ["cds-v9", "cds-v10"],
+      "subject": "sap.capire.bookshop.Books",
+      "element": "createdAt",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "managed",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true,
+      "requiresProvisioned": true
+    },
+    {
+      "id": "L44",
+      "category": "bookshop-projection",
+      "corpus": "bookshop-authentic",
+      "toolchain": ["cds-v9", "cds-v10"],
+      "subject": "CatalogService.Books",
+      "expect": {
+        "kind": "projected-from",
+        "to": "sap.capire.bookshop.Books",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true,
+      "requiresProvisioned": true
+    },
+    {
+      "id": "L45",
+      "category": "bookshop-alias",
+      "corpus": "bookshop-authentic",
+      "toolchain": ["cds-v9", "cds-v10"],
+      "subject": "CatalogService.Books",
+      "element": "author",
+      "expect": { "kind": "renamed-from", "resolution": "inferred" },
+      "adversarial": false,
+      "supported": true,
+      "requiresProvisioned": true
+    },
+    {
+      "id": "L46",
+      "category": "bookshop-genres-includes",
+      "corpus": "bookshop-authentic",
+      "toolchain": ["cds-v9", "cds-v10"],
+      "subject": "sap.capire.bookshop.Genres",
+      "expect": { "kind": "includes-aspect", "to": "cuid", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true,
+      "requiresProvisioned": true
+    },
+    {
+      "id": "L47",
+      "category": "bookshop-redirect",
+      "corpus": "bookshop-authentic",
+      "toolchain": ["cds-v9", "cds-v10"],
+      "subject": "AdminService.Books",
+      "element": "author",
+      "expect": {
+        "kind": "redirected-to",
+        "to": "AdminService.Authors",
+        "resolution": "inferred"
+      },
+      "adversarial": false,
+      "supported": true,
+      "requiresProvisioned": true
+    },
+    {
+      "id": "L48",
+      "category": "procurement-include",
+      "corpus": "procurement-authentic",
+      "toolchain": ["cds-v9", "cds-v10"],
+      "subjectContains": "PurchaseRequisition",
+      "expect": { "hasIncludes": true },
+      "adversarial": false,
+      "supported": true,
+      "requiresProvisioned": true
+    },
+    {
+      "id": "L49",
+      "category": "evidence-ids",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "expect": { "lineageEvidenceIdsPresent": true },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L50",
+      "category": "no-graph-mutation",
+      "corpus": "lineage-synthetic",
+      "subject": "*",
+      "expect": { "lineageNotInRelationships": true },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L51",
+      "category": "flag-from-aspect",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.AmbiguousBase",
+      "element": "flag",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "fssync.lineage.AlsoShared",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L52",
+      "category": "createdBy-aspect",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.Products",
+      "element": "createdBy",
+      "expect": {
+        "originKind": "aspect-contributed",
+        "originQualifiedName": "fssync.lineage.Audited",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L53",
+      "category": "catalog-assoc",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.Products",
+      "element": "category",
+      "expect": {
+        "kind": "association-target",
+        "to": "CatalogService.Categories",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L54",
+      "category": "view-alias",
+      "corpus": "lineage-synthetic",
+      "subject": "CatalogService.ProductsView",
+      "element": "label",
+      "expect": { "kind": "renamed-from", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L55",
+      "category": "external-only-direct",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.ExternalOnly",
+      "element": "title",
+      "expect": { "originKind": "direct", "resolution": "exact" },
+      "adversarial": false,
+      "supported": true
+    },
+    {
+      "id": "L56",
+      "category": "withnested-include",
+      "corpus": "lineage-synthetic",
+      "subject": "fssync.lineage.WithNested",
+      "expect": {
+        "kind": "includes-aspect",
+        "to": "fssync.lineage.NestedInclude",
+        "resolution": "exact"
+      },
+      "adversarial": false,
+      "supported": true
+    }
+  ]
+}

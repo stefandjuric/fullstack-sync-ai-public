@@ -226,4 +226,105 @@ describe('F14.7 MCP includeIntelligence', () => {
     expect(withIntel.text.length).toBeLessThanOrEqual(80_000);
     expect(fs.existsSync(path.join(root, 'ran.txt'))).toBe(false);
   });
+
+  it('F15.4 — MCP get_task_context returns CAP semantic lineage without new tools', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-mcp-lineage-'));
+    tempDirs.push(root);
+    // Reuse valid-project graph/config, but keep the response budget large enough
+    // for CSN lineage fields after graph packing.
+    copyDir(validRoot, root);
+    fs.mkdirSync(path.join(root, 'model'), { recursive: true });
+    copyDir(path.join(intelFixtures, 'csn/lineage-src'), root);
+    fs.copyFileSync(
+      path.join(intelFixtures, 'csn/lineage-model.csn.json'),
+      path.join(root, 'model/lineage.csn.json'),
+    );
+    const nowIso = '2026-12-13T00:00:00.000Z';
+    persistCsnImportSnapshot(
+      root,
+      importCsnArtifact({
+        projectRoot: root,
+        projectId: 'mcp-lineage-1',
+        artifactPath: 'model/lineage.csn.json',
+        sourceSnapshotId: 'snap-lin',
+        sourceSnapshotContentHash: 'lin-inv',
+        inventory: {
+          inventoryContentHash: 'lin-inv',
+          files: new Set([
+            'db/schema.cds',
+            'db/extra-aspects.cds',
+            'extensions/products-extend.cds',
+            'srv/catalog-service.cds',
+            'model/lineage.csn.json',
+          ]),
+        },
+        nowIso,
+      }),
+    );
+    persistProviderLifecycleStatus(
+      root,
+      assessProviderLifecycle({
+        projectRoot: root,
+        projectId: 'mcp-lineage-1',
+        sourceSnapshotId: 'snap-lin',
+        sourceSnapshotContentHash: 'lin-inv',
+        nowIso,
+        enableAutomaticDiscovery: false,
+        config: {
+          providers: {
+            'sap-csn': { artifactPath: 'model/lineage.csn.json' },
+          },
+        },
+      }),
+    );
+
+    const client = await connect();
+    const listed = await client.listTools();
+    expect(listed.tools).toHaveLength(19);
+
+    const withIntel = await call(client, 'get_task_context', {
+      projectPath: root,
+      symbols: ['fssync.lineage.Products', 'CatalogService.Products'],
+      files: ['db/schema.cds'],
+      description: 'CAP fssync.lineage.Products aspect lineage',
+      direction: 'dependencies',
+      format: 'compact',
+      characterBudget: 200_000,
+      includeIntelligence: true,
+    });
+    expect(withIntel.isError).toBeFalsy();
+    const intelligence = withIntel.json?.intelligence as
+      | {
+          csn?: Array<{
+            qualifiedName: string;
+            includes?: string[];
+            projectionSource?: string;
+            elementOrigins?: Array<{ elementName: string; originKind: string }>;
+            lineage?: Array<{ kind: string; to: string }>;
+          }>;
+        }
+      | undefined;
+    expect(intelligence?.csn?.length).toBeGreaterThan(0);
+    const products = intelligence?.csn?.find(
+      (c) => c.qualifiedName === 'fssync.lineage.Products',
+    );
+    expect(products).toBeTruthy();
+    expect(products?.includes).toEqual(['fssync.lineage.Audited', 'fssync.lineage.Named']);
+    expect(
+      products?.elementOrigins?.some(
+        (o) => o.elementName === 'createdAt' && o.originKind === 'aspect-contributed',
+      ),
+    ).toBe(true);
+    expect(products?.lineage?.some((e) => e.kind === 'includes-aspect')).toBe(true);
+
+    const catalog = intelligence?.csn?.find(
+      (c) => c.qualifiedName === 'CatalogService.Products',
+    );
+    if (catalog) {
+      expect(catalog.projectionSource).toBe('fssync.lineage.Products');
+    }
+    expect(withIntel.text).toContain('includes-aspect');
+    expect(withIntel.text).toContain('fssync.lineage.Audited');
+    expect(withIntel.text.length).toBeLessThanOrEqual(200_000);
+  });
 });

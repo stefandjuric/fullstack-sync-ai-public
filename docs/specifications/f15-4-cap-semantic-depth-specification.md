@@ -1,38 +1,33 @@
-# F15.4 — CAP Semantic Depth (bounded specification)
+# F15.4 — CAP Semantic Depth (roadmap placeholder)
 
-- **Status:** Spec only — **not implemented in F15.3.1**
-- **Date:** 2026-12-11
-- **Depends on:** F15.3 / F15.3.1 CAP source-location & navigation
+- **Status:** Partially superseded for F15.4 implementation
+- **Date:** 2026-12-13
+- **Depends on:** F15.3.1 CAP source-navigation completion
 
-## Objective
+## Scope reconciliation
 
-Deepen CAP semantic understanding beyond declaration navigation: aspects/extensions, handlers, CQL/CQN, and authorization correlation — without breaking passive defaults.
+F15.4 **implementation** is narrowed to **CDS semantic lineage**.  
+Authoritative spec: `docs/specifications/f15-4-cap-semantic-lineage-specification.md`  
+ADR: `docs/architecture/cap-semantic-lineage-adr.md`
 
-## In scope (later iteration)
+### Implemented in F15.4 (lineage)
 
-1. Aspects, extensions, and inheritance beyond the flat CSN + lexical index subset
-2. CAP event handler semantic analysis (Node/TypeScript; no target execution)
-3. CQL / CQN understanding for queries and projections
-4. Authorization (`@restrict`, roles) correlation with docs + model + handlers
-5. Deeper projection / redirect / mixin semantics
-6. Quoted-identifier and advanced naming edge cases beyond F15.3.1 best-effort support
+Aspects/`includes`, inheritance, extensions, reusable types, effective element origins, supported annotation origins, projection lineage, association targets/redirects.
+
+### Deferred (not discarded)
+
+| Track | Scope |
+| --- | --- |
+| **F15.5** | CAP event handler semantic analysis (Node/TS; no target execution) |
+| Later | General CQL/CQN analyzer |
+| Later | Effective authorization evaluation (`@restrict` / roles) |
+| Later | Full automatic change-impact traversal |
 
 ## Explicit non-goals (carry forward)
 
-- No LIVE_OPT_IN external MCP / `search_model` execution
-- No production CAP compiler execution on ordinary analysis/context paths
-- No new MCP tools unless separately authorized (inventory stays 19 unless changed by ADR)
-- No second retrieval engine or authoritative dependency-graph mutation for model relations
-- No paid inference / AI provider calls
-- Publication remains `NOT_READY_FOR_PUBLICATION` until enterprise evaluation completes
-
-## Inputs from F15.3.1
-
-- Verified declaration spans and ambiguous candidates
-- Ordinary vs enriched CSN coverage metrics
-- Practical user navigation guide
-- Independent ≥30-task navigation corpus pattern
-
-## Exit criteria (preview)
-
-Separate acceptance matrix required before implementation. Do not begin F15.4 until F15.3.1 is accepted or explicitly deferred.
+- No LIVE_OPT_IN / `search_model`
+- No production CAP compiler execution on ordinary paths
+- No new MCP tools unless separately authorized (inventory 19)
+- No second retrieval engine or graph mutation for model relations
+- No paid inference
+- Publication remains `NOT_READY_FOR_PUBLICATION`

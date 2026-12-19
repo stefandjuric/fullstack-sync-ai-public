@@ -17,8 +17,8 @@ Preserve existing F15.3+ / F14 SAP authoritative specifications where present. D
 | 1 | F15-R2 External MCP foundation + official SAP documentation intelligence | Minimal client + SNAPSHOT docs acquisition |
 | 2 | CAP source location intelligence | Implemented in F15.3.1 (Hybrid D; LIVE_OPT_IN still rejected) |
 | 3 | CDS semantic lineage (aspects, extensions, inheritance, projections) | Implemented in F15.4 (Hybrid D′; CSN-local lineage; handlers/CQL deferred) |
-| 4 | CAP event handler semantic analysis | **F15.5** — Node/TS handlers; no target app execution |
-| 5 | SAP change impact | Impact over CAP/OData/graph correlations |
+| 4 | CAP event handler semantic analysis | Implemented in **F15.5** (static Node/TS handler binding via upstream lookup precedence; no target app execution; see `docs/iterations/f15-5-implementation-report.md`) |
+| 5 | SAP change impact | **F15.6** — specification only (`docs/specifications/f15-6-sap-change-impact-intelligence-specification.md`); review list over lineage + handlers + OData + graph, not breakage prediction |
 | 6 | CQL / CQN understanding | Query/shape intelligence |
 | 7 | Authorization (`@restrict`, roles) | Correlate docs + model + handlers |
 | 8 | Transactions | Handler/tx boundaries |

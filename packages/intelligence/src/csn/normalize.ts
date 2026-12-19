@@ -267,11 +267,14 @@ function parseOperations(
   allowlist: readonly string[],
   resolveLoc: (file: string) => ResolvedSourceLocation | undefined,
   omission: { count: number },
+  parentIsEntity = false,
 ): CsnOperation[] {
   const out: CsnOperation[] = [];
+  // Compiler CSN keeps bound actions *and* functions in an entity's `actions` bag,
+  // each carrying its own `kind`.
   const groups: Array<{ bag: unknown; kind: 'action' | 'function'; bound: boolean }> = [
-    { bag: record.actions, kind: 'action', bound: false },
-    { bag: record.functions, kind: 'function', bound: false },
+    { bag: record.actions, kind: 'action', bound: parentIsEntity },
+    { bag: record.functions, kind: 'function', bound: parentIsEntity },
   ];
   // Bound ops sometimes live under entity elements with kind action/function — handled separately.
   for (const group of groups) {
@@ -285,7 +288,7 @@ function parseOperations(
       out.push({
         name,
         id,
-        kind: group.kind,
+        kind: op.kind === 'function' || op.kind === 'action' ? op.kind : group.kind,
         bound: group.bound,
         parentQualifiedName,
         parameters: parseParameters(op.params ?? op.parameters, limits),
@@ -487,7 +490,15 @@ export function normalizeCsnDefinitions(
 
     const operations =
       kind === 'service' || kind === 'entity' || kind === 'projection'
-        ? parseOperations(qualifiedName, record, limits, allowlist, resolveLocation, omission)
+        ? parseOperations(
+            qualifiedName,
+            record,
+            limits,
+            allowlist,
+            resolveLocation,
+            omission,
+            kind !== 'service',
+          )
         : [];
 
     // Bound ops as element kind action/function

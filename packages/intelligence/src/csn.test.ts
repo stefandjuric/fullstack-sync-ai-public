@@ -274,6 +274,41 @@ describe('F14.3 additional CSN scenarios', () => {
     expect(po?.operations.some((o) => o.name === 'approve' && o.bound)).toBe(true);
   });
 
+  it('marks compiler-shaped entity actions bag entries as bound with their own kind', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-csn-bound-'));
+    tempDirs.push(root);
+    fs.mkdirSync(path.join(root, 'model'));
+    fs.writeFileSync(
+      path.join(root, 'model/bound.csn.json'),
+      JSON.stringify({
+        definitions: {
+          S: { kind: 'service' },
+          'S.Orders': {
+            kind: 'entity',
+            elements: { ID: { key: true, type: 'cds.UUID' } },
+            actions: {
+              cancel: { kind: 'action', params: { reason: { type: 'cds.String' } } },
+              preview: { kind: 'function', returns: { type: 'cds.String' } },
+            },
+          },
+          'S.submit': { kind: 'action' },
+        },
+      }),
+    );
+    const snap = importCsnArtifact({
+      projectRoot: root,
+      projectId: 'bound',
+      artifactPath: 'model/bound.csn.json',
+      sourceSnapshotId: 'bound-snap',
+    });
+    const ops = snap.definitions.find((d) => d.qualifiedName === 'S.Orders')?.operations ?? [];
+    expect(ops.map((o) => [o.name, o.kind, o.bound])).toEqual([
+      ['cancel', 'action', true],
+      ['preview', 'function', true],
+    ]);
+    expect(snap.definitions.find((d) => d.qualifiedName === 'S.submit')?.kind).toBe('action');
+  });
+
   it('isolates cache keys across projects', () => {
     const a = importCsnArtifact(baseRequest('bookshop.csn.json', { projectId: 'proj-a' }));
     const b = importCsnArtifact(baseRequest('bookshop.csn.json', { projectId: 'proj-b' }));

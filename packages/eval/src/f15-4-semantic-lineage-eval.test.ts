@@ -24,16 +24,7 @@ const lineageCsn = path.join(
   'packages/intelligence/fixtures/csn/lineage-model.csn.json',
 );
 const lineageSrc = path.join(repoRoot, 'packages/intelligence/fixtures/csn/lineage-src');
-const defaultEvalRoot = path.join(repoRoot, '.local/f14-8-eval');
-const altEvalRoot = path.join(
-  os.homedir(),
-  'Desktop/fssync-worktrees/f15-3-1-cap-source-navigation-completion/.local/f14-8-eval',
-);
-const evalRoot =
-  process.env.F15_4_EVAL_CORPUS ??
-  (fs.existsSync(path.join(defaultEvalRoot, 'generated/bookshop/v10/model.csn.json'))
-    ? defaultEvalRoot
-    : altEvalRoot);
+const evalRoot = process.env.F15_4_EVAL_CORPUS ?? path.join(repoRoot, '.local/f14-8-eval');
 
 interface Expectation {
   readonly kind?: string;
@@ -112,15 +103,32 @@ function stageSynthetic(stale = false): { root: string; snap: CsnImportSnapshot 
   return { root, snap };
 }
 
-function authenticAvailable(sample: 'bookshop' | 'procurement', tool: 'v9' | 'v10'): boolean {
-  return fs.existsSync(path.join(evalRoot, `generated/${sample}/${tool}/model.csn.json`));
+type CsnMode = 'ordinary' | 'enriched';
+
+function authenticCsnPath(
+  sample: 'bookshop' | 'procurement',
+  tool: 'v9' | 'v10',
+  mode: CsnMode,
+): string {
+  return mode === 'ordinary'
+    ? path.join(evalRoot, `generated/${sample}/${tool}/model.csn.json`)
+    : path.join(evalRoot, `generated-locations/${sample}/cds-${tool}/model.csn.json`);
+}
+
+function authenticAvailable(
+  sample: 'bookshop' | 'procurement',
+  tool: 'v9' | 'v10',
+  mode: CsnMode = 'ordinary',
+): boolean {
+  return fs.existsSync(authenticCsnPath(sample, tool, mode));
 }
 
 function importAuthentic(
   sample: 'bookshop' | 'procurement',
   tool: 'v9' | 'v10',
+  mode: CsnMode = 'ordinary',
 ): CsnImportSnapshot | null {
-  const csn = path.join(evalRoot, `generated/${sample}/${tool}/model.csn.json`);
+  const csn = authenticCsnPath(sample, tool, mode);
   if (!fs.existsSync(csn)) return null;
   const sampleSrc = path.join(repoRoot, `packages/eval/fixtures/f14-8/samples/${sample}`);
   const root = fs.mkdtempSync(path.join(os.tmpdir(), `f15-4-${sample}-`));
@@ -132,7 +140,7 @@ function importAuthentic(
     projectRoot: root,
     projectId: `f15-4-${sample}-${tool}`,
     artifactPath: 'model/model.csn.json',
-    sourceSnapshotId: `auth-${sample}-${tool}`,
+    sourceSnapshotId: `auth-${sample}-${tool}-${mode}`,
     nowIso: '2026-12-13T00:00:00.000Z',
   });
 }
@@ -289,7 +297,7 @@ describe('F15.4 semantic lineage evaluation', () => {
     let correct = 0;
     let incorrectExact = 0;
     let ambiguous = 0;
-    let unresolved = 0;
+    const unresolved = 0;
     const failures: string[] = [];
     let adversarialFalseExact = 0;
 
@@ -315,7 +323,7 @@ describe('F15.4 semantic lineage evaluation', () => {
     }).length;
     const coverage = supported.length === 0 ? 1 : supportedCorrect / supported.length;
 
-    // eslint-disable-next-line no-console
+     
     console.log(
       JSON.stringify(
         {
@@ -329,6 +337,7 @@ describe('F15.4 semantic lineage evaluation', () => {
           ambiguousResolutionsChecked: ambiguous,
           unresolvedRelationships: unresolved,
           adversarialFalseExact,
+          executedIds: eligible.map((a) => a.id),
           failures,
         },
         null,
@@ -342,24 +351,13 @@ describe('F15.4 semantic lineage evaluation', () => {
     expect(failures).toEqual([]);
   });
 
-  it('evaluates authentic bookshop v9/v10 when provisioned', () => {
-    const tools: Array<'v9' | 'v10'> = [];
-    if (authenticAvailable('bookshop', 'v9')) tools.push('v9');
-    if (authenticAvailable('bookshop', 'v10')) tools.push('v10');
-    if (tools.length === 0) {
-      // eslint-disable-next-line no-console
-      console.log(
-        JSON.stringify({
-          profile: 'bookshop-authentic',
-          skipped: true,
-          reason: 'provisioned corpus missing',
-          evalRoot,
-        }),
-      );
-      return;
-    }
+  const bookshopTools = (['v9', 'v10'] as const).filter((t) => authenticAvailable('bookshop', t));
+  const procurementTools = (['v9', 'v10'] as const).filter((t) =>
+    authenticAvailable('procurement', t),
+  );
 
-    for (const tool of tools) {
+  it.skipIf(bookshopTools.length === 0)('evaluates authentic bookshop v9/v10 when provisioned', () => {
+    for (const tool of bookshopTools) {
       const snap = importAuthentic('bookshop', tool);
       expect(snap).toBeTruthy();
       const assertions = file.assertions.filter(
@@ -372,11 +370,12 @@ describe('F15.4 semantic lineage evaluation', () => {
         if (result.ok) correct += 1;
         else failures.push(`${assertion.id}@${tool}: ${result.detail}`);
       }
-      // eslint-disable-next-line no-console
+       
       console.log(
         JSON.stringify({
           profile: `bookshop-${tool}`,
           totalEligible: assertions.length,
+          executedIds: assertions.map((a) => a.id),
           correct,
           incorrectExact: failures.length,
           failures,
@@ -386,16 +385,8 @@ describe('F15.4 semantic lineage evaluation', () => {
     }
   });
 
-  it('evaluates authentic procurement when provisioned', () => {
-    const tools: Array<'v9' | 'v10'> = [];
-    if (authenticAvailable('procurement', 'v9')) tools.push('v9');
-    if (authenticAvailable('procurement', 'v10')) tools.push('v10');
-    if (tools.length === 0) {
-      // eslint-disable-next-line no-console
-      console.log(JSON.stringify({ profile: 'procurement-authentic', skipped: true }));
-      return;
-    }
-    for (const tool of tools) {
+  it.skipIf(procurementTools.length === 0)('evaluates authentic procurement when provisioned', () => {
+    for (const tool of procurementTools) {
       const snap = importAuthentic('procurement', tool);
       expect(snap).toBeTruthy();
       const assertions = file.assertions.filter(
@@ -406,11 +397,12 @@ describe('F15.4 semantic lineage evaluation', () => {
         const result = evaluateAssertion(assertion, snap!);
         if (!result.ok) failures.push(`${assertion.id}@${tool}: ${result.detail}`);
       }
-      // eslint-disable-next-line no-console
+       
       console.log(
         JSON.stringify({
           profile: `procurement-${tool}`,
           totalEligible: assertions.length,
+          executedIds: assertions.map((a) => a.id),
           correct: assertions.length - failures.length,
           failures,
         }),
@@ -418,4 +410,52 @@ describe('F15.4 semantic lineage evaluation', () => {
       expect(failures).toEqual([]);
     }
   });
+
+  const enrichedRuns = (['bookshop', 'procurement'] as const).flatMap((sample) =>
+    (['v9', 'v10'] as const)
+      .filter((tool) => authenticAvailable(sample, tool, 'enriched'))
+      .map((tool) => ({ sample, tool })),
+  );
+
+  it.skipIf(enrichedRuns.length === 0)(
+    'scores authentic assertions identically on location-enriched CSN',
+    () => {
+      for (const { sample, tool } of enrichedRuns) {
+        const ordinary = importAuthentic(sample, tool, 'ordinary');
+        const enriched = importAuthentic(sample, tool, 'enriched');
+        expect(enriched).toBeTruthy();
+        const assertions = file.assertions.filter(
+          (a) => a.corpus === `${sample}-authentic` && a.supported,
+        );
+        const failures: string[] = [];
+        const divergent: string[] = [];
+        for (const assertion of assertions) {
+          const result = evaluateAssertion(assertion, enriched!);
+          if (!result.ok) failures.push(`${assertion.id}@${tool}: ${result.detail}`);
+          if (ordinary && evaluateAssertion(assertion, ordinary).ok !== result.ok) {
+            divergent.push(assertion.id);
+          }
+        }
+        const edgeKey = (e: { kind: string; from: string; to: string; elementName?: string }) =>
+          `${e.kind}|${e.from}|${e.to}|${e.elementName ?? ''}`;
+        const ordinaryEdges = new Set((ordinary?.lineage ?? []).map(edgeKey));
+        const enrichedEdges = new Set((enriched!.lineage ?? []).map(edgeKey));
+         
+        console.log(
+          JSON.stringify({
+            profile: `${sample}-${tool}-enriched`,
+            totalEligible: assertions.length,
+            executedIds: assertions.map((a) => a.id),
+            correct: assertions.length - failures.length,
+            divergentFromOrdinary: divergent,
+            ordinaryLineageEdges: ordinaryEdges.size,
+            enrichedLineageEdges: enrichedEdges.size,
+            failures,
+          }),
+        );
+        expect(failures).toEqual([]);
+        expect(divergent).toEqual([]);
+      }
+    },
+  );
 });

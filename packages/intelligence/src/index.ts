@@ -443,3 +443,4 @@ export {
   type SpanCompleteness,
   type SymbolSpanRef,
 } from './types.js';
+export * from './cap-handlers/index.js';

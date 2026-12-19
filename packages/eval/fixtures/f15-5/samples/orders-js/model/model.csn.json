@@ -1,0 +1,292 @@
+{
+  "definitions": {
+    "fssync.orders.Tracked": {
+      "kind": "aspect",
+      "elements": {
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 80
+        }
+      }
+    },
+    "fssync.orders.Orders": {
+      "kind": "entity",
+      "includes": [
+        "fssync.orders.Tracked"
+      ],
+      "elements": {
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 80
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "total": {
+          "type": "cds.Decimal",
+          "precision": 9,
+          "scale": 2
+        },
+        "customer": {
+          "type": "cds.Association",
+          "target": "fssync.orders.Customers",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "fssync.orders.OrderItems",
+          "on": [
+            {
+              "ref": [
+                "items",
+                "order"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fssync.orders.OrderItems": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "order": {
+          "type": "cds.Association",
+          "target": "fssync.orders.Orders",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "product": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "quantity": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "fssync.orders.Customers": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 80
+        }
+      }
+    },
+    "OrdersService": {
+      "kind": "service"
+    },
+    "OrdersService.Orders": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.orders.Orders"
+          ]
+        }
+      },
+      "elements": {
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 80
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "total": {
+          "type": "cds.Decimal",
+          "precision": 9,
+          "scale": 2
+        },
+        "customer": {
+          "type": "cds.Association",
+          "target": "OrdersService.Customers",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "OrdersService.OrderItems",
+          "on": [
+            {
+              "ref": [
+                "items",
+                "order"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      },
+      "actions": {
+        "cancel": {
+          "kind": "action",
+          "params": {
+            "reason": {
+              "type": "cds.String"
+            }
+          },
+          "returns": {
+            "type": "OrdersService.Orders"
+          }
+        },
+        "preview": {
+          "kind": "function",
+          "returns": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "OrdersService.OrderItems": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.orders.OrderItems"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "order": {
+          "type": "cds.Association",
+          "target": "OrdersService.Orders",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "product": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "quantity": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "OrdersService.Customers": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.orders.Customers"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 80
+        }
+      }
+    },
+    "OrdersService.submitOrder": {
+      "kind": "action",
+      "params": {
+        "customer": {
+          "type": "cds.Integer"
+        },
+        "product": {
+          "type": "cds.String"
+        },
+        "quantity": {
+          "type": "cds.Integer"
+        }
+      },
+      "returns": {
+        "type": "cds.Integer"
+      }
+    },
+    "OrdersService.countOpen": {
+      "kind": "function",
+      "returns": {
+        "type": "cds.Integer"
+      }
+    },
+    "OrdersService.OrderSubmitted": {
+      "kind": "event",
+      "elements": {
+        "order": {
+          "type": "cds.Integer"
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v7.2.1",
+    "compilerCsnFlavor": "inferred"
+  },
+  "$version": "2.0"
+}

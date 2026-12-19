@@ -132,6 +132,7 @@ export const DEFAULT_CSN_ANNOTATION_ALLOWLIST = [
   '@cds.persistence.exists',
   '@restrict',
   '@requires',
+  '@impl',
 ] as const;
 
 export interface CsnImportLimits extends ImportLimits {

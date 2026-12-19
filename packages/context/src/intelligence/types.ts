@@ -86,8 +86,11 @@ export interface IntelligenceCsnItem {
     readonly originElementName?: string;
     readonly resolution: string;
     readonly confidence: 'high' | 'medium' | 'low';
-    readonly reason: string;
+    /** Omitted when the packer compacts lineage detail to fit the budget. */
+    readonly reason?: string;
   }[];
+  /** Lineage entries dropped from this item by budget compaction. */
+  readonly lineageDetailOmitted?: number;
   /** F15.4: compact CSN-local lineage edges for this definition. */
   readonly lineage?: readonly {
     readonly kind: string;
@@ -96,7 +99,8 @@ export interface IntelligenceCsnItem {
     readonly resolution: string;
     readonly confidence: 'high' | 'medium' | 'low';
     readonly freshness: 'current' | 'stale' | 'unknown';
-    readonly reason: string;
+    /** Omitted when the packer compacts lineage detail to fit the budget. */
+    readonly reason?: string;
   }[];
 }
 
@@ -168,6 +172,46 @@ export interface IntelligenceCorrelationItem {
   readonly documentationApproved: false;
 }
 
+/**
+ * F15.5 static CAP handler binding (one item per registration × service × event × target).
+ * Static source observation correlated with imported model claims — never runtime proof.
+ */
+export interface IntelligenceCapHandlerItem {
+  readonly bindingId: string;
+  readonly registrationId: string;
+  readonly file: string;
+  readonly startLine: number;
+  readonly startColumn: number;
+  readonly phase: string;
+  readonly service?: string;
+  readonly serviceCandidates?: readonly string[];
+  readonly event?: string;
+  readonly eventKind: string;
+  readonly target: string | null;
+  readonly operation?: string;
+  readonly resolution: string;
+  /** Omitted when the packer compacts handler detail to fit the budget. */
+  readonly reason?: string;
+  readonly conditional?: true;
+  readonly callback: {
+    readonly form: string;
+    readonly name?: string;
+    readonly file?: string;
+    readonly startLine?: number;
+    readonly startColumn?: number;
+  };
+  readonly reqDataFields?: readonly string[];
+  readonly related?: {
+    readonly projectionSource?: string;
+    readonly odataEntitySet?: string;
+    readonly odataOperation?: string;
+  };
+  readonly claimClass: 'static-source-observation';
+  readonly currency: EvidenceCurrency;
+  readonly untrustedSourceData: true;
+  readonly runtimeProven: false;
+}
+
 export interface IntelligenceDiagnostic {
   readonly code: string;
   readonly severity: 'info' | 'warning' | 'error';
@@ -186,6 +230,8 @@ export interface IntelligenceContextSection {
   readonly sarif: readonly IntelligenceSarifItem[];
   readonly sapDocs: readonly IntelligenceSapDocItem[];
   readonly correlations: readonly IntelligenceCorrelationItem[];
+  /** Present only when a persisted F15.5 handler snapshot exists. */
+  readonly capHandlers?: readonly IntelligenceCapHandlerItem[];
   readonly diagnostics: readonly IntelligenceDiagnostic[];
   readonly notes: readonly string[];
   readonly omittedByBudget: {
@@ -195,6 +241,7 @@ export interface IntelligenceContextSection {
     readonly sarif: number;
     readonly sapDocs: number;
     readonly correlations: number;
+    readonly capHandlers?: number;
   };
   readonly limits: {
     readonly maxCsn: number;
@@ -204,6 +251,7 @@ export interface IntelligenceContextSection {
     readonly maxSapDocs: number;
     readonly maxCorrelations: number;
     readonly maxCorrelationDepth: number;
+    readonly maxCapHandlers?: number;
   };
   readonly untrustedSourceData: true;
   readonly analysisCompleted: false;
@@ -221,6 +269,7 @@ export interface PassiveIntelligenceContribution {
   readonly sarif: readonly IntelligenceSarifItem[];
   readonly sapDocs: readonly IntelligenceSapDocItem[];
   readonly correlations: readonly IntelligenceCorrelationItem[];
+  readonly capHandlers?: readonly IntelligenceCapHandlerItem[];
   readonly diagnostics: readonly IntelligenceDiagnostic[];
   readonly notes: readonly string[];
   readonly untrustedSourceData: true;
@@ -234,6 +283,7 @@ export interface IntelligenceSelectionLimits {
   readonly maxSapDocs?: number;
   readonly maxCorrelations?: number;
   readonly maxCorrelationDepth?: number;
+  readonly maxCapHandlers?: number;
   /** Max characters for the intelligence JSON object (UTF-16). */
   readonly characterBudget?: number;
 }
@@ -246,7 +296,10 @@ export interface IntelligenceSelectionCap {
   maxSapDocs: number;
   maxCorrelations: number;
   maxCorrelationDepth: number;
+  maxCapHandlers?: number;
 }
+
+export const DEFAULT_MAX_CAP_HANDLERS = 24;
 
 export const DEFAULT_INTELLIGENCE_SELECTION_LIMITS: IntelligenceSelectionCap = {
   maxCsn: 24,

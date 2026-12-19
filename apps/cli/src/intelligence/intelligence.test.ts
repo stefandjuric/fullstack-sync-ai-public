@@ -288,3 +288,66 @@ describe('F15.2 intelligence CLI', () => {
     expect(bad.status).not.toBe(0);
   });
 });
+
+describe('F15.5 intelligence handlers CLI', () => {
+  const catalogSample = path.join(repoRoot, 'packages/eval/fixtures/f15-5/samples/catalog-ts');
+
+  it('imports, persists, and reports CAP handler bindings with freshness', { timeout: 120_000 }, () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fssync-intel-handlers-'));
+    tempDirs.push(root);
+    fs.cpSync(catalogSample, root, { recursive: true });
+    const persisted = path.join(root, '.fssync/intelligence/providers/sap-cap-handlers/current.json');
+
+    const help = runCli(['--help']);
+    expect(help.stdout).toContain('intelligence handlers');
+
+    const csn = runCli([
+      'intelligence', 'import', '--project', root, '--provider', 'sap-csn',
+      '--artifact', 'model/model.csn.json', '--format', 'json',
+    ]);
+    expect(csn.status).toBe(0);
+
+    const dry = runCli(['intelligence', 'handlers', '--project', root, '--dry-run', '--format', 'json']);
+    expect(dry.status).toBe(0);
+    expect(fs.existsSync(persisted)).toBe(false);
+
+    const run = runCli(['intelligence', 'handlers', '--project', root, '--format', 'json']);
+    expect(run.status).toBe(0);
+    const payload = JSON.parse(run.stdout) as {
+      runtimeProven: boolean;
+      modelBasis: { csnAvailable: boolean };
+      counts: { registrations: number; byResolution: Record<string, number> };
+      services: { service: string; resolution: string; authority: string | null; implFile: string | null }[];
+    };
+    expect(payload.runtimeProven).toBe(false);
+    expect(payload.modelBasis.csnAvailable).toBe(true);
+    expect(payload.counts.registrations).toBeGreaterThan(0);
+    expect(payload.counts.byResolution.exact).toBeGreaterThan(0);
+    expect(payload.services).toContainEqual(
+      expect.objectContaining({ service: 'AdminCatalogService', resolution: 'exact' }),
+    );
+    expect(fs.existsSync(persisted)).toBe(true);
+
+    const rendered = runCli(['intelligence', 'handlers', '--project', root, '--dry-run']);
+    expect(rendered.stdout).toContain('CAP Handlers (dry-run)');
+    expect(rendered.stdout).toContain('never runtime proof');
+
+    const current = runCli(['intelligence', 'status', '--project', root, '--format', 'json']);
+    expect(current.status).toBe(0);
+    const st = JSON.parse(current.stdout) as {
+      providers: { 'sap-cap-handlers': { availability: string; freshness: string; staleRegistrationCount: number } };
+    };
+    expect(st.providers['sap-cap-handlers']).toMatchObject({
+      availability: 'AVAILABLE_CURRENT',
+      freshness: 'current',
+      staleRegistrationCount: 0,
+    });
+
+    fs.appendFileSync(path.join(root, 'srv/handlers/stock.ts'), '\n// edited\n');
+    const stale = JSON.parse(
+      runCli(['intelligence', 'status', '--project', root, '--format', 'json']).stdout,
+    ) as typeof st;
+    expect(stale.providers['sap-cap-handlers'].freshness).toBe('stale');
+    expect(stale.providers['sap-cap-handlers'].staleRegistrationCount).toBeGreaterThan(0);
+  });
+});

@@ -156,6 +156,48 @@ export function renderRefreshConsole(payload: {
   return lines.join('\n');
 }
 
+export function renderHandlersConsole(payload: {
+  readonly dryRun: boolean;
+  readonly projectId: string;
+  readonly completeness: string;
+  readonly modelBasis: { readonly csnAvailable: boolean; readonly odataAvailable: boolean };
+  readonly counts: {
+    readonly files: number;
+    readonly scopes: number;
+    readonly registrations: number;
+    readonly bindings: number;
+    readonly byResolution: Readonly<Record<string, number>>;
+  };
+  readonly services: readonly {
+    readonly service: string;
+    readonly resolution: string;
+    readonly authority: string | null;
+    readonly implFile: string | null;
+    readonly reason: string;
+  }[];
+  readonly notes: readonly string[];
+}): string {
+  const r = payload.counts.byResolution;
+  const lines: string[] = [
+    `FullStack Sync AI — CAP Handlers (${payload.dryRun ? 'dry-run' : 'persisted'})`,
+    `Project id: ${payload.projectId}`,
+    `Completeness: ${payload.completeness}`,
+    `Model basis: csn=${payload.modelBasis.csnAvailable} odata=${payload.modelBasis.odataAvailable}`,
+    `Files=${payload.counts.files} scopes=${payload.counts.scopes} registrations=${payload.counts.registrations} bindings=${payload.counts.bindings}`,
+    `Bindings: exact=${r.exact ?? 0} wildcard=${r.wildcard ?? 0} inferred=${r.inferred ?? 0} ambiguous=${r.ambiguous ?? 0} unresolved=${r.unresolved ?? 0}`,
+    '',
+    'Services:',
+  ];
+  if (payload.services.length === 0) lines.push('  (none)');
+  for (const s of payload.services) {
+    lines.push(
+      `  - ${s.service}: ${s.resolution}${s.authority ? ` via ${s.authority}` : ''}${s.implFile ? ` → ${s.implFile}` : ''} (${s.reason})`,
+    );
+  }
+  lines.push('', ...payload.notes.map((n) => `Note: ${n}`), '');
+  return lines.join('\n');
+}
+
 export function renderCorrelateConsole(payload: {
   readonly projectId: string;
   readonly correlationCount: number;

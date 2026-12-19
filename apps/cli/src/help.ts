@@ -17,6 +17,7 @@ Usage:
   fssync intelligence import --provider sarif|sap-csn|sap-odata --artifact <path> [--artifact ...] [--correlate] [--project <dir>] [--format console|json]
   fssync intelligence refresh [--dry-run] [--force] [--provider <id>]... [--sarif <path>]... [--csn <path>] [--odata <path>]... [--skip-correlation|--correlate] [--enable-discovery] [--project <dir>] [--format console|json]
   fssync intelligence correlate [--project <dir>] [--config <file>] [--format console|json]
+  fssync intelligence handlers [--dry-run] [--project <dir>] [--config <file>] [--format console|json]
   fssync intelligence acquire-sap-docs --authorize-snapshot --sap-mcp-dir <dir> [--queries <file>] [--offline] [--project <dir>] [--format console|json]
   fssync explain [<ruleId|topic>] [--format console|json]
   fssync impact (--node <id> | --operation "<METHOD /path>") [--project <dir>] [--config <file>] [--relation semantic|module|all] [--depth <n>] [--limit <n>] [--format console|json]
@@ -29,7 +30,7 @@ Commands:
   scan          Compare frontend API calls with the local OpenAPI 3.x JSON contract
   status        Inspect Living Documentation / Test Intelligence artifact availability (no analyzers)
   refresh       Generate or refresh documentation + Test Intelligence artifacts for MCP
-  intelligence  Passive SARIF / CSN / OData discover/import/status/refresh/correlate; optional SAP docs SNAPSHOT acquire
+  intelligence  Passive SARIF / CSN / OData discover/import/status/refresh/correlate; static CAP handlers; optional SAP docs SNAPSHOT acquire
   explain       Explain finding rule IDs, UNRESOLVED_CALL boundaries, supported stack, and exit codes
   impact        Inspect static dependents of a graph node or API operation (reachability != runtime breakage)
   mcp           Start the local MCP stdio server (nineteen production tools; passive over persisted artifacts)
@@ -79,7 +80,7 @@ Typical workflow:
 Artifact defaults (under --project):
   .fssync/documentation/current.json
   .fssync/test-intelligence/current.json
-  .fssync/intelligence/providers/{sarif,sap-csn,sap-odata,correlation,sap-cap-docs}/
+  .fssync/intelligence/providers/{sarif,sap-csn,sap-odata,correlation,sap-cap-docs,sap-cap-handlers}/
 
 Exit codes:
   0  Command succeeded with zero error findings (or status/refresh/explain success)

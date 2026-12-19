@@ -8,6 +8,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/coverage/**',
       'fixtures/**',
+      'packages/**/fixtures/**',
       '.local/**',
       'scripts/**',
       '**/*.d.ts',

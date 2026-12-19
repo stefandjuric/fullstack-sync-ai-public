@@ -1,0 +1,284 @@
+{
+  "definitions": {
+    "fssync.catalog.Products": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 120
+        },
+        "price": {
+          "type": "cds.Decimal",
+          "precision": 9,
+          "scale": 2
+        },
+        "stock": {
+          "type": "cds.Integer"
+        },
+        "category": {
+          "type": "cds.Association",
+          "target": "fssync.catalog.Categories",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fssync.catalog.Categories": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 80
+        }
+      }
+    },
+    "fssync.catalog.Reviews": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "product": {
+          "type": "cds.Association",
+          "target": "fssync.catalog.Products",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "rating": {
+          "type": "cds.Integer"
+        },
+        "text": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "CatalogService": {
+      "kind": "service"
+    },
+    "CatalogService.Products": {
+      "kind": "entity",
+      "@readonly": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.catalog.Products"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 120
+        },
+        "price": {
+          "type": "cds.Decimal",
+          "precision": 9,
+          "scale": 2
+        },
+        "stock": {
+          "type": "cds.Integer"
+        },
+        "category": {
+          "type": "cds.Association",
+          "target": "CatalogService.Categories",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      },
+      "actions": {
+        "addToWishlist": {
+          "kind": "action"
+        }
+      }
+    },
+    "CatalogService.Categories": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.catalog.Categories"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 80
+        }
+      }
+    },
+    "CatalogService.restock": {
+      "kind": "action",
+      "params": {
+        "product": {
+          "type": "cds.Integer"
+        },
+        "amount": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "CatalogService.StockLow": {
+      "kind": "event",
+      "elements": {
+        "product": {
+          "type": "cds.Integer"
+        },
+        "stock": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "AdminCatalogService": {
+      "kind": "service"
+    },
+    "AdminCatalogService.Products": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.catalog.Products"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 120
+        },
+        "price": {
+          "type": "cds.Decimal",
+          "precision": 9,
+          "scale": 2
+        },
+        "stock": {
+          "type": "cds.Integer"
+        },
+        "category": {
+          "type": "cds.Association",
+          "target": "AdminCatalogService.Categories",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      },
+      "actions": {
+        "discontinue": {
+          "kind": "action"
+        }
+      }
+    },
+    "AdminCatalogService.Categories": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.catalog.Categories"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 80
+        }
+      }
+    },
+    "ReviewService": {
+      "kind": "service",
+      "@impl": "srv/impl/reviews-impl.ts"
+    },
+    "ReviewService.Reviews": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "fssync.catalog.Reviews"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "product": {
+          "type": "cds.Association",
+          "target": "fssync.catalog.Products",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "rating": {
+          "type": "cds.Integer"
+        },
+        "text": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "ReviewService.flag": {
+      "kind": "action",
+      "params": {
+        "review": {
+          "type": "cds.Integer"
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v7.2.1",
+    "compilerCsnFlavor": "inferred"
+  },
+  "$version": "2.0"
+}

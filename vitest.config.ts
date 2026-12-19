@@ -40,7 +40,7 @@ export default defineConfig({
       'tools/research/external-mcp/**/*.test.ts',
       'scripts/**/*.test.ts',
     ],
-    exclude: ['**/dist/**', '**/node_modules/**', 'fixtures/**'],
+    exclude: ['**/dist/**', '**/node_modules/**', 'fixtures/**', 'packages/**/fixtures/**'],
     maxWorkers: boundedMaxWorkers,
     testTimeout: 30_000,
     hookTimeout: 30_000,

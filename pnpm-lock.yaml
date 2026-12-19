@@ -364,6 +364,9 @@ importers:
       '@fssync/docs':
         specifier: workspace:*
         version: link:../docs
+      '@fssync/react-analyzer':
+        specifier: workspace:*
+        version: link:../react-analyzer
       '@modelcontextprotocol/client':
         specifier: 2.4.0
         version: 2.4.0

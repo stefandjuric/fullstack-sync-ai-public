@@ -1,0 +1,299 @@
+{
+  "iteration": "F15.5",
+  "recordedAt": "2026-12-19",
+  "results": "docs/iterations/f15-5-results.json",
+  "gates": [
+    {
+      "id": "A1",
+      "name": "F15.4 baseline verification debt reconciled with actual full regression and packaging evidence",
+      "status": "PASS",
+      "evidence": [
+        "docs/iterations/f15-4-verification-closure.md",
+        "docs/iterations/f15-4-verification-closure.json"
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Existing architecture and AST infrastructure reused or justified compatible amendment documented",
+      "status": "PASS",
+      "evidence": [
+        "docs/architecture/cap-handler-semantics-adr.md",
+        "packages/react-analyzer/src/cap-handlers.ts reuses ts-morph with the analyzer safety settings"
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Reviewed upstream CAP API patterns and bounded supported matrix recorded",
+      "status": "PASS",
+      "evidence": [
+        "docs/architecture/cap-handler-api-research.md (verified against @sap/cds 9.9.4 and 10.2.2 srv-handlers.js and factory.js)"
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Independent frozen corpus and eligibility/coverage targets established before final scoring",
+      "status": "PASS",
+      "evidence": [
+        "packages/eval/fixtures/f15-5/handler-assertions.json (frozenAt 2026-12-19, targets and eligibility embedded, amendment M04 beforeScoring)"
+      ],
+      "note": "Expected answers were authored by hand and frozen before scoring. The corpus commit lands after the implementation commits in history; the freeze is documented by the amendment log, not by commit order."
+    },
+    {
+      "id": "A5",
+      "name": "Supported JS registration styles detected correctly",
+      "status": "PASS",
+      "evidence": ["orders-js corpus 37/37", "bookshop authentic 9/9", "toolchain matrix 276/276"]
+    },
+    {
+      "id": "A6",
+      "name": "Supported TS/class registration styles detected correctly",
+      "status": "PASS",
+      "evidence": [
+        "catalog-ts corpus 29/29 (C01 class method callback, C02 bound action, C03 imported unbound action)"
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "before/on/after phases distinguished",
+      "status": "PASS",
+      "evidence": ["H01 before, H03 on, H07 after, B02a–d before (authentic)"]
+    },
+    {
+      "id": "A8",
+      "name": "Qualified service identity and receiver resolution verified for supported patterns",
+      "status": "PASS",
+      "evidence": [
+        "service-binding 4/4",
+        "C25 ambiguous legacy file",
+        "upstream @impl and keyed-export semantics tests in packages/intelligence/src/cap-handlers.test.ts"
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "Supported CRUD/event targets resolved with correct scope",
+      "status": "PASS",
+      "evidence": ["H01, H07, C01, B02a–d; alias normalization and SAVE expansion unit test"]
+    },
+    {
+      "id": "A10",
+      "name": "Bound and unbound operations distinguished and owner-qualified",
+      "status": "PASS",
+      "evidence": ["H03/H04/H05, C02/C03/C08, C07 wrong-service bound action stays unresolved"]
+    },
+    {
+      "id": "A11",
+      "name": "Supported declared custom events distinguished from unknown/built-in events",
+      "status": "PASS",
+      "evidence": ["H08 declared event exact", "H10 undeclared event unresolved"]
+    },
+    {
+      "id": "A12",
+      "name": "Array/wildcard/dynamic selector semantics bounded and conservatively represented",
+      "status": "PASS",
+      "evidence": [
+        "event-list and event-target-cartesian assertions",
+        "H09 wildcard",
+        "H13 dynamic event unresolved",
+        "dynamic-target-loop"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "Supported callback references and registration/implementation coordinates independently verified",
+      "status": "PASS",
+      "evidence": [
+        "hand-authored callback file/line/column in H01, H04, H05, C01, C03 and others",
+        "body-evidence assertions"
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "Shadowing, non-CAP receivers and false positive cases rejected",
+      "status": "PASS",
+      "evidence": [
+        "no-registration 13/13 (Express, EventEmitter, process, server, shadowed cds, helper wrappers)",
+        "falseCapDetections 0"
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "Ambiguous and unresolved bindings never silently promoted",
+      "status": "PASS",
+      "evidence": ["no-claim 4/4", "unresolved 2/2", "C25 ambiguous in MCP stdio full and compact"]
+    },
+    {
+      "id": "A16",
+      "name": "Zero false exact on frozen adversarial corpus and zero fabricated target/source claims",
+      "status": "PASS",
+      "evidence": [
+        "adversarialFalseExact 0 in the primary run and in all 16 matrix variants",
+        "exact precision 30/30, unjudged 0"
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "Multiple valid registrations preserved distinctly",
+      "status": "PASS",
+      "evidence": ["duplicate-registration-first/second", "C10d duplicates-preserved count 2"]
+    },
+    {
+      "id": "A18",
+      "name": "Existing CSN/lineage/OData evidence reused with correct authority and scope",
+      "status": "PASS",
+      "evidence": [
+        "lineage 3/3 (H26, C21, authentic projection lineage)",
+        "OData relations from F15.1 inventory",
+        "claimClass static-source-observation over imported-tool-claim models"
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "Handler/source/service/model mutations and coherent freshness verified",
+      "status": "PASS",
+      "evidence": [
+        "M01–M04 4/4",
+        "context gating tests",
+        "installed preview stale-after-edit check"
+      ]
+    },
+    {
+      "id": "A20",
+      "name": "Zero stale relationships mislabeled verified current on frozen mutation corpus",
+      "status": "PASS",
+      "evidence": ["staleMarkedCurrent 0"]
+    },
+    {
+      "id": "A21",
+      "name": "Traversal, malformed AST/artifact, size and recursion bounds verified",
+      "status": "PASS",
+      "evidence": [
+        "file size/count/registration limits",
+        "directory depth limit",
+        "malformed source",
+        "base-class depth bound",
+        "deep nesting without overflow",
+        "CORRUPT/INCOMPATIBLE snapshot handling"
+      ]
+    },
+    {
+      "id": "A22",
+      "name": "Project containment, redaction and no unauthorized execution/network verified",
+      "status": "PASS",
+      "evidence": [
+        "tests/no-execute.test.ts CAP handler case",
+        "symlink containment test",
+        "selector redaction test",
+        "no credential sentinels in evidence"
+      ]
+    },
+    {
+      "id": "A23",
+      "name": "Existing persistence and lifecycle compatibility; atomicity and previous-valid policy verified",
+      "status": "PASS",
+      "evidence": [
+        "persist/validate/reload test",
+        "previous-valid retention on rejected and interrupted writes",
+        "CLI status reports sap-cap-handlers availability and freshness"
+      ]
+    },
+    {
+      "id": "A24",
+      "name": "Existing graph schema and BM25 index compatibility preserved",
+      "status": "PASS",
+      "evidence": [
+        "graph 1.1.0 and BM25 1.1.0 unchanged; handler data stays in the intelligence snapshot",
+        "full regressions"
+      ]
+    },
+    {
+      "id": "A25",
+      "name": "Context full/compact budgets and zero invalid references verified",
+      "status": "PASS",
+      "evidence": [
+        "X01 12,018 chars with compaction",
+        "X02 tight budget 2,602 chars",
+        "invalid references 0"
+      ]
+    },
+    {
+      "id": "A26",
+      "name": "Existing source anchors/approved requirements retained; unrelated tasks not polluted",
+      "status": "PASS",
+      "evidence": [
+        "X03 unrelated task 0 handlers",
+        "default context byte-identical to develop except timing fields"
+      ]
+    },
+    {
+      "id": "A27",
+      "name": "Actual MCP stdio handler context, ambiguity and budget behavior verified",
+      "status": "PASS",
+      "evidence": [
+        "apps/mcp-server/src/cap-handlers-stdio.test.ts: exact, unresolved and ambiguous items in full and compact; 4,000-character budget respected"
+      ],
+      "note": "Scripted protocol validation only; Cursor IDE and independent pilot remain owner gates."
+    },
+    {
+      "id": "A28",
+      "name": "MCP inventory remains 19; ordinary context retrieval passive and default compatible",
+      "status": "PASS",
+      "evidence": [
+        "19 tools in stdio test and installed preview",
+        "snapshot unchanged after MCP calls",
+        "default output parity with develop"
+      ]
+    },
+    {
+      "id": "A29",
+      "name": "Authentic and synthetic evaluations meet predeclared supported coverage targets, reported separately by relevant toolchain/mode",
+      "status": "PASS",
+      "evidence": [
+        "recall 33/33, exact precision 30/30",
+        "toolchain matrix cds-v9/cds-v10 × ordinary/location-enriched, 276/276"
+      ],
+      "note": "Authentic handler depth is small: Bookshop has 2 registrations (5 positive bindings); procurement has no handlers."
+    },
+    {
+      "id": "A30",
+      "name": "Full unprovisioned and provisioned regressions, build/typecheck/Roslyn/no-execution PASS",
+      "status": "PASS",
+      "evidence": [
+        "unprovisioned 1114 passed, 0 failed, 23 skipped",
+        "provisioned 1135 passed, 1 load-induced timeout in unchanged packages/docs (re-run 2/2 PASS beside develop), 1 skipped",
+        "build, typecheck, Roslyn 0/0"
+      ],
+      "note": "The single provisioned failure is recorded with its evidence rather than hidden."
+    },
+    {
+      "id": "A31",
+      "name": "Fresh pack-preview and isolated install verified without mandatory SAP provider dependencies",
+      "status": "PASS",
+      "evidence": [
+        "sha256 4aaff17f09a7fd255d64fbd225646df5f5546ed2d0be718027a00c2f9b5f6347",
+        "f15-2-1 installed harness ok",
+        "f15-5 installed handler harness 26/26"
+      ]
+    },
+    {
+      "id": "A32",
+      "name": "Performance measurements recorded against frozen targets; export safety findings honestly reconciled",
+      "status": "PASS",
+      "evidence": [
+        "all p95 under frozen ceilings, isolated and under external load",
+        "export plan REVIEW_REQUIRED, 110 findings (same as F15.4), 0 in F15.5 files"
+      ]
+    },
+    {
+      "id": "A33",
+      "name": "Reviewed public feature/develop publication and actual remote heads verified, conditional on applicable gates",
+      "status": "NOT_VERIFIED",
+      "note": "Recorded in the final iteration report after push and remote verification; this file is committed before the push."
+    },
+    {
+      "id": "A34",
+      "name": "No npm publication, version promotion, tag mutation, main merge or next iteration implementation",
+      "status": "PASS",
+      "evidence": ["F15.6 is a specification only", "no version or tag change"]
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 import type {
+  IntelligenceCapHandlerItem,
   IntelligenceCorrelationItem,
   IntelligenceSelectionCap,
   IntelligenceSelectionLimits,
   PassiveIntelligenceContribution,
 } from './types.js';
-import { DEFAULT_INTELLIGENCE_SELECTION_LIMITS } from './types.js';
+import { DEFAULT_INTELLIGENCE_SELECTION_LIMITS, DEFAULT_MAX_CAP_HANDLERS } from './types.js';
 
 export interface IntelligenceSelectionSeeds {
   readonly nodeIds?: readonly string[];
@@ -129,7 +130,55 @@ function mergeLimits(limits?: IntelligenceSelectionLimits): IntelligenceSelectio
       limits?.maxCorrelations ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxCorrelations,
     maxCorrelationDepth:
       limits?.maxCorrelationDepth ?? DEFAULT_INTELLIGENCE_SELECTION_LIMITS.maxCorrelationDepth,
+    ...(limits?.maxCapHandlers !== undefined ? { maxCapHandlers: limits.maxCapHandlers } : {}),
   };
+}
+
+const HANDLER_RESOLUTION_RANK: Readonly<Record<string, number>> = {
+  exact: 0,
+  wildcard: 1,
+  inferred: 2,
+  ambiguous: 3,
+  unresolved: 4,
+};
+
+function scoreHandler(item: IntelligenceCapHandlerItem, needles: ReturnType<typeof collectNeedles>): number {
+  let score = 0;
+  for (const name of [item.target, item.operation, item.service]) {
+    if (name) score = Math.max(score, scoreName(name, needles));
+  }
+  if (item.related?.projectionSource) {
+    score = Math.max(score, Math.floor(scoreName(item.related.projectionSource, needles) * 0.9));
+  }
+  for (const file of [item.file, item.callback.file]) {
+    if (file && needles.files.has(file)) score = Math.max(score, 90);
+  }
+  // Custom event names (actions, functions, events) refine an already-related handler.
+  if (score > 0 && item.event && item.event.length >= 4 && needles.tokens.has(normalizeToken(item.event))) {
+    score += 5;
+  }
+  return score;
+}
+
+function selectCapHandlers(
+  all: readonly IntelligenceCapHandlerItem[],
+  needles: ReturnType<typeof collectNeedles>,
+  hasNeedles: boolean,
+  max: number,
+): IntelligenceCapHandlerItem[] {
+  const scored = all
+    .map((item) => ({ item, score: scoreHandler(item, needles) }))
+    .filter((x) => (hasNeedles ? x.score > 0 : true))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        (HANDLER_RESOLUTION_RANK[a.item.resolution] ?? 5) - (HANDLER_RESOLUTION_RANK[b.item.resolution] ?? 5) ||
+        a.item.file.localeCompare(b.item.file) ||
+        a.item.startLine - b.item.startLine ||
+        a.item.startColumn - b.item.startColumn ||
+        a.item.bindingId.localeCompare(b.item.bindingId),
+    );
+  return scored.slice(0, hasNeedles ? max : Math.min(8, max)).map((x) => x.item);
 }
 
 /**
@@ -269,6 +318,10 @@ export function selectTaskRelevantIntelligence(
     capped.maxCorrelationDepth,
   );
 
+  const capHandlers = contribution.capHandlers
+    ? selectCapHandlers(contribution.capHandlers, needles, hasNeedles, capped.maxCapHandlers ?? DEFAULT_MAX_CAP_HANDLERS)
+    : undefined;
+
   const diagnostics = [...contribution.diagnostics];
   if (hasNeedles && csn.length === 0 && contribution.csn.length > 0) {
     diagnostics.push({
@@ -286,6 +339,7 @@ export function selectTaskRelevantIntelligence(
     sarif,
     sapDocs,
     correlations,
+    ...(capHandlers ? { capHandlers } : {}),
     diagnostics,
   };
 }

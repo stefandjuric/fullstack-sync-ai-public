@@ -3,19 +3,23 @@ import path from 'node:path';
 import { loadConfig, type FssyncConfig } from '@fssync/core';
 import {
   acquireSapCapDocsSnapshot,
+  assessCapHandlerFreshness,
   assessProviderLifecycle,
   buildIsolatedProviderEnv,
   correlateProviders,
   formatIncrementalRefreshReport,
+  importCapHandlers,
   importCsnArtifact,
   importODataArtifacts,
   importSarifArtifact,
+  loadCapHandlerSnapshot,
   loadCorrelationSnapshot,
   loadCsnImportSnapshot,
   loadODataArtifactInventory,
   loadProviderLifecycleStatus,
   loadSapCapDocsImportSnapshot,
   loadSarifImportSnapshot,
+  persistCapHandlerSnapshot,
   persistCorrelationSnapshot,
   persistCsnImportSnapshot,
   persistODataImportSnapshot,
@@ -40,6 +44,7 @@ import {
 import {
   renderCorrelateConsole,
   renderDiscoverConsole,
+  renderHandlersConsole,
   renderImportConsole,
   renderIntelligenceStatusConsole,
   renderRefreshConsole,
@@ -211,6 +216,12 @@ export function runIntelligenceStatus(options: IntelligenceCommandOptions): numb
   const sapDocs = loadSapCapDocsImportSnapshot(ctx.projectRoot, {
     expectedProjectId: ctx.projectId,
   });
+  const handlers = loadCapHandlerSnapshot(ctx.projectRoot, {
+    expectedProjectId: ctx.projectId,
+  });
+  const handlerFreshness = handlers.snapshot
+    ? assessCapHandlerFreshness(ctx.projectRoot, handlers.snapshot)
+    : undefined;
 
   const payload = {
     command: 'intelligence status',
@@ -261,12 +272,22 @@ export function runIntelligenceStatus(options: IntelligenceCommandOptions): numb
         projectionCount: sapDocs.snapshot?.projections.length ?? 0,
         reason: sapDocs.reason ?? null,
       },
+      'sap-cap-handlers': {
+        availability: handlers.availability,
+        freshness: handlerFreshness?.freshness ?? null,
+        staleRegistrationCount: handlerFreshness?.staleRegistrationIds.length ?? 0,
+        staleReasons: handlerFreshness?.reasons ?? [],
+        registrationCount: handlers.snapshot?.counts.registrations ?? 0,
+        byResolution: handlers.snapshot?.counts.byResolution ?? null,
+        reason: handlers.reason ?? null,
+      },
     },
     recovery: [
       'fssync intelligence discover --project <dir>',
       'fssync intelligence import --provider <id> --artifact <path>',
       'fssync intelligence refresh --project <dir>',
       'fssync intelligence correlate --project <dir>',
+      'fssync intelligence handlers --project <dir>',
       'node tools/providers/sap-cap-mcp/provision.mjs',
       'fssync intelligence acquire-sap-docs --authorize-snapshot --sap-mcp-dir <dir> --queries <file>',
     ],
@@ -283,7 +304,7 @@ export function runIntelligenceStatus(options: IntelligenceCommandOptions): numb
     process.stdout.write(renderIntelligenceStatusConsole(payload));
   }
 
-  const blocking = [sarif, csn, corr].some(
+  const blocking = [sarif, csn, corr, handlers].some(
     (x) => x.availability === 'CORRUPT' || x.availability === 'INCOMPATIBLE',
   ) || odata.availability === 'CORRUPT' || odata.availability === 'INCOMPATIBLE';
   return blocking ? 1 : 0;
@@ -658,11 +679,59 @@ export async function runIntelligenceAcquireSapDocs(
   return result.ok ? 0 : 1;
 }
 
+/**
+ * Static CAP handler import over persisted CSN/OData snapshots. Parses handler source
+ * as text (AST only); never requires, imports, or runs handler code or `cds`.
+ */
+export function runIntelligenceHandlers(options: IntelligenceCommandOptions): number {
+  const ctx = resolveContext(options);
+  const snap = importCapHandlers({
+    projectRoot: ctx.projectRoot,
+    projectId: ctx.projectId,
+    sourceSnapshotId: ctx.sourceSnapshotId,
+    nowIso: new Date().toISOString(),
+  });
+  if (options.dryRun !== true) persistCapHandlerSnapshot(ctx.projectRoot, snap);
+  const payload = {
+    command: 'intelligence handlers',
+    dryRun: options.dryRun === true,
+    projectId: ctx.projectId,
+    analysisCompleted: false as const,
+    runtimeProven: false as const,
+    claimClass: snap.claimClass,
+    completeness: snap.completeness,
+    modelBasis: snap.modelBasis,
+    counts: snap.counts,
+    services: snap.services.map((s) => ({
+      service: s.service,
+      resolution: s.resolution,
+      authority: s.authority ?? null,
+      implFile: s.implFile ?? null,
+      reason: s.reason,
+    })),
+    diagnostics: snap.diagnostics.map((d) => ({ code: d.code, severity: d.severity, detail: d.detail ?? null })),
+    cacheKey: snap.cacheKey,
+    notes: [
+      'Static source observation correlated with imported CSN/OData claims; never runtime proof.',
+      'Handler code is parsed, never required, imported, or executed; cds is never invoked.',
+      'Import CSN first (fssync intelligence import --provider sap-csn) so registrations can bind to services.',
+    ],
+  };
+  if (options.format === 'json') {
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  } else {
+    process.stdout.write(renderHandlersConsole(payload));
+  }
+  return 0;
+}
+
 export function runIntelligenceCommand(
   subcommand: string,
   options: IntelligenceCommandOptions,
 ): number | Promise<number> {
   switch (subcommand) {
+    case 'handlers':
+      return runIntelligenceHandlers(options);
     case 'discover':
       return runIntelligenceDiscover(options);
     case 'status':
@@ -677,7 +746,7 @@ export function runIntelligenceCommand(
       return runIntelligenceAcquireSapDocs(options);
     default:
       throw new Error(
-        `Unknown intelligence subcommand "${subcommand}". Expected discover, status, import, refresh, correlate, or acquire-sap-docs.`,
+        `Unknown intelligence subcommand "${subcommand}". Expected discover, status, import, refresh, correlate, handlers, or acquire-sap-docs.`,
       );
   }
 }

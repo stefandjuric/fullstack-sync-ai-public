@@ -8,12 +8,16 @@
  *
  * Usage (from repo root, after `pnpm pack:preview`):
  *   node packages/eval/scripts/f15-2-1-installed-verification.mjs
+ *
+ * Set FSSYNC_INSTALL_VERIFY_OUT to write the result files elsewhere (for example
+ * under ignored `.local/`) so later re-runs do not overwrite F15.2.1 evidence.
  */
 import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import process from 'node:process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -23,7 +27,10 @@ const tarball = path.join(
   '.local/pack-preview/fullstack-sync-ai-0.1.0-preview.1.tgz',
 );
 const corpusRoot = path.join(repoRoot, '.local/f14-8-eval/generated/procurement/v9');
-const docsDir = path.join(repoRoot, 'docs/iterations');
+const docsDir = process.env.FSSYNC_INSTALL_VERIFY_OUT
+  ? path.resolve(process.env.FSSYNC_INSTALL_VERIFY_OUT)
+  : path.join(repoRoot, 'docs/iterations');
+fs.mkdirSync(docsDir, { recursive: true });
 const installRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'f15-2-1-install-'));
 const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'f15-2-1-project-'));
 const results = {

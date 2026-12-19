@@ -137,21 +137,21 @@ function firstKnown(candidates: readonly string[], known: ReadonlySet<string>): 
   return undefined;
 }
 
-/** Resolve an `@impl` / config path: project-root relative, and `.cds`-relative for `./` / `../`. */
+/**
+ * Resolve an `@impl` / config path like upstream `factory.js`: a `./` spec is relative to
+ * the declaring `.cds` file's directory (project root when unknown); anything else,
+ * including `../`, is project-root relative. Paths leaving the project never resolve.
+ */
 function resolveImplSpec(
   spec: string,
   cdsFile: string | undefined,
   known: ReadonlySet<string>,
 ): { files: string[] } {
-  const hits = new Set<string>();
-  const rootHit = firstKnown(implCandidates(spec), known);
-  if (rootHit) hits.add(rootHit);
-  if (cdsFile && (spec.startsWith('./') || spec.startsWith('../'))) {
-    const joined = path.posix.normalize(path.posix.join(path.posix.dirname(cdsFile), spec));
-    const relHit = firstKnown(implCandidates(joined), known);
-    if (relHit) hits.add(relHit);
-  }
-  return { files: [...hits].sort() };
+  const normalized = spec.replace(/\\/g, '/');
+  const base = normalized.startsWith('./') && cdsFile ? path.posix.dirname(cdsFile) : '.';
+  const joined = path.posix.normalize(path.posix.join(base, normalized));
+  const hit = firstKnown(implCandidates(joined), known);
+  return { files: hit ? [hit] : [] };
 }
 
 function siblingFile(cdsFile: string, known: ReadonlySet<string>): string | undefined {
@@ -466,7 +466,7 @@ export function bindCapHandlers(input: CapBindingInput): CapBindingOutput {
     }
     const config = configByService.get(service);
     if (config) {
-      options.push({ authority: 'config-impl', spec: config.impl, ...resolveImplSpec(config.impl, undefined, known) });
+      options.push({ authority: 'config-impl', spec: config.impl, ...resolveImplSpec(config.impl, cdsFile, known) });
     }
 
     const chosenIndex = options.findIndex((o) => o.authority === 'impl-annotation' || o.files.length > 0);

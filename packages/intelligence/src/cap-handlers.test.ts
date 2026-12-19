@@ -149,6 +149,31 @@ describe('CAP handler service binding', () => {
     expect(siblingBindings.every((b) => b.resolution !== 'exact' && b.service === undefined)).toBe(true);
   });
 
+  it('resolves ./ @impl paths against the .cds directory and other paths against the project root', () => {
+    const files = {
+      'srv/custom.js': classImpl(`    this.on('submitOrder', () => {})`),
+      'custom.js': classImpl(`    this.on('submitOrder', () => {})`),
+    };
+    const dotSlash = setup(files, catalogCsn({}, { '@impl': './custom.js' }));
+    expect(run(dotSlash.root, dotSlash.csn).services[0]).toMatchObject({
+      resolution: 'exact',
+      authority: 'impl-annotation',
+      implFile: 'srv/custom.js',
+    });
+    const rootRelative = setup(files, catalogCsn({}, { '@impl': 'custom.js' }));
+    expect(run(rootRelative.root, rootRelative.csn).services[0]).toMatchObject({ implFile: 'custom.js' });
+  });
+
+  it('never resolves ../ @impl paths relative to the .cds file', () => {
+    const { root, csn } = setup(
+      { 'custom.js': classImpl(`    this.on('submitOrder', () => {})`) },
+      catalogCsn({}, { '@impl': '../custom.js' }),
+    );
+    const snap = run(root, csn);
+    expect(snap.services[0]).toMatchObject({ resolution: 'unresolved', reason: 'impl-annotation-target-not-found' });
+    expect(bindings(snap).some((b) => b.resolution === 'exact')).toBe(false);
+  });
+
   it('reports an @impl path that does not exist instead of falling back to the sibling', () => {
     const { root, csn } = setup(
       { 'srv/cat-service.js': classImpl(`    this.on('submitOrder', () => {})`) },

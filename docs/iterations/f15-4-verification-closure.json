@@ -1,0 +1,171 @@
+{
+  "iteration": "F15.4-closure",
+  "closesVerificationDebtOf": "F15.4",
+  "recordedAt": "2026-12-19",
+  "startingHead": "9f240cf647b9d3d4d613ccfd179b5ae769cf9131",
+  "branch": "feature/f15-5-cap-handler-semantic-analysis",
+  "historicalReferences": {
+    "f15_4ReportFeatureHead": "546ea4e1e99f9e94d62ee313f5cb5b978ff1e429",
+    "f15_4ReportDevelopHead": "22fcceffc7a8e151f39eaefa21d283ab1486eed7",
+    "finalF15_4FeatureHead": "baaca375c596301d052befc2092420a2d660ce3a",
+    "finalF15_4DevelopHead": "9f240cf647b9d3d4d613ccfd179b5ae769cf9131",
+    "remoteVerified": {
+      "refs/heads/develop": "9f240cf647b9d3d4d613ccfd179b5ae769cf9131",
+      "refs/heads/feature/f15-4-cap-semantic-lineage": "baaca375c596301d052befc2092420a2d660ce3a",
+      "refs/tags/v0.1.0-alpha.1": "e24308c09aa8a8bc2fe45269f33b09094f59bcef"
+    }
+  },
+  "defectsFound": [
+    {
+      "id": "CL-1",
+      "area": "packages/eval",
+      "summary": "F15.4 lineage eval fell back to a developer home-directory corpus when .local/f14-8-eval was absent, so 'unprovisioned' runs could silently read a provisioned checkout; authentic tests returned early instead of reporting skipped.",
+      "fix": "Explicit F15_4_EVAL_CORPUS or <repo-root>/.local/f14-8-eval only; it.skipIf for authentic tests; enriched-CSN parity test added.",
+      "commit": "fix(eval): require an explicit F15.4 corpus and report skipped authentic lineage"
+    },
+    {
+      "id": "CL-2",
+      "area": "packages/context",
+      "summary": "Installed-preview MCP check at characterBudget 80000 returned zero OData items: each CSN item carried ~4 KB of lineage detail and the shrink loop dropped OData before CSN.",
+      "fix": "Compact CSN lineage detail (drop reasons and direct/exact origins, cap 6 entries per item by kind priority, record lineageDetailOmitted) before any provider list shrinks. Regression test fails without the fix.",
+      "commit": "fix(context): compact CSN lineage detail before dropping OData evidence"
+    }
+  ],
+  "regressions": {
+    "build": { "status": "PASS", "command": "pnpm build" },
+    "typecheck": { "status": "PASS", "command": "pnpm typecheck" },
+    "roslynSourceBuild": { "status": "PASS", "warnings": 0, "errors": 0 },
+    "fullUnprovisioned": {
+      "command": "pnpm exec vitest run (with .local/f14-8-eval absent and F15_4_EVAL_CORPUS unset)",
+      "testFiles": { "passed": 125, "skipped": 1, "failed": 0 },
+      "tests": { "passed": 1054, "skipped": 20, "failed": 0 },
+      "skippedTests": [
+        "packages/eval/src/f14-8-authentic-eval.test.ts :: imports authentic bookshop CSN/EDMX against independent ground truth",
+        "packages/eval/src/f14-8-authentic-eval.test.ts :: imports authentic procurement CSN/EDMX against independent ground truth",
+        "packages/eval/src/f14-8-authentic-eval.test.ts :: correlates authentic CSN↔OData with zero adversarial false exact short-name hits",
+        "packages/eval/src/f14-8-authentic-eval.test.ts :: verifies incremental refresh reuse and mutation reimport on authentic artifacts",
+        "packages/eval/src/f14-8-authentic-eval.test.ts :: records reproducible authentic import/correlation timings",
+        "packages/eval/src/f14-8-authentic-eval.test.ts :: resolves both compiler pins when provisioned",
+        "packages/eval/src/f15-1-multi-service-eval.test.ts :: imports multiple authentic EDMX artifacts into one inventory",
+        "packages/eval/src/f15-1-multi-service-eval.test.ts :: correlates across multi-service artifacts with zero false exact short-name hits",
+        "packages/eval/src/f15-1-multi-service-eval.test.ts :: selectively refreshes one changed OData artifact and reuses others",
+        "packages/eval/src/f15-3-1-source-navigation-eval.test.ts :: authentic enriched CSN (cds-v9) scores bookshop and procurement",
+        "packages/eval/src/f15-3-1-source-navigation-eval.test.ts :: authentic enriched CSN (cds-v10) evaluates bookshop without false exact resolutions",
+        "packages/eval/src/f15-3-source-location-eval.test.ts :: resolves bookshop v9 declaration files without fabricating missing starts",
+        "packages/eval/src/f15-3-source-location-eval.test.ts :: resolves procurement entities and operations with qualified identities",
+        "packages/eval/src/f15-3-source-location-eval.test.ts :: mutation: insert lines before declaration invalidates current claim",
+        "packages/eval/src/f15-3-source-location-eval.test.ts :: mutation: delete source file yields missing-source",
+        "packages/eval/src/f15-3-source-location-eval.test.ts :: default F14.8 artifacts without $location resolve via index without false paths",
+        "packages/eval/src/f15-4-semantic-lineage-eval.test.ts :: evaluates authentic bookshop v9/v10 when provisioned",
+        "packages/eval/src/f15-4-semantic-lineage-eval.test.ts :: evaluates authentic procurement when provisioned",
+        "packages/eval/src/f15-4-semantic-lineage-eval.test.ts :: scores authentic assertions identically on location-enriched CSN",
+        "packages/retrieval/src/model2vec-eval.test.ts :: F14-R4 Model2Vec evaluation (provisioned research runtime)"
+      ],
+      "skipReason": "All 20 are provisioned-only (authentic CAP corpus or Model2Vec research runtime)."
+    },
+    "fullProvisioned": {
+      "command": "pnpm exec vitest run (with .local/f14-8-eval provisioned)",
+      "testFiles": { "passed": 127, "failed": 1 },
+      "tests": { "passed": 1074, "skipped": 1, "failed": 0 },
+      "skippedTests": ["packages/retrieval/src/model2vec-eval.test.ts :: F14-R4 Model2Vec evaluation (research runtime not provisioned)"],
+      "failedSuite": {
+        "file": "packages/eval/fixtures/f15-5/samples/catalog-ts/srv/test/catalog.test.ts",
+        "cause": "Work-in-progress F15.5 decoy fixture created during the run was collected by the root Vitest include glob; it is analyzed source, not a test. Not an F15.4 regression.",
+        "resolution": "F15.5 adds packages/**/fixtures/** to the Vitest exclude list; F15.5 final regressions re-run both profiles."
+      },
+      "note": "Counts include one scratch test file present during the run; the authoritative post-closure counts are in the F15.5 regression results."
+    },
+    "targeted": {
+      "provisionedEvals": { "passed": 17, "failed": 0 },
+      "mcpAndNoExecute": { "passed": 41, "failed": 0 },
+      "lineageEvalProvisioned": { "passed": 4, "failed": 0 },
+      "contextIntelligence": { "passed": 15, "failed": 0 },
+      "mcpLineageStdio": { "passed": 1, "failed": 0 }
+    }
+  },
+  "assertionReconciliation": {
+    "uniqueIds": 56,
+    "requiresProvisioned": 7,
+    "synthetic": 49,
+    "adversarial": 5,
+    "expectedResolutions": { "exact": 38, "inferred": 5, "ambiguous": 1, "none": 12 },
+    "executions": {
+      "synthetic": 49,
+      "bookshop": { "v9": 6, "v10": 6 },
+      "procurement": { "v9": 1, "v10": 1 }
+    },
+    "enrichedVsOrdinary": {
+      "bookshop": { "v9": "6/6 identical", "v10": "6/6 identical" },
+      "procurement": { "v9": "1/1 identical", "v10": "1/1 identical" },
+      "edgeDelta": "Enriched CSN adds only declared-in edges (bookshop 136→153, procurement 242→247); zero resolution differences on shared edges."
+    },
+    "multiService": "Synthetic L25 plus authentic multi-service samples (F15.1 evals, provisioned)."
+  },
+  "mcpStdio": {
+    "test": "apps/mcp-server/src/cap-lineage-stdio.test.ts",
+    "formats": ["full", "compact"],
+    "toolInventory": 19,
+    "checks": [
+      "Products includes [Audited, Named] with includes-aspect lineage",
+      "createdAt aspect-contributed origin",
+      "AmbiguousBase.shared resolution ambiguous",
+      "runtimeProven false on every CSN item",
+      "compact characterBudget 4000 respected",
+      "includeIntelligence=false returns no CSN",
+      "persisted CSN snapshot unchanged"
+    ],
+    "status": "PASS"
+  },
+  "packPreview": {
+    "sha256": "9fa8ee50d27da10020654d6d2e434d3e7a70a0d1d9e528b7fc84b8b38a799cc4",
+    "bytes": 901547,
+    "files": 622,
+    "license": "Apache-2.0",
+    "private": true,
+    "preFixSha256Prefix": "703e4fed"
+  },
+  "isolatedInstall": {
+    "outputDir": "<repo-root>/.local/f15-4-closure/installed (ignored)",
+    "installedPackage": true,
+    "cliWorkflow": true,
+    "exitCodes": true,
+    "mcpWorkflow": true,
+    "mcpToolCount": 19,
+    "mcpBudget80000": { "hasCsn": true, "hasOData": true, "omittedOData": 2, "serializedChars": 14959 },
+    "preFixMcpWorkflow": false
+  },
+  "exportAudit": {
+    "status": "REVIEW_REQUIRED",
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "findings": 110,
+    "byCategory": {
+      "HEURISTIC_SECRET_INDICATOR": 58,
+      "PRIVATE_PROJECT_MATERIAL": 24,
+      "ABSOLUTE_DEVELOPER_PATH": 14,
+      "HUMAN_REVIEW_REQUIRED": 11,
+      "other": "LOCAL_SNAPSHOT, UNKNOWN_CONTENT, GIT_HISTORY"
+    },
+    "blocking": [
+      {
+        "file": "AGENTS.md",
+        "line": 94,
+        "category": "ABSOLUTE_DEVELOPER_PATH",
+        "assessment": "Pre-existing policy text quoting the forbidden path pattern as an example; not a real developer path. Left unchanged; requires owner review."
+      }
+    ],
+    "cdsFileTypeReview": "9 .cds fixtures are HUMAN_REVIEW_REQUIRED for unsupported file type only; none carries a secret finding.",
+    "secretFindings": "58 heuristic indicators, all non-blocking (tests, fixtures, detector definitions).",
+    "otherReviewItems": ["credential-sentinel.env (synthetic sentinel fixture)", ".prettierignore"]
+  },
+  "verdict": {
+    "F15.4": "F15_4_CAP_SEMANTIC_LINEAGE_COMPLETE",
+    "verificationDebt": "CLOSED",
+    "note": "COMPLETE stands with two bounded closure fixes (CL-1, CL-2) committed separately."
+  },
+  "historicalVerdictsPreserved": {
+    "F15.3": "PARTIAL",
+    "F15-R2": "PARTIAL",
+    "F15.3.1": "COMPLETE",
+    "F15.4": "COMPLETE"
+  }
+}

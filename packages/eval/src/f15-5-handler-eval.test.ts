@@ -530,6 +530,103 @@ describe('F15.5 frozen handler corpus', () => {
   });
 });
 
+type MatrixCorpus = Assertion['corpus'];
+type MatrixVariant = { readonly toolchain: 'cds-v9' | 'cds-v10'; readonly mode: 'ordinary' | 'location-enriched' };
+
+const MATRIX_VARIANTS: readonly MatrixVariant[] = [
+  { toolchain: 'cds-v9', mode: 'ordinary' },
+  { toolchain: 'cds-v9', mode: 'location-enriched' },
+  { toolchain: 'cds-v10', mode: 'ordinary' },
+  { toolchain: 'cds-v10', mode: 'location-enriched' },
+];
+
+function matrixSource(corpus: MatrixCorpus): { checkout: string; generated: string; enriched: string } {
+  switch (corpus) {
+    case 'orders-js':
+    case 'catalog-ts':
+      return {
+        checkout: path.join(fixturesRoot, 'samples', corpus),
+        generated: path.join(evalRoot, 'generated/f15-5', corpus),
+        enriched: path.join(evalRoot, 'generated-locations', `f15-5-${corpus}`),
+      };
+    case 'bookshop-authentic':
+      return {
+        checkout: authenticPaths.bookshop.checkout,
+        generated: path.join(evalRoot, 'generated/bookshop'),
+        enriched: path.join(evalRoot, 'generated-locations/bookshop'),
+      };
+    case 'procurement-authentic':
+      return {
+        checkout: authenticPaths.procurement.checkout,
+        generated: path.join(evalRoot, 'generated/procurement'),
+        enriched: path.join(evalRoot, 'generated-locations/procurement'),
+      };
+  }
+}
+
+function matrixCsn(corpus: MatrixCorpus, v: MatrixVariant): string {
+  const src = matrixSource(corpus);
+  return v.mode === 'ordinary'
+    ? path.join(src.generated, v.toolchain === 'cds-v9' ? 'v9' : 'v10', 'model.csn.json')
+    : path.join(src.enriched, v.toolchain, 'model.csn.json');
+}
+
+const MATRIX_CORPORA: readonly MatrixCorpus[] = ['orders-js', 'catalog-ts', 'bookshop-authentic', 'procurement-authentic'];
+const matrixAvailable = MATRIX_CORPORA.every(
+  (c) => fs.existsSync(matrixSource(c).checkout) && MATRIX_VARIANTS.every((v) => fs.existsSync(matrixCsn(c, v))),
+);
+
+describe('F15.5 toolchain/CSN-mode matrix (provisioned)', () => {
+  it.skipIf(!matrixAvailable)('scores the frozen assertions against cds v9/v10 ordinary and location-enriched CSN', () => {
+    const rows: Record<string, unknown>[] = [];
+    for (const corpus of MATRIX_CORPORA) {
+      const assertions = file.assertions.filter((a) => a.corpus === corpus && !['freshness', 'context'].includes(a.kind));
+      for (const v of MATRIX_VARIANTS) {
+        const label = `${corpus}-${v.toolchain}-${v.mode}`;
+        const root = stage(matrixSource(corpus).checkout, label);
+        const modelDir = path.join(root, '.fssync-eval-model');
+        fs.mkdirSync(modelDir, { recursive: true });
+        fs.copyFileSync(matrixCsn(corpus, v), path.join(modelDir, 'model.csn.json'));
+        const ordinaryDir = path.dirname(matrixCsn(corpus, { toolchain: v.toolchain, mode: 'ordinary' }));
+        for (const f of fs.readdirSync(ordinaryDir).filter((x) => x.endsWith('.edmx.xml'))) {
+          fs.copyFileSync(path.join(ordinaryDir, f), path.join(modelDir, f));
+        }
+        const models = importModels(root, '.fssync-eval-model/model.csn.json', edmxFiles(root, '.fssync-eval-model'), label);
+        const snap = handlers(root, label, models.csn, models.odata);
+        const results = assertions.map((a) => ({ a, r: evaluate(snap, a) }));
+        const p = exactPrecision(snap, corpus);
+        const positives = results.filter(({ a }) => a.kind === 'binding' && CLAIMS.has(a.expect?.resolution ?? ''));
+        rows.push({
+          corpus,
+          toolchain: v.toolchain,
+          csnMode: v.mode,
+          odataArtifacts: edmxFiles(root, '.fssync-eval-model').length,
+          assertions: results.length,
+          passed: results.filter(({ r }) => r.pass).length,
+          failed: results.filter(({ r }) => !r.pass).map(({ a, r }) => ({ id: a.id, detail: r.detail })),
+          positiveBindings: { passed: positives.filter(({ r }) => r.pass).length, total: positives.length },
+          exactBindings: p,
+          adversarialFalseExact: results.filter(({ a, r }) => a.adversarial && r.falseExact).map(({ a }) => a.id),
+          falseCapDetections: results.filter(({ r }) => r.falseDetection).map(({ a }) => a.id),
+          registrations: snap.registrations.length,
+        });
+      }
+    }
+    fs.mkdirSync(resultsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(resultsDir, 'handler-toolchain-matrix.json'),
+      `${JSON.stringify({ iteration: 'F15.5', kind: 'toolchain-csn-mode-matrix', rows }, null, 2)}\n`,
+    );
+    const failures = rows.flatMap((row) =>
+      (row.failed as { id: string; detail: string }[]).map((f) => `${row.corpus}/${row.toolchain}/${row.csnMode} ${f.id}: ${f.detail}`),
+    );
+    expect(failures).toEqual([]);
+    expect(rows.flatMap((row) => row.adversarialFalseExact as string[])).toEqual([]);
+    expect(rows.flatMap((row) => row.falseCapDetections as string[])).toEqual([]);
+    expect(rows.every((row) => (row.exactBindings as { incorrect: number }).incorrect === 0)).toBe(true);
+  });
+});
+
 describe('F15.5 targets', () => {
   it('meets frozen targets on every executed assertion', () => {
     // Runs after the corpus describe block (same file, sequential).

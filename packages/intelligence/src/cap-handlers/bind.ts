@@ -178,11 +178,14 @@ function selectScope(service: string, scopes: readonly CapImplScopeObservation[]
   if (scopes.length === 0) return { resolution: 'unresolved', reason: 'impl-file-has-no-recognized-handler-scope' };
   const keyed = scopes.filter((s) => s.exportForm === 'export-object-key');
   const defaults = scopes.filter((s) => s.exportForm === 'module-exports' || s.exportForm === 'export-default');
-  const byKey =
-    keyed.find((s) => s.exportKey === service) ?? keyed.find((s) => s.exportKey === localName(service));
+  // Upstream indexes the module with the fully qualified service name only.
+  const byKey = keyed.find((s) => s.exportKey === service);
   if (byKey) return { resolution: 'exact', scope: byKey, exportKey: byKey.exportKey, reason: 'export-key-matches-service' };
   if (defaults.length === 1) return { resolution: 'exact', scope: defaults[0], reason: 'default-export' };
   if (defaults.length > 1) return { resolution: 'ambiguous', reason: 'multiple-default-export-scopes' };
+  if (keyed.some((s) => s.exportKey === localName(service))) {
+    return { resolution: 'unresolved', reason: 'export-key-is-short-name-of-namespaced-service' };
+  }
   return { resolution: 'unresolved', reason: 'no-export-for-service-name' };
 }
 

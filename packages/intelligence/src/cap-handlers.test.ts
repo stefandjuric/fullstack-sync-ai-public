@@ -224,6 +224,32 @@ module.exports = { CatalogService: A, OtherService: B }
     expect(exact).toHaveLength(1);
   });
 
+  it('does not select an export keyed by the short name of a namespaced service', () => {
+    const csnJson = catalogCsn();
+    const defs = csnJson.definitions as Record<string, unknown>;
+    for (const key of Object.keys(defs).filter((k) => k.startsWith('CatalogService'))) {
+      defs[`my.${key}`] = defs[key];
+      delete defs[key];
+    }
+    const { root, csn } = setup(
+      {
+        'srv/cat-service.js': `const cds = require('@sap/cds')
+class A extends cds.ApplicationService { init() { this.on('submitOrder', () => {}); return super.init() } }
+module.exports = { CatalogService: A }
+`,
+      },
+      csnJson,
+      'namespace my;\nservice CatalogService {}\n',
+    );
+    const snap = run(root, csn);
+    expect(snap.services[0]).toMatchObject({
+      service: 'my.CatalogService',
+      resolution: 'unresolved',
+      reason: 'export-key-is-short-name-of-namespaced-service',
+    });
+    expect(bindings(snap).some((b) => b.resolution === 'exact')).toBe(false);
+  });
+
   it('observes registrations without claims when no CSN is available', () => {
     const { root } = setup({ 'srv/cat-service.js': classImpl(`    this.on('submitOrder', () => {})`) });
     const snap = run(root, null);

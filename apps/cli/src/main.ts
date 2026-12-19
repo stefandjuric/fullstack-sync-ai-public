@@ -112,7 +112,7 @@ export function run(argv: string[]): number | Promise<number> {
   if (command === 'intelligence') {
     if (extraPositionals.length !== 1) {
       console.error(
-        'intelligence requires exactly one subcommand: discover, status, import, refresh, correlate, or acquire-sap-docs.',
+        'intelligence requires exactly one subcommand: discover, status, import, refresh, correlate, handlers, or acquire-sap-docs.',
       );
       console.error(HELP);
       return 2;

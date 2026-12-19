@@ -243,7 +243,8 @@ function attachIntelligenceToResult<T extends TaskContextEnvelope | CompactTaskC
     (section.omittedByBudget.csn +
       section.omittedByBudget.odata +
       section.omittedByBudget.sarif +
-      section.omittedByBudget.correlations) ||
+      section.omittedByBudget.correlations +
+      (section.omittedByBudget.capHandlers ?? 0)) ||
     (omittedEntireSection ? 1 : 0);
   if (!('format' in envelope)) {
     const v2 = next as TaskContextEnvelope;

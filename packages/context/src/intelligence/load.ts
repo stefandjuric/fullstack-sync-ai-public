@@ -1,4 +1,6 @@
 import {
+  assessCapHandlerFreshness,
+  loadCapHandlerSnapshot,
   loadCorrelationSnapshot,
   loadCsnImportSnapshot,
   loadODataArtifactInventory,
@@ -19,6 +21,7 @@ import {
   deriveGenerationConsistencyRef,
 } from './gate.js';
 import type {
+  IntelligenceCapHandlerItem,
   IntelligenceCorrelationItem,
   IntelligenceCsnItem,
   IntelligenceDiagnostic,
@@ -376,6 +379,8 @@ export function loadPassiveIntelligenceContribution(
     });
   }
 
+  const capHandlers = loadCapHandlerItems(projectRoot, loadOpts, csnLoad.snapshot, providers, diagnostics);
+
   const generationConsistencyRef = deriveGenerationConsistencyRef({
     providers,
     correlationCurrency: corrCurrency,
@@ -399,8 +404,117 @@ export function loadPassiveIntelligenceContribution(
     sarif,
     sapDocs,
     correlations,
+    ...(capHandlers ? { capHandlers } : {}),
     diagnostics,
     notes: [...new Set(notes)],
     untrustedSourceData: true,
   };
+}
+
+const RESOLUTION_ORDER = ['exact', 'wildcard', 'inferred', 'ambiguous', 'unresolved'];
+
+/**
+ * F15.5: persisted static handler bindings. Freshness is checked by hashing handler
+ * source bytes and comparing the CSN identity — never by parsing or running handlers.
+ * Returns undefined when no handler snapshot exists so envelopes stay unchanged.
+ */
+function loadCapHandlerItems(
+  projectRoot: string,
+  loadOpts: { readonly expectedProjectId?: string },
+  csn: ReturnType<typeof loadCsnImportSnapshot>['snapshot'],
+  providers: IntelligenceProviderAvailability[],
+  diagnostics: IntelligenceDiagnostic[],
+): IntelligenceCapHandlerItem[] | undefined {
+  const load = loadCapHandlerSnapshot(projectRoot, loadOpts);
+  if (load.availability === 'MISSING') return undefined;
+  let availability: string = load.availability;
+  let freshness: string = load.snapshot?.freshness ?? 'unknown';
+  let reason = load.reason;
+  let staleIds = new Set<string>();
+  if (load.snapshot) {
+    const report = assessCapHandlerFreshness(projectRoot, load.snapshot, { csn });
+    if (report.csn === 'stale' || report.config === 'stale') {
+      availability = 'AVAILABLE_STALE';
+      freshness = 'stale';
+      reason = report.reasons.join('; ');
+    }
+    staleIds = new Set(report.staleRegistrationIds);
+  }
+  const currency = currencyFromAvailability(availability, freshness);
+  providers.push({
+    providerId: 'sap-cap-handlers',
+    availability,
+    freshness,
+    currency,
+    reason: reason ? redactContextText(reason) : undefined,
+    cacheKey: load.snapshot?.cacheKey,
+  });
+  if (!load.snapshot || currency !== 'current') {
+    diagnostics.push({
+      code: 'INTELLIGENCE_CAP_HANDLERS_GATED',
+      severity: 'warning',
+      message: `CAP handler evidence currency=${currency} — excluded from current evidence`,
+    });
+    return [];
+  }
+  if (staleIds.size > 0) {
+    diagnostics.push({
+      code: 'INTELLIGENCE_CAP_HANDLERS_PARTIALLY_STALE',
+      severity: 'warning',
+      message: `${staleIds.size} handler registration(s) excluded: declaring or callback source changed since binding`,
+    });
+  }
+  const items: IntelligenceCapHandlerItem[] = [];
+  for (const reg of load.snapshot.registrations) {
+    if (staleIds.has(reg.id)) continue;
+    for (const b of reg.bindings) {
+      const cb = reg.callback;
+      items.push({
+        bindingId: b.id,
+        registrationId: reg.id,
+        file: reg.file,
+        startLine: reg.span.startLine,
+        startColumn: reg.span.startColumn,
+        phase: b.phase,
+        ...(b.service ? { service: b.service } : {}),
+        ...(b.serviceCandidates ? { serviceCandidates: b.serviceCandidates.slice(0, 4) } : {}),
+        ...(b.event !== undefined ? { event: redactContextText(b.event) } : {}),
+        eventKind: b.eventKind,
+        target: b.target,
+        ...(b.operation ? { operation: b.operation } : {}),
+        resolution: b.resolution,
+        reason: b.reason,
+        ...(reg.conditional ? { conditional: true as const } : {}),
+        callback: {
+          form: cb.form,
+          ...(cb.name ? { name: redactContextText(cb.name) } : {}),
+          ...(cb.file ? { file: cb.file } : {}),
+          ...(cb.span ? { startLine: cb.span.startLine, startColumn: cb.span.startColumn } : {}),
+        },
+        ...(cb.reqDataFields.length > 0 ? { reqDataFields: cb.reqDataFields.slice(0, 12).map(redactContextText) } : {}),
+        ...(b.related
+          ? {
+              related: {
+                ...(b.related.projectionSource ? { projectionSource: b.related.projectionSource } : {}),
+                ...(b.related.odataEntitySet ? { odataEntitySet: b.related.odataEntitySet } : {}),
+                ...(b.related.odataOperation ? { odataOperation: b.related.odataOperation } : {}),
+              },
+            }
+          : {}),
+        claimClass: 'static-source-observation',
+        currency: 'current',
+        untrustedSourceData: true,
+        runtimeProven: false,
+      });
+    }
+  }
+  items.sort(
+    (a, b) =>
+      RESOLUTION_ORDER.indexOf(a.resolution) - RESOLUTION_ORDER.indexOf(b.resolution) ||
+      a.file.localeCompare(b.file) ||
+      a.startLine - b.startLine ||
+      a.startColumn - b.startColumn ||
+      a.bindingId.localeCompare(b.bindingId),
+  );
+  return items;
 }

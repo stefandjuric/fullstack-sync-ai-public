@@ -17,6 +17,7 @@ export {
   DEFAULT_INTELLIGENCE_BUDGET_FLOOR,
   DEFAULT_INTELLIGENCE_BUDGET_SHARE,
   DEFAULT_INTELLIGENCE_SELECTION_LIMITS,
+  DEFAULT_MAX_CAP_HANDLERS,
   EVIDENCE_CURRENCY,
   GENERATION_CONSISTENCY_REFS,
   INTELLIGENCE_CONTEXT_SECTION_VERSION,
@@ -24,6 +25,7 @@ export {
 export type {
   EvidenceCurrency,
   GenerationConsistencyRef,
+  IntelligenceCapHandlerItem,
   IntelligenceContextSection,
   IntelligenceCorrelationItem,
   IntelligenceCsnItem,

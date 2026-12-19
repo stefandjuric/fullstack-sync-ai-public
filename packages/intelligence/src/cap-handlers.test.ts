@@ -355,6 +355,34 @@ describe('CAP handler snapshot persistence and freshness', () => {
     expect(loadCapHandlerSnapshot(root).availability).toBe('CORRUPT');
   });
 
+  it('keeps the previous valid snapshot when a later write is rejected or interrupted', () => {
+    const { root, csn } = setup({ 'srv/cat-service.js': classImpl(`    this.on('submitOrder', () => {})`) });
+    const snap = run(root, csn);
+    persistCapHandlerSnapshot(root, snap);
+    const current = capHandlersCurrentPath(root);
+    const before = fs.readFileSync(current, 'utf8');
+
+    const forged = { ...snap, runtimeProven: true } as unknown as CapHandlerSnapshot;
+    expect(() => persistCapHandlerSnapshot(root, forged)).toThrow();
+    expect(fs.readFileSync(current, 'utf8')).toBe(before);
+
+    fs.writeFileSync(path.join(path.dirname(current), '.fssync-cap-handlers-1-1-dead.tmp'), '{"partial":');
+    expect(loadCapHandlerSnapshot(root, { expectedProjectId: 'cap-bind' }).availability).toBe('AVAILABLE_CURRENT');
+
+    if (process.getuid?.() !== 0) {
+      fs.chmodSync(path.dirname(current), 0o500);
+      try {
+        expect(() => persistCapHandlerSnapshot(root, run(root, csn))).toThrow();
+      } finally {
+        fs.chmodSync(path.dirname(current), 0o700);
+      }
+      expect(fs.readFileSync(current, 'utf8')).toBe(before);
+      expect(fs.readdirSync(path.dirname(current)).filter((f) => f.endsWith('.tmp'))).toEqual([
+        '.fssync-cap-handlers-1-1-dead.tmp',
+      ]);
+    }
+  });
+
   it('is deterministic for identical inputs', () => {
     const { root, csn } = setup({ 'srv/cat-service.js': classImpl(`    this.on('submitOrder', () => {})`) });
     expect(JSON.stringify(run(root, csn))).toBe(JSON.stringify(run(root, csn)));

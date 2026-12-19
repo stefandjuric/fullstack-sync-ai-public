@@ -364,6 +364,61 @@ module.exports = class S extends cds.ApplicationService { init() { ${Array.from(
     expect(result.files.find((f) => f.file === 'srv/a.js')?.registrations).toHaveLength(3);
   });
 
+  it('enforces the directory depth limit', () => {
+    const root = project({
+      'srv/s.js': `const cds = require('@sap/cds')
+module.exports = class S extends cds.ApplicationService { init() { this.on('x', () => {}); return super.init() } }
+`,
+      'srv/a/b/c/d/deep.js': `const cds = require('@sap/cds')
+module.exports = class D extends cds.ApplicationService { init() { this.on('y', () => {}); return super.init() } }
+`,
+    });
+    const result = extractCapHandlerObservations({ projectRoot: root, limits: { maxDirectoryDepth: 2 } });
+    expect(result.files.map((f) => f.file)).toEqual(['srv/s.js']);
+    expect(result.diagnostics.map((d) => d.code)).toContain('CAP_HANDLER_DIRECTORY_DEPTH_LIMIT');
+  });
+
+  it('survives malformed source without inventing registrations elsewhere', () => {
+    const root = project({
+      'srv/broken.js': `const cds = require('@sap/cds')
+module.exports = class B extends cds.ApplicationService { init() { this.on('ok', () => {}); this.on(( , => }}} {{
+`,
+      'srv/good.js': `const cds = require('@sap/cds')
+module.exports = class G extends cds.ApplicationService { init() { this.on('fine', () => {}); return super.init() } }
+`,
+      'srv/garbage.ts': '\u0000\u0001 class extends extends ( ) => => @@@ \n'.repeat(50),
+    });
+    const a = extractCapHandlerObservations({ projectRoot: root });
+    const b = extractCapHandlerObservations({ projectRoot: root });
+    expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+    expect(a.files.find((f) => f.file === 'srv/good.js')?.registrations.map((r) => r.event.values)).toEqual([['fine']]);
+    expect(a.files.some((f) => f.file === 'srv/garbage.ts')).toBe(false);
+  });
+
+  it('stops following service base classes beyond the bounded depth', () => {
+    const chain = (n: number) =>
+      `const cds = require('@sap/cds')
+class L0 extends cds.ApplicationService {}
+${Array.from({ length: n }, (_, i) => `class L${i + 1} extends L${i} {}`).join('\n')}
+module.exports = class S extends L${n} { init() { this.on('x', () => {}); return super.init() } }
+`;
+    expect(registrations(project({ 'srv/s.js': chain(1) }))).toHaveLength(1);
+    expect(registrations(project({ 'srv/s.js': chain(8) }))).toEqual([]);
+  });
+
+  it('bounds deeply nested selector and callback expressions without overflowing', () => {
+    const nested = `${'('.repeat(400)}'x'${')'.repeat(400)}`;
+    const body = `${'['.repeat(400)}1${']'.repeat(400)}`;
+    const root = project({
+      'srv/s.js': `const cds = require('@sap/cds')
+module.exports = class S extends cds.ApplicationService { init() { this.on(${nested}, (req) => { const v = ${body}; return req.data.ID }); return super.init() } }
+`,
+    });
+    const regs = registrations(root);
+    expect(regs).toHaveLength(1);
+    expect(JSON.stringify(regs).length).toBeLessThan(20_000);
+  });
+
   it('is deterministic and records hashes for every candidate file', () => {
     const root = project({
       'srv/s.js': `const cds = require('@sap/cds')

@@ -111,3 +111,30 @@ export type {
   RequestProperty,
   ResponseTypeInfo,
 } from './types.js';
+export {
+  CAP_HANDLER_OBSERVATION_SCHEMA_VERSION,
+  CAP_HANDLER_PHASES,
+  DEFAULT_CAP_HANDLER_OBSERVATION_LIMITS,
+  extractCapHandlerObservations,
+  listCapHandlerFiles,
+} from './cap-handlers.js';
+export type {
+  CapBaseClassEvidence,
+  CapCallbackBodyEvidence,
+  CapCallbackForm,
+  CapCallbackObservation,
+  CapHandlerDiagnosticObservation,
+  CapHandlerFileObservation,
+  CapHandlerObservationLimits,
+  CapHandlerObservationOptions,
+  CapHandlerObservationResult,
+  CapHandlerPhase,
+  CapHandlerRegistrationObservation,
+  CapImplScopeObservation,
+  CapReceiverKind,
+  CapScopeExportForm,
+  CapScopeKind,
+  CapSelectorForm,
+  CapSelectorObservation,
+  CapSourceSpan,
+} from './cap-handlers.js';

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -112,8 +113,25 @@ describe('F15.5 CAP handler bindings over MCP stdio', () => {
       includeIntelligence: true,
     };
 
+    const evidence: Record<string, unknown> = {
+      iteration: 'F15.5',
+      kind: 'mcp-stdio-cap-handlers',
+      toolCount: listed.tools.length,
+      request: { ...request, projectPath: '<temp-copy-of packages/eval/fixtures/f15-5/samples/catalog-ts>' },
+      responses: {},
+    };
     for (const format of ['full', 'compact'] as const) {
       const res = await call(client, format === 'compact' ? { ...request, format } : request);
+      (evidence.responses as Record<string, unknown>)[format] = {
+        isError: res.isError,
+        serializedChars: res.text.length,
+        capHandlerCount: res.handlers?.length ?? 0,
+        selected: (res.handlers ?? []).filter((h) =>
+          ['srv/catalog-service.ts#36:5#on', 'srv/catalog-service.ts#24:5#on', 'srv/legacy/catalog-service.ts#6:5#on'].includes(
+            h.registrationId,
+          ),
+        ),
+      };
       expect(res.isError, format).toBe(false);
       expect(res.text.length).toBeLessThanOrEqual(60_000);
       const handlers = res.handlers ?? [];
@@ -142,6 +160,27 @@ describe('F15.5 CAP handler bindings over MCP stdio', () => {
     const baseline = await call(client, { ...request, includeIntelligence: false });
     expect(baseline.isError).toBe(false);
     expect(baseline.handlers).toBeUndefined();
+
+    const roundTrip = async (args: Record<string, unknown>): Promise<{ p50: number; p95: number; n: number }> => {
+      const samples: number[] = [];
+      for (let i = 0; i < 10; i += 1) {
+        const t0 = performance.now();
+        await call(client, args);
+        samples.push(performance.now() - t0);
+      }
+      samples.sort((a, b) => a - b);
+      return { p50: Number(samples[4]!.toFixed(2)), p95: Number(samples[9]!.toFixed(2)), n: samples.length };
+    };
+    evidence.tight = { serializedChars: tight.text.length, capHandlerCount: tight.handlers?.length ?? 0 };
+    evidence.baselineHasHandlers = baseline.handlers !== undefined;
+    evidence.roundTripMs = {
+      optInFull: await roundTrip(request),
+      optInCompact: await roundTrip({ ...request, format: 'compact' }),
+      default: await roundTrip({ ...request, includeIntelligence: false }),
+    };
+    const outDir = path.join(repoRoot, '.local/f15-5-eval');
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'mcp-stdio.json'), `${JSON.stringify(evidence, null, 2)}\n`);
 
     expect(fs.readFileSync(persisted, 'utf8')).toBe(before);
     await client.close();

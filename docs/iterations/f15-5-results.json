@@ -1,0 +1,571 @@
+{
+  "iteration": "F15.5",
+  "title": "SAP CAP Handler Semantic Analysis — results",
+  "recordedAt": "2026-12-19",
+  "branch": "feature/f15-5-cap-handler-semantic-analysis",
+  "startingHead": {
+    "develop": "9f240cf647b9d3d4d613ccfd179b5ae769cf9131",
+    "previousFeature": "baaca375c596301d052befc2092420a2d660ce3a",
+    "protectedTag": {
+      "name": "v0.1.0-alpha.1",
+      "commit": "e24308c09aa8a8bc2fe45269f33b09094f59bcef"
+    }
+  },
+  "finalCodeCommit": "6e851a3230292fa015b6d2a06a5d8fd1fc4b8484",
+  "finalCodeCommitNote": "Full regression profiles, pack-preview, and installed verification ran against this tree. Later commits on the branch change documentation only.",
+  "environment": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 12,
+    "vitest": "5.1.0"
+  },
+  "f15_4VerificationClosure": {
+    "report": "docs/iterations/f15-4-verification-closure.md",
+    "evidence": "docs/iterations/f15-4-verification-closure.json",
+    "status": "PASS"
+  },
+  "accuracy": {
+    "corpus": "packages/eval/fixtures/f15-5/handler-assertions.json",
+    "frozenAt": "2026-12-19",
+    "amendments": [{ "id": "M04", "beforeScoring": true }],
+    "uniqueAssertions": 76,
+    "positiveBindingAssertions": 33,
+    "adversarialAssertions": 32,
+    "unsupportedAssertions": 0,
+    "uniqueByCorpus": {
+      "orders-js": { "mode": "synthetic", "language": "JavaScript", "total": 37 },
+      "catalog-ts": { "mode": "synthetic", "language": "TypeScript", "total": 29 },
+      "bookshop-authentic": {
+        "mode": "authentic",
+        "source": "pinned official SAP Bookshop sample",
+        "total": 9
+      },
+      "procurement-authentic": {
+        "mode": "authentic",
+        "source": "committed public-safe procurement sample",
+        "total": 1
+      }
+    },
+    "primaryRun": {
+      "profile": "provisioned; cds-v10 ordinary CSN plus committed or generated EDMX",
+      "executedHere": 73,
+      "passed": 73,
+      "failed": 0,
+      "scoredByContextEval": ["X01", "X02", "X03"],
+      "supportedBindingRecall": { "passed": 33, "total": 33, "value": 1.0, "target": 0.9 },
+      "exactBindingPrecision": {
+        "correct": 30,
+        "incorrect": 0,
+        "unjudged": 0,
+        "value": 1.0,
+        "target": 0.95
+      },
+      "adversarialFalseExact": { "count": 0, "target": 0 },
+      "falseCapDetections": { "count": 0, "target": 0 },
+      "byKind": {
+        "binding": { "passed": 40, "total": 40 },
+        "no-registration": { "passed": 13, "total": 13 },
+        "no-claim": { "passed": 4, "total": 4 },
+        "unresolved": { "passed": 2, "total": 2 },
+        "lineage": { "passed": 3, "total": 3 },
+        "service-binding": { "passed": 4, "total": 4 },
+        "duplicate-count": { "passed": 1, "total": 1 },
+        "no-registrations-under": { "passed": 1, "total": 1 },
+        "no-handlers": { "passed": 1, "total": 1 },
+        "freshness": { "passed": 4, "total": 4 },
+        "context": {
+          "passed": 3,
+          "total": 3,
+          "scoredBy": "packages/eval/src/f15-5-handler-context-eval.test.ts"
+        }
+      },
+      "byCorpus": {
+        "orders-js": {
+          "passed": 37,
+          "total": 37,
+          "note": "34 here plus X01–X03 in the context eval"
+        },
+        "catalog-ts": { "passed": 29, "total": 29 },
+        "bookshop-authentic": { "passed": 9, "total": 9 },
+        "procurement-authentic": { "passed": 1, "total": 1 }
+      },
+      "byAdversarial": {
+        "adversarial": { "passed": 32, "total": 32 },
+        "nonAdversarial": { "passed": 44, "total": 44 }
+      }
+    },
+    "toolchainMatrix": {
+      "test": "packages/eval/src/f15-5-handler-eval.test.ts (F15.5 toolchain/CSN-mode matrix)",
+      "description": "Every non-freshness, non-context assertion re-scored against CSN compiled by each pinned toolchain in each mode. Evaluation-only compilation; handler code is never loaded.",
+      "variants": 16,
+      "executions": 276,
+      "passed": 276,
+      "adversarialFalseExact": 0,
+      "falseCapDetections": 0,
+      "rows": [
+        {
+          "corpus": "orders-js",
+          "toolchain": "cds-v9",
+          "csnMode": "ordinary",
+          "passed": 30,
+          "total": 30,
+          "exact": "11/11"
+        },
+        {
+          "corpus": "orders-js",
+          "toolchain": "cds-v9",
+          "csnMode": "location-enriched",
+          "passed": 30,
+          "total": 30,
+          "exact": "11/11"
+        },
+        {
+          "corpus": "orders-js",
+          "toolchain": "cds-v10",
+          "csnMode": "ordinary",
+          "passed": 30,
+          "total": 30,
+          "exact": "11/11"
+        },
+        {
+          "corpus": "orders-js",
+          "toolchain": "cds-v10",
+          "csnMode": "location-enriched",
+          "passed": 30,
+          "total": 30,
+          "exact": "11/11"
+        },
+        {
+          "corpus": "catalog-ts",
+          "toolchain": "cds-v9",
+          "csnMode": "ordinary",
+          "passed": 29,
+          "total": 29,
+          "exact": "14/14"
+        },
+        {
+          "corpus": "catalog-ts",
+          "toolchain": "cds-v9",
+          "csnMode": "location-enriched",
+          "passed": 29,
+          "total": 29,
+          "exact": "14/14"
+        },
+        {
+          "corpus": "catalog-ts",
+          "toolchain": "cds-v10",
+          "csnMode": "ordinary",
+          "passed": 29,
+          "total": 29,
+          "exact": "14/14"
+        },
+        {
+          "corpus": "catalog-ts",
+          "toolchain": "cds-v10",
+          "csnMode": "location-enriched",
+          "passed": 29,
+          "total": 29,
+          "exact": "14/14"
+        },
+        {
+          "corpus": "bookshop-authentic",
+          "toolchain": "cds-v9",
+          "csnMode": "ordinary",
+          "passed": 9,
+          "total": 9,
+          "exact": "5/5"
+        },
+        {
+          "corpus": "bookshop-authentic",
+          "toolchain": "cds-v9",
+          "csnMode": "location-enriched",
+          "passed": 9,
+          "total": 9,
+          "exact": "5/5"
+        },
+        {
+          "corpus": "bookshop-authentic",
+          "toolchain": "cds-v10",
+          "csnMode": "ordinary",
+          "passed": 9,
+          "total": 9,
+          "exact": "5/5"
+        },
+        {
+          "corpus": "bookshop-authentic",
+          "toolchain": "cds-v10",
+          "csnMode": "location-enriched",
+          "passed": 9,
+          "total": 9,
+          "exact": "5/5"
+        },
+        {
+          "corpus": "procurement-authentic",
+          "toolchain": "cds-v9",
+          "csnMode": "ordinary",
+          "passed": 1,
+          "total": 1,
+          "exact": "0/0"
+        },
+        {
+          "corpus": "procurement-authentic",
+          "toolchain": "cds-v9",
+          "csnMode": "location-enriched",
+          "passed": 1,
+          "total": 1,
+          "exact": "0/0"
+        },
+        {
+          "corpus": "procurement-authentic",
+          "toolchain": "cds-v10",
+          "csnMode": "ordinary",
+          "passed": 1,
+          "total": 1,
+          "exact": "0/0"
+        },
+        {
+          "corpus": "procurement-authentic",
+          "toolchain": "cds-v10",
+          "csnMode": "location-enriched",
+          "passed": 1,
+          "total": 1,
+          "exact": "0/0"
+        }
+      ],
+      "note": "Synthetic samples have no generated EDMX for the matrix; OData-related evidence is exercised in the primary run with committed EDMX."
+    },
+    "authenticDepthLimitation": "Bookshop has 2 handler registrations across AdminService and CatalogService (5 positive bindings). The procurement sample has no handler code and serves as a negative case. Private enterprise corpora were not evaluated."
+  },
+  "freshness": {
+    "mutations": {
+      "M01": {
+        "case": "callback body edited in a separate file",
+        "result": "registration stale, CSN current, current after re-import",
+        "pass": true
+      },
+      "M02": {
+        "case": "handler file moved",
+        "result": "missing-source reported, no claims for the old service after re-import",
+        "pass": true
+      },
+      "M03": {
+        "case": "bound action removed from CSN",
+        "result": "CSN stale; re-import gives unresolved, never exact",
+        "pass": true
+      },
+      "M04": {
+        "case": "service renamed in .cds and CSN",
+        "result": "CSN stale; new service bound by sibling convention; no bindings left for the old name",
+        "pass": true
+      }
+    },
+    "staleMarkedCurrent": 0,
+    "contextGating": [
+      "packages/eval/src/f15-5-handler-context-eval.test.ts: edited callback file is never presented as current",
+      "packages/eval/src/f15-5-handler-context-eval.test.ts: CSN change gates all handler evidence"
+    ],
+    "installedPreview": "source edit after import flips status freshness to stale (11 stale registrations)",
+    "incrementalGranularity": "No-change checks are byte-hash comparisons. Any change requires a full handler re-import; no per-file incremental claim is made."
+  },
+  "security": {
+    "noExecution": "tests/no-execute.test.ts: CAP handler analysis does not execute, require, or import handler code",
+    "containment": [
+      "packages/react-analyzer/src/cap-handlers.test.ts: does not follow symlinks out of the project root",
+      "packages/react-analyzer/src/cap-handlers.test.ts: excludes tests, generated folders, declaration files and dot-directories"
+    ],
+    "bounds": [
+      "packages/react-analyzer/src/cap-handlers.test.ts: enforces file size, file count and registration limits",
+      "packages/react-analyzer/src/cap-handlers.test.ts: enforces the directory depth limit",
+      "packages/react-analyzer/src/cap-handlers.test.ts: survives malformed source without inventing registrations elsewhere",
+      "packages/react-analyzer/src/cap-handlers.test.ts: stops following service base classes beyond the bounded depth",
+      "packages/react-analyzer/src/cap-handlers.test.ts: bounds deeply nested selector and callback expressions without overflowing",
+      "packages/react-analyzer/src/cap-handlers.test.ts: bounds untrusted selector text",
+      "packages/react-analyzer/src/cap-handlers.test.ts: bounds callback body evidence"
+    ],
+    "redaction": [
+      "packages/intelligence/src/cap-handlers.test.ts: redacts credential-like text from persisted selectors",
+      "packages/eval/src/f15-5-handler-context-eval.test.ts and apps/mcp-server/src/cap-handlers-stdio.test.ts: no credential sentinel in context or MCP output"
+    ],
+    "persistence": [
+      "packages/intelligence/src/cap-handlers.test.ts: persists, validates, and reloads a snapshot without runtime claims (CORRUPT, INCOMPATIBLE)",
+      "packages/intelligence/src/cap-handlers.test.ts: keeps the previous valid snapshot when a later write is rejected or interrupted"
+    ],
+    "evidenceSentinelScan": "No credential sentinels (ghp_, AKIA, private-key headers, Slack tokens) in local eval, MCP, installed, or regression evidence.",
+    "forbiddenPaths": "No production cds invocation, target startup, network access, SAP search_model, LIVE_OPT_IN, or automatic provider installation."
+  },
+  "context": {
+    "X01": {
+      "task": "target to handler",
+      "envelopeChars": 12018,
+      "capHandlers": 9,
+      "omittedByBudget": 6,
+      "detailCompacted": true,
+      "invalidReferences": 0
+    },
+    "X02": {
+      "task": "tight 4,000-character budget",
+      "envelopeChars": 2602,
+      "sectionPresent": false,
+      "invalidReferences": 0
+    },
+    "X03": {
+      "task": "unrelated task",
+      "envelopeChars": 5100,
+      "capHandlers": 0,
+      "invalidReferences": 0
+    },
+    "defaultCompatibility": "Default get_task_context over MCP is byte-identical to develop 9f240cf except the analysisDurationMs/assemblyDurationMs timing fields (2 requests, full and compact)."
+  },
+  "mcp": {
+    "test": "apps/mcp-server/src/cap-handlers-stdio.test.ts",
+    "toolCount": 19,
+    "request": {
+      "projectPath": "<temp-copy-of packages/eval/fixtures/f15-5/samples/catalog-ts>",
+      "symbols": ["AdminCatalogService.Products", "CatalogService.Products"],
+      "files": ["srv/legacy/catalog-service.ts"],
+      "description": "discontinue products handler",
+      "direction": "dependencies",
+      "characterBudget": 60000,
+      "includeIntelligence": true
+    },
+    "responses": {
+      "full": { "serializedChars": 14437, "capHandlers": 10 },
+      "compact": { "serializedChars": 12970, "capHandlers": 10 },
+      "tightCompact4000": { "serializedChars": 1411, "capHandlers": 0 },
+      "defaultWithoutIncludeIntelligence": { "capHandlersPresent": false }
+    },
+    "selectedItems": [
+      {
+        "registrationId": "srv/catalog-service.ts#36:5#on",
+        "service": "AdminCatalogService",
+        "operation": "AdminCatalogService.Products.discontinue",
+        "resolution": "exact",
+        "callback": "srv/catalog-service.ts:36:40"
+      },
+      {
+        "registrationId": "srv/catalog-service.ts#24:5#on",
+        "service": "CatalogService",
+        "event": "discontinue",
+        "resolution": "unresolved",
+        "note": "action is declared only on AdminCatalogService.Products"
+      },
+      {
+        "registrationId": "srv/legacy/catalog-service.ts#6:5#on",
+        "resolution": "ambiguous",
+        "serviceCandidates": ["AdminCatalogService", "CatalogService"]
+      }
+    ],
+    "roundTripMs": {
+      "isolated": {
+        "optInFull": { "p50": 8.21, "p95": 10.81, "n": 10 },
+        "optInCompact": { "p50": 7.24, "p95": 8.16, "n": 10 },
+        "default": { "p50": 1.3, "p95": 1.63, "n": 10 }
+      },
+      "underExternalLoad": {
+        "optInFull": { "p50": 24.46, "p95": 32.16, "n": 10 },
+        "optInCompact": { "p50": 23.39, "p95": 26.02, "n": 10 },
+        "default": { "p50": 4.32, "p95": 29.4, "n": 10 }
+      }
+    },
+    "coldStartupToInitializeMs": {
+      "develop": { "median": 1106, "max": 1180, "n": 7 },
+      "f15_5": { "median": 1130, "max": 1149, "n": 7 }
+    },
+    "scope": "Scripted MCP stdio protocol validation; not Cursor IDE or independent pilot verification."
+  },
+  "performance": {
+    "test": "packages/eval/src/f15-5-handler-performance.test.ts",
+    "fixture": {
+      "services": 40,
+      "files": 282,
+      "sourceBytes": 45379,
+      "filesDiscovered": 240,
+      "filesParsed": 40,
+      "registrations": 240,
+      "bindings": 280,
+      "snapshotBytes": 424380
+    },
+    "frozenP95CeilingsMs": {
+      "discovery": 500,
+      "extraction": 6000,
+      "binding": 750,
+      "importEndToEnd": 8000,
+      "persist": 500,
+      "load": 500,
+      "noChangeFreshness": 750,
+      "contextDefault": 1000,
+      "contextOptIn": 2000
+    },
+    "isolatedP95Ms": {
+      "discovery": 2.26,
+      "extraction": 322.24,
+      "binding": 12.11,
+      "importEndToEnd": 352.86,
+      "persist": 13.9,
+      "load": 7.19,
+      "noChangeFreshness": 11.26,
+      "contextDefault": 0.32,
+      "contextOptIn": 33.03
+    },
+    "underExternalLoadP95Ms": {
+      "discovery": 2.82,
+      "extraction": 762.77,
+      "binding": 7.44,
+      "importEndToEnd": 1902.19,
+      "persist": 84.64,
+      "load": 51.4,
+      "noChangeFreshness": 38.42,
+      "contextDefault": 1.71,
+      "contextOptIn": 211.6
+    },
+    "n": 15,
+    "serializedChars": { "contextDefault": 2480, "contextOptIn": 6369, "budget": 16000 },
+    "realSampleImportMs": {
+      "orders-js": { "p50": 79.37, "p95": 155.91, "n": 15 },
+      "catalog-ts": { "p50": 71.39, "p95": 107, "n": 15 },
+      "bookshop": { "p50": 83.7, "p95": 106.05, "n": 5 }
+    },
+    "lineageCorrelation": "Measured inside the binding stage (projection source and OData relations are attached during binding).",
+    "regressions": "None against the frozen ceilings. Default context output and MCP startup match develop within noise."
+  },
+  "regressions": {
+    "build": "PASS (pnpm build)",
+    "typecheck": "PASS (pnpm typecheck)",
+    "roslynSourceBuild": "PASS (dotnet build tools/csharp-analyzer/Fssync.CSharpAnalyzer.sln; 0 warnings, 0 errors)",
+    "fullUnprovisioned": {
+      "command": "pnpm exec vitest run with .local/f14-8-eval hidden and F15_4_EVAL_CORPUS/F15_5_EVAL_CORPUS unset",
+      "testFiles": 132,
+      "tests": { "passed": 1114, "failed": 0, "skipped": 23, "total": 1137 },
+      "skipped": {
+        "packages/eval/src/f14-8-authentic-eval.test.ts": 6,
+        "packages/eval/src/f15-1-multi-service-eval.test.ts": 3,
+        "packages/eval/src/f15-3-1-source-navigation-eval.test.ts": 2,
+        "packages/eval/src/f15-3-source-location-eval.test.ts": 5,
+        "packages/eval/src/f15-4-semantic-lineage-eval.test.ts": 3,
+        "packages/eval/src/f15-5-handler-eval.test.ts": 3,
+        "packages/retrieval/src/model2vec-eval.test.ts": 1
+      },
+      "skipReason": "authentic corpus not provisioned (by design for this profile); Model2Vec research runtime not provisioned"
+    },
+    "fullProvisioned": {
+      "command": "pnpm exec vitest run with .local/f14-8-eval provisioned",
+      "testFiles": 132,
+      "tests": { "passed": 1135, "failed": 1, "skipped": 1, "total": 1137 },
+      "skipped": { "packages/retrieval/src/model2vec-eval.test.ts": 1 },
+      "failures": [
+        {
+          "test": "packages/docs/src/features/feature-discovery.test.ts :: discovers deterministic cross-layer feature candidates from analyzer/graph output",
+          "error": "Test timed out in 30000ms",
+          "classification": "load-induced timeout flake",
+          "evidence": [
+            "packages/docs is unchanged since develop 9f240cf",
+            "The test drives the Roslyn analyzer; it took 12–20 s in the three earlier full runs on this branch",
+            "During this run an unrelated external workload held the 12-CPU host at load average about 20",
+            "Re-run 2/2 PASS on this branch interleaved with 2/2 PASS on a develop 9f240cf worktree under the same load"
+          ]
+        }
+      ],
+      "priorProvisionedRun": {
+        "note": "Same code minus the five A21/A23 tests and the toolchain matrix",
+        "tests": { "passed": 1131, "failed": 0, "skipped": 1, "total": 1132 }
+      },
+      "earlierFlake": {
+        "test": "apps/mcp-server/src/server.test.ts :: speaks MCP over stdio without writing logs to stdout",
+        "classification": "load-induced 5 s startup timeout in the first provisioned run",
+        "evidence": "3/3 isolated passes, 22/22 file pass, passed in the later provisioned run; cold startup median 1130 ms vs develop 1106 ms"
+      }
+    },
+    "baselineComparison": "F15.4 closure unprovisioned baseline: 1054 passed, 20 skipped. F15.5 adds handler tests and three skips (two authentic handler scorers plus the toolchain matrix).",
+    "preserved": { "graphSchema": "1.1.0", "bm25Index": "1.1.0", "mcpTools": 19 }
+  },
+  "packaging": {
+    "packPreview": {
+      "command": "pnpm pack:preview",
+      "file": "fullstack-sync-ai-0.1.0-preview.1.tgz",
+      "sha256": "4aaff17f09a7fd255d64fbd225646df5f5546ed2d0be718027a00c2f9b5f6347",
+      "sizeBytes": 930961,
+      "unpackedSizeBytes": 4433924,
+      "fileCount": 636,
+      "capHandlerFiles": 14,
+      "forbiddenMatches": 0,
+      "license": "Apache-2.0",
+      "private": true,
+      "runtimeDependencies": [
+        "@modelcontextprotocol/client",
+        "@modelcontextprotocol/server",
+        "fast-xml-parser",
+        "ts-morph",
+        "typescript",
+        "zod"
+      ],
+      "noSapOnnxDockerDependencies": true
+    },
+    "isolatedInstall": {
+      "existingHarness": {
+        "script": "packages/eval/scripts/f15-2-1-installed-verification.mjs",
+        "ok": true,
+        "defects": 0
+      },
+      "handlerHarness": {
+        "script": "packages/eval/scripts/f15-5-installed-handlers-verification.mjs",
+        "ok": true,
+        "checks": 26,
+        "defects": 0,
+        "registrations": 16,
+        "bindings": 19,
+        "byResolution": {
+          "exact": 14,
+          "wildcard": 1,
+          "inferred": 0,
+          "ambiguous": 1,
+          "unresolved": 3
+        },
+        "status": {
+          "availability": "AVAILABLE_CURRENT",
+          "freshness": "current",
+          "afterSourceEdit": "stale"
+        },
+        "mcp": {
+          "tools": 19,
+          "optInFullChars": 14411,
+          "optInCompactChars": 12944,
+          "defaultCapHandlers": 0
+        }
+      }
+    }
+  },
+  "exportAudit": {
+    "command": "pnpm release:export:plan",
+    "status": "REVIEW_REQUIRED",
+    "publicationEligibility": "NOT_READY_FOR_PUBLICATION",
+    "plannedInclude": 851,
+    "findings": 110,
+    "f15_4Findings": 110,
+    "findingsInF15_5Files": 0,
+    "byCategory": {
+      "HEURISTIC_SECRET_INDICATOR": 58,
+      "PRIVATE_PROJECT_MATERIAL": 24,
+      "ABSOLUTE_DEVELOPER_PATH": 14,
+      "HUMAN_REVIEW_REQUIRED": 11,
+      "LOCAL_SNAPSHOT": 1,
+      "UNKNOWN_CONTENT": 1,
+      "GIT_HISTORY": 1
+    },
+    "blocksPublication": [
+      {
+        "path": "AGENTS.md",
+        "location": "line 94",
+        "category": "ABSOLUTE_DEVELOPER_PATH",
+        "note": "Pre-existing policy text that names forbidden path patterns; same finding in the F15.4 closure plan."
+      }
+    ],
+    "fileTypeReview": "The 9 HUMAN_REVIEW_REQUIRED .cds fixtures under packages/intelligence/fixtures/csn are pre-existing file-type reviews, separate from secret findings.",
+    "f15_5Allowlist": "The F15.5 usage guide, intelligence source, tests, and CLI changes are export candidates. docs/specifications/, non-allowlisted docs/architecture/ files, and most of packages/eval stay excluded under the existing policy; no blanket exclusion was added."
+  },
+  "unexecutedGates": [
+    "Cursor IDE verification and independent pilot (owner gates)",
+    "Private enterprise corpus evaluation (owner gate)",
+    "npm publication (not in scope)"
+  ]
+}

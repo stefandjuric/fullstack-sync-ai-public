@@ -86,8 +86,11 @@ export interface IntelligenceCsnItem {
     readonly originElementName?: string;
     readonly resolution: string;
     readonly confidence: 'high' | 'medium' | 'low';
-    readonly reason: string;
+    /** Omitted when the packer compacts lineage detail to fit the budget. */
+    readonly reason?: string;
   }[];
+  /** Lineage entries dropped from this item by budget compaction. */
+  readonly lineageDetailOmitted?: number;
   /** F15.4: compact CSN-local lineage edges for this definition. */
   readonly lineage?: readonly {
     readonly kind: string;
@@ -96,7 +99,8 @@ export interface IntelligenceCsnItem {
     readonly resolution: string;
     readonly confidence: 'high' | 'medium' | 'low';
     readonly freshness: 'current' | 'stale' | 'unknown';
-    readonly reason: string;
+    /** Omitted when the packer compacts lineage detail to fit the budget. */
+    readonly reason?: string;
   }[];
 }
 

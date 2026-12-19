@@ -1,5 +1,6 @@
 import type {
   IntelligenceContextSection,
+  IntelligenceCsnItem,
   IntelligenceSelectionCap,
   IntelligenceSelectionLimits,
   PassiveIntelligenceContribution,
@@ -62,6 +63,69 @@ function buildSection(
   };
 }
 
+const COMPACT_LINEAGE_ENTRIES_PER_ITEM = 6;
+
+const LINEAGE_KIND_PRIORITY: readonly string[] = [
+  'includes-aspect',
+  'projected-from',
+  'redirected-to',
+  'contributed-by-extension',
+  'uses-type',
+  'association-target',
+];
+
+function lineageKindRank(kind: string): number {
+  const index = LINEAGE_KIND_PRIORITY.indexOf(kind);
+  return index === -1 ? LINEAGE_KIND_PRIORITY.length : index;
+}
+
+function originRank(resolution: string): number {
+  return resolution === 'ambiguous' || resolution === 'unresolved' ? 0 : 1;
+}
+
+/**
+ * Drops per-definition lineage prose and direct/exact element origins, which
+ * carry no lineage beyond the definition itself, and caps the remaining
+ * entries per definition. Applied before any provider list is shortened so
+ * verbose CSN lineage cannot crowd out OData evidence.
+ */
+function compactCsnLineageDetail(
+  csn: readonly IntelligenceCsnItem[],
+): { readonly csn: IntelligenceCsnItem[]; readonly changed: boolean } {
+  let changed = false;
+  const out = csn.map((item) => {
+    if (!item.elementOrigins && !item.lineage) return item;
+    changed = true;
+    const indirect = (item.elementOrigins ?? [])
+      .filter((o) => !(o.originKind === 'direct' && o.resolution === 'exact'))
+      .map((o, index) => ({ o, index }))
+      .sort((a, b) => originRank(a.o.resolution) - originRank(b.o.resolution) || a.index - b.index)
+      .map(({ o }) => o);
+    const allLineage = (item.lineage ?? [])
+      .map((e, index) => ({ e, index }))
+      .sort((a, b) => lineageKindRank(a.e.kind) - lineageKindRank(b.e.kind) || a.index - b.index)
+      .map(({ e }) => e);
+    const origins = indirect
+      .slice(0, COMPACT_LINEAGE_ENTRIES_PER_ITEM)
+      .map(({ reason: _reason, ...rest }) => rest);
+    const lineage = allLineage
+      .slice(0, COMPACT_LINEAGE_ENTRIES_PER_ITEM)
+      .map(({ reason: _reason, ...rest }) => rest);
+    const dropped =
+      (item.lineageDetailOmitted ?? 0) +
+      (indirect.length - origins.length) +
+      (allLineage.length - lineage.length);
+    const { elementOrigins: _origins, lineage: _lineage, ...base } = item;
+    return {
+      ...base,
+      ...(origins.length > 0 ? { elementOrigins: origins } : {}),
+      ...(lineage.length > 0 ? { lineage } : {}),
+      ...(dropped > 0 ? { lineageDetailOmitted: dropped } : {}),
+    };
+  });
+  return { csn: out, changed };
+}
+
 /**
  * Pack a contribution into a budgeted intelligence section.
  * Shrinks lowest-priority lists until JSON fits characterBudget.
@@ -107,6 +171,27 @@ export function packIntelligenceSection(
   let section = buildSection(selected, capped, omitted);
   let text = JSON.stringify(section);
   const budget = limits?.characterBudget ?? characterBudget;
+
+  if (text.length > budget) {
+    const compacted = compactCsnLineageDetail(selected.csn);
+    if (compacted.changed) {
+      selected = {
+        ...selected,
+        csn: compacted.csn,
+        diagnostics: [
+          ...selected.diagnostics,
+          {
+            code: 'INTELLIGENCE_LINEAGE_DETAIL_COMPACTED',
+            severity: 'info',
+            message:
+              'CSN lineage reasons and direct element origins omitted to satisfy character budget',
+          },
+        ],
+      };
+      section = buildSection(selected, capped, omitted);
+      text = JSON.stringify(section);
+    }
+  }
 
   const shrinkOrder: (keyof typeof omitted)[] = [
     'sapDocs',

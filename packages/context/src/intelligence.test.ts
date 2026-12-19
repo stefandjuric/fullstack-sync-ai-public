@@ -21,7 +21,10 @@ import {
   assembleTaskContext,
   deriveGenerationConsistencyRef,
   loadPassiveIntelligenceContribution,
+  packIntelligenceSection,
   selectTaskRelevantIntelligence,
+  type IntelligenceCsnItem,
+  type IntelligenceODataItem,
   type PassiveIntelligenceContribution,
 } from './index.js';
 
@@ -600,5 +603,92 @@ describe('F14.7 load and assemble', () => {
       description: 'Inspect unrelated Zustand store create selector wiring',
     });
     expect(unrelated.sapDocs).toEqual([]);
+  });
+
+  it('F15.4 closure — verbose CSN lineage is compacted before OData is dropped', () => {
+    const reason = 'Element contributed through an included aspect according to CSN includes metadata';
+    const csn: IntelligenceCsnItem[] = ['Orders', 'OrderItems', 'Customers', 'Invoices'].map(
+      (name) => ({
+        id: `csn:demo.${name}`,
+        qualifiedName: `demo.${name}`,
+        kind: 'entity',
+        elementCount: 20,
+        operationCount: 0,
+        annotationKeys: [],
+        claimClass: 'imported-tool-claim',
+        currency: 'current',
+        untrustedSourceData: true,
+        runtimeProven: false,
+        includes: ['demo.Managed'],
+        elementOrigins: Array.from({ length: 20 }, (_, i) => ({
+          elementName: `field${i}`,
+          originKind: i % 2 === 0 ? 'direct' : 'aspect-contributed',
+          originQualifiedName: i % 2 === 0 ? `demo.${name}` : 'demo.Managed',
+          resolution: 'exact',
+          confidence: 'high' as const,
+          reason,
+        })),
+        lineage: Array.from({ length: 20 }, (_, i) => ({
+          kind: 'element-origin',
+          to: 'demo.Managed',
+          elementName: `field${i}`,
+          resolution: 'exact',
+          confidence: 'high' as const,
+          freshness: 'current' as const,
+          reason,
+        })),
+      }),
+    );
+    const odata: IntelligenceODataItem[] = ['Orders', 'OrderItems', 'Customers', 'Invoices'].map(
+      (name) => ({
+        id: `odata:DemoService.${name}`,
+        qualifiedName: `DemoService.${name}`,
+        kind: 'entity-type',
+        claimClass: 'imported-tool-claim',
+        currency: 'current',
+        untrustedSourceData: true,
+        runtimeProven: false,
+      }),
+    );
+    const contribution: PassiveIntelligenceContribution = {
+      generationConsistencyRef: 'coherent',
+      providers: [],
+      csn,
+      odata,
+      odataOperations: [],
+      sarif: [],
+      sapDocs: [],
+      correlations: [],
+      diagnostics: [],
+      notes: [],
+      untrustedSourceData: true,
+    };
+    const seeds = {
+      symbols: csn.map((c) => c.qualifiedName).concat(odata.map((o) => o.qualifiedName)),
+      description: 'demo Orders OrderItems Customers Invoices',
+    };
+    const budget = 9_000;
+    expect(JSON.stringify(contribution.csn).length).toBeGreaterThan(budget);
+
+    const section = packIntelligenceSection(contribution, seeds, budget);
+    expect(JSON.stringify(section).length).toBeLessThanOrEqual(budget);
+    expect(section.odata.length).toBeGreaterThan(0);
+    expect(section.csn.length).toBe(csn.length);
+    expect(section.diagnostics.map((d) => d.code)).toContain(
+      'INTELLIGENCE_LINEAGE_DETAIL_COMPACTED',
+    );
+    for (const item of section.csn) {
+      expect(item.includes).toEqual(['demo.Managed']);
+      expect(item.elementOrigins?.every((o) => o.originKind !== 'direct')).toBe(true);
+      expect(item.elementOrigins?.every((o) => o.reason === undefined)).toBe(true);
+      expect(item.lineage?.every((e) => e.reason === undefined)).toBe(true);
+      expect(item.lineageDetailOmitted).toBeGreaterThan(0);
+    }
+
+    const roomy = packIntelligenceSection(contribution, seeds, 200_000);
+    expect(roomy.diagnostics.map((d) => d.code)).not.toContain(
+      'INTELLIGENCE_LINEAGE_DETAIL_COMPACTED',
+    );
+    expect(roomy.csn[0]?.elementOrigins?.[0]?.reason).toBe(reason);
   });
 });

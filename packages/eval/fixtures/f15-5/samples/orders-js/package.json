@@ -1,0 +1,6 @@
+{
+  "name": "fssync-f15-5-orders-js",
+  "private": true,
+  "description": "Independently authored CAP handler evaluation sample (F15.5). Not an executable application.",
+  "license": "Apache-2.0"
+}

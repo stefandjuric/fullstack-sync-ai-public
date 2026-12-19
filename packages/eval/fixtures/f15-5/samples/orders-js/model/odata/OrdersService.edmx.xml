@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="OrdersService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Orders" EntityType="OrdersService.Orders">
+          <NavigationPropertyBinding Path="customer" Target="Customers"/>
+          <NavigationPropertyBinding Path="items" Target="OrderItems"/>
+        </EntitySet>
+        <EntitySet Name="OrderItems" EntityType="OrdersService.OrderItems">
+          <NavigationPropertyBinding Path="order" Target="Orders"/>
+        </EntitySet>
+        <EntitySet Name="Customers" EntityType="OrdersService.Customers"/>
+        <ActionImport Name="submitOrder" Action="OrdersService.submitOrder"/>
+        <FunctionImport Name="countOpen" Function="OrdersService.countOpen"/>
+      </EntityContainer>
+      <EntityType Name="Orders">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="80"/>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="status" Type="Edm.String" MaxLength="20"/>
+        <Property Name="total" Type="Edm.Decimal" Precision="9" Scale="2"/>
+        <NavigationProperty Name="customer" Type="OrdersService.Customers">
+          <ReferentialConstraint Property="customer_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="customer_ID" Type="Edm.Int32"/>
+        <NavigationProperty Name="items" Type="Collection(OrdersService.OrderItems)" Partner="order">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="OrderItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <NavigationProperty Name="order" Type="OrdersService.Orders" Partner="items">
+          <ReferentialConstraint Property="order_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="order_ID" Type="Edm.Int32"/>
+        <Property Name="product" Type="Edm.String" MaxLength="40"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="Customers">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="name" Type="Edm.String" MaxLength="80"/>
+      </EntityType>
+      <Action Name="cancel" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="OrdersService.Orders"/>
+        <Parameter Name="reason" Type="Edm.String"/>
+        <ReturnType Type="OrdersService.Orders"/>
+      </Action>
+      <Function Name="preview" IsBound="true" IsComposable="false">
+        <Parameter Name="in" Type="OrdersService.Orders"/>
+        <ReturnType Type="Edm.String"/>
+      </Function>
+      <Action Name="submitOrder" IsBound="false">
+        <Parameter Name="customer" Type="Edm.Int32"/>
+        <Parameter Name="product" Type="Edm.String"/>
+        <Parameter Name="quantity" Type="Edm.Int32"/>
+        <ReturnType Type="Edm.Int32"/>
+      </Action>
+      <Function Name="countOpen" IsBound="false" IsComposable="false">
+        <ReturnType Type="Edm.Int32"/>
+      </Function>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

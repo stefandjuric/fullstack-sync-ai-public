@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ReviewService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Reviews" EntityType="ReviewService.Reviews"/>
+        <ActionImport Name="flag" Action="ReviewService.flag"/>
+      </EntityContainer>
+      <EntityType Name="Reviews">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+        <Property Name="product_ID" Type="Edm.Int32"/>
+        <Property Name="rating" Type="Edm.Int32"/>
+        <Property Name="text" Type="Edm.String" MaxLength="500"/>
+      </EntityType>
+      <Action Name="flag" IsBound="false">
+        <Parameter Name="review" Type="Edm.Int32"/>
+      </Action>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>
